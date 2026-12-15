@@ -84,4 +84,67 @@ test('untrusted or out-of-range worksheet files are rejected',()=>{
   assert.throws(()=>Sheets.readProject(Sheets.project(doc)));
 });
 
+const Notices = scripts('bilingual-notice-builder',['bilingual-model'],'Notices');
+const compare=(x,y,left='en-US',right='es')=>plain(Notices.compare({a:x,b:y},left,right)).map(i=>i.label);
+test('all language choices resolve, including RTL and custom tags',()=>{
+  for(const [code] of Notices.languages) assert.ok(Notices.language(Notices.side(code)),code);
+  for (const code of ['he','ar','fa','ur','ps']) assert.equal(Notices.language(Notices.side(code)).dir,'rtl');
+  assert.equal(Notices.language({...Notices.side('ar'),direction:'ltr'}).dir,'ltr');
+  assert.equal(Notices.language({...Notices.side('custom'),custom:'fr-ca'}).tag,'fr-CA');
+  assert.equal(Notices.language({...Notices.side('custom'),custom:'not a tag'}),null);
+});
+test('the bilingual example has no mismatched recognized details',()=>{
+  const sample = Notices.sample();
+  assert.deepEqual(plain(Notices.problems(sample)),[]);
+  for(const row of sample.blocks) assert.deepEqual(compare(row.a,row.b),[]);
+  assert.ok(Notices.problems(Notices.fresh()).length>=4);
+  sample.b=sample.a;
+  assert.ok(Notices.problems(sample).some(x=>x.id==='lang-b'));
+});
+test('align blank-line-separated paragraphs without dropping an extra paragraph',()=>{
+  assert.deepEqual(plain(Notices.split('One.\r\nStill here.\r\n  \r\nTwo.','Uno.')),
+    [{a:'One.\r\nStill here.',b:'Uno.'},{a:'Two.',b:''}]);
+});
+test('calendar dates, invalid dates, numeric dates and duplicate dates',()=>{
+  assert.deepEqual(compare('March 18, 2027','18 de marzo de 2027'),[]);
+  assert.deepEqual(compare('03/04/2027','04/03/2027'),[]);
+  assert.deepEqual(compare('03/04/2027','03/04/2027'),['Dates']);
+  assert.deepEqual(compare('2028-02-29','29 février 2028','en-US','fr'),[]);
+  assert.deepEqual(compare('April 7','7 de abril'),[]);
+  assert.deepEqual(compare('Oct 8 and Oct 8','8 de octubre'),['Dates']);
+  assert.deepEqual(compare('March 18, 2027','18 de abril de 2027'),['Dates']);
+  assert.deepEqual(compare('Feb 29, 2027','29 de febrero de 2027'),['Dates']);
+  assert.deepEqual(compare('2027-12-27','27 de dezembro de 2027','en-US','pt'),[]);
+  assert.deepEqual(compare('Dec 25, 2027','25/12/2027'),[]);
+});
+test('12-hour, 24-hour and localized digits',()=>{
+  assert.deepEqual(compare('12:00 AM, 12 p.m. and 6:30 pm','18:30, 00:00, 12:00'),[]);
+  assert.deepEqual(compare('9 a.m.','9 p.m.'),['Times']);
+  assert.deepEqual(compare('14:30','$7 at ١٤:٣٠','en-US','ar'),['Fees']);
+  assert.deepEqual(compare('At 6:35 pm','a las 18:35'),[]);
+});
+test('currency, phone, email and web differences stay separate',()=>{
+  assert.deepEqual(compare('$1,250.50 and $5.00','$5,00 y $1.250,50'),[]);
+  assert.deepEqual(compare('Fee $5','Tarifa $15'),['Fees']);
+  assert.deepEqual(compare('EUR 20','20 €'),[]);
+  assert.deepEqual(compare('Cost £12','Cost $12'),['Fees']);
+  assert.deepEqual(compare('Call (202) 555-0142','Llame al 202.555.0142'),[]);
+  assert.deepEqual(compare('Call 202-555-0142','Llame al 202 555 0131'),['Phone numbers']);
+  assert.deepEqual(compare('a@example.org','b@example.org'),['Email addresses']);
+  assert.deepEqual(compare('https://example.org/a','https://example.org/b'),['Web addresses']);
+  assert.deepEqual(compare('Room 42','Sala 24'),['Other numbers']);
+  assert.deepEqual(compare('Pay $35 on May 2. Call (202) 555-0142.','Pague $38 el 2 de junio. Llame al 202-555-0143.'),
+    ['Dates','Fees','Phone numbers']);
+});
+test('notice drafts preserve language and paragraph settings and reject unrelated files',()=>{
+  const sample=Notices.sample();
+  sample.b={code:'custom',custom:'ar-EG',direction:'rtl'};
+  sample.blocks[1].b='حقيبة';sample.layout='versions';
+  assert.deepEqual(plain(Notices.readProject(Notices.project(sample))),plain(sample));
+  for(const patch of [{blocks:[]},{blocks:[{a:44,b:false}]},{layout:'other'},{large:1},{b:{code:'custom',custom:'',direction:'sideways'}}]){
+    assert.throws(()=>Notices.readProject(Notices.project({...sample,...patch})));
+  }
+  assert.throws(()=>Notices.readProject(Sheets.project(Sheets.fresh())));
+});
+
 console.log('PASS '+count+' worksheet, notice and survey checks.');

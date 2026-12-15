@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Bilingual notice builder | Open Public Good Tools</title>
+<meta name="description" content="Build a side-by-side family notice from two human translations. Check dates, fees, times and contact details offline, then print or save a bilingual handout.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Open Public Good Tools contributors">
+<meta property="og:title" content="Bilingual notice builder | Open Public Good Tools">
+<meta property="og:description" content="Build a side-by-side family notice from two human translations. Check dates, fees, times and contact details offline, then print or save a bilingual handout.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Public Good Tools">
+<meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/tools/bilingual-notice-builder.html">
+<meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/assets/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Free offline tools for writing, quizzes, STEM and grant budgets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<!--
+MIT License
+
+Copyright (c) 2026 Open Public Good Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --paper:#faf9f3; --surface:#fffefa; --soft:#efefe6; --ink:#152e2a; --muted:#394d48;
+  --line:#ced6cb; --edge:#687c73; --accent:#124e41; --on-accent:#fff;
+  --tint:#e0f0e6; --hover:#0b3b33; --focus:#004bba; --gold:#fac657;
+  --warning:#fff0cb; --danger:#84251e; --danger-bg:#ffede8; --lavender:#e6e6fc;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --shadow:0 2px 0 rgba(24,52,44,.06); --radius:1rem; --measure:73rem;
+  font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.6;
+}
+:root[data-theme="white"] {
+  --paper:#fff; --surface:#fff; --soft:#f5f5f5; --ink:#111; --muted:#242424;
+  --line:#a0a7a4; --edge:#474b4b; --accent:#063b37; --tint:#e5f2ef;
+}
+:root[data-theme="night"] {
+  color-scheme:dark; --paper:#101e1c; --surface:#192b29; --soft:#243c38; --ink:#fffdf2;
+  --muted:#d7e4dc; --line:#48615b; --edge:#98ada4; --accent:#b0f1d2; --on-accent:#0b2d25;
+  --tint:#1d4237; --hover:#d6fce9; --focus:#ffce54; --shadow:none;
+  --warning:#4d3710; --danger:#ffd1c9; --danger-bg:#492321; --lavender:#353251;
+}
+:root.large { font-size:125% }
+:root.spaced { line-height:1.9; word-spacing:.12em; letter-spacing:.03em }
+:root.spaced p { margin-bottom:2.85em }
+:root.spaced :is(h1,h2,h3,.wordmark,button,.button) { letter-spacing:.015em; line-height:1.5 }
+:root.plain { --serif:var(--sans) }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset { margin:0 }
+body { overflow-wrap:anywhere }
+p,li { max-width:72ch }
+h1,h2,h3,h4 { line-height:1.16; text-wrap:balance }
+h1,h2 { font-family:var(--serif); font-weight:600; letter-spacing:-.035em }
+h1 { font-size:clamp(2.1rem,4.5vw,3.35rem) }
+h2 { font-size:clamp(1.6rem,3vw,2.1rem) }
+h3 { font-size:1.15rem; letter-spacing:-.015em }
+p+p { margin-top:.85rem }
+ul,ol { padding-inline-start:1.4em }
+li+li { margin-top:.48em }
+svg { display:block; flex:none; max-width:100%; height:auto }
+a { color:var(--accent); text-underline-offset:.2em; text-decoration-thickness:.09em }
+a:hover { text-decoration-thickness:.16em }
+button,input,select,textarea { font:inherit; color:inherit; max-width:100%; min-width:0 }
+button,summary,select,label:has(input[type=checkbox]),label:has(input[type=radio]) { cursor:pointer }
+button,.button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em; min-height:2.875rem; min-width:2.875rem;
+  font-size:.96rem; font-weight:660; line-height:1.4; text-align:center; background:var(--surface);
+  border:1px solid var(--edge); border-radius:.65rem; color:var(--ink); padding:.58rem .95rem;
+  text-decoration:none; max-width:100%; white-space:normal;
+}
+button:hover,.button:hover { background:var(--soft); border-color:var(--ink) }
+button.primary,.button.primary,button[aria-pressed="true"],button[aria-selected="true"] {
+  background:var(--accent); color:var(--on-accent); border-color:var(--accent);
+}
+button.primary:hover,.button.primary:hover,button[aria-pressed="true"]:hover,
+button[aria-selected="true"]:hover { background:var(--hover); border-color:var(--hover) }
+button.quiet,.button.quiet { background:transparent; border:1px solid transparent; color:var(--accent) }
+button.quiet:hover,.button.quiet:hover { background:var(--soft); text-decoration:underline; text-underline-offset:.2em }
+button.danger { color:var(--danger); border-color:currentColor }
+button.danger:hover { background:var(--danger-bg) }
+button:disabled,button:disabled:hover { cursor:default; background:var(--soft); border-color:var(--line); color:var(--muted) }
+:focus-visible,.focus-group:focus-within {
+  outline:3px solid var(--focus); outline-offset:3px; box-shadow:0 0 0 3px var(--surface);
+}
+:focus:not(:focus-visible) { outline:none }
+:target,:focus-visible { scroll-margin-block:1.25rem }
+.sr-only,.skip:not(:focus) {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; border:0;
+}
+.skip:focus { position:fixed; top:1rem; left:1rem; z-index:20; background:var(--surface); padding:1rem }
+.icon { width:1.25em; height:1.25em }
+.wrap { width:min(var(--measure), 100% - clamp(2rem,7.6vw,7rem)); margin-inline:auto }
+.mast { border-bottom:1px solid var(--line) }
+.mast-inner,nav,.row,.actions,.between,.wordmark,.tagline,.note-line { display:flex; align-items:center }
+.mast-inner,.between { justify-content:space-between; gap:.9rem; flex-wrap:wrap }
+.mast-inner { padding-block:.95rem }
+.wordmark { gap:.62rem; color:var(--ink); text-decoration:none; line-height:1.2;
+  font-size:1.16rem; font-weight:780; letter-spacing:-.037em }
+.wordmark svg { width:2.65rem }
+nav { flex-wrap:wrap; gap:.35rem 1.75rem }
+nav>a,nav>button.quiet { display:inline-flex; gap:.45rem; align-items:center; min-height:2.85rem;
+  font-size:.965rem; font-weight:620; text-decoration:none; color:var(--ink); padding:.25rem .08rem }
+nav>a { min-width:2.8rem; justify-content:center }
+nav>a:hover { text-decoration:underline }
+nav>button.quiet:hover { background:none }
+#display { background:transparent; border-radius:2rem; padding-inline:.9rem; font-weight:600 }
+#display:hover { background:var(--soft) }
+.aa { font-family:Georgia,serif; font-size:1.14rem; letter-spacing:-.04em }
+.row,.actions { gap:.7rem; flex-wrap:wrap }
+.stack { display:grid; gap:1rem; align-content:start }
+.stack>*,.row>*,.between>* { min-width:0 }
+.sub,.small,.eyebrow { color:var(--muted) }
+.small { font-size:.9rem; line-height:1.55 }
+.eyebrow { font-size:.78rem; font-weight:750; letter-spacing:.095em; text-transform:uppercase }
+.card { padding:clamp(1rem,2.2vw,1.6rem); border:1px solid var(--line);
+  background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow); min-width:0 }
+.note { background:var(--tint); padding:1rem 1.25rem; border-radius:.8rem; line-height:1.6 }
+.note-line { gap:.6rem; align-items:baseline }
+.note-line>.icon { align-self:flex-start; margin-top:.15em }
+.warning { background:var(--warning) }
+.errors { background:var(--danger-bg); color:var(--danger) }
+.errors:empty,.note:empty { display:none }
+.rule { border-top:1px solid var(--line); padding-top:1rem }
+details { min-width:0 }
+summary { font-weight:680; min-height:2.85rem; padding-block:.65rem; color:var(--accent) }
+summary:hover { text-decoration:underline }
+details[open]>summary { margin-bottom:.35rem }
+label,.label,legend { font-weight:660; line-height:1.5 }
+fieldset { border:none; padding:0; min-width:0 }
+legend { padding:0; margin-bottom:.6rem }
+input:not([type=checkbox],[type=radio],[type=range]),select,textarea {
+  display:block; width:100%; min-height:2.95rem; border-radius:.55rem; padding:.58rem .72rem;
+  background:var(--surface); border:1px solid var(--edge); font-size:1rem; font-weight:400;
+}
+select { text-overflow:ellipsis }
+/* Keep a full-height target on all platforms, including WebKit. */
+@supports selector(.field:has(>select)) {
+  .field:has(>select) { position:relative }
+  .field>select { appearance:none; -webkit-appearance:none; padding-right:2.2rem }
+  .field:has(>select)::after {
+    content:""; position:absolute; right:1rem; bottom:1.32rem; width:.48rem; height:.48rem;
+    border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); pointer-events:none;
+  }
+}
+@media(forced-colors:active) {
+  .field>select { appearance:auto; padding-right:.45rem }
+  .field:has(>select)::after { display:none }
+}
+textarea { resize:vertical; line-height:1.65 }
+textarea::placeholder,input::placeholder { color:var(--muted); opacity:1 }
+[type=checkbox],[type=radio] { width:1.35rem; height:1.35rem; accent-color:var(--accent); margin:0; flex:none }
+.choice { min-height:2.85rem; display:flex; align-items:center; gap:.7rem; font-weight:550 }
+.field { display:grid; gap:.38rem; min-width:0; align-content:start }
+[aria-invalid=true]:not([type=checkbox]) { border:2px solid var(--danger)!important; background-color:var(--danger-bg)!important }
+dialog { margin:auto; border:1px solid var(--edge); padding:clamp(1rem,4vw,2rem);
+  color:var(--ink); background:var(--surface); border-radius:var(--radius);
+  width:min(31rem,100% - 2rem); max-height:90vh; max-height:90dvh; overflow:auto }
+dialog::backdrop { background:rgb(8 34 30 / .62) }
+dialog h2 { font-size:1.8rem }
+dialog h3 { line-height:1.4 }
+dialog .actions { justify-content:flex-end; margin-top:.5rem }
+body:has(dialog[open]) { overflow:hidden }
+.foot { border-top:1px solid var(--line); margin-top:clamp(2.5rem,6vw,5rem) }
+.foot-inner { padding-block:1.35rem; gap:.6rem 2rem }
+.foot a { min-height:2.8rem; display:inline-flex; gap:.45rem; align-items:center; font-weight:620 }
+@media(max-width:47rem) {
+  .mast-inner { gap:.5rem; padding-block:.85rem .6rem }
+  nav { width:100%; gap:.4rem 1rem; justify-content:space-between }
+  nav>a,nav>button.quiet,#display { font-size:.92rem }
+  .wordmark { font-size:1.08rem }
+  .wordmark svg { width:2.35rem }
+}
+@media(max-width:26rem) {
+  nav { column-gap:.65rem }
+  nav>a,nav>button.quiet,#display { font-size:.875rem }
+  #display { padding-inline:.55rem }
+}
+@media(forced-colors:active) {
+  :focus-visible { outline:3px solid Highlight }
+  button[aria-selected=true],button[aria-pressed=true],button.primary,.button.primary { border:3px solid Highlight; text-decoration:underline }
+  .card,.note { border:1px solid CanvasText }
+}
+@media print {
+  :root { color-scheme:light; font-size:10pt!important; background:#fff; --ink:#111; --muted:#222;
+    --paper:#fff; --surface:#fff; --soft:#fff; --tint:#fff; --accent:#111; --line:#999; --shadow:none }
+  nav,.foot,.skip,dialog,.no-print,button,.button { display:none!important }
+  .wrap { width:100% }
+  .card { box-shadow:none; break-inside:avoid }
+  a { color:inherit }
+  h1,h2,h3 { break-after:avoid }
+  p,li { orphans:3; widows:3 }
+}
+
+.foot { border-top:0 }
+.license { background:var(--tint); border-block:1px solid var(--line) }
+.license-inner { display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between; padding-block:1.8rem }
+.license h2 { font:720 1.12rem/1.5 var(--sans); letter-spacing:-.012em; text-wrap:pretty }
+.license p { margin-top:.35rem; max-width:76ch }
+.license kbd { font:640 .96em var(--sans) }
+.license-links { display:flex; flex-direction:column; gap:.25rem; align-items:center }
+.license-links .button { min-height:2.9rem }
+.license-links a { text-align:center }
+.license-links a .icon { width:1.05rem }
+@media(max-width:62rem) {
+  .license-links { flex-direction:row; gap:.5rem 1rem; flex-wrap:wrap }
+  .license-inner { padding-block:1.4rem }
+}
+
+.intro { display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.55rem); padding-block:2.1rem 1.7rem }
+.intro p { font-size:1.05rem; margin-top:.38rem; color:var(--muted) }
+.intro .art { width:5.7rem; padding:.3rem; border-radius:1.35rem }
+.plain-art .art { background:#cde9dc }
+.lesson-art .art { background:#dfe7fa }
+.stem-art .art { background:#fbe7ab }
+.budget-art .art { background:#f9d8c7 }
+.layout { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) minmax(17rem,31%); gap:1.35rem }
+.layout>* { min-width:0 }
+.toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; justify-content:space-between }
+.workspace { display:grid; gap:1.35rem; grid-template-columns:minmax(0,1fr) }
+.workspace h2 { font-family:var(--sans); font-size:1.32rem; line-height:1.3; letter-spacing:-.025em; font-weight:750 }
+.number { font-variant-numeric:tabular-nums }
+.context { display:inline-flex; align-items:center; gap:.4em; font-weight:690; color:var(--accent); font-size:.92rem }
+.segment { display:inline-flex; align-items:stretch; gap:.35rem; flex-wrap:wrap }
+.segment button { flex:1 1 auto; border-radius:.6rem }
+#help-dialog { width:min(37rem,100% - 2rem) }
+#help-dialog li+li { margin-top:.85rem }
+#notice:empty { display:none }
+@media(max-width:60rem) { .layout { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:40rem) {
+  .intro { flex-direction:column; align-items:start; gap:.75rem; padding-block:1.4rem 1.2rem }
+  .intro .art { width:4rem; border-radius:1rem }
+  .intro p { font-size:1rem }
+  .segment { width:100% }
+}
+@media print { .intro .art { display:none } }
+#languages .stack { gap:.8rem }
+#languages summary { font-size:.96rem }
+#direction-settings .small { margin-top:.9rem }
+#paste-dialog { width:min(54rem,100% - 2rem) }
+#pairs { gap:1.1rem }
+#pairs .card { padding-block:1.1rem }
+#pairs .pair,#language-pair { gap:1.4rem }
+#pairs label { display:flex; flex-wrap:wrap; gap:.55rem; align-items:baseline }
+#pairs label small { color:var(--muted); font-weight:550 }
+#pairs textarea { font-size:1.08rem; line-height:1.5 }
+#pairs .title-pair textarea { font-weight:650; font-size:1.18rem }
+#pairs [dir=rtl] { font-size:1.2rem; line-height:1.7 }
+#pairs .flagged { border:2px solid var(--danger) }
+#pairs .reviewed { border:1px solid var(--accent) }
+.review-banner { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; justify-content:space-between }
+.review-banner div { flex:1 1 23rem }
+.review-banner h2 { margin-bottom:.28rem; font-size:1.15rem }
+.review-banner p { font-size:.99rem }
+#pairs .check-detail { gap:.55rem; min-width:0 }
+#pairs .check-detail h3 { font-size:1.02rem; line-height:1.5 }
+#pairs .check-detail p { font-size:.95rem }
+#pairs .check-detail .pair { gap:.6rem 1.3rem }
+#pairs .check-detail .choice { font-size:.96rem; align-items:center }
+#pairs .control-strip { gap:.45rem }
+#preview .translations { min-width:0 }
+#pairs .check-detail p+p { margin:0 }
+#review-status { max-width:90ch }
+@media(max-width:45rem){ #pairs .pair,#language-pair { gap:.9rem } }
+@media(max-width:32rem){ .review-banner>button { width:100% } }
+.sheet-art .art { background:#d1ebf4 }
+.bilingual-art .art { background:#fae0df }
+.survey-art .art { background:#e5e0fa }
+.workspace .stack { grid-template-columns:minmax(0,1fr) }
+.workspace .stack,.workspace .card { min-width:0 }
+.workspace .small { max-width:78ch }
+.workspace .between { gap:.55rem 1rem }
+.workspace .note:empty,#feedback:empty { display:none }
+.workspace p+p { margin-top:0 }
+.workspace [type=button] .icon { pointer-events:none }
+.workspace .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.95rem }
+.workspace .pair>* { min-width:0 }
+.workspace .action-note { margin-top:.65rem }
+.workspace .pill { padding:.32rem .72rem; background:var(--tint); border-radius:1.2rem; font-weight:660; font-size:.88rem }
+.workspace .down { transform:rotate(180deg) }
+.workspace .output-actions { display:flex; flex-wrap:wrap; gap:.65rem }
+.workspace .output-actions>* { flex:1 1 auto }
+.workspace .paper-view { overflow-wrap:anywhere; background:var(--surface); padding:clamp(1rem,2.6vw,2.3rem);
+  border-radius:.65rem; border:1px solid var(--edge); box-shadow:0 3px 0 var(--line); min-width:0 }
+.workspace .preview-box { background:var(--soft); border:1px solid var(--line); padding:clamp(.8rem,1.6vw,1.35rem); border-radius:1rem }
+.workspace .control-strip { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center }
+.workspace .control-strip button { padding:.5rem; min-width:2.85rem }
+.workspace .callout { align-items:flex-start; display:flex; gap:.8rem }
+.workspace .callout .icon { margin-top:.15rem }
+.workspace .load-note { margin-top:-.45rem }
+.workspace .subline { border-bottom:1px solid var(--line); padding-bottom:.85rem }
+.workspace .toolbar { gap:.65rem 1.5rem }
+.workspace .toolbar .actions { gap:.6rem }
+.workspace .issue-list { display:grid; justify-items:start; gap:.48rem }
+.workspace .issue-list button { background:transparent; color:var(--danger); text-align:left; border:1px solid transparent;
+  text-decoration:underline; text-underline-offset:.2rem; justify-content:flex-start; padding:.4rem }
+.workspace .issue-list button:hover { border-color:currentColor }
+dialog .field>textarea { min-width:0 }
+a.helper { display:inline-flex; align-items:center; gap:.4rem; min-height:2.85rem; font-weight:650 }
+#printout { display:none }
+@media(max-width:42rem) {
+ .workspace .pair { grid-template-columns:minmax(0,1fr) }
+ .workspace .toolbar .actions { width:100%; gap:.5rem }
+ .workspace .toolbar .actions button { flex:auto }
+}
+@media print {
+ @page { margin:13mm }
+ body .mast,main .intro,main .workspace>:not(#printout),body>noscript { display:none!important }
+ html:root,html:root body,main.wrap { background:white!important; margin:0!important; width:100%!important; max-width:none!important }
+ .workspace,#printout { display:block!important }
+ #printout { color:#101816; background:white; line-height:1.45; letter-spacing:normal; word-spacing:normal }
+ #printout p,#printout li { max-width:none }
+}
+</style>
+<style id="document-css">
+.copy-page { overflow-wrap:anywhere; font:normal 1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:normal; word-spacing:normal; font-variant-numeric:tabular-nums; min-width:0 }
+.copy-page * { box-sizing:border-box }
+.copy-page p,.copy-page ul,.copy-page ol,.copy-page li,.copy-page dd,.copy-page dl,
+.copy-page h1,.copy-page h2,.copy-page h3,.copy-page h4 { margin:0; max-width:none }
+.copy-page .doc-title { font:720 1.65em/1.22 Georgia,serif; letter-spacing:-.025em; margin:0; text-wrap:pretty }
+.copy-page .doc-label { font-size:.84em; font-weight:750; margin-bottom:.42em; letter-spacing:.055em; text-transform:uppercase }
+.copy-page .doc-block { white-space:pre-wrap; text-align:start }
+.copy-page .doc-line { border-bottom:1.5px solid currentColor; padding-bottom:.9em; margin-bottom:1.12em }
+.copy-page .doc-note { margin-top:1.15em; font-size:.92em; border-top:1px solid currentColor; padding-top:.8em }
+.copy-page .doc-intro { margin-top:.75em; line-height:1.55 }
+.copy-page.big-type { font-size:1.5rem }
+:root.plain .copy-page .doc-title { font-family:system-ui,sans-serif }
+:root.spaced .paper-view .copy-page { line-height:1.9; letter-spacing:.03em; word-spacing:.12em }
+@media print {
+ @page { margin:13mm }
+ .copy-page { font-size:12pt; color:#111; line-height:1.45; letter-spacing:normal; word-spacing:normal }
+ .copy-page.big-type { font-size:18pt }
+ .copy-page h1,.copy-page h2,.copy-page h3,.copy-page h4,.copy-page .doc-label { break-after:avoid }
+ .copy-page p,.copy-page li { orphans:2; widows:2 }
+ .copy-page .doc-line { break-inside:avoid }
+}
+.copy-page .parallel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.7em; break-inside:avoid }
+.copy-page .parallel+.parallel { margin-top:1.2em }
+.copy-page .parallel.heading-pair { break-after:avoid; padding-bottom:1em; border-bottom:1.5px solid currentColor }
+.copy-page .language { font-size:.92em; font-weight:650; margin-bottom:.45em }
+.copy-page .notice-title { white-space:pre-wrap; text-wrap:pretty; font:720 1.55em/1.28 Georgia,serif; letter-spacing:normal }
+.copy-page [dir=rtl] .notice-title { font-family:system-ui,sans-serif; line-height:1.6 }
+.copy-page .parallel p,.copy-page .version p { white-space:pre-wrap; text-align:start }
+.copy-page .version .notice-title { padding-bottom:.65em; border-bottom:1.5px solid currentColor }
+.copy-page .version p { margin-top:1em }
+.copy-page .version+.version { margin-top:2.2em }
+.copy-page .parallel>*,.copy-page .version { min-width:0 }
+.copy-page p[dir=rtl],.copy-page .version[dir=rtl] p { line-height:1.8 }
+@media screen and (max-width:43rem){
+ .copy-page .parallel { grid-template-columns:minmax(0,1fr); gap:.8em }
+ .copy-page .parallel+.parallel { border-top:1px solid currentColor; padding-top:1.1em }
+ .copy-page .parallel.heading-pair { border-bottom:none; padding-bottom:0 }
+}
+@media print {
+ .copy-page .version+.version { break-before:page; margin-top:0 }
+ .copy-page .version p { break-inside:avoid }
+}
+.copy-page .letter-heading,.copy-page .heading-pair { font:inherit; letter-spacing:normal; line-height:1.35 }
+.copy-page .letter-heading span { display:block }
+.copy-page .heading-pair { margin-top:0 }
+.copy-page .version .letter-heading { margin:0 }
+.copy-page .version .letter-heading .notice-title { display:block }
+.copy-page .version p { margin-block-end:0 }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast" id="top">
+  <div class="wrap mast-inner">
+    <div class="wordmark"><svg viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+    <path d="M26 2v5M14 5l3 5M38 5l-3 5M6 13l5 3M46 13l-5 3"/>
+  </g>
+  <path d="M15 22a11 11 0 0 1 22 0L26 29Z" fill="#f3ab32"/>
+  <path fill="currentColor" d="M2 19q12 0 22 9v16Q16 37 2 36ZM50 19q-12 0-22 9v16q8-7 22-8Z"/>
+  <path d="M6 24q7 .5 14 6M46 24q-7 .5-14 6" fill="none" stroke="var(--paper)" stroke-width="2"/>
+</svg> Open Public Good Tools</div>
+    <nav aria-label="Main">
+      <a href="../index.html#tools" data-suite><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" height="7" width="7" rx="1"/><rect x="14" y="3" height="7" width="7" rx="1"/><rect x="3" y="14" height="7" width="7" rx="1"/><rect x="14" y="14" height="7" width="7" rx="1"/></svg> All tools</a>
+      <button class="quiet" type="button" id="help"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.7q-1 .5-1 2M12 17h.05"/></svg> How to use</button>
+      <button type="button" id="display" aria-haspopup="dialog"><span aria-hidden="true" class="aa">Aa</span> Display</button>
+    </nav>
+  </div>
+</header>
+<noscript><p class="wrap note warning">Enable JavaScript in your browser to use this tool. No internet connection is needed.</p></noscript>
+<main class="wrap" id="main" tabindex="-1">
+  <div class="intro bilingual-art">
+    <svg class="art" viewBox="0 0 156 156" fill="none" aria-hidden="true" focusable="false" stroke="#173b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M17 32q0-10 10-10h66q10 0 10 10v41q0 10-10 10H51l-20 16 3-16h-7q-10 0-10-10Z" fill="#fffcdf"/>
+   <path d="m34 66 12-29h2l12 29m-21-9h16M70 39h18M70 51h13M70 63h7" stroke-width="4"/>
+   <path d="M61 75q0-10 10-10h58q10 0 10 10v38q0 10-10 10h-8l4 16-22-16H71q-10 0-10-10Z" fill="#72bca3"/>
+   <path d="M100 102c-4-6-11-5-13 1-1 10 14 9 14-3V91c0-8-8-9-14-5m14 11v12M91 75l6-4M113 88h12m-12 11h9" stroke-width="4" />
+   <circle cx="39" cy="122" r="12" fill="#ffb653"/>
+   <path d="m34 122 4 4 8-9M125 27v13m-6-6h12m-13 14 6 3M8 92v7m-4-3h8"/>
+  </svg>
+    <div>
+      <h1>Bilingual notice builder</h1>
+      <p>Bring both versions of your message. Compare details and print a notice for families.</p>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="toolbar">
+      <div class="actions">
+        <button type="button" id="new"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> New notice</button>
+        <button type="button" id="paste"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="12" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10q0 2 2 2h1"/></svg> Pair paragraphs</button>
+        <button type="button" id="open"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 15V3M7 8l5-5 5 5"/></svg> Open draft</button>
+        <input type="file" id="load" hidden accept=".json,application/json" aria-label="Open a notice draft saved as JSON">
+        <button type="button" id="save"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h14l4 4v14H3ZM7 21v-8h10v8M7 3v5h9V3"/></svg> Save draft</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="sample" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></svg> Example</button>
+        <button type="button" id="go-preview" class="primary">Preview notice <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div id="notice" class="note" role="status"></div>
+    <div class="stack">
+      <div class="card stack" id="languages">
+        <div class="between">
+          <h2>Choose two languages</h2>
+          <button type="button" id="swap"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-4-4m4 12H4l4 4"/></svg> Swap sides</button>
+        </div>
+        <div id="language-pair" class="pair">
+          <div class="stack">
+            <div class="field">
+              <label id="lang-label-a" for="lang-a">First language</label>
+              <select id="lang-a" aria-labelledby="lang-label-a"></select>
+            </div>
+            <div class="field" id="custom-box-a" hidden>
+              <label id="custom-label-a" for="custom-a">First language tag</label>
+              <input type="text" id="custom-a" aria-labelledby="custom-label-a" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="35" placeholder="For example, fr-CA">
+            </div>
+          </div>
+          <div class="stack">
+            <div class="field">
+              <label id="lang-label-b" for="lang-b">Second language</label>
+              <select id="lang-b" aria-labelledby="lang-label-b"></select>
+            </div>
+            <div class="field" id="custom-box-b" hidden>
+              <label id="custom-label-b" for="custom-b">Second language tag</label>
+              <input type="text" id="custom-b" aria-labelledby="custom-label-b" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="35" placeholder="For example, ar-EG">
+            </div>
+          </div>
+        </div>
+        <details id="direction-settings">
+          <summary>Text direction and date formats</summary>
+          <div class="pair">
+            <div class="field">
+              <label id="direction-label-a" for="direction-a">First version</label>
+              <select id="direction-a" aria-labelledby="direction-label-a">
+                <option value="auto">Use language direction</option>
+                <option value="ltr">Left to right</option><option value="rtl">Right to left</option>
+              </select>
+            </div>
+            <div class="field">
+              <label id="direction-label-b" for="direction-b">Second version</label>
+              <select id="direction-b" aria-labelledby="direction-label-b">
+                <option value="auto">Use language direction</option>
+                <option value="ltr">Left to right</option><option value="rtl">Right to left</option>
+              </select>
+            </div>
+          </div>
+          <p class="small">The checker reads numeric dates as month/day in US English and day/month elsewhere. Year-month-day works on either side. It recognizes common month names in English, Spanish, French and Portuguese. Use full dates with four-digit years and check them yourself.</p>
+        </details>
+        <p class="small" id="file-note">Example only. Supply both versions yourself. Changing a language changes its label and writing direction. It leaves your words as written.</p>
+      </div>
+      <div id="issues" class="note errors issue-list" role="alert" tabindex="-1" hidden></div>
+      <div class="review-banner note">
+        <div>
+          <h2 id="review-heading">Detail check</h2>
+          <p role="status" id="review-status"></p>
+        </div>
+        <button type="button" id="next" hidden>Review next <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+      <div id="pairs" class="stack"></div>
+      <div class="toolbar">
+        <button type="button" id="add"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> Add paragraph</button>
+        <span class="small" id="count"></span>
+      </div>
+    </div>
+    <section class="preview-box stack" aria-labelledby="preview-heading">
+      <div class="between">
+        <h2 id="preview-heading" tabindex="-1">Family copy</h2>
+        <div class="actions">
+          <label class="choice"><input type="checkbox" id="large-print" aria-label="Large print (18 pt)"> Large print (18 pt)</label>
+          <div class="segment" role="group" aria-label="Notice layout">
+            <button id="side-by-side" type="button" aria-pressed="true">Side by side</button>
+            <button id="versions" type="button" aria-pressed="false">One language at a time</button>
+          </div>
+        </div>
+      </div>
+      <div class="paper-view" id="preview"></div>
+      <p id="proof-note" class="small">Ask a fluent reviewer to check meaning, dates, costs, contacts, names and reading order before sharing. Only the language labels and your text appear on the notice.</p>
+      <div class="toolbar">
+        <div class="actions">
+          <button type="button" id="print" class="primary"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 18H3V8h18v10h-4M7 14h10v7H7ZM17 11h.1"/></svg> Print notice</button>
+          <button type="button" id="html"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> Save notice HTML</button>
+          <button type="button" id="text"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Save text</button>
+        </div>
+        <button id="return" type="button" class="quiet">Edit text <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+      </div>
+      <p class="small">To make a PDF, choose Save as PDF in the print dialog. Choose Save draft at the top to keep an editable copy.</p>
+    </section>
+    <div id="printout"></div>
+    <template id="up-icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></template>
+    <template id="down-icon"><span class="down"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></span></template>
+    <template id="trash-icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-16 0 1 15h12l1-15M9 6V3h6v3M10 10v7m4-7v7"/></svg></template>
+    <dialog id="paste-dialog" aria-labelledby="paste-title">
+      <div class="stack">
+        <h2 id="paste-title">Pair two versions</h2>
+        <p>Paste the body of each notice. Leave a blank line between paragraphs. This replaces the paragraphs and keeps your titles and languages.</p>
+        <div class="pair">
+          <div class="field">
+            <label for="paste-a" id="paste-label-a">First version</label>
+            <textarea id="paste-a" aria-labelledby="paste-label-a" rows="8" spellcheck="false" autocomplete="off" maxlength="161000"></textarea>
+          </div>
+          <div class="field">
+            <label for="paste-b" id="paste-label-b">Second version</label>
+            <textarea id="paste-b" aria-labelledby="paste-label-b" rows="8" spellcheck="false" autocomplete="off" maxlength="161000"></textarea>
+          </div>
+        </div>
+        <p class="small" id="paste-count" role="status"></p>
+        <p class="note errors" role="alert" id="paste-issue"></p>
+        <div class="actions">
+          <button type="button" id="cancel-paste">Cancel</button>
+          <button type="button" class="primary" id="apply-paste">Replace paragraphs</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</main>
+<footer class="foot">
+  <div class="license">
+    <div class="wrap license-inner">
+      <div>
+        <h2>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</h2>
+        <p>Press <kbd>Ctrl+S</kbd> or <kbd>Cmd+S</kbd> on a Mac. Choose “HTML only” if offered. Save your work separately.</p>
+        <p class="small">CC0 covers the project’s sample content. MIT covers the code, artwork and guides.</p>
+      </div>
+      <div class="license-links">
+        <a class="button primary" href="bilingual-notice-builder.html" data-suite data-single download="bilingual-notice-builder.html"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> Save this tool</a>
+        <a href="https://github.com/graytomas11-crypto/open-public-good-tools">GitHub repository <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap between foot-inner">
+    <span class="small">Open Public Good Tools · Works offline in your browser</span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+<dialog id="display-dialog" aria-labelledby="display-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="display-title">Display settings</h2>
+      <button type="submit" aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="field">
+      <label for="theme" id="theme-label">Page colors</label>
+      <select id="theme" aria-labelledby="theme-label">
+        <option value="paper">Cream with dark ink</option>
+        <option value="white">White with black text</option>
+        <option value="night">Dark with light text</option>
+      </select>
+    </div>
+    <div>
+      <label class="choice"><input type="checkbox" aria-label="Larger text" id="large"> Larger text</label>
+      <label class="choice"><input type="checkbox" aria-label="Extra spacing" id="spaced"> Extra spacing</label>
+      <label class="choice"><input type="checkbox" aria-label="Simple headings" id="plain"> Simple headings</label>
+    </div>
+    <p class="small">You can also zoom in with your browser. On a keyboard, press Ctrl and +, or Cmd and + on a Mac.</p>
+    <div class="actions">
+      <button type="button" id="restore-display">Reset display</button><button type="submit" class="primary">Done</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="help-title">How to use this tool</h2>
+      <button type="submit" aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <ol>
+      <li>Start a notice or edit the fictional reading night example. Choose two languages. You can also enter a language tag, such as fr-CA. Supply both translations. This tool does not translate your words.</li>
+      <li>Write two titles. Put the same idea in each half of a paragraph pair. To use existing text, choose <strong>Pair paragraphs</strong> and separate paragraphs with blank lines. Move a whole pair with the arrow buttons.</li>
+      <li>Review highlighted differences in dates, times, fees, phone numbers, email addresses, web links or other digits. Correct the text or mark an intentional difference as reviewed. Editing the pair clears that mark.</li>
+      <li>The check can miss details, including numbers written as words. A match cannot verify the meaning, currency, day of the week or time zone. Ask a fluent reader to check the entire message.</li>
+      <li>Preview both languages together or one after the other. Print the family copy, save it as HTML, or save both language versions as plain text. Save draft keeps a separate editable file. Check the differences again when you reopen it.</li>
+    </ol>
+    <p class="small">Up to 40 paragraph pairs, 4,000 characters per side per paragraph. Keep private information off shared devices. Use the print button to avoid copying editor notes.</p>
+    <div class="actions"><button type="submit" class="primary">Done</button></div>
+  </form>
+</dialog>
+<script id="display-settings">
+// The only preference saved across pages in this tab is how the page looks.
+(function displaySettings() {
+  const byId = id => document.getElementById(id);
+  const options = ['large', 'spaced', 'plain'];
+  const theme = byId('theme');
+  const key = 'opgt.display.v1';
+  function apply(prefs) {
+    theme.value = ['paper','white','night'].includes(prefs.theme) ? prefs.theme : 'paper';
+    document.documentElement.dataset.theme = theme.value;
+    for (const option of options) {
+      byId(option).checked = prefs[option] === true;
+      document.documentElement.classList.toggle(option, byId(option).checked);
+    }
+    window.dispatchEvent(new Event('displaychange'));
+  }
+  function save(prefs) {
+    apply(prefs);
+    try { sessionStorage.setItem(key, JSON.stringify(prefs)); } catch { /* File pages may disallow storage. */ }
+  }
+  try { apply(JSON.parse(sessionStorage.getItem(key)) || {}); } catch { apply({}); }
+  byId('display').addEventListener('click', () => byId('display-dialog').showModal());
+  byId('restore-display').addEventListener('click', () => save({}));
+  byId('display-dialog').addEventListener('change', () => {
+    const prefs = { theme: theme.value };
+    for (const option of options) prefs[option] = byId(option).checked;
+    save(prefs);
+  });
+  // A single file can be copied outside the downloaded collection.
+  if (location.protocol === 'file:' && !/\/(tools|docs)\/[^/]+$/i.test(location.pathname)) {
+    for (const link of document.querySelectorAll('a[data-suite]')) link.hidden = true;
+  }
+})();
+</script>
+<script id="local-utilities">
+const UI = (() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const make = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  function download(content, type, filename) {
+    const url = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'}));
+    const link = make('a');
+    link.href = url;
+    link.download = filename;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function filename(value, fallback) {
+    return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-')
+      .slice(0,65).replace(/^-+|-+$/g,'') || fallback;
+  }
+  // Use a modal with a safe default for actions that would replace work.
+  function confirmAction(title, message, action) {
+    return new Promise(resolve => {
+      const dialog = make('dialog');
+      dialog.setAttribute('aria-labelledby','confirm-heading');
+      dialog.setAttribute('aria-describedby','confirm-description');
+      const form = make('form', undefined, 'stack');
+      form.method = 'dialog';
+      const heading = make('h2',title);
+      heading.id = 'confirm-heading';
+      const description = make('p', message);
+      description.id = 'confirm-description';
+      const buttons = make('div', undefined, 'actions');
+      const cancel = make('button','Cancel');
+      cancel.value = 'cancel';
+      cancel.autofocus = true;
+      const accept = make('button', action, 'danger');
+      accept.value = 'accept';
+      buttons.append(cancel, accept);
+      form.append(heading, description, buttons);
+      dialog.append(form);
+      document.body.append(dialog);
+      dialog.addEventListener('close', () => {
+        const accepted = dialog.returnValue === 'accept';
+        dialog.remove();
+        resolve(accepted);
+      }, {once:true});
+      dialog.showModal();
+    });
+  }
+  byId('help').addEventListener('click', () => byId('help-dialog').showModal());
+  return {byId, make, download, filename, confirmAction};
+})();
+</script>
+<script id="paper-copy">
+// Shared export helpers. Only the newly built document travels with a printed or saved copy.
+const Paper = (() => {
+  'use strict';
+  const {byId:$,make,download} = UI;
+  const status = message => { $('notice').textContent = message; };
+  function page(large=false) {
+    return make('div',undefined,large?'copy-page big-type':'copy-page');
+  }
+  function save(content,title,filename) {
+    const doc = document.implementation.createHTMLDocument('');
+    const meta = pairs => {
+      const tag = doc.createElement('meta');
+      for (const [name,value] of Object.entries(pairs)) tag.setAttribute(name,value);
+      doc.head.append(tag);
+    };
+    doc.documentElement.lang = 'en';
+    doc.head.replaceChildren();
+    meta({charset:'utf-8'});
+    meta({name:'viewport',content:'width=device-width, initial-scale=1'});
+    meta({name:'robots',content:'noindex, nofollow'});
+    meta({name:'referrer',content:'no-referrer'});
+    meta({'http-equiv':'Content-Security-Policy', content:"default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"});
+    doc.title = title;
+    const icon = doc.createElement('link');
+    icon.rel = 'icon';
+    icon.href = 'data:,';
+    doc.head.append(icon);
+    const notice = Array.from(document.head.childNodes).find(n => n.nodeType === 8 && n.data.includes('MIT License'));
+    if (notice) doc.head.append(notice.cloneNode(true));
+    const style = doc.createElement('style');
+    style.textContent = 'body{margin:0;color:#142b28;background:white}main{max-width:50rem;margin:auto;padding:clamp(1rem,4vw,2.7rem)}@media print{main{padding:0;max-width:none}}'+'\n'+$('document-css').textContent;
+    doc.head.append(style);
+    const main = doc.createElement('main');
+    main.append(content);
+    doc.body.append(main);
+    download('<!DOCTYPE html>\n'+doc.documentElement.outerHTML+'\n','text/html',filename+'.html');
+  }
+  function onPrint(render) {
+    let requested = '';
+    const prepare = () => {
+      const printout = $('printout');
+      printout.replaceChildren();
+      const content = render(requested);
+      if (content) printout.append(content);
+    };
+    window.addEventListener('beforeprint',prepare);
+    window.addEventListener('afterprint',() => {
+      requested = '';
+      $('printout').replaceChildren();
+    });
+    return (which='') => {
+      requested = which;
+      prepare();
+      try { window.print(); } finally { requested = ''; }
+    };
+  }
+  // Read text strictly, before changing the active project. Never display a path or parse error containing user data.
+  async function read(file,limit) {
+    if (!file || file.size > limit || !file.size) throw new Error('File size');
+    return new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  }
+  function action(text,label,icon,fn,style='') {
+    const button = make('button',text,style);
+    button.type = 'button';
+    button.setAttribute('aria-label',label);
+    button.title = label;
+    if (icon) button.prepend($(icon).content.cloneNode(true));
+    button.addEventListener('click',fn);
+    return button;
+  }
+  function explain(list,getField,jump) {
+    const box = $('issues');
+    for (const e of document.querySelectorAll('[data-invalid]')) {
+      e.removeAttribute('aria-invalid');
+      e.removeAttribute('aria-errormessage');
+      e.removeAttribute('data-invalid');
+    }
+    box.replaceChildren();
+    box.hidden = !list.length;
+    if (!list.length) return true;
+    box.append(make('h2','Check these fields'));
+    for (const [i,problem] of list.slice(0,8).entries()) {
+      const button = make('button',problem.message);
+      button.type = 'button';
+      button.id = 'problem-'+i;
+      button.addEventListener('click',() => getField(problem,true)?.focus());
+      box.append(button);
+      const field = getField(problem,false);
+      if (field) {
+        field.dataset.invalid = 'true';
+        field.setAttribute('aria-invalid','true');
+        field.setAttribute('aria-errormessage',button.id);
+      }
+    }
+    if (list.length>8) box.append(make('p','Showing the first 8 of '+list.length+' items.'));
+    if (jump) box.focus();
+    return false;
+  }
+  return {page,save,onPrint,read,status,action,explain};
+})();
+</script>
+<script id="bilingual-model">
+const Notices = (() => {
+  'use strict';
+  const languages = [
+    ['en-US','English (US)','English'],['en-GB','English (UK)','English'],['es','Spanish','Español'],
+    ['ar','Arabic','العربية'],['am','Amharic','አማርኛ'],['bn','Bengali','বাংলা'],['my','Burmese','မြန်မာ'],
+    ['zh-Hans','Chinese, simplified','简体中文'],['zh-Hant','Chinese, traditional','繁體中文'],
+    ['fa-AF','Dari','دری'],['nl','Dutch','Nederlands'],['fil','Filipino','Filipino'],['fr','French','Français'],
+    ['de','German','Deutsch'],['el','Greek','Ελληνικά'],['gu','Gujarati','ગુજરાતી'],['ht','Haitian Creole','Kreyòl ayisyen'],
+    ['he','Hebrew','עברית'],['hi','Hindi','हिन्दी'],['hmn','Hmong','Hmoob'],['id','Indonesian','Bahasa Indonesia'],
+    ['it','Italian','Italiano'],['ja','Japanese','日本語'],['km','Khmer','ខ្មែរ'],['ko','Korean','한국어'],
+    ['lo','Lao','ລາວ'],['ne','Nepali','नेपाली'],['ps','Pashto','پښتو'],['fa','Persian','فارسی'],
+    ['pl','Polish','Polski'],['pt','Portuguese','Português'],['pa','Punjabi','ਪੰਜਾਬੀ'],['ro','Romanian','Română'],
+    ['ru','Russian','Русский'],['so','Somali','Soomaali'],['sw','Swahili','Kiswahili'],['ta','Tamil','தமிழ்'],
+    ['te','Telugu','తెలుగు'],['th','Thai','ไทย'],['tr','Turkish','Türkçe'],['uk','Ukrainian','Українська'],
+    ['ur','Urdu','اردو'],['vi','Vietnamese','Tiếng Việt']
+  ];
+  const side = code => ({code,custom:'',direction:'auto'});
+  function language(setting) {
+    const candidate = setting.code==='custom'?setting.custom.trim():setting.code;
+    if (!/^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*$/.test(candidate) || candidate.length>35) return null;
+    try {
+      const locale = new Intl.Locale(candidate);
+      const tag = locale.toString();
+      const rtl = ['Arab','Hebr','Syrc','Thaa','Nkoo','Adlm','Rohg'].includes(locale.maximize().script);
+      const dir = setting.direction==='auto'?(rtl?'rtl':'ltr'):setting.direction;
+      const known = languages.find(row=>row[0]===tag);
+      let name = known?.[2] || tag;
+      if (!known && typeof Intl.DisplayNames==='function') {
+        try {name=new Intl.DisplayNames([tag],{type:'language'}).of(tag)||tag;} catch { /* Keep the language tag. */ }
+      }
+      return {tag,name,dir};
+    } catch {return null;}
+  }
+  const pair = (a='',b='') => ({a,b});
+  const fresh = () => ({a:side('en-US'),b:side('es'),large:false,layout:'pairs',title:pair(),blocks:[pair()]});
+  const sample = () => ({...fresh(),title:pair('Family reading night','Noche de lectura en familia'),blocks:[
+    pair('Join us in the school library on March 18, 2027 at 6:30 p.m. Bring a favorite book or borrow one here.',
+      'Nos reuniremos en la biblioteca de la escuela el 18 de marzo de 2027 a las 18:30. Pueden traer su libro favorito o pedir uno prestado aquí.'),
+    pair('Reading night is free. An optional take-home book bag costs $5.00.',
+      'La noche de lectura es gratuita. Si lo desean, pueden comprar una bolsa para llevar libros a casa por $5,00.'),
+    pair('To request an interpreter, call (202) 555-0142 by March 11, 2027.',
+      'Para solicitar un intérprete, llamen al 202-555-0142 a más tardar el 11 de marzo de 2027.')
+  ]});
+  const project = data => JSON.stringify({...data,format:'open-notice-v1'},null,2);
+  function readProject(text) {
+    const doc=JSON.parse(text);
+    const check=ok=>{if (!ok) throw new Error('Invalid notice draft');};
+    const t=(value,max)=>{check(typeof value==='string'&&value.length<=max&&!value.includes('\0'));return value;};
+    const setting = s=>{
+      check(s && (s.code==='custom'||languages.some(row=>row[0]===s.code)));
+      check(['auto','ltr','rtl'].includes(s.direction));
+      const custom=t(s.custom,35);
+      check(!/[\r\n]/.test(custom));
+      return {code:s.code,custom,direction:s.direction};
+    };
+    check(doc && doc.format==='open-notice-v1' && Array.isArray(doc.blocks) && doc.blocks.length>0 && doc.blocks.length<=40);
+    check(typeof doc.large==='boolean' && ['pairs','versions'].includes(doc.layout));
+    const section = (s,max) => pair(t(s.a,max),t(s.b,max));
+    return {a:setting(doc.a),b:setting(doc.b),large:doc.large,layout:doc.layout,title:section(doc.title,240),
+      blocks:doc.blocks.map(s=>section(s,4000))};
+  }
+  function split(a,b) {
+    const blocks = text => text.trim().split(/\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*/).map(s=>s.trim());
+    const first=blocks(a),second=blocks(b);
+    return Array.from({length:Math.max(first.length,second.length)},(_,i)=>pair(first[i],second[i]));
+  }
+  function problems(doc) {
+    const errors = [];
+    const a=language(doc.a),b=language(doc.b);
+    if (!a) errors.push({id:'custom-a',message:'Enter a valid language tag for the first version, such as fr-CA.'});
+    if (!b) errors.push({id:'custom-b',message:'Enter a valid language tag for the second version, such as ar-EG.'});
+    if (a&&b&&a.tag===b.tag) errors.push({id:'lang-b',message:'Choose a different language for the second version.'});
+    [doc.title,...doc.blocks].forEach((block,i)=>{
+      for (const k of ['a','b']) {
+        if (!block[k].trim()) errors.push({id:'field-'+i+'-'+k,
+          message:(i?'Paragraph '+i:'Title')+' — fill in the '+(k==='a'?'first':'second')+' version.'});
+      }
+    });
+    return errors;
+  }
+  const groups = ['Dates','Times','Fees','Phone numbers','Email addresses','Web addresses','Other numbers'];
+  const digits = text => text.normalize('NFKC').replace(/[٠-٩۰-۹०-९০-৯๐-๙]/g,d=>{
+    const n=d.charCodeAt(0);
+    return String(n-[0x660,0x6f0,0x966,0x9e6,0xe50].find(start=>n>=start && n<start+10));
+  }).replace(/[‐‑‒–—]/g,'-').replace(/\u066b/g,'.').replace(/\u066c/g,',').replace(/[\u200e\u200f\u061c]/g,'');
+  const months = {
+    en:'january february march april may june july august september october november december',
+    es:'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre',
+    fr:'janvier février mars avril mai juin juillet août septembre octobre novembre décembre',
+    pt:'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'
+  };
+  const names = new Map();
+  for (const list of Object.values(months)) list.split(' ').forEach((m,i)=>{
+    names.set(m,i+1);
+    names.set(m.slice(0,3),i+1);
+  });
+  // Resolve the French June/July abbreviation and common alternative short names.
+  for (const [word,index] of Object.entries({jui:0,juin:6,juil:7,juill:7,sept:9,setiembre:9,ene:1,abr:4,août:8,mai:5})) {
+    if (index) names.set(word,index);else names.delete(word);
+  }
+  const mPattern=Array.from(names.keys()).sort((x,y)=>y.length-x.length).join('|');
+  const monthFirst = new RegExp('(?<![\\p{L}\\d])('+mPattern+')\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?(?![\\p{L}\\d])','giu');
+  const dayFirst = new RegExp('(?<![\\p{L}\\d])(\\d{1,2})(?:er|º)?\\s+(?:de\\s+)?('+mPattern+')(?!\\p{L})\\.?(?:,?\\s+(?:de\\s+)?(\\d{4}))?(?!\\d)','giu');
+  function dateValue(y,m,d) {
+    const year=y?String(y):'';
+    const last=new Date(Date.UTC(Number(year)||2000,Number(m),0)).getUTCDate();
+    if (Number(m)<1||Number(m)>12||Number(d)<1||Number(d)>last) return null;
+    return [year,Number(m),Number(d)].join('/');
+  }
+  function numeric(value) {
+    let s=value.replace(/[\s'’]/g,'');
+    const p=Math.max(s.lastIndexOf('.'),s.lastIndexOf(','));
+    if (p>=0 && s.length-p-1!==3) {
+      s=s.slice(0,p).replace(/[.,]/g,'')+'.'+s.slice(p+1).replace(/0+$/,'');
+      s=s.replace(/\.$/,'');
+    } else s=s.replace(/[.,]/g,'');
+    return s.replace(/^0+(?=\d)/,'');
+  }
+  const currency = '(?:US\\$|CA\\$|MX\\$|USD|CAD|GBP|EUR|INR|MXN|[£€$¥₹₱]|dollars?|dólares|dólar|euros?|pesos?)';
+  const amount = '(?:\\d{1,3}(?:[ \\u202f]\\d{3})+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)*)';
+  const feeStart=new RegExp('('+currency+')\\s*([+-]?'+amount+')(?!\\d)','giu');
+  const feeEnd=new RegExp('(?<!\\d)([+-]?'+amount+')\\s*('+currency+')(?!\\p{L})','giu');
+  function feeValue(unit,value) {
+    let symbol=unit.toUpperCase();
+    if (['DOLLAR','DOLLARS','DÓLAR','DÓLARES'].includes(symbol)) symbol='$';
+    if (['EUR','EURO','EUROS'].includes(symbol)) symbol='€';
+    if (['USD','US$'].includes(symbol)) symbol='USD';
+    if (['MXN','MX$'].includes(symbol)) symbol='MXN';
+    if (['CAD','CA$'].includes(symbol)) symbol='CAD';
+    if (symbol==='GBP') symbol='£';
+    if (symbol==='INR') symbol='₹';
+    if (symbol==='PESOS') symbol='PESO';
+    return symbol+' '+numeric(value);
+  }
+  function details(input,tag) {
+    let text = digits(input);
+    const found=Object.fromEntries(groups.map(label=>[label,[]]));
+    // Mask recognized spans so a phone number is not compared again as separate numbers.
+    function take(label,pattern,parse) {
+      text = text.replace(pattern,(raw,...parts)=>{
+        const value=parse(raw,...parts);
+        if (value===undefined) return raw;
+        found[label].push({raw,value});
+        return ' '.repeat(raw.length);
+      });
+    }
+    take('Web addresses',/https?:\/\/[^\s<>()]+/giu,x=>x.replace(/[.,!?;:]+$/u,''));
+    take('Email addresses',/[\p{L}\d._%+-]+@[\p{L}\d.-]+\.[\p{L}]{2,}/gu,x=>x.toLowerCase());
+    take('Dates',/(?<!\d)(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)/gu,(_,y,m,d)=>dateValue(y,m,d));
+    take('Dates',/(?<!\d)(\d{1,2})([./-])(\d{1,2})\2(\d{2,4})(?!\d)/gu,(_,one,sep,two,y)=>
+      tag==='en-US'?dateValue(y,one,two):dateValue(y,two,one));
+    take('Dates',/(?<![\d/])(\d{1,2})\/(\d{1,2})(?![\d/])/gu,(_,one,two)=>
+      tag==='en-US'?dateValue('',one,two):dateValue('',two,one));
+    take('Dates',monthFirst,(_,m,d,y)=>dateValue(y,names.get(m.toLowerCase()),d));
+    take('Dates',dayFirst,(_,d,m,y)=>dateValue(y,names.get(m.toLowerCase()),d));
+    take('Times',/(?<!\d)(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?(?!\p{L})/giu,(_,h,m,a)=>
+      Number(h)<1||Number(h)>12||Number(m)>59?null:String((Number(h)%12+(a.toLowerCase()==='p'?12:0))*60+Number(m||0)));
+    take('Times',/(?<!\d)(\d{1,2})[:h](\d{2})(?!\d)/giu,(_,h,m)=>Number(h)>23||Number(m)>59?null:String(Number(h)*60+Number(m)));
+    take('Fees',feeStart,(_,unit,value)=>feeValue(unit,value));
+    take('Fees',feeEnd,(_,value,unit)=>feeValue(unit,value));
+    take('Phone numbers',/(?<!\d)\+?(?:\(\d{1,4}\)|\d)[\d \t().-]{5,22}\d(?!\d)/gu,x=>{
+      const compact=x.replace(/\D/g,'');
+      return compact.length>=7&&compact.length<=15?compact:undefined;
+    });
+    take('Other numbers',/[+-]?\d+(?:[.,]\d+)*(?:\s*%)?/gu,x=>x.replace(/\s+/g,''));
+    return found;
+  }
+  function compare(block,a,b) {
+    const first=details(block.a,a), second=details(block.b,b);
+    const issues=[];
+    const signature=items=>JSON.stringify(items.map(x=>x.value).sort());
+    for(const label of groups){
+      const left=first[label],right=second[label];
+      const invalid=[...left,...right].some(item=>item.value===null);
+      if(invalid||signature(left)!==signature(right)) issues.push({
+        label,invalid,a:left.map(x=>x.raw),b:right.map(x=>x.raw)
+      });
+    }
+    return issues;
+  }
+  return {languages,side,language,pair,fresh,sample,readProject,project,split,problems,details,compare};
+})();
+</script>
+<script id="bilingual-app">
+(function notices(){
+  'use strict';
+  const {byId:$,make,confirmAction,download,filename} = UI;
+  const {status}=Paper;
+  const sides=['a','b'];
+  let draft=Notices.sample(),dirty=false,tried=false,serial=0;
+  let reviewed=new Set(),checks=new Map(),timer;
+  const rows=()=>[draft.title,...draft.blocks];
+  const details=key=>Notices.language(draft[key])||{name:'Language tag needed',dir:'auto',tag:'und'};
+  const pos=k=>k==='a'?'First':'Second';
+  const describe=i=>i?'Paragraph '+i:'Title';
+  const languageMark=(node,k)=>{
+    const info=details(k);
+    node.lang=info.tag;
+    node.dir=info.dir;
+    return node;
+  };
+  function paper(preview=false) {
+    const copy=Paper.page(draft.large);
+    const heading = (k,tag) => {
+      const top=languageMark(make(tag),k);
+      top.className='letter-heading';
+      top.append(make('span',details(k).name,'language'),make('span',draft.title[k].trim(),'notice-title'));
+      return top;
+    };
+    if (draft.layout==='pairs') {
+      const title=make(preview?'h3':'h1',undefined,'parallel heading-pair');
+      for (const key of sides) title.append(heading(key,'span'));
+      copy.append(title);
+      for (const row of draft.blocks) {
+        const line=make('div',undefined,'parallel');
+        for (const key of sides) line.append(languageMark(make('p',row[key].trim()),key));
+        copy.append(line);
+      }
+    } else {
+      for (const k of sides) {
+        const version=languageMark(make('div',undefined,'version'),k);
+        version.append(heading(k,preview?'h3':k==='a'?'h1':'h2'));
+        for (const row of draft.blocks) version.append(make('p',row[k].trim()));
+        copy.append(version);
+      }
+    }
+    return copy;
+  }
+  function plainText() {
+    return sides.map(k=>[details(k).name,draft.title[k].trim(),...draft.blocks.map(row=>row[k].trim())].join('\n\n')).join('\n\n—————\n\n')+'\n';
+  }
+  function showIssues(jump=false) {
+    if (jump) tried=true;
+    const issues=Notices.problems(draft);
+    if (!issues.length) tried=false;
+    Paper.explain(tried?issues:[],problem=>$(problem.id),jump);
+    return issues;
+  }
+  function todo() {
+    return rows().map((row,i)=>checks.get(row)?.length&&!reviewed.has(row)?i:null).filter(i=>i!==null);
+  }
+  function summary() {
+    const problems=showIssues(), pending=todo();
+    $('next').hidden=!pending.length;
+    const banner=$('review-status').closest('.note');
+    banner.classList.toggle('warning',!!pending.length);
+    const reviewedCount=rows().filter(r=>reviewed.has(r)).length;
+    let text=pending.length ? pending.length+(pending.length===1?' pair has':' pairs have')+' differences to review.' :
+      reviewedCount?'You marked the differences as reviewed.':'No differences found in the details the checker recognizes.';
+    if (problems.length) text = problems.length+(problems.length===1?' field needs':' fields need')+' attention. '+problems[0].message;
+    $('review-status').textContent=text+' Check the meaning with a fluent reader.';
+    $('preview').replaceChildren(problems.length?make('p',problems[0].message,'note warning'):paper(true));
+    $('count').textContent=draft.blocks.length+' of 40 paragraph pairs';
+    $('add').disabled=draft.blocks.length>=40;
+  }
+  function check(i,row) {
+    const diff=row.a.trim()&&row.b.trim()?Notices.compare(row,details('a').tag,details('b').tag):[];
+    checks.set(row,diff);
+    const card=$('pair-'+i),panel=$('check-'+i);
+    panel.replaceChildren();
+    panel.hidden=!diff.length;
+    const color=()=>{
+      const done=reviewed.has(row);
+      card.classList.toggle('flagged',!!diff.length&&!done);
+      card.classList.toggle('reviewed',!!diff.length&&done);
+      panel.classList.toggle('warning',!done);
+    };
+    color();
+    if (!diff.length) return;
+    panel.append(make('h3','Compare the details in '+describe(i).toLowerCase()));
+    for (const item of diff) {
+      panel.append(make('strong',item.label+(item.invalid?' · check the format':'')));
+      const values=make('div',undefined,'pair');
+      for (const k of sides) {
+        const line=make('p');
+        line.append(make('strong',pos(k)+' version — '));
+        const list=item[k];
+        if (list.length) {
+          const short=list.slice(0,6).join(' · ')+(list.length>6?' …':'');
+          line.append(languageMark(make('bdi',short),k));
+        } else line.append('None detected');
+        values.append(line);
+      }
+      panel.append(values);
+    }
+    const answer=make('label','I checked this difference and want to keep both versions.','choice');
+    const box=make('input');
+    box.type='checkbox';
+    box.checked=reviewed.has(row);
+    box.id='review-'+i;
+    box.setAttribute('aria-label','I checked this difference and want to keep both versions. '+describe(i));
+    box.addEventListener('change',()=>{
+      if(box.checked) reviewed.add(row);else reviewed.delete(row);
+      color();summary();
+    });
+    answer.prepend(box);
+    panel.append(answer);
+  }
+  function refresh() {
+    clearTimeout(timer);
+    rows().forEach((row,i)=>check(i,row));
+    summary();
+  }
+  function changed() {
+    dirty=true;
+    status('');
+    $('file-note').textContent='Save draft to keep your edits. The tool compares details. A person needs to check both translations.';
+  }
+  function field(i,row,k) {
+    const wrap=make('div',undefined,'field');
+    const label=make('label',pos(k)+' '+(i?'version':'title'));
+    label.htmlFor='field-'+i+'-'+k;
+    label.id='label-'+i+'-'+k;
+    label.append(languageMark(make('small',details(k).name),k));
+    if(i) label.append(make('span','Paragraph '+i,'sr-only'));
+    const area=languageMark(make('textarea'),k);
+    area.id=label.htmlFor;
+    area.setAttribute('aria-labelledby',label.id);
+    area.value=row[k];
+    area.rows=i?3:2;
+    area.autocomplete='off';
+    area.spellcheck=false;
+    area.maxLength=i?4000:240;
+    area.addEventListener('input',()=>{
+      row[k]=area.value;
+      reviewed.delete(row);
+      changed();check(i,row);
+      clearTimeout(timer);
+      timer=setTimeout(summary,170);
+    });
+    wrap.append(label,area);
+    return wrap;
+  }
+  function draw() {
+    clearTimeout(timer);
+    const list=$('pairs');
+    list.replaceChildren();
+    checks.clear();
+    for (const k of sides) {
+      $('lang-'+k).value=draft[k].code;
+      $('direction-'+k).value=draft[k].direction;
+      $('custom-'+k).value=draft[k].custom;
+      $('custom-box-'+k).hidden=draft[k].code!=='custom';
+    }
+    $('large-print').checked=draft.large;
+    for (const id of ['side-by-side','versions']) $(id).setAttribute('aria-pressed',String((id==='versions')===(draft.layout==='versions')));
+    rows().forEach((row,i)=>{
+      const card=make('section',undefined,'card stack'+(i?'':' title-pair'));
+      card.id='pair-'+i;
+      const header=make('div',undefined,'between');
+      const title=make('h2',i?describe(i):'Notice titles');
+      title.id='section-'+i;
+      card.setAttribute('aria-labelledby',title.id);
+      header.append(title);
+      if (i) {
+        const controls=make('div',undefined,'control-strip');
+        for (const [shift,label,icon] of [[-1,'up','up-icon'],[1,'down','down-icon']]) {
+          const move=Paper.action('','Move paragraph '+i+' '+label,icon,()=>{
+            if(i+shift<1||i+shift>draft.blocks.length) return;
+            draft.blocks.splice(i-1,1);
+            draft.blocks.splice(i-1+shift,0,row);
+            changed();draw();
+            $('field-'+(i+shift)+'-a').focus();
+            status('Paragraph pair moved to position '+(i+shift)+'.');
+          });
+          move.disabled=i+shift<1||i+shift>draft.blocks.length;
+          controls.append(move);
+        }
+        controls.append(Paper.action('','Remove paragraph '+i,'trash-icon',async()=>{
+          if ((row.a.trim()||row.b.trim())&&!await confirmAction('Remove paragraph '+i+'?', 'Both language versions of the paragraph will be removed.','Remove pair')) return;
+          draft.blocks.splice(i-1,1);
+          if(!draft.blocks.length) draft.blocks.push(Notices.pair());
+          reviewed.delete(row);
+          changed();draw();
+          $('field-'+Math.min(i,draft.blocks.length)+'-a').focus();
+          status('Paragraph pair removed.');
+        },'danger'));
+        header.append(controls);
+      }
+      const pair=make('div',undefined,'pair');
+      pair.append(field(i,row,'a'),field(i,row,'b'));
+      const panel=make('div',undefined,'note stack check-detail');
+      panel.id='check-'+i;
+      panel.tabIndex=-1;
+      card.append(header,pair,panel);
+      list.append(card);
+    });
+    refresh();
+  }
+  for(const k of sides){
+    const lang=$('lang-'+k);
+    for(const [code,label,local] of Notices.languages) lang.add(new Option(label===local?label:label+' · '+local,code));
+    lang.add(new Option('Other language tag…','custom'));
+    lang.addEventListener('change',()=>{
+      draft[k].code=lang.value;
+      reviewed.clear();changed();draw();
+      if(lang.value==='custom') $('custom-'+k).focus();
+    });
+    $('custom-'+k).addEventListener('input',()=>{
+      const control=$('custom-'+k),caret=control.selectionStart;
+      draft[k].custom=control.value;
+      reviewed.clear();changed();draw();
+      control.setSelectionRange(caret,caret);
+    });
+    $('direction-'+k).addEventListener('change',()=>{
+      draft[k].direction=$('direction-'+k).value;
+      changed();draw();
+    });
+  }
+  $('swap').addEventListener('click',()=>{
+    for(const item of [draft,...rows()]) [item.a,item.b]=[item.b,item.a];
+    changed();draw();status('Both versions and their language settings have switched sides.');
+  });
+  $('add').addEventListener('click',()=>{
+    if (draft.blocks.length>=40) return;
+    draft.blocks.push(Notices.pair());changed();draw();
+    $('field-'+draft.blocks.length+'-a').focus();
+  });
+  $('large-print').addEventListener('change',()=>{
+    draft.large=$('large-print').checked;
+    changed();summary();
+  });
+  for (const id of ['side-by-side','versions']) $(id).addEventListener('click',()=>{
+    draft.layout=id==='versions'?'versions':'pairs';
+    for(const key of ['side-by-side','versions']) $(key).setAttribute('aria-pressed',String(id===key));
+    changed();summary();
+  });
+  function focusCheck(){
+    const pending=todo();
+    if (pending.length) $('check-'+pending[0]).focus();
+  }
+  $('next').addEventListener('click',focusCheck);
+  $('go-preview').addEventListener('click',()=>{refresh();$('preview-heading').focus();});
+  $('return').addEventListener('click',()=>$('field-0-a').focus());
+  async function replace(next,message) {
+    if (dirty && !await confirmAction('Replace this notice?','Save a draft first to keep your current text.','Replace notice')) return;
+    draft=next;dirty=tried=false;
+    reviewed.clear();
+    draw();
+    status('');
+    $('file-note').textContent=message+' Save draft to keep your edits. Both versions need human review.';
+    $('field-0-a').focus();
+  }
+  $('new').addEventListener('click',()=>replace({...Notices.fresh(),a:draft.a,b:draft.b},'New notice. Supply both translations.'));
+  $('sample').addEventListener('click',()=>replace(Notices.sample(),'Fictional reading night loaded.'));
+  $('save').addEventListener('click',()=>{
+    download(Notices.project(draft),'application/json',filename(draft.title.a,'family')+'-notice.json');
+    status('Editable file requested. Review marks reset when you reopen the draft.');
+  });
+  $('open').addEventListener('click',()=>$('load').click());
+  $('load').addEventListener('change',async()=>{
+    const token=++serial;
+    const file=$('load').files[0];
+    $('load').value='';
+    if (!file) return;
+    try {
+      const next=Notices.readProject(await Paper.read(file,2200000));
+      if (token===serial) await replace(next,'Draft opened. Recheck the highlighted details.');
+    } catch {status('Could not open this file. Choose a JSON file from Save draft, up to 2.2 MB. Your current notice is unchanged.');}
+  });
+  function pairing() {
+    const blocks=Notices.split($('paste-a').value,$('paste-b').value);
+    const counts=sides.map(k=>blocks.filter(row=>row[k]).length);
+    $('paste-count').textContent='First version — '+counts[0]+' paragraphs. Second version — '+counts[1]+'.'+
+      (counts[0]!==counts[1]?' Check the pairing. Missing paragraphs will be left blank.':'');
+    $('paste-issue').textContent='';
+    return blocks;
+  }
+  $('paste').addEventListener('click',()=>{
+    for (const k of sides) {
+      languageMark($('paste-'+k),k);
+      $('paste-label-'+k).textContent=pos(k)+' version · '+details(k).name;
+    }
+    pairing();$('paste-dialog').showModal();$('paste-a').focus();
+  });
+  for (const k of sides) $('paste-'+k).addEventListener('input',pairing);
+  $('cancel-paste').addEventListener('click',()=>$('paste-dialog').close());
+  $('paste-dialog').addEventListener('close',()=>{
+    for (const k of sides) $('paste-'+k).value='';
+  });
+  $('apply-paste').addEventListener('click',async()=>{
+    const blocks=pairing();
+    if (blocks.length>40||blocks.some(row=>row.a.length>4000||row.b.length>4000)) {
+      $('paste-issue').textContent='Use up to 40 paragraphs per version, with up to 4,000 characters in each. Separate paragraphs with blank lines.';return;
+    }
+    if(!blocks.some(row=>row.a||row.b)) {$('paste-issue').textContent='Paste at least one paragraph.';return;}
+    if (dirty&&draft.blocks.some(b=>b.a||b.b)&&!await confirmAction('Replace all paragraphs?','This keeps the titles and replaces both versions of the body.','Replace paragraphs')) return;
+    $('paste-dialog').close();
+    draft.blocks=blocks;reviewed.clear();changed();draw();$('field-1-a').focus();
+  });
+  function ready(){
+    refresh();
+    if (showIssues(true).length) return false;
+    if (todo().length) {focusCheck();return false;}
+    return true;
+  }
+  const print=Paper.onPrint(()=>{
+    if (Notices.problems(draft).length || todo().length) return make('p','Notice incomplete. Fill in both versions and review the flagged details before printing.');
+    return paper();
+  });
+  $('print').addEventListener('click',()=>{if (ready()) print();});
+  $('html').addEventListener('click',()=>{
+    if (!ready()) return;
+    Paper.save(paper(),draft.title.a.trim(),filename(draft.title.a,'family')+'-notice');
+    status('Family HTML requested. Open the file and check both versions before sharing.');
+  });
+  $('text').addEventListener('click',()=>{
+    if (!ready()) return;
+    download(plainText(),'text/plain',filename(draft.title.a,'family')+'-notice.txt');
+    status('Text requested. The second language follows the first. Choose HTML for side-by-side text.');
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
