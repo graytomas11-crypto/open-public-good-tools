@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>STEM explorer | Open Public Good Tools</title>
+<link rel="icon" href="data:,">
+<!--
+MIT License
+
+Copyright (c) 2026 Open Public Good Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --paper:#faf9f3; --surface:#fffefa; --soft:#efefe6; --ink:#152e2a; --muted:#394d48;
+  --line:#ced6cb; --edge:#687c73; --accent:#124e41; --on-accent:#fff;
+  --tint:#e0f0e6; --hover:#0b3b33; --focus:#004bba; --gold:#fac657;
+  --warning:#fff0cb; --danger:#84251e; --danger-bg:#ffede8; --lavender:#e6e6fc;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --shadow:0 2px 0 rgba(24,52,44,.06); --radius:1rem; --measure:73rem;
+  font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.6;
+}
+:root[data-theme="white"] {
+  --paper:#fff; --surface:#fff; --soft:#f5f5f5; --ink:#111; --muted:#242424;
+  --line:#a0a7a4; --edge:#474b4b; --accent:#063b37; --tint:#e5f2ef;
+}
+:root[data-theme="night"] {
+  color-scheme:dark; --paper:#101e1c; --surface:#192b29; --soft:#243c38; --ink:#fffdf2;
+  --muted:#d7e4dc; --line:#48615b; --edge:#98ada4; --accent:#b0f1d2; --on-accent:#0b2d25;
+  --tint:#1d4237; --hover:#d6fce9; --focus:#ffce54; --shadow:none;
+  --warning:#4d3710; --danger:#ffd1c9; --danger-bg:#492321; --lavender:#353251;
+}
+:root.large { font-size:125% }
+:root.spaced { line-height:1.9; word-spacing:.12em; letter-spacing:.03em }
+:root.spaced p { margin-bottom:2em }
+:root.spaced :is(h1,h2,h3,.wordmark,button,.button) { letter-spacing:.015em; line-height:1.5 }
+:root.plain { --serif:var(--sans) }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset { margin:0 }
+body { overflow-wrap:anywhere }
+p,li { max-width:72ch }
+h1,h2,h3,h4 { line-height:1.16; text-wrap:balance }
+h1,h2 { font-family:var(--serif); font-weight:600; letter-spacing:-.035em }
+h1 { font-size:clamp(2.1rem,4.5vw,3.35rem) }
+h2 { font-size:clamp(1.6rem,3vw,2.1rem) }
+h3 { font-size:1.15rem; letter-spacing:-.015em }
+p+p { margin-top:.85rem }
+ul,ol { padding-inline-start:1.4em }
+li+li { margin-top:.48em }
+svg { display:block; flex:none; max-width:100%; height:auto }
+a { color:var(--accent); text-underline-offset:.2em; text-decoration-thickness:.09em }
+a:hover { text-decoration-thickness:.16em }
+button,input,select,textarea { font:inherit; color:inherit; max-width:100%; min-width:0 }
+button,summary,select,label:has(input[type=checkbox]),label:has(input[type=radio]) { cursor:pointer }
+button,.button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em; min-height:2.875rem; min-width:2.875rem;
+  font-size:.96rem; font-weight:660; line-height:1.4; text-align:center; background:var(--surface);
+  border:1px solid var(--edge); border-radius:.65rem; color:var(--ink); padding:.58rem .95rem;
+  text-decoration:none; max-width:100%; white-space:normal;
+}
+button:hover,.button:hover { background:var(--soft); border-color:var(--ink) }
+button.primary,.button.primary,button[aria-pressed="true"],button[aria-selected="true"] {
+  background:var(--accent); color:var(--on-accent); border-color:var(--accent);
+}
+button.primary:hover,.button.primary:hover,button[aria-pressed="true"]:hover,
+button[aria-selected="true"]:hover { background:var(--hover); border-color:var(--hover) }
+button.quiet,.button.quiet { background:transparent; border:1px solid transparent; color:var(--accent) }
+button.quiet:hover,.button.quiet:hover { background:var(--soft); text-decoration:underline; text-underline-offset:.2em }
+button.danger { color:var(--danger); border-color:currentColor }
+button.danger:hover { background:var(--danger-bg) }
+button:disabled,button:disabled:hover { cursor:default; background:var(--soft); border-color:var(--line); color:var(--muted) }
+:focus-visible,.focus-group:focus-within {
+  outline:3px solid var(--focus); outline-offset:3px; box-shadow:0 0 0 3px var(--surface);
+}
+:focus:not(:focus-visible) { outline:none }
+:target,:focus-visible { scroll-margin-block:1.25rem }
+.sr-only,.skip:not(:focus) {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; border:0;
+}
+.skip:focus { position:fixed; top:1rem; left:1rem; z-index:20; background:var(--surface); padding:1rem }
+.icon { width:1.25em; height:1.25em }
+.wrap { width:min(var(--measure), 100% - clamp(2rem,7.6vw,7rem)); margin-inline:auto }
+.mast { border-bottom:1px solid var(--line) }
+.mast-inner,nav,.row,.actions,.between,.wordmark,.tagline,.note-line { display:flex; align-items:center }
+.mast-inner,.between { justify-content:space-between; gap:.9rem; flex-wrap:wrap }
+.mast-inner { padding-block:.95rem }
+.wordmark { gap:.62rem; color:var(--ink); text-decoration:none; line-height:1.2;
+  font-size:1.16rem; font-weight:780; letter-spacing:-.037em }
+.wordmark svg { width:2.65rem }
+nav { flex-wrap:wrap; gap:.35rem 1.75rem }
+nav>a,nav>button.quiet { display:inline-flex; gap:.45rem; align-items:center; min-height:2.85rem;
+  font-size:.965rem; font-weight:620; text-decoration:none; color:var(--ink); padding:.25rem .08rem }
+nav>a:hover { text-decoration:underline }
+nav>button.quiet:hover { background:none }
+#display { background:transparent; border-radius:2rem; padding-inline:.9rem; font-weight:600 }
+#display:hover { background:var(--soft) }
+.aa { font-family:Georgia,serif; font-size:1.14rem; letter-spacing:-.04em }
+.row,.actions { gap:.7rem; flex-wrap:wrap }
+.stack { display:grid; gap:1rem; align-content:start }
+.stack>*,.row>*,.between>* { min-width:0 }
+.sub,.small,.eyebrow { color:var(--muted) }
+.small { font-size:.9rem; line-height:1.55 }
+.eyebrow { font-size:.78rem; font-weight:750; letter-spacing:.095em; text-transform:uppercase }
+.card { padding:clamp(1rem,2.2vw,1.6rem); border:1px solid var(--line);
+  background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow); min-width:0 }
+.note { background:var(--tint); padding:1rem 1.25rem; border-radius:.8rem; line-height:1.6 }
+.note-line { gap:.6rem; align-items:baseline }
+.note-line>.icon { align-self:flex-start; margin-top:.15em }
+.warning { background:var(--warning) }
+.errors { background:var(--danger-bg); color:var(--danger) }
+.errors:empty,.note:empty { display:none }
+.rule { border-top:1px solid var(--line); padding-top:1rem }
+details { min-width:0 }
+summary { font-weight:680; min-height:2.85rem; padding-block:.65rem; color:var(--accent) }
+summary:hover { text-decoration:underline }
+details[open]>summary { margin-bottom:.35rem }
+label,.label,legend { font-weight:660; line-height:1.5 }
+fieldset { border:none; padding:0; min-width:0 }
+legend { padding:0; margin-bottom:.6rem }
+input:not([type=checkbox],[type=radio],[type=range]),select,textarea {
+  display:block; width:100%; min-height:2.95rem; border-radius:.55rem; padding:.58rem .72rem;
+  background:var(--surface); border:1px solid var(--edge); font-size:1rem; font-weight:400;
+}
+select { text-overflow:ellipsis }
+textarea { resize:vertical; line-height:1.65 }
+textarea::placeholder,input::placeholder { color:var(--muted); opacity:1 }
+[type=checkbox],[type=radio] { width:1.35rem; height:1.35rem; accent-color:var(--accent); margin:0; flex:none }
+.choice { min-height:2.85rem; display:flex; align-items:center; gap:.7rem; font-weight:550 }
+.field { display:grid; gap:.38rem; min-width:0; align-content:start }
+[aria-invalid=true]:not([type=checkbox]) { border:2px solid var(--danger)!important; background-color:var(--danger-bg)!important }
+dialog { margin:auto; border:1px solid var(--edge); padding:clamp(1rem,4vw,2rem);
+  color:var(--ink); background:var(--surface); border-radius:var(--radius);
+  width:min(31rem,100% - 2rem); max-height:90vh; max-height:90dvh; overflow:auto }
+dialog::backdrop { background:rgb(8 34 30 / .62) }
+dialog h2 { font-size:1.8rem }
+dialog h3 { line-height:1.4 }
+dialog .actions { justify-content:flex-end; margin-top:.5rem }
+body:has(dialog[open]) { overflow:hidden }
+.foot { border-top:1px solid var(--line); margin-top:clamp(2.5rem,6vw,5rem) }
+.foot-inner { padding-block:1.35rem; gap:.6rem 2rem }
+.foot a { min-height:2.8rem; display:inline-flex; gap:.45rem; align-items:center; font-weight:620 }
+@media(max-width:47rem) {
+  .mast-inner { gap:.5rem; padding-block:.85rem .6rem }
+  nav { width:100%; gap:.4rem 1rem; justify-content:space-between }
+  nav>a,nav>button.quiet,#display { font-size:.92rem }
+  .wordmark { font-size:1.08rem }
+  .wordmark svg { width:2.35rem }
+}
+@media(max-width:26rem) {
+  nav { column-gap:.65rem }
+  nav>a,nav>button.quiet,#display { font-size:.875rem }
+  #display { padding-inline:.55rem }
+}
+@media(forced-colors:active) {
+  :focus-visible { outline:3px solid Highlight }
+  button[aria-selected=true],button[aria-pressed=true],button.primary,.button.primary { border:3px solid Highlight; text-decoration:underline }
+  .card,.note { border:1px solid CanvasText }
+}
+@media print {
+  :root { color-scheme:light; font-size:10pt!important; background:#fff; --ink:#111; --muted:#222;
+    --paper:#fff; --surface:#fff; --soft:#fff; --tint:#fff; --accent:#111; --line:#999; --shadow:none }
+  nav,.foot,.skip,dialog,.no-print,button,.button { display:none!important }
+  .wrap { width:100% }
+  .card { box-shadow:none; break-inside:avoid }
+  a { color:inherit }
+  h1,h2,h3 { break-after:avoid }
+  p,li { orphans:3; widows:3 }
+}
+
+.intro { display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.55rem); padding-block:2.1rem 1.7rem }
+.intro p { font-size:1.05rem; margin-top:.38rem; color:var(--muted) }
+.intro .art { width:5.7rem; padding:.3rem; border-radius:1.35rem }
+.plain-art .art { background:#cde9dc }
+.lesson-art .art { background:#dfe7fa }
+.stem-art .art { background:#fbe7ab }
+.budget-art .art { background:#f9d8c7 }
+.layout { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) minmax(17rem,31%); gap:1.35rem }
+.layout>* { min-width:0 }
+.toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; justify-content:space-between }
+.workspace { display:grid; gap:1.35rem; grid-template-columns:minmax(0,1fr) }
+.workspace h2 { font-family:var(--sans); font-size:1.32rem; line-height:1.3; letter-spacing:-.025em; font-weight:750 }
+.number { font-variant-numeric:tabular-nums }
+.context { display:inline-flex; align-items:center; gap:.4em; font-weight:690; color:var(--accent); font-size:.92rem }
+.segment { display:inline-flex; align-items:stretch; gap:.35rem; flex-wrap:wrap }
+.segment button { flex:1 1 auto; border-radius:.6rem }
+#help-dialog { width:min(37rem,100% - 2rem) }
+#help-dialog li+li { margin-top:.85rem }
+#notice:empty { display:none }
+@media(max-width:60rem) { .layout { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:40rem) {
+  .intro { flex-direction:column; align-items:start; gap:.75rem; padding-block:1.4rem 1.2rem }
+  .intro .art { width:4rem; border-radius:1rem }
+  .intro p { font-size:1rem }
+  .segment { width:100% }
+}
+@media print { .intro .art { display:none } }
+.labs { display:flex; gap:.65rem; flex-wrap:wrap }
+.labs button { flex:0 1 auto; padding-inline:1.2rem }
+.labs button[aria-selected=true] { box-shadow:inset 0 -3px 0 var(--hover); font-weight:780 }
+.lab { display:grid; grid-template-columns:minmax(18rem, .47fr) minmax(0,1fr); gap:1.3rem; align-items:start }
+.settings,.plot,.plot-col { grid-template-columns:minmax(0,1fr) }
+.settings { gap:.88rem }
+.settings .between { gap:.5rem }
+.settings .field { gap:.35rem }
+.settings .reset { padding-inline:.6rem; font-size:.9rem }
+.settings .reset svg { width:1.05rem }
+.settings .paired { display:grid; gap:.82rem; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.settings small { font-size:.86rem }
+.sliders { display:grid; gap:.42rem }
+.slider label { display:flex; gap:.4rem; flex-wrap:wrap; justify-content:space-between; align-items:baseline; font-size:.96rem }
+.slider .value { font-size:.98rem; color:var(--accent); font-weight:720; font-variant-numeric:tabular-nums }
+.slider input { display:block; width:100%; margin:0; min-height:2.8rem; cursor:pointer; accent-color:var(--accent) }
+.slider input:focus-visible { border-radius:.42rem; outline-offset:1px }
+.slider input::-webkit-slider-runnable-track { border-radius:1rem; background:var(--line); box-shadow:0 0 0 1px var(--edge) }
+.slider input::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; background:var(--accent); border:2px solid var(--surface); width:1.4rem; height:1.4rem; border-radius:100%; box-shadow:0 0 0 1px var(--accent); margin-top:-.43rem }
+.slider input[type=range] { appearance:none; -webkit-appearance:none; background:transparent }
+.slider input::-webkit-slider-runnable-track { height:.54rem }
+.slider input::-moz-range-track { height:.54rem; border-radius:1rem; background:var(--line); border:1px solid var(--edge) }
+.slider input::-moz-range-thumb { width:1.4rem; height:1.4rem; border-radius:50%; border:1px solid var(--surface); background:var(--accent) }
+.lab .small h3 { margin:0 }
+.plot { gap:1rem }
+.plot h2 { font-size:clamp(1.15rem,2.1vw,1.48rem); overflow-wrap:anywhere; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+.plot canvas { display:block; width:100%; min-width:0; height:clamp(17rem,28vw,22rem);
+  background:var(--surface); border-radius:.45rem }
+.plot { --curve:#095b50; --alt:#963714; --wash:#cfeae1; --under:#ffddbc; --grid:#dce2dc }
+:root[data-theme=night] .plot { --curve:#a5f2d3; --alt:#ffbc75; --wash:#245149; --under:#613821; --grid:#38504b }
+.plot-legend { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; font-size:.91rem }
+.plot-legend span { display:inline-flex; align-items:center; gap:.45rem; font-weight:570 }
+.plot-legend span::before { content:""; display:inline-block; width:1.45rem; border-top:3px solid var(--curve) }
+.plot-legend .dashed::before { border-top:3px dashed var(--alt) }
+.plot-legend .dot::before { border:2px solid var(--ink); width:.7rem; height:.7rem; border-radius:100%; background:var(--gold) }
+.plot-legend .region::before { height:.85rem; width:.98rem; background:var(--wash); border:1px solid var(--edge) }
+.plot-legend .below::before { background:var(--under); border:1px dashed var(--edge) }
+.readings { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(8.8rem,100%),1fr)); gap:.7rem }
+.readings>div { background:var(--soft); padding:.82rem .9rem; border-radius:.75rem; min-width:0 }
+.readings>div:first-child { background:var(--tint) }
+.readings dt { color:var(--muted); font-size:.86rem; font-weight:590 }
+.readings dd { font-size:clamp(1.05rem,1.6vw,1.3rem); font-weight:740; margin-top:.25rem; line-height:1.25;
+  font-variant-numeric:tabular-nums; letter-spacing:-.03em; overflow-wrap:anywhere }
+.inquiry { gap:.48rem; padding:1.25rem 1.45rem }
+.inquiry h3 { color:var(--accent) }
+.inquiry p,.inquiry details[open] summary { margin:0 }
+.data { padding:1rem 1.35rem }
+.data .details-text p { margin:.6rem 0 }
+.data table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; table-layout:fixed }
+.data caption { padding-bottom:1rem; font-weight:680; text-align:left }
+.data th,.data td { text-align:right; padding:.56rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+.data th { font-weight:650 }
+.data thead { background:var(--soft) }
+.data th:first-child { text-align:left }
+.trajectory { display:flex; align-items:center; gap:1rem; flex-wrap:wrap }
+.trajectory .slider { flex:1 1 12rem }
+#play { min-width:8.35rem }
+@media(max-width:57rem) {
+ .lab { grid-template-columns:minmax(0,1fr) }
+ .settings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem 1.35rem }
+ .settings>.between,.settings>.full,.settings>.sliders,.settings>p { grid-column:1/-1 }
+ .settings .sliders { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.35rem }
+ .plot canvas { height:18.5rem }
+}
+@media(max-width:36rem) {
+ .labs { gap:.45rem }
+ .labs button { flex:auto; font-size:.9rem; padding:.58rem .67rem }
+ .labs button .icon { display:none }
+ .settings { grid-template-columns:minmax(0,1fr) }
+ .settings .sliders { column-gap:1.2rem }
+ .settings .paired { gap:1.2rem }
+ .plot canvas { height:16rem }
+ .data { padding:.65rem }
+ .data th,.data td { padding:.4rem .24rem; font-size:.89rem }
+ .readings { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .slider label { font-size:.9rem }
+ .slider .value { font-size:.93rem }
+}
+@media(max-width:21rem) {
+ .settings .sliders,.settings .paired,.readings { grid-template-columns:minmax(0,1fr) }
+}
+@media(forced-colors:active) {
+ .slider input[type=range] { appearance:auto }
+ .plot-legend .dot::before { background:ButtonText }
+}
+@media print { .lab { grid-template-columns:1fr } .settings,.trajectory { display:none } .data details[open] { break-inside:auto } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast" id="top">
+  <div class="wrap mast-inner">
+    <div class="wordmark"><svg viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+    <path d="M26 2v5M14 5l3 5M38 5l-3 5M6 13l5 3M46 13l-5 3"/>
+  </g>
+  <path d="M15 22a11 11 0 0 1 22 0L26 29Z" fill="#f3ab32"/>
+  <path fill="currentColor" d="M2 19q12 0 22 9v16Q16 37 2 36ZM50 19q-12 0-22 9v16q8-7 22-8Z"/>
+  <path d="M6 24q7 .5 14 6M46 24q-7 .5-14 6" fill="none" stroke="var(--paper)" stroke-width="2"/>
+</svg> Open Public Good Tools</div>
+    <nav aria-label="Main">
+      <a href="../index.html#tools" data-suite><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" height="7" width="7" rx="1"/><rect x="14" y="3" height="7" width="7" rx="1"/><rect x="3" y="14" height="7" width="7" rx="1"/><rect x="14" y="14" height="7" width="7" rx="1"/></svg> All tools</a>
+      <button class="quiet" type="button" id="help"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.7q-1 .5-1 2M12 17h.05"/></svg> How to use</button>
+      <button type="button" id="display" aria-haspopup="dialog"><span aria-hidden="true" class="aa">Aa</span> Display</button>
+    </nav>
+  </div>
+</header>
+<noscript><p class="wrap note warning">Enable JavaScript in your browser to use this tool. No internet connection is needed.</p></noscript>
+<main class="wrap" id="main" tabindex="-1">
+  <div class="intro stem-art">
+    <svg class="art" viewBox="0 0 156 156" fill="none" aria-hidden="true" focusable="false" stroke="#173b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="rotate(10 73 79)">
+   <rect x="29" y="27" width="93" height="103" rx="6" fill="#275948"/>
+   <rect x="34" y="20" width="93" height="104" rx="6" fill="#fffbef"/>
+   <g stroke="#bad6c9" stroke-width="1.4">
+    <path d="M48 31v80m15-80v80m15-80v80m15-80v80m15-80v80M44 39h73M44 54h73M44 69h73M44 84h73M44 99h73"/>
+   </g>
+   <path d="M44 99h73M63 31v80" stroke-width="2.5"/>
+   <path d="M44 50Q67 145 113 37" stroke="#c35432" stroke-width="5.5"/>
+   <circle cx="85" cy="84" r="5" fill="#faab43"/>
+   </g>
+   <g transform="rotate(-20 48 100)">
+    <path d="M32 68h25v7h-4v15l21 34q4 10-6 10H20q-9 0-5-10l21-34V75h-4Z" fill="#fff9e6"/>
+    <path d="M26 105q7-4 16 1t21 0l11 18q4 10-6 10H20q-9 0-5-10Z" fill="#59b297"/>
+    <path d="M36 76h8m-6 42h.1m17 6h.1" stroke-width="4.5"/>
+   </g>
+   <path d="M19 20v16m-8-8h16m113 49v14m-7-7h14"/>
+   <circle cx="24" cy="53" r="5" fill="#f08858"/>
+  </svg>
+    <div>
+      <h1>STEM explorer</h1>
+      <p>Change one value at a time. Use the graph and data table to test your prediction.</p>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="labs" role="tablist" aria-label="Choose a STEM lab">
+      <button type="button" role="tab" aria-selected="true" id="tab-math" aria-controls="math-panel" tabindex="0"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 16l5-6 4 2 6-8"/></svg> Functions</button>
+      <button type="button" role="tab" aria-selected="false" id="tab-growth" aria-controls="growth-panel" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11m0 5Q2 16 2 7q10 0 10 9Zm0-4Q12 2 22 2q0 10-10 10Z"/></svg> Growth</button>
+      <button type="button" role="tab" aria-selected="false" id="tab-gravity" aria-controls="gravity-panel" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><path d="M5 10q7-14 14 0m1 3 1 3m-10 4h11"/></svg> Gravity</button>
+    </div>
+    <section class="lab" id="math-panel" role="tabpanel" aria-labelledby="tab-math">
+    <div class="card stack settings">
+      <div class="between">
+        <h2>Function settings</h2>
+        <button class="quiet reset" id="math-reset" type="button"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg> Reset lab</button>
+      </div>
+      <div class="field " id="math-preset-field">
+      <label for="math-preset">Scenario</label>
+      <select id="math-preset" aria-label="Scenario"><option value="bridge">Bridge arch</option><option value="line">A steady climb</option><option value="valley">A valley</option><option value="flat">A level line</option><option value="custom">Custom settings</option></select>
+    </div>
+      <div class="field " id="model-field">
+      <label for="model">Function</label>
+      <select id="model" aria-label="Function"><option value="roots">Quadratic · set roots</option><option value="vertex">Quadratic · set vertex</option><option value="linear">Linear</option></select>
+    </div>
+      <div id="linear-fields" class="sliders" hidden>
+        <div class="slider" id="slope-field">
+      <label for="slope">Slope (m)<span class="value" id="slope-value" aria-hidden="true">2</span></label>
+      <input type="range" aria-label="Slope (m)" id="slope" min="-5" max="5" step="0.25" value="2">
+    </div>
+        <div class="slider" id="intercept-field">
+      <label for="intercept">Intercept (b)<span class="value" id="intercept-value" aria-hidden="true">1</span></label>
+      <input type="range" aria-label="Intercept (b)" id="intercept" min="-10" max="10" step="0.5" value="1">
+    </div>
+      </div>
+      <div id="curve-fields" class="sliders full">
+        <div class="field " id="direction-field">
+      <label for="direction">Opens</label>
+      <select id="direction" aria-label="Opens"><option value="-1">Downward</option><option value="1">Upward</option></select>
+    </div>
+        <div class="slider" id="steepness-field">
+      <label for="steepness">Steepness<span class="value" id="steepness-value" aria-hidden="true">0.5</span></label>
+      <input type="range" aria-label="Steepness" id="steepness" min="0.25" max="2" step="0.25" value="0.5">
+    </div>
+        <div class="slider" id="root1-field">
+      <label for="root1">First root<span class="value" id="root1-value" aria-hidden="true">-2</span></label>
+      <input type="range" aria-label="First root" id="root1" min="-6" max="6" step="0.5" value="-2">
+    </div>
+        <div class="slider" id="root2-field">
+      <label for="root2">Second root<span class="value" id="root2-value" aria-hidden="true">4</span></label>
+      <input type="range" aria-label="Second root" id="root2" min="-6" max="6" step="0.5" value="4">
+    </div>
+        <div class="slider" id="vx-field">
+      <label for="vx">Vertex x<span class="value" id="vx-value" aria-hidden="true">1</span></label>
+      <input type="range" aria-label="Vertex x" id="vx" min="-6" max="6" step="0.25" value="1">
+    </div>
+        <div class="slider" id="vy-field">
+      <label for="vy">Vertex y<span class="value" id="vy-value" aria-hidden="true">4.5</span></label>
+      <input type="range" aria-label="Vertex y" id="vy" min="-12" max="12" step="0.25" value="4.5">
+    </div>
+      </div>
+      <div class="full rule stack">
+        <h3>Area interval</h3>
+        <div class="paired">
+          <div class="slider" id="left-field">
+      <label for="left">Limit A<span class="value" id="left-value" aria-hidden="true">-2</span></label>
+      <input type="range" aria-label="Limit A" id="left" min="-8" max="8" step="0.5" value="-2">
+    </div>
+          <div class="slider" id="right-field">
+      <label for="right">Limit B<span class="value" id="right-value" aria-hidden="true">4</span></label>
+      <input type="range" aria-label="Limit B" id="right" min="-8" max="8" step="0.5" value="4">
+    </div>
+        </div>
+      </div>
+      <div class="full"><div class="slider" id="probe-field">
+      <label for="probe">Inspect x<span class="value" id="probe-value" aria-hidden="true">1</span></label>
+      <input type="range" aria-label="Inspect x" id="probe" min="-8" max="8" step="0.5" value="1">
+    </div></div>
+    </div>
+    <div class="stack plot-col">
+      <div class="card stack plot">
+        <h2 id="math-title">Function graph</h2>
+        <div class="plot-legend" id="math-legend"><span class="solid">Function</span><span class="region">Above zero</span><span class="region below">Below zero</span><span class="dot">Inspect point</span></div>
+        <canvas aria-label="Function graph" role="img" aria-describedby="math-description" id="math-graph" width="720" height="360">Read the results and the data table below.</canvas>
+
+        <dl class="readings"><div><dt id="math-roots-label">Roots</dt><dd id="math-roots">—</dd></div><div><dt id="math-vertex-label">Vertex</dt><dd id="math-vertex">—</dd></div><div><dt id="math-area-label">Total area</dt><dd id="math-area">—</dd></div><div><dt id="math-signed-label">Signed area</dt><dd id="math-signed">—</dd></div></dl>
+        <p class="small" id="math-description"></p>
+        <div class="sr-only" role="status" id="math-live"></div>
+      </div>
+      <div class="note stack inquiry">
+        <h3 class="row"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9ZM10 21h4"/></svg> Try a prediction</h3>
+        <p id="math-question">Move just one root. Where will the highest point go?</p>
+        <details id="math-check"><summary>Check your thinking</summary><p id="math-tip">The vertex lies halfway between two real roots.</p></details>
+      </div>
+      <div class="card data">
+        <details>
+          <summary>Data table</summary>
+          <table id="math-table"><caption>Function graph</caption><thead></thead><tbody></tbody></table>
+        </details>
+        <details class="details-text">
+          <summary>How the model works</summary>
+          <p>A line has the form y = mx + b. The slope m tells you how much y changes when x increases by 1. The intercept b is y when x is zero.</p>
+           <p>A quadratic makes a U shape, or an upside-down U. Its roots are the x values where y is zero. Its vertex is the turning point. In root form, y = a(x − r₁)(x − r₂). In vertex form, y = a(x − h)² + k. The vertex is (h, k). Each form has its own controls.</p>
+           <p>We measure between the two limits, from smaller to larger. Total area counts every region as positive. Signed area subtracts the parts below zero. Both use square units.</p>
+           <p>For y = ax² + bx + c, use F(x) = ax³/3 + bx²/2 + cx. The signed area is F(right) − F(left). For total area, split at the roots and add the absolute values of the parts.</p>
+        </details>
+      </div>
+    </div>
+    </section>
+    <section class="lab" id="growth-panel" role="tabpanel" aria-labelledby="tab-growth" hidden>
+    <div class="card stack settings">
+      <div class="between">
+        <h2>Growth settings</h2>
+        <button class="quiet reset" id="growth-reset" type="button"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg> Reset lab</button>
+      </div>
+      <div class="field " id="growth-preset-field">
+      <label for="growth-preset">Scenario</label>
+      <select id="growth-preset" aria-label="Scenario"><option value="saving">Class savings</option><option value="trees">New woodland</option><option value="monthly">Monthly interest</option><option value="custom">Custom settings</option></select>
+    </div>
+      <div class="field " id="unit-field">
+      <label for="unit">Model</label>
+      <select id="unit" aria-label="Model"><option value="money">Savings · US dollars</option><option value="trees">Habitat · trees</option></select>
+    </div>
+      <div class="sliders">
+        <div class="slider" id="initial-field">
+      <label for="initial">Starting amount<span class="value" id="initial-value" aria-hidden="true">1000</span></label>
+      <input type="range" aria-label="Starting amount" id="initial" min="10" max="5000" step="10" value="1000">
+    </div>
+        <div class="slider" id="rate-field">
+      <label for="rate">Annual rate<span class="value" id="rate-value" aria-hidden="true">5%</span></label>
+      <input type="range" aria-label="Annual rate" id="rate" min="0" max="20" step="0.5" value="5">
+    </div>
+        <div class="slider" id="years-field">
+      <label for="years">Years<span class="value" id="years-value" aria-hidden="true">10</span></label>
+      <input type="range" aria-label="Years" id="years" min="1" max="30" step="1" value="10">
+    </div>
+      </div>
+      <div class="field full" id="periods-field">
+      <label for="periods">Compound growth</label>
+      <select id="periods" aria-label="Compound growth"><option value="1">Yearly</option><option value="4">Quarterly</option><option value="12">Monthly</option></select>
+    </div>
+      <p class="small">The solid curve adds growth on earlier gains. The dashed line adds the same amount each year.</p>
+    </div>
+    <div class="stack plot-col">
+      <div class="card stack plot">
+        <h2 id="growth-title">Compound and linear growth</h2>
+        <div class="plot-legend" id="growth-legend"><span class="solid">Compound</span><span class="dashed">Linear</span></div>
+        <canvas aria-label="Compound and linear growth" role="img" aria-describedby="growth-description" id="growth-graph" width="720" height="360">Read the results and the data table below.</canvas>
+
+        <dl class="readings"><div><dt id="growth-compound-label">Compound</dt><dd id="growth-compound">—</dd></div><div><dt id="growth-linear-label">Linear</dt><dd id="growth-linear">—</dd></div><div><dt id="growth-gap-label">Difference</dt><dd id="growth-gap">—</dd></div></dl>
+        <p class="small" id="growth-description"></p>
+        <div class="sr-only" role="status" id="growth-live"></div>
+      </div>
+      <div class="note stack inquiry">
+        <h3 class="row"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9ZM10 21h4"/></svg> Try a prediction</h3>
+        <p id="growth-question">If you double the time, will the gap double too?</p>
+        <details id="growth-check"><summary>Check your thinking</summary><p id="growth-tip">Compare the increase in each model.</p></details>
+      </div>
+      <div class="card data">
+        <details>
+          <summary>Data table</summary>
+          <table id="growth-table"><caption>Compound and linear growth</caption><thead></thead><tbody></tbody></table>
+        </details>
+        <details class="details-text">
+          <summary>How the model works</summary>
+          <p>Start with P and write the yearly rate r as a decimal. After t years, linear growth gives P × (1 + rt). It adds the same amount each year.</p>
+        <p>Compound growth gives P × (1 + r/n)<sup>nt</sup>, where n is the number of growth periods per year. The table shows annual totals. The graph joins growth periods with lines. Differences are calculated before rounding.</p>
+        <p>These are teaching examples. They assume constant rates with no deposits, fees or taxes. The tree model estimates a population and can give fractions. It ignores competition for space and resources.</p>
+        </details>
+      </div>
+    </div>
+    </section>
+    <section class="lab" id="gravity-panel" role="tabpanel" aria-labelledby="tab-gravity" hidden>
+    <div class="card stack settings">
+      <div class="between">
+        <h2>Ball settings</h2>
+        <button class="quiet reset" id="gravity-reset" type="button"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg> Reset lab</button>
+      </div>
+      <div class="field " id="gravity-preset-field">
+      <label for="gravity-preset">Scenario</label>
+      <select id="gravity-preset" aria-label="Scenario"><option value="earth">A toss on Earth</option><option value="moon">Low gravity</option><option value="mars">A toss on Mars</option><option value="vertical">Straight up</option><option value="custom">Custom settings</option></select>
+    </div>
+      <div class="field " id="gravity-field">
+      <label for="gravity">Gravity</label>
+      <select id="gravity" aria-label="Gravity"><option value="9.81">Earth · 9.81 m/s²</option><option value="1.62">Moon · 1.62 m/s²</option><option value="3.71">Mars · 3.71 m/s²</option></select>
+    </div>
+      <div class="sliders">
+        <div class="slider" id="angle-field">
+      <label for="angle">Throw angle<span class="value" id="angle-value" aria-hidden="true">45°</span></label>
+      <input type="range" aria-label="Throw angle" id="angle" min="5" max="90" step="1" value="45">
+    </div>
+        <div class="slider" id="speed-field">
+      <label for="speed">Initial speed<span class="value" id="speed-value" aria-hidden="true">10 m/s</span></label>
+      <input type="range" aria-label="Initial speed" id="speed" min="1" max="25" step="1" value="10">
+    </div>
+      </div>
+      <div class="full">
+        <label class="choice"><input type="checkbox" id="compare" aria-label="Compare with Earth"> Compare with Earth</label>
+        <p class="small" id="compare-help">Choose the Moon or Mars to add the Earth path.</p>
+      </div>
+      <p class="small">The ball starts and lands at ground level. Air resistance is left out. Each play lasts about four seconds.</p>
+    </div>
+    <div class="stack plot-col">
+      <div class="card stack plot">
+        <h2 id="gravity-title">Path of the ball</h2>
+        <div class="plot-legend" id="gravity-legend"><span class="solid">Path</span><span class="dot">Ball</span></div>
+        <canvas aria-label="Path of the ball" role="img" aria-describedby="gravity-description" id="gravity-graph" width="720" height="360">Read the results and the data table below.</canvas>
+        <div class="trajectory">
+          <button type="button" id="play" class="primary"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 21 12 6 21Z"/></svg> Play path</button>
+          <div class="slider" id="progress-field">
+      <label for="progress">Time along path<span class="value" id="progress-value" aria-hidden="true">0</span></label>
+      <input type="range" aria-label="Time along path" id="progress" min="0" max="100" step="1" value="0">
+    </div>
+        </div>
+        <dl class="readings"><div><dt id="gravity-time-label">Time in air</dt><dd id="gravity-time">—</dd></div><div><dt id="gravity-height-label">Peak height</dt><dd id="gravity-height">—</dd></div><div><dt id="gravity-distance-label">Distance</dt><dd id="gravity-distance">—</dd></div></dl>
+        <p class="small" id="gravity-description"></p>
+        <div class="sr-only" role="status" id="gravity-live"></div>
+      </div>
+      <div class="note stack inquiry">
+        <h3 class="row"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9ZM10 21h4"/></svg> Try a prediction</h3>
+        <p id="gravity-question">Keep the speed and angle the same. How does the path change on the Moon?</p>
+        <details id="gravity-check"><summary>Check your thinking</summary><p id="gravity-tip">The Moon’s weaker gravity lets the ball rise higher and stay in the air longer.</p></details>
+      </div>
+      <div class="card data">
+        <details>
+          <summary>Data table</summary>
+          <table id="gravity-table"><caption>Path of the ball</caption><thead></thead><tbody></tbody></table>
+        </details>
+        <details class="details-text">
+          <summary>How the model works</summary>
+          <p>The throw angle is measured from level ground. Speed is in meters per second (m/s). Gravity changes vertical speed by g meters per second each second (m/s²).</p>
+        <p>For speed v, angle θ and time t, horizontal position is x = (v cos θ)t. Height is y = (v sin θ)t − gt²/2. A straight-up toss has zero horizontal distance.</p>
+        <p>The time in the air is 2v sin θ / g. The peak is halfway through that time. The axes can use different scales. The values below the graph show the modeled time, height and distance.</p>
+        </details>
+      </div>
+    </div>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+
+  <div class="wrap between foot-inner">
+    <span class="small">Open Public Good Tools · Works offline in your browser</span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+<dialog id="display-dialog" aria-labelledby="display-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="display-title">Display settings</h2>
+      <button aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <label class="field" for="theme">Page colors
+      <select id="theme" aria-label="Page colors">
+        <option value="paper">Cream with dark ink</option>
+        <option value="white">White with black text</option>
+        <option value="night">Dark with light text</option>
+      </select>
+    </label>
+    <div>
+      <label class="choice"><input type="checkbox" aria-label="Larger text" id="large"> Larger text</label>
+      <label class="choice"><input type="checkbox" aria-label="Extra spacing" id="spaced"> Extra spacing</label>
+      <label class="choice"><input type="checkbox" aria-label="Simple headings" id="plain"> Simple headings</label>
+    </div>
+    <p class="small">You can also zoom in with your browser. On a keyboard, press Ctrl and +, or Cmd and + on a Mac.</p>
+    <div class="actions">
+      <button type="button" id="restore-display">Reset display</button><button class="primary">Done</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="help-title">How to use this tool</h2>
+      <button aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <ol>
+      <li>Choose <strong>Functions</strong>, <strong>Growth</strong> or <strong>Gravity</strong>. With a keyboard, use the left and right arrows on the tabs.</li>
+      <li>Pick a scenario. Predict what will happen before you change a single setting. Click a slider or use the arrow keys to move one step.</li>
+      <li>Read the values below the graph. The scale can change, so compare the numbers and units. Open <strong>Data table</strong> for a text version.</li>
+      <li>In Gravity, use <strong>Play path</strong> or move the time slider at your own pace. The animation shows the path in about four seconds. The time label gives the modeled time.</li>
+      <li>Check the question below each graph. <strong>Reset lab</strong> restores the starting example in that tab only.</li>
+    </ol>
+    <p class="small">STEM stands for science, technology, engineering and math. These are simplified models for learning. No results are saved when you close this page.</p>
+    <div class="actions"><button class="primary">Done</button></div>
+  </form>
+</dialog>
+<script id="display-settings">
+// The only preference saved across pages in this tab is how the page looks.
+(function displaySettings() {
+  const byId = id => document.getElementById(id);
+  const options = ['large', 'spaced', 'plain'];
+  const theme = byId('theme');
+  const key = 'opgt.display.v1';
+  function apply(prefs) {
+    theme.value = ['paper','white','night'].includes(prefs.theme) ? prefs.theme : 'paper';
+    document.documentElement.dataset.theme = theme.value;
+    for (const option of options) {
+      byId(option).checked = prefs[option] === true;
+      document.documentElement.classList.toggle(option, byId(option).checked);
+    }
+    window.dispatchEvent(new Event('displaychange'));
+  }
+  function save(prefs) {
+    apply(prefs);
+    try { sessionStorage.setItem(key, JSON.stringify(prefs)); } catch { /* File pages may disallow storage. */ }
+  }
+  try { apply(JSON.parse(sessionStorage.getItem(key)) || {}); } catch { apply({}); }
+  byId('display').addEventListener('click', () => byId('display-dialog').showModal());
+  byId('restore-display').addEventListener('click', () => save({}));
+  byId('display-dialog').addEventListener('change', () => {
+    const prefs = { theme: theme.value };
+    for (const option of options) prefs[option] = byId(option).checked;
+    save(prefs);
+  });
+  // A single file can be copied outside the downloaded collection.
+  if (location.protocol === 'file:' && !/\/(tools|docs)\/[^/]+$/i.test(location.pathname)) {
+    for (const link of document.querySelectorAll('a[data-suite]')) link.hidden = true;
+  }
+})();
+</script>
+<script id="local-utilities">
+const UI = (() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const make = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  function download(content, type, filename) {
+    const url = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'}));
+    const link = make('a');
+    link.href = url;
+    link.download = filename;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function filename(value, fallback) {
+    return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-')
+      .slice(0,65).replace(/^-+|-+$/g,'') || fallback;
+  }
+  // Use a modal with a safe default for actions that would replace work.
+  function confirmAction(title, message, action) {
+    return new Promise(resolve => {
+      const dialog = make('dialog');
+      dialog.setAttribute('aria-labelledby','confirm-heading');
+      dialog.setAttribute('aria-describedby','confirm-description');
+      const form = make('form', undefined, 'stack');
+      form.method = 'dialog';
+      const heading = make('h2',title);
+      heading.id = 'confirm-heading';
+      const description = make('p', message);
+      description.id = 'confirm-description';
+      const buttons = make('div', undefined, 'actions');
+      const cancel = make('button','Cancel');
+      cancel.value = 'cancel';
+      cancel.autofocus = true;
+      const accept = make('button', action, 'danger');
+      accept.value = 'accept';
+      buttons.append(cancel, accept);
+      form.append(heading, description, buttons);
+      dialog.append(form);
+      document.body.append(dialog);
+      dialog.addEventListener('close', () => {
+        const accepted = dialog.returnValue === 'accept';
+        dialog.remove();
+        resolve(accepted);
+      }, {once:true});
+      dialog.showModal();
+    });
+  }
+  byId('help').addEventListener('click', () => byId('help-dialog').showModal());
+  return {byId, make, download, filename, confirmAction};
+})();
+</script>
+<script id="stem-model">
+const Lab = (() => {
+  'use strict';
+  const nearZero = n => Math.abs(n) < 1e-10 ? 0 : n;
+
+  // Return the same polynomial in a single form, regardless of which controls defined it.
+  function polynomial(p) {
+    let a, b, c;
+    if (p.model === 'linear') {
+      a = 0; b = p.slope; c = p.intercept;
+    } else {
+      a = p.steepness * p.direction;
+      if (p.model === 'roots') {
+        b = -a * (p.root1+p.root2);
+        c = a * p.root1 * p.root2;
+      } else {
+        b = -2 * a * p.vx;
+        c = a * p.vx * p.vx + p.vy;
+      }
+    }
+    const y = x => nearZero((a*x+b)*x+c);
+    const vertex = a ? {x:nearZero(-b/(2*a)),y:y(-b/(2*a))} : null;
+    const roots = [];
+    const discriminant = nearZero(b*b-4*a*c);
+    if (a && discriminant >= 0) {
+      roots.push(nearZero((-b-Math.sqrt(discriminant))/(2*a)));
+      if (discriminant > 0) roots.push(nearZero((-b+Math.sqrt(discriminant))/(2*a)));
+      roots.sort((u,v) => u-v);
+    } else if (!a && b) roots.push(nearZero(-c/b));
+    const allRoots = !a && !b && !c;
+    const start = Math.min(p.left,p.right), end = Math.max(p.left,p.right);
+    const cuts = [start,...roots.filter(x => x > start && x < end),end];
+    const integral = x => x*(c+x*(b/2+x*a/3));
+    const signed = nearZero(integral(end)-integral(start));
+    // Split at every zero so positive and negative regions cannot cancel in total area.
+    const total = nearZero(cuts.slice(1).reduce((sum,x,i) => sum+Math.abs(integral(x)-integral(cuts[i])),0));
+    return {a,b:nearZero(b),c:nearZero(c),y,vertex,roots,allRoots,start,end,cuts,signed,total};
+  }
+
+  function growth({initial,rate,periods,years}) {
+    const r = rate / 100;
+    const at = year => {
+      const linear = initial*(1+r*year);
+      const compound = initial*Math.pow(1+r/periods,periods*year);
+      return {year,linear,compound,gap:nearZero(compound-linear)};
+    };
+    return {at,rows:Array.from({length:years+1},(_,i) => at(i)),final:at(years)};
+  }
+
+  // Idealized ball motion from and back to ground level in a constant gravitational field.
+  function ball({angle,speed,gravity}) {
+    const radians = angle*Math.PI/180;
+    const vx = nearZero(speed*Math.cos(radians));
+    const vy = nearZero(speed*Math.sin(radians));
+    const duration = 2*vy/gravity;
+    const height = vy*vy/(2*gravity);
+    const range = duration * vx;
+    const at = fraction => {
+      const t = Math.max(0,Math.min(1,fraction))*duration;
+      return {t, x:nearZero(t*vx), y:Math.max(0,nearZero(t*(vy-.5*gravity*t)))};
+    };
+    return {vx,vy,duration,height,range,at};
+  }
+  return {polynomial,growth,ball};
+})();
+</script>
+<script id="stem-app">
+(function simulator() {
+  'use strict';
+  const {byId:$, make} = UI;
+  const names = ['math','growth','gravity'];
+  const fmt = (n,digits=2) => Number(n.toFixed(digits)).toLocaleString('en-US',{maximumFractionDigits:digits});
+  const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+  const put = (id,value) => { $(id).textContent = value; };
+  const read = id => Number($(id).value);
+  function valueLabel(id,value) {
+    put(id+'-value',value);
+    $(id).setAttribute('aria-valuetext',value);
+  }
+  function values(ids) {
+    const data = {};
+    for (const id of ids) {
+      data[id] = read(id);
+      if ($(id).type === 'range') valueLabel(id,fmt(data[id]));
+    }
+    return data;
+  }
+  let current = 'math', frame = 0, animation = 0, liveTimer;
+  const presets = {
+    math:{
+      bridge:{model:'roots',direction:-1,steepness:.5,root1:-2,root2:4,vx:1,vy:4.5,intercept:1,slope:2,left:-2,right:4,probe:1},
+      line:{model:'linear',slope:2,intercept:1,left:1,right:3,probe:1},
+      valley:{model:'vertex',direction:1,steepness:1,vx:-1,vy:-4,left:-3,right:1,probe:-1},
+      flat:{model:'linear',slope:0,intercept:3,left:-2,right:2,probe:0}
+    },
+    growth:{
+      saving:{unit:'money',initial:1000,rate:5,years:10,periods:1},
+      trees:{unit:'trees',initial:200,rate:10,years:12,periods:1},
+      monthly:{unit:'money',initial:500,rate:6,years:20,periods:12}
+    },
+    gravity:{
+      earth:{gravity:9.81,angle:45,speed:10,progress:0,compare:false},
+      moon:{gravity:1.62,compare:true},
+      mars:{gravity:3.71,compare:true},
+      vertical:{angle:90,speed:8}
+    }
+  };
+  function announce(name,message) {
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(() => put(name+'-live',message),450);
+  }
+  function table(name,caption,headings,rows) {
+    const t = $(name+'-table');
+    t.caption.textContent = caption;
+    const head = make('tr');
+    for (const title of headings) {
+      const th = make('th',title);
+      th.scope = 'col';
+      head.append(th);
+    }
+    t.tHead.replaceChildren(head);
+    const body = document.createDocumentFragment();
+    for (const cells of rows) {
+      const tr = make('tr');
+      cells.forEach((value,i) => {
+        const cell = make(i?'td':'th',value);
+        if (!i) cell.scope = 'row';
+        tr.append(cell);
+      });
+      body.append(tr);
+    }
+    t.tBodies[0].replaceChildren(body);
+  }
+  function tickStep(span,number) {
+    const raw = span/Math.max(2,number);
+    const factor = 10**Math.floor(Math.log10(raw));
+    return [1,2,2.5,5,10].find(n => n*factor >= raw-1e-12)*factor;
+  }
+  const tickText = n => {
+    if (Math.abs(n) >= 1000000) return fmt(n/1000000,1)+'M';
+    if (Math.abs(n) >= 10000) return fmt(n/1000,1)+'k';
+    return fmt(n,4);
+  };
+
+  // Plot in CSS pixels and increase the backing resolution for high-density screens.
+  function chart(name,box,xTitle,yTitle) {
+    const canvas = $(name+'-graph');
+    const ctx = canvas.getContext('2d');
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!ctx || width < 80 || height < 100) return null;
+    const ratio = Math.min(window.devicePixelRatio || 1,3);
+    canvas.width = Math.round(width*ratio);
+    canvas.height = Math.round(height*ratio);
+    ctx.scale(ratio,ratio);
+    const css = getComputedStyle(canvas);
+    const color = key => css.getPropertyValue('--'+key).trim();
+    const palette = {};
+    for (const key of ['ink','grid','edge','curve','alt','gold','wash','under','surface']) palette[key] = color(key);
+    if (matchMedia('(forced-colors: active)').matches) Object.assign(palette,{
+      ink:'#101010',grid:'#d2d2d2',edge:'#434343',curve:'#111',alt:'#444',gold:'#fff',wash:'#dedede',under:'#bbb',surface:'#fff'
+    });
+    const font = Math.min(18, Math.max(13,parseFloat(css.fontSize)*.86));
+    ctx.fillStyle = palette.surface;
+    ctx.fillRect(0,0,width,height);
+    ctx.font = font+'px system-ui, sans-serif';
+    const seen = n => ctx.measureText(tickText(n)).width;
+    const stepY = tickStep(box.y1-box.y0,Math.max(3,Math.floor((height-70)/(font*2.55))));
+    const stepX = tickStep(box.x1-box.x0,Math.max(2,Math.floor((width-86)/(font*3.3))));
+    const ticks = (start,end,step) => {
+      const series = [];
+      for (let i=Math.ceil(start/step-1e-8); i<=Math.floor(end/step+1e-8) && series.length<50; i++) series.push(i*step);
+      return series;
+    };
+    const yTicks = ticks(box.y0,box.y1,stepY);
+    const xTicks = ticks(box.x0,box.x1,stepX);
+    const left = Math.max(24,...yTicks.map(seen))+10;
+    const right = width-Math.max(10,...xTicks.map(n=>seen(n)/2+3));
+    const top = font*1.9, bottom = height-3.2*font;
+    const X = x => left+(x-box.x0)/(box.x1-box.x0)*(right-left);
+    const Y = y => bottom-(y-box.y0)/(box.y1-box.y0)*(bottom-top);
+    const line = (x,y,x2,y2,stroke,size=1,dashes=[]) => {
+      ctx.beginPath(); ctx.setLineDash(dashes); ctx.lineWidth = size; ctx.strokeStyle = stroke;
+      ctx.moveTo(x,y); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]);
+    };
+    ctx.textBaseline = 'middle'; ctx.fillStyle = palette.ink; ctx.textAlign = 'left';
+    ctx.fillText(yTitle,1,font*.65);
+    ctx.textAlign = 'center';
+    ctx.fillText(xTitle,(left+right)/2,height-.65*font);
+    let last = -1;
+    for (const n of xTicks) {
+      const half = seen(n)/2;
+      if (X(n)-half < last+4) continue;
+      ctx.fillText(tickText(n),X(n),bottom+font);
+      line(X(n),top,X(n),bottom,palette.grid);
+      last = X(n)+half;
+    }
+    ctx.textAlign = 'right';
+    for (const n of yTicks) {
+      ctx.fillText(tickText(n),left-7,Y(n));
+      line(left,Y(n),right,Y(n),palette.grid);
+    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left-1,top-1,Math.max(1,right-left+2),bottom-top+2);
+    ctx.clip();
+    function axes() {
+      line(left,Y(0),right,Y(0),palette.edge,1.85);
+      line(X(0),top,X(0),bottom,palette.edge,1.85);
+    }
+    function curve(points,style='curve',dash=[]) {
+      ctx.beginPath(); ctx.lineWidth=3.4; ctx.strokeStyle=palette[style];
+      ctx.setLineDash(dash); ctx.lineJoin='round'; ctx.lineCap='round';
+      points.forEach(([x,y],i) => i ? ctx.lineTo(X(x),Y(y)) : ctx.moveTo(X(x),Y(y)));
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    function fill(from,to,fn) {
+      if (to <= from) return;
+      const below = fn((from+to)/2)<0;
+      ctx.beginPath();
+      ctx.moveTo(X(from),Y(0));
+      for (let i=0;i<=120;i++) {
+        const x = from+(to-from)*i/120;
+        ctx.lineTo(X(x),Y(fn(x)));
+      }
+      ctx.lineTo(X(to),Y(0)); ctx.closePath();
+      ctx.fillStyle = below ? palette.under : palette.wash;
+      ctx.fill();
+      for (const x of [from,to]) line(X(x),Y(0),X(x),Y(fn(x)),palette.edge,1.55,[3,5]);
+    }
+    function dot(x,y,small=false) {
+      ctx.beginPath(); ctx.arc(X(x),Y(y),small?4:6.4,0,2*Math.PI);
+      ctx.fillStyle = small?palette.surface:palette.gold; ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = palette.ink; ctx.stroke();
+    }
+    function done() { ctx.restore(); }
+    return {axes,curve,fill,dot,done};
+  }
+
+  function formula(f) {
+    const parts = [];
+    for (const [coefficient,term] of [[f.a,'x²'],[f.b,'x'],[f.c,'']]) {
+      if (!coefficient) continue;
+      const sign = coefficient < 0 ? (parts.length?' − ':'−') : (parts.length?' + ':'');
+      const magnitude = term && Math.abs(coefficient) === 1 ? '' : fmt(Math.abs(coefficient),6);
+      parts.push(sign+magnitude+term);
+    }
+    return 'y = '+(parts.join('') || '0');
+  }
+  function mathView() {
+    const p = values(['direction','slope','intercept','steepness','root1','root2','vx','vy','left','right','probe']);
+    p.model = $('model').value;
+    $('linear-fields').hidden = p.model !== 'linear';
+    $('curve-fields').hidden = p.model === 'linear';
+    for (const id of ['root1','root2']) $(id+'-field').hidden = p.model !== 'roots';
+    for (const id of ['vx','vy']) $(id+'-field').hidden = p.model !== 'vertex';
+    const f = Lab.polynomial(p);
+    const equation = formula(f);
+    put('math-title',equation);
+    const rootText = f.allRoots ? 'All x' : f.roots.length ? f.roots.map(n=>fmt(n,3)).join(', ') : 'None real';
+    put('math-roots-label',f.roots.length === 1 ? 'Root' : 'Roots');
+    put('math-roots',rootText);
+    const turning = f.vertex ? '('+fmt(f.vertex.x,3)+', '+fmt(f.vertex.y,3)+')' : fmt(p.slope);
+    put('math-vertex-label',f.vertex ? 'Vertex' : 'Slope');
+    put('math-vertex',turning);
+    put('math-area',fmt(f.total,3));
+    put('math-signed',fmt(f.signed,3));
+    const description = 'At x = '+fmt(p.probe)+', y = '+fmt(f.y(p.probe),3)+'. Shading spans x = '+fmt(f.start)+' to '+fmt(f.end)+'. Areas are in square units.';
+    put('math-description',description);
+    announce('math',equation+'. '+description+' Roots '+rootText+'. '+(f.vertex?'Vertex ':'Slope ')+turning+'. Total area '+fmt(f.total,3)+'. Signed area '+fmt(f.signed,3)+'.');
+    const points = [f.start,f.end,p.probe,0,...f.roots];
+    if (f.vertex) points.push(f.vertex.x);
+    const x0 = Math.min(-5,...points)-.7, x1 = Math.max(5,...points)+.7;
+    const relevant = points.map(x => f.y(x));
+    if (!f.a) relevant.push(f.y(x0),f.y(x1));
+    const low = Math.min(-2,...relevant),high = Math.max(2,...relevant);
+    const margin = (high-low)*.18;
+    const box = {x0,x1,y0:low-margin,y1:high+margin};
+    const g = chart('math',box,'x','y');
+    if (g) {
+      f.cuts.slice(1).forEach((end,i) => g.fill(f.cuts[i],end,f.y));
+      g.axes();
+      g.curve(Array.from({length:601},(_,i) => { const x=x0+(x1-x0)*i/600; return [x,f.y(x)]; }));
+      for (const x of f.roots) g.dot(x,0,true);
+      if (f.vertex) g.dot(f.vertex.x,f.vertex.y,true);
+      g.done();
+      g.dot(p.probe,f.y(p.probe));
+    }
+    const xs = [...new Set([...Array.from({length:17},(_,i) => i-8),...points].map(x=>Number(x.toFixed(9))))].sort((a,b)=>a-b);
+    table('math','Function values, rounded to three decimals',['x','y','In interval?'],
+      xs.map(x=>[fmt(x,3),fmt(f.y(x),3),x >= f.start && x <= f.end?'Yes':'No']));
+    const prompts = {
+      roots:['Move just one root. Where will the turning point go?','The vertex lies halfway between the two roots. Moving one root by 2 moves the vertex horizontally by 1. Equal roots give one touching point.'],
+      linear:['Change the intercept without changing the slope. Does the rise from x = 1 to x = 3 change?', 'The change is twice the slope, now '+fmt(2*p.slope)+'. The intercept shifts both points by the same amount.'],
+      vertex:['Move the vertex across the horizontal axis. What changes about the roots?', 'A parabola can cross the axis twice, touch once or miss it. With the vertex at y = 0, the two roots meet.']
+    };
+    put('math-question',prompts[p.model][0]);
+    put('math-tip',prompts[p.model][1]);
+  }
+
+  function growthView() {
+    const p = values(['initial','rate','years','periods']);
+    const savings = $('unit').value === 'money';
+    const model = Lab.growth(p);
+    const amount = n => savings ? money.format(n) : fmt(n);
+    const unit = savings?'US dollars':'trees';
+    valueLabel('initial',amount(p.initial)+(savings?'':' trees'));
+    valueLabel('rate',fmt(p.rate)+'%');
+    put('growth-title',(savings?'Savings':'Trees')+' after '+p.years+(p.years===1?' year':' years'));
+    for (const key of ['compound','linear','gap']) put('growth-'+key, amount(model.final[key]));
+    const description = 'Yearly linear gain is '+amount(p.initial*p.rate/100)+(savings?'':' trees')+'. The gap after '+p.years+
+      (p.years===1?' year':' years')+' is '+amount(model.final.gap)+(savings?'.':' trees. Fractions represent estimates.');
+    put('growth-description',description);
+    announce('growth','Compound '+amount(model.final.compound)+'. Linear '+amount(model.final.linear)+'. '+description);
+    const upper = Math.max(p.initial*1.1,model.final.compound*1.1,model.final.linear*1.1);
+    const g = chart('growth',{x0:0,x1:p.years,y0:0,y1:upper},'Years',savings?'US dollars':'Trees');
+    if (g) {
+      g.axes();
+      g.curve(Array.from({length:p.years*p.periods+1},(_,i) => {
+        const t = i/p.periods; return [t,model.at(t).compound];
+      }));
+      g.curve([[0,p.initial],[p.years,model.final.linear]],'alt',[9,7]);
+      g.done();
+      g.dot(p.years,model.final.compound,true);
+    }
+    table('growth','Year-end totals in '+unit,['Year','Compound','Linear','Gap'],
+      model.rows.map(r=>[r.year,amount(r.compound),amount(r.linear),amount(r.gap)]));
+    put('growth-question',savings?'Compare years 1 and 10 with yearly compounding. If you double the time, will the gap double?':'How does adding the same number of trees each year compare with adding a percentage of the trees already there?');
+    put('growth-tip','With a positive rate, compound growth includes earlier gains. The gap grows faster as time passes. At zero percent the lines overlap. '+(savings?'Try changing how often growth compounds.':'Real woodlands also have limits on space, water and light.'));
+  }
+
+  let flight, comparison;
+  function gravityPlot() {
+    if (!flight) return;
+    const fraction = read('progress')/100;
+    const pos = flight.at(fraction);
+    valueLabel('progress',fmt(pos.t,3)+' s');
+    const description = 'At '+fmt(pos.t,3)+' s, the ball is '+fmt(pos.x,3)+' m across and '+fmt(pos.y,3)+' m high.'+
+      (comparison?' On Earth it would land after '+fmt(comparison.duration,3)+' s, '+fmt(comparison.range,3)+' m away.':'');
+    put('gravity-description',description);
+    const horizontal = Math.max(flight.range,flight.height*.15,.1);
+    const g = chart('gravity',{x0:-horizontal*.035,x1:horizontal*1.065,y0:-flight.height*.055,y1:flight.height*1.12},
+      'Distance (m)','Height (m)');
+    if (!g) return;
+    const samples = f => Array.from({length:201},(_,i) => { const p=f.at(i/200); return [p.x,p.y]; });
+    g.axes();
+    if (comparison && flight.range !== 0) g.curve(samples(comparison),'alt',[8,7]);
+    g.curve(samples(flight));
+    if (comparison && flight.range === 0) g.curve(samples(comparison),'alt',[8,7]);
+    g.done();
+    g.dot(pos.x,pos.y);
+  }
+  function gravityView() {
+    const p = values(['angle','speed','gravity']);
+    valueLabel('speed',p.speed+' m/s'); valueLabel('angle',p.angle+'°');
+    const place = p.gravity===9.81?'Earth':p.gravity===1.62?'the Moon':'Mars';
+    $('compare').disabled = place === 'Earth';
+    if ($('compare').disabled) $('compare').checked = false;
+    put('compare-help',$('compare').disabled?'Choose the Moon or Mars to add the Earth path.':'The same ball starts at the same angle and speed in both places.');
+    flight = Lab.ball(p);
+    comparison = $('compare').checked ? Lab.ball({...p,gravity:9.81}) : null;
+    put('gravity-title','A ball on '+place);
+    const legend = $('gravity-legend');
+    legend.replaceChildren(make('span','Path','solid'),make('span','Ball','dot'));
+    if (comparison) legend.append(make('span','Earth','dashed'));
+    put('gravity-time',fmt(flight.duration,3)+' s');
+    put('gravity-height',fmt(flight.height,3)+' m');
+    put('gravity-distance',fmt(flight.range,3)+' m');
+    gravityPlot();
+    announce('gravity',place+'. '+$('gravity-description').textContent+' Total time '+fmt(flight.duration,3)+' seconds. Peak '+fmt(flight.height,3)+' meters. Distance '+fmt(flight.range,3)+' meters.');
+    const data = Array.from({length:11},(_,i) => {
+      const point = flight.at(i/10);
+      return [fmt(point.t,4),fmt(point.x,4),fmt(point.y,4)];
+    });
+    table('gravity','Ball position on '+place+' at equal time steps',['Time (s)','Across (m)','Height (m)'],data);
+    if (p.angle === 90) {
+      put('gravity-question','What happens to the horizontal distance if the ball goes straight up?');
+      put('gravity-tip','The starting horizontal speed is zero. The ball returns to its starting point. Look at the height column to see the rise and fall.');
+    } else {
+      put('gravity-question','Keep the angle and speed the same. How does the time in the air change when you go from Earth to the Moon?');
+      put('gravity-tip','The Moon has weaker gravity, so the ball spends about six times as long in the air. Compare the numbers because the graph rescales to fit each path.');
+    }
+  }
+  const views = {math:mathView,growth:growthView,gravity:gravityView};
+  function playLabel(isPlaying) {
+    const svg = isPlaying?'<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16m8-16v16"/></svg>':'<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 21 12 6 21Z"/></svg>';
+    // Only constant icons are inserted as markup.
+    $('play').innerHTML = svg+(isPlaying?' Pause':' Play path');
+  }
+  function pause() {
+    if (animation) cancelAnimationFrame(animation);
+    animation = 0;
+    playLabel(false);
+  }
+  $('play').addEventListener('click', () => {
+    if (animation) { pause(); return; }
+    if (read('progress') >= 100) $('progress').value = 0;
+    playLabel(true);
+    const start = performance.now()-read('progress')*40;
+    clearTimeout(liveTimer);
+    function step(now) {
+      const fraction = Math.min(1,Math.max(0,(now-start)/4000));
+      const next = Math.floor(fraction*100);
+      if (read('progress') !== next) {
+        $('progress').value = next;
+        gravityPlot();
+      }
+      if (fraction < 1) animation = requestAnimationFrame(step);
+      else {
+        pause();
+        announce('gravity','The ball has landed. '+$('gravity-description').textContent);
+      }
+    }
+    gravityPlot();
+    animation = requestAnimationFrame(step);
+  });
+  $('progress').addEventListener('input',() => {
+    pause(); gravityPlot();
+    announce('gravity',$('gravity-description').textContent);
+  });
+  function load(name,key) {
+    if (name === 'gravity') pause();
+    const base = Object.values(presets[name])[0];
+    const data = {...base,...presets[name][key]};
+    for (const [id,value] of Object.entries(data)) {
+      if ($(id).type === 'checkbox') $(id).checked = value;
+      else $(id).value = value;
+    }
+    $(name+'-preset').value = key;
+    $(name+'-check').open = false;
+    views[name]();
+  }
+  function openLab(name,focus=true) {
+    if (current !== name) pause();
+    current = name;
+    for (const key of names) {
+      $('tab-'+key).setAttribute('aria-selected',String(name===key));
+      $('tab-'+key).tabIndex = name===key?0:-1;
+      $(key+'-panel').hidden = name!==key;
+    }
+    if (focus) $('tab-'+name).focus();
+    views[name]();
+  }
+  function redraw() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => { frame = 0; views[current](); });
+  }
+  names.forEach((name,i) => {
+    const tab = $('tab-'+name);
+    tab.addEventListener('click',()=>openLab(name));
+    tab.addEventListener('keydown',e => {
+      const keys = {ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2};
+      if (!Object.hasOwn(keys,e.key)) return;
+      e.preventDefault();
+      openLab(names[keys[e.key]]);
+    });
+    $(name+'-reset').addEventListener('click',()=>load(name,Object.keys(presets[name])[0]));
+    const preset = $(name+'-preset');
+    preset.addEventListener('change',() => { if (preset.value !== 'custom') load(name,preset.value); });
+    for (const control of $(name+'-panel').querySelectorAll('.settings input,.settings select')) {
+      if (control === preset) continue;
+      control.addEventListener(control.type==='range'?'input':'change',() => {
+        preset.value = 'custom';
+        if (name === 'gravity') {
+          pause();
+          if (control.id !== 'compare') $('progress').value = 0;
+        }
+        if (['model','unit'].includes(control.id)) $(name+'-check').open=false;
+        views[name]();
+      });
+    }
+  });
+  document.addEventListener('visibilitychange',() => { if (document.hidden) pause(); });
+  window.addEventListener('resize',redraw);
+  window.addEventListener('displaychange',redraw);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(redraw);
+    for (const canvas of document.querySelectorAll('canvas')) observer.observe(canvas);
+  }
+  openLab('math',false);
+})();
+</script>
+</body>
+</html>

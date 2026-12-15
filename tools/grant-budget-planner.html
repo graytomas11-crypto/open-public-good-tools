@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Grant budget planner | Open Public Good Tools</title>
+<link rel="icon" href="data:,">
+<!--
+MIT License
+
+Copyright (c) 2026 Open Public Good Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --paper:#faf9f3; --surface:#fffefa; --soft:#efefe6; --ink:#152e2a; --muted:#394d48;
+  --line:#ced6cb; --edge:#687c73; --accent:#124e41; --on-accent:#fff;
+  --tint:#e0f0e6; --hover:#0b3b33; --focus:#004bba; --gold:#fac657;
+  --warning:#fff0cb; --danger:#84251e; --danger-bg:#ffede8; --lavender:#e6e6fc;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --shadow:0 2px 0 rgba(24,52,44,.06); --radius:1rem; --measure:73rem;
+  font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.6;
+}
+:root[data-theme="white"] {
+  --paper:#fff; --surface:#fff; --soft:#f5f5f5; --ink:#111; --muted:#242424;
+  --line:#a0a7a4; --edge:#474b4b; --accent:#063b37; --tint:#e5f2ef;
+}
+:root[data-theme="night"] {
+  color-scheme:dark; --paper:#101e1c; --surface:#192b29; --soft:#243c38; --ink:#fffdf2;
+  --muted:#d7e4dc; --line:#48615b; --edge:#98ada4; --accent:#b0f1d2; --on-accent:#0b2d25;
+  --tint:#1d4237; --hover:#d6fce9; --focus:#ffce54; --shadow:none;
+  --warning:#4d3710; --danger:#ffd1c9; --danger-bg:#492321; --lavender:#353251;
+}
+:root.large { font-size:125% }
+:root.spaced { line-height:1.9; word-spacing:.12em; letter-spacing:.03em }
+:root.spaced p { margin-bottom:2em }
+:root.spaced :is(h1,h2,h3,.wordmark,button,.button) { letter-spacing:.015em; line-height:1.5 }
+:root.plain { --serif:var(--sans) }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset { margin:0 }
+body { overflow-wrap:anywhere }
+p,li { max-width:72ch }
+h1,h2,h3,h4 { line-height:1.16; text-wrap:balance }
+h1,h2 { font-family:var(--serif); font-weight:600; letter-spacing:-.035em }
+h1 { font-size:clamp(2.1rem,4.5vw,3.35rem) }
+h2 { font-size:clamp(1.6rem,3vw,2.1rem) }
+h3 { font-size:1.15rem; letter-spacing:-.015em }
+p+p { margin-top:.85rem }
+ul,ol { padding-inline-start:1.4em }
+li+li { margin-top:.48em }
+svg { display:block; flex:none; max-width:100%; height:auto }
+a { color:var(--accent); text-underline-offset:.2em; text-decoration-thickness:.09em }
+a:hover { text-decoration-thickness:.16em }
+button,input,select,textarea { font:inherit; color:inherit; max-width:100%; min-width:0 }
+button,summary,select,label:has(input[type=checkbox]),label:has(input[type=radio]) { cursor:pointer }
+button,.button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em; min-height:2.875rem; min-width:2.875rem;
+  font-size:.96rem; font-weight:660; line-height:1.4; text-align:center; background:var(--surface);
+  border:1px solid var(--edge); border-radius:.65rem; color:var(--ink); padding:.58rem .95rem;
+  text-decoration:none; max-width:100%; white-space:normal;
+}
+button:hover,.button:hover { background:var(--soft); border-color:var(--ink) }
+button.primary,.button.primary,button[aria-pressed="true"],button[aria-selected="true"] {
+  background:var(--accent); color:var(--on-accent); border-color:var(--accent);
+}
+button.primary:hover,.button.primary:hover,button[aria-pressed="true"]:hover,
+button[aria-selected="true"]:hover { background:var(--hover); border-color:var(--hover) }
+button.quiet,.button.quiet { background:transparent; border:1px solid transparent; color:var(--accent) }
+button.quiet:hover,.button.quiet:hover { background:var(--soft); text-decoration:underline; text-underline-offset:.2em }
+button.danger { color:var(--danger); border-color:currentColor }
+button.danger:hover { background:var(--danger-bg) }
+button:disabled,button:disabled:hover { cursor:default; background:var(--soft); border-color:var(--line); color:var(--muted) }
+:focus-visible,.focus-group:focus-within {
+  outline:3px solid var(--focus); outline-offset:3px; box-shadow:0 0 0 3px var(--surface);
+}
+:focus:not(:focus-visible) { outline:none }
+:target,:focus-visible { scroll-margin-block:1.25rem }
+.sr-only,.skip:not(:focus) {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; border:0;
+}
+.skip:focus { position:fixed; top:1rem; left:1rem; z-index:20; background:var(--surface); padding:1rem }
+.icon { width:1.25em; height:1.25em }
+.wrap { width:min(var(--measure), 100% - clamp(2rem,7.6vw,7rem)); margin-inline:auto }
+.mast { border-bottom:1px solid var(--line) }
+.mast-inner,nav,.row,.actions,.between,.wordmark,.tagline,.note-line { display:flex; align-items:center }
+.mast-inner,.between { justify-content:space-between; gap:.9rem; flex-wrap:wrap }
+.mast-inner { padding-block:.95rem }
+.wordmark { gap:.62rem; color:var(--ink); text-decoration:none; line-height:1.2;
+  font-size:1.16rem; font-weight:780; letter-spacing:-.037em }
+.wordmark svg { width:2.65rem }
+nav { flex-wrap:wrap; gap:.35rem 1.75rem }
+nav>a,nav>button.quiet { display:inline-flex; gap:.45rem; align-items:center; min-height:2.85rem;
+  font-size:.965rem; font-weight:620; text-decoration:none; color:var(--ink); padding:.25rem .08rem }
+nav>a:hover { text-decoration:underline }
+nav>button.quiet:hover { background:none }
+#display { background:transparent; border-radius:2rem; padding-inline:.9rem; font-weight:600 }
+#display:hover { background:var(--soft) }
+.aa { font-family:Georgia,serif; font-size:1.14rem; letter-spacing:-.04em }
+.row,.actions { gap:.7rem; flex-wrap:wrap }
+.stack { display:grid; gap:1rem; align-content:start }
+.stack>*,.row>*,.between>* { min-width:0 }
+.sub,.small,.eyebrow { color:var(--muted) }
+.small { font-size:.9rem; line-height:1.55 }
+.eyebrow { font-size:.78rem; font-weight:750; letter-spacing:.095em; text-transform:uppercase }
+.card { padding:clamp(1rem,2.2vw,1.6rem); border:1px solid var(--line);
+  background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow); min-width:0 }
+.note { background:var(--tint); padding:1rem 1.25rem; border-radius:.8rem; line-height:1.6 }
+.note-line { gap:.6rem; align-items:baseline }
+.note-line>.icon { align-self:flex-start; margin-top:.15em }
+.warning { background:var(--warning) }
+.errors { background:var(--danger-bg); color:var(--danger) }
+.errors:empty,.note:empty { display:none }
+.rule { border-top:1px solid var(--line); padding-top:1rem }
+details { min-width:0 }
+summary { font-weight:680; min-height:2.85rem; padding-block:.65rem; color:var(--accent) }
+summary:hover { text-decoration:underline }
+details[open]>summary { margin-bottom:.35rem }
+label,.label,legend { font-weight:660; line-height:1.5 }
+fieldset { border:none; padding:0; min-width:0 }
+legend { padding:0; margin-bottom:.6rem }
+input:not([type=checkbox],[type=radio],[type=range]),select,textarea {
+  display:block; width:100%; min-height:2.95rem; border-radius:.55rem; padding:.58rem .72rem;
+  background:var(--surface); border:1px solid var(--edge); font-size:1rem; font-weight:400;
+}
+select { text-overflow:ellipsis }
+textarea { resize:vertical; line-height:1.65 }
+textarea::placeholder,input::placeholder { color:var(--muted); opacity:1 }
+[type=checkbox],[type=radio] { width:1.35rem; height:1.35rem; accent-color:var(--accent); margin:0; flex:none }
+.choice { min-height:2.85rem; display:flex; align-items:center; gap:.7rem; font-weight:550 }
+.field { display:grid; gap:.38rem; min-width:0; align-content:start }
+[aria-invalid=true]:not([type=checkbox]) { border:2px solid var(--danger)!important; background-color:var(--danger-bg)!important }
+dialog { margin:auto; border:1px solid var(--edge); padding:clamp(1rem,4vw,2rem);
+  color:var(--ink); background:var(--surface); border-radius:var(--radius);
+  width:min(31rem,100% - 2rem); max-height:90vh; max-height:90dvh; overflow:auto }
+dialog::backdrop { background:rgb(8 34 30 / .62) }
+dialog h2 { font-size:1.8rem }
+dialog h3 { line-height:1.4 }
+dialog .actions { justify-content:flex-end; margin-top:.5rem }
+body:has(dialog[open]) { overflow:hidden }
+.foot { border-top:1px solid var(--line); margin-top:clamp(2.5rem,6vw,5rem) }
+.foot-inner { padding-block:1.35rem; gap:.6rem 2rem }
+.foot a { min-height:2.8rem; display:inline-flex; gap:.45rem; align-items:center; font-weight:620 }
+@media(max-width:47rem) {
+  .mast-inner { gap:.5rem; padding-block:.85rem .6rem }
+  nav { width:100%; gap:.4rem 1rem; justify-content:space-between }
+  nav>a,nav>button.quiet,#display { font-size:.92rem }
+  .wordmark { font-size:1.08rem }
+  .wordmark svg { width:2.35rem }
+}
+@media(max-width:26rem) {
+  nav { column-gap:.65rem }
+  nav>a,nav>button.quiet,#display { font-size:.875rem }
+  #display { padding-inline:.55rem }
+}
+@media(forced-colors:active) {
+  :focus-visible { outline:3px solid Highlight }
+  button[aria-selected=true],button[aria-pressed=true],button.primary,.button.primary { border:3px solid Highlight; text-decoration:underline }
+  .card,.note { border:1px solid CanvasText }
+}
+@media print {
+  :root { color-scheme:light; font-size:10pt!important; background:#fff; --ink:#111; --muted:#222;
+    --paper:#fff; --surface:#fff; --soft:#fff; --tint:#fff; --accent:#111; --line:#999; --shadow:none }
+  nav,.foot,.skip,dialog,.no-print,button,.button { display:none!important }
+  .wrap { width:100% }
+  .card { box-shadow:none; break-inside:avoid }
+  a { color:inherit }
+  h1,h2,h3 { break-after:avoid }
+  p,li { orphans:3; widows:3 }
+}
+
+.intro { display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.55rem); padding-block:2.1rem 1.7rem }
+.intro p { font-size:1.05rem; margin-top:.38rem; color:var(--muted) }
+.intro .art { width:5.7rem; padding:.3rem; border-radius:1.35rem }
+.plain-art .art { background:#cde9dc }
+.lesson-art .art { background:#dfe7fa }
+.stem-art .art { background:#fbe7ab }
+.budget-art .art { background:#f9d8c7 }
+.layout { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) minmax(17rem,31%); gap:1.35rem }
+.layout>* { min-width:0 }
+.toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; justify-content:space-between }
+.workspace { display:grid; gap:1.35rem; grid-template-columns:minmax(0,1fr) }
+.workspace h2 { font-family:var(--sans); font-size:1.32rem; line-height:1.3; letter-spacing:-.025em; font-weight:750 }
+.number { font-variant-numeric:tabular-nums }
+.context { display:inline-flex; align-items:center; gap:.4em; font-weight:690; color:var(--accent); font-size:.92rem }
+.segment { display:inline-flex; align-items:stretch; gap:.35rem; flex-wrap:wrap }
+.segment button { flex:1 1 auto; border-radius:.6rem }
+#help-dialog { width:min(37rem,100% - 2rem) }
+#help-dialog li+li { margin-top:.85rem }
+#notice:empty { display:none }
+@media(max-width:60rem) { .layout { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:40rem) {
+  .intro { flex-direction:column; align-items:start; gap:.75rem; padding-block:1.4rem 1.2rem }
+  .intro .art { width:4rem; border-radius:1rem }
+  .intro p { font-size:1rem }
+  .segment { width:100% }
+}
+@media print { .intro .art { display:none } }
+.settings { gap:.7rem }
+.settings-grid { display:grid; grid-template-columns:1.6fr 1fr .85fr; gap:1rem; align-items:end }
+.settings p { max-width:none }
+.columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(21rem,33%); gap:1.5rem }
+.columns>*,.columns .stack { min-width:0; grid-template-columns:minmax(0,1fr) }
+.line-item { display:grid; gap:.7rem 1.05rem; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:end; padding:1.12rem 1.35rem }
+.line-item .item-heading { align-items:center; grid-column:1/-1 }
+.item-heading h3 { font-size:1rem; font-weight:700 }
+.item-heading .actions { gap:.35rem }
+.item-heading button { padding:.42rem; min-height:2.8rem }
+.item-heading .total { font-weight:750; font-size:1.2rem; padding-inline-end:.4rem }
+.description { grid-column:span 7 }
+.category { grid-column:span 5 }
+.quantity,.cost { grid-column:span 3 }
+.base { grid-column:span 6; align-self:end; justify-self:end; min-height:2.95rem }
+.line-item .field { gap:.3rem }
+.line-item label { font-size:.93rem }
+.line-item .choice { font-weight:620 }
+.estimate { background:var(--tint); border-color:var(--edge) }
+.estimate h2 { font:600 1.03rem var(--sans); letter-spacing:0; color:var(--muted) }
+#total { font-family:var(--serif); font-size:clamp(2.1rem,3.6vw,3rem); letter-spacing:-.045em; line-height:1.2; margin-top:.38rem }
+#balance { margin-top:.55rem; font-weight:650 }
+#balance.over { color:var(--danger); background:var(--danger-bg); padding:.55rem .72rem; border-radius:.65rem }
+.subtotals { gap:.55rem; padding-top:1rem; border-top:1px solid var(--edge) }
+.subtotals>div,.bar-title { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.25rem .5rem; line-height:1.55 }
+.subtotals dt { font-size:.94rem }
+.subtotals dd { font-weight:690 }
+.bar-title { gap:.25rem .6rem; font-size:.94rem; margin-bottom:.48rem }
+.bar-title .number { font-size:.9rem }
+.bar-title .portion { color:var(--muted); font-size:.86rem; font-weight:550 }
+.track { height:.72rem; border-radius:1rem; background:var(--soft); outline:1px solid var(--line); overflow:hidden }
+.bar { height:100%; background:var(--accent); border-radius:1rem }
+#chart>div:nth-child(2) .bar { background:#345a99 }
+#chart>div:nth-child(3) .bar { background:#a34c1b }
+#chart>div:nth-child(4) .bar { background:#703588 }
+#chart>div:nth-child(5) .bar { background:#6f6226 }
+#chart>div:nth-child(6) .bar { background:#964943 }
+:root[data-theme=night] #chart .bar { background:var(--accent) }
+#issues h2,#warnings h2 { font-size:1.1rem; margin-bottom:.5rem }
+#issues button { padding:.5rem .25rem; text-align:left; text-decoration:underline; text-underline-offset:.2rem;
+  background:transparent; color:var(--danger); border-color:transparent; display:flex; justify-content:flex-start }
+#issues button:hover { border-color:currentColor }
+#warnings { font-size:.94rem }
+.items details { padding:1rem 1.25rem }
+#items:empty { display:none }
+#printout { display:none }
+@media(min-width:64rem) and (min-height:56rem) {
+  .columns aside { position:sticky; top:1rem; align-self:start }
+}
+@media(max-width:65rem) {
+  .columns { grid-template-columns:minmax(0,1.25fr) minmax(19rem,1fr) }
+  .line-item { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .description,.category { grid-column:1/-1 }
+  .quantity,.cost { grid-column:span 1 }
+  .base { grid-column:1/-1; justify-self:start }
+}
+@media(max-width:51rem) {
+  .settings-grid { grid-template-columns:1fr 1fr }
+  .settings-grid .field:first-child { grid-column:1/-1 }
+  .columns { grid-template-columns:minmax(0,1fr) }
+  .columns aside { grid-row:1; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start }
+  #warnings,.columns aside>p { grid-column:1/-1 }
+  #warnings { grid-row:2 }
+}
+@media(max-width:39rem) {
+  .columns aside { grid-template-columns:minmax(0,1fr) }
+  #warnings { grid-row:auto }
+  .columns aside { display:contents }
+  .items { grid-row:3 }
+  .estimate { grid-row:1 }
+  #warnings { grid-row:2 }
+  .columns aside .card:last-of-type { grid-row:4 }
+  .line-item { padding:1rem }
+  .item-heading { gap:.45rem }
+}
+@media(max-width:28rem) {
+ .settings-grid { grid-template-columns:minmax(0,1fr) }
+ .line-item { gap:.65rem }
+}
+@media(max-width:21rem) { .quantity,.cost { grid-column:1/-1 } }
+@media(forced-colors:active) { .bar { background:CanvasText!important; forced-color-adjust:none } }
+@media print {
+  @page { margin:15mm 13mm }
+  body .mast,main .intro,main .workspace>:not(#printout),body>noscript { display:none!important }
+  .workspace,#printout { display:block!important }
+  #printout { font:10pt/1.45 var(--sans); color:black }
+  #printout h1 { font-size:23pt; margin:.1in 0 }
+  #printout p { max-width:none }
+  #printout h2 { font-size:13pt; margin:1.2rem 0 .5rem }
+  #printout table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; table-layout:fixed }
+  #printout tr { break-inside:avoid }
+  #printout th,#printout td { padding:.4rem .35rem; text-align:right; vertical-align:top; border-bottom:1px solid #aaa }
+  #printout th:first-child,#printout td:first-child { width:32%; text-align:left }
+  #printout thead { display:table-header-group; border-bottom:1.5px solid #111 }
+  #printout td span { display:block; font-size:9pt; color:#333 }
+  #printout .final { break-inside:avoid }
+  #printout .final dl { display:grid; gap:.4rem; margin-top:.75rem }
+  #printout .final dl>div { display:flex; justify-content:space-between; gap:1rem }
+  #printout .final dl>div:nth-child(4) { border-top:1.5px solid #222; font-size:12pt; font-weight:750; padding-top:.5rem }
+  #printout .final dd { font-variant-numeric:tabular-nums }
+  #printout .final p { margin-top:.75rem }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast" id="top">
+  <div class="wrap mast-inner">
+    <div class="wordmark"><svg viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+    <path d="M26 2v5M14 5l3 5M38 5l-3 5M6 13l5 3M46 13l-5 3"/>
+  </g>
+  <path d="M15 22a11 11 0 0 1 22 0L26 29Z" fill="#f3ab32"/>
+  <path fill="currentColor" d="M2 19q12 0 22 9v16Q16 37 2 36ZM50 19q-12 0-22 9v16q8-7 22-8Z"/>
+  <path d="M6 24q7 .5 14 6M46 24q-7 .5-14 6" fill="none" stroke="var(--paper)" stroke-width="2"/>
+</svg> Open Public Good Tools</div>
+    <nav aria-label="Main">
+      <a href="../index.html#tools" data-suite><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" height="7" width="7" rx="1"/><rect x="14" y="3" height="7" width="7" rx="1"/><rect x="3" y="14" height="7" width="7" rx="1"/><rect x="14" y="14" height="7" width="7" rx="1"/></svg> All tools</a>
+      <button class="quiet" type="button" id="help"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.7q-1 .5-1 2M12 17h.05"/></svg> How to use</button>
+      <button type="button" id="display" aria-haspopup="dialog"><span aria-hidden="true" class="aa">Aa</span> Display</button>
+    </nav>
+  </div>
+</header>
+<noscript><p class="wrap note warning">Enable JavaScript in your browser to use this tool. No internet connection is needed.</p></noscript>
+<main class="wrap" id="main" tabindex="-1">
+  <div class="intro budget-art">
+    <svg class="art" viewBox="0 0 156 156" fill="none" aria-hidden="true" focusable="false" stroke="#173b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="rotate(-11 70 80)">
+   <rect x="32" y="24" width="82" height="107" rx="9" fill="#183e35"/>
+   <rect x="32" y="18" width="82" height="107" rx="9" fill="#5dab92"/>
+   <rect x="44" y="30" width="58" height="23" rx="3" fill="#fff8dc"/>
+   <path d="M93 37v9m-8-9v9m-8-5v5" stroke-width="3.3"/>
+   <g fill="#fff9e8" stroke-width="2.6">
+    <rect x="44" y="63" width="13" height="12" rx="2"/><rect x="66" y="63" width="13" height="12" rx="2"/>
+    <rect x="88" y="63" width="13" height="12" rx="2"/>
+    <rect x="44" y="82" width="13" height="12" rx="2"/><rect x="66" y="82" width="13" height="12" rx="2"/>
+    <rect x="44" y="101" width="13" height="12" rx="2"/><rect x="66" y="101" width="13" height="12" rx="2"/>
+    <rect x="88" y="82" width="13" height="31" rx="2" fill="#ffab66"/>
+   </g>
+   </g>
+   <g transform="rotate(12 110 109)">
+    <circle cx="111" cy="111" r="26" fill="#e68641"/>
+    <circle cx="111" cy="106" r="26" fill="#ffd263"/>
+    <path d="M119 97q-4-4-10-3c-11 2-10 12 2 12s12 11 1 12q-6 1-11-4m10-24v32" stroke-width="3.8"/>
+   </g>
+   <path d="M122 20v16m-8-8h16m7 19v9m-5-5h10M14 75h10m-5-5v10"/>
+  </svg>
+    <div>
+      <h1>Grant budget planner</h1>
+      <p>Build a program budget in US dollars and check it against your grant limit.</p>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="toolbar">
+      <div class="actions">
+        <button type="button" id="new"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> New budget</button>
+        <button type="button" id="open"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 15V3M7 8l5-5 5 5"/></svg> Open budget</button>
+        <input id="load" type="file" accept=".json,application/json" aria-label="Open a saved budget JSON file" hidden>
+        <button type="button" id="save"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h14l4 4v14H3ZM7 21v-8h10v8M7 3v5h9V3"/></svg> Save budget</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="print"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 18H3V8h18v10h-4M7 14h10v7H7ZM17 11h.1"/></svg> Print summary</button>
+        <button type="button" id="csv" class="primary"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> Export CSV</button>
+      </div>
+    </div>
+    <div id="notice" role="status" class="note"></div>
+    <div class="card stack settings">
+      <div class="settings-grid">
+        <div class="field">
+          <label for="project">Project name</label>
+          <input id="project" aria-label="Project name" type="text" maxlength="140" autocomplete="off" placeholder="Name this program">
+        </div>
+        <div class="field">
+          <label for="limit">Grant limit ($) <span class="small">Optional</span></label>
+          <input id="limit" type="text" aria-label="Grant limit ($) Optional" placeholder="No limit" autocomplete="off" maxlength="40" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="rate">Indirect rate (%)</label>
+          <input id="rate" aria-label="Indirect rate (%)" type="text" maxlength="40" inputmode="decimal" autocomplete="off" aria-describedby="rate-note">
+        </div>
+      </div>
+      <p class="small" id="rate-note">The rate applies only to items marked <strong>In indirect base</strong>. Enter 0 for no indirect costs.</p>
+    </div>
+    <div class="note errors" id="issues" tabindex="-1" hidden></div>
+    <div class="columns">
+      <div class="stack items">
+        <div class="between">
+          <h2>Line items <span class="small" id="item-count"></span></h2>
+          <button type="button" id="add" class="primary"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> Add item</button>
+        </div>
+        <p class="small" id="file-note">This is a sample budget. Edit it or choose New budget. Save a file to keep changes.</p>
+        <div id="items" class="stack"></div>
+        <div class="toolbar">
+          <button type="button" id="add-bottom"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> Add item</button>
+          <button type="button" id="sample" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></svg> Load example</button>
+        </div>
+        <details class="card">
+          <summary>What counts as an indirect cost?</summary>
+          <p>An indirect cost helps more than one activity. For example, shared office space may support several programs. A direct cost pays for this program itself.</p>
+          <p>Ask your funder which direct costs qualify for the rate. If $500 qualifies and the rate is 10%, the planner adds $50. Leaving a cost out of the base keeps it in the direct total.</p>
+          <p>Quantities allow up to three decimal places. Enter up to two for prices and rates. Each line and the final indirect cost round to the nearest cent, with half cents rounded up.</p>
+        </details>
+      </div>
+      <aside class="stack" aria-labelledby="summary">
+        <div class="card stack estimate">
+          <div>
+            <h2 id="summary">Budget total</h2>
+            <p id="total" class="number">—</p>
+            <p id="balance"></p>
+          </div>
+          <dl class="number stack subtotals">
+            <div><dt>Direct costs</dt><dd id="direct">—</dd></div>
+            <div><dt>Indirect base</dt><dd id="base">—</dd></div>
+            <div><dt id="rate-label">Indirect costs</dt><dd id="indirect">—</dd></div>
+          </dl>
+        </div>
+        <div id="warnings" class="note warning" hidden></div>
+        <div class="card stack">
+          <h2>Cost breakdown</h2>
+          <div id="chart" class="stack"></div>
+          <p class="small" id="breakdown-note">Percentages use the total budget and may differ slightly from 100% due to rounding.</p>
+        </div>
+        <p class="small">Check your funder’s rules for rates, caps and matching funds. Exported totals include any warnings.</p>
+      </aside>
+    </div>
+    <div id="live" role="status" class="sr-only"></div>
+    <div id="printout"></div>
+  </div>
+</main>
+<footer class="foot">
+
+  <div class="wrap between foot-inner">
+    <span class="small">Open Public Good Tools · Works offline in your browser</span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+<dialog id="display-dialog" aria-labelledby="display-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="display-title">Display settings</h2>
+      <button aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <label class="field" for="theme">Page colors
+      <select id="theme" aria-label="Page colors">
+        <option value="paper">Cream with dark ink</option>
+        <option value="white">White with black text</option>
+        <option value="night">Dark with light text</option>
+      </select>
+    </label>
+    <div>
+      <label class="choice"><input type="checkbox" aria-label="Larger text" id="large"> Larger text</label>
+      <label class="choice"><input type="checkbox" aria-label="Extra spacing" id="spaced"> Extra spacing</label>
+      <label class="choice"><input type="checkbox" aria-label="Simple headings" id="plain"> Simple headings</label>
+    </div>
+    <p class="small">You can also zoom in with your browser. On a keyboard, press Ctrl and +, or Cmd and + on a Mac.</p>
+    <div class="actions">
+      <button type="button" id="restore-display">Reset display</button><button class="primary">Done</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="help-title">How to use this tool</h2>
+      <button aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <ol>
+      <li>Change the reading club example, or select <strong>New budget</strong> for a clean sheet. A grant limit is optional.</li>
+      <li>Add a description, category, quantity and cost per unit for each expense. Use US dollars, a decimal point for cents and commas only for thousands.</li>
+      <li>Enter a rate such as 10 for 10%. Select <strong>In indirect base</strong> only for costs your funder lets you use in this calculation. An excluded cost still counts toward the direct total.</li>
+      <li>Review any warnings. The planner rounds each line to cents, adds eligible lines and applies the rate once. It does not check a funder’s rules.</li>
+      <li>Use <strong>Save budget</strong> to keep an editable JSON file and <strong>Open budget</strong> to resume. <strong>Export CSV</strong> makes a spreadsheet copy. Print the summary or choose Save as PDF in your browser.</li>
+    </ol>
+    <p class="small">This planner handles up to 300 items. Limit, prices and total must each be below $1 trillion. A supported rate is 0% to 100%. No entries are saved when you close the page.</p>
+    <div class="actions"><button class="primary">Done</button></div>
+  </form>
+</dialog>
+<script id="display-settings">
+// The only preference saved across pages in this tab is how the page looks.
+(function displaySettings() {
+  const byId = id => document.getElementById(id);
+  const options = ['large', 'spaced', 'plain'];
+  const theme = byId('theme');
+  const key = 'opgt.display.v1';
+  function apply(prefs) {
+    theme.value = ['paper','white','night'].includes(prefs.theme) ? prefs.theme : 'paper';
+    document.documentElement.dataset.theme = theme.value;
+    for (const option of options) {
+      byId(option).checked = prefs[option] === true;
+      document.documentElement.classList.toggle(option, byId(option).checked);
+    }
+    window.dispatchEvent(new Event('displaychange'));
+  }
+  function save(prefs) {
+    apply(prefs);
+    try { sessionStorage.setItem(key, JSON.stringify(prefs)); } catch { /* File pages may disallow storage. */ }
+  }
+  try { apply(JSON.parse(sessionStorage.getItem(key)) || {}); } catch { apply({}); }
+  byId('display').addEventListener('click', () => byId('display-dialog').showModal());
+  byId('restore-display').addEventListener('click', () => save({}));
+  byId('display-dialog').addEventListener('change', () => {
+    const prefs = { theme: theme.value };
+    for (const option of options) prefs[option] = byId(option).checked;
+    save(prefs);
+  });
+  // A single file can be copied outside the downloaded collection.
+  if (location.protocol === 'file:' && !/\/(tools|docs)\/[^/]+$/i.test(location.pathname)) {
+    for (const link of document.querySelectorAll('a[data-suite]')) link.hidden = true;
+  }
+})();
+</script>
+<script id="local-utilities">
+const UI = (() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const make = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  function download(content, type, filename) {
+    const url = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'}));
+    const link = make('a');
+    link.href = url;
+    link.download = filename;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function filename(value, fallback) {
+    return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-')
+      .slice(0,65).replace(/^-+|-+$/g,'') || fallback;
+  }
+  // Use a modal with a safe default for actions that would replace work.
+  function confirmAction(title, message, action) {
+    return new Promise(resolve => {
+      const dialog = make('dialog');
+      dialog.setAttribute('aria-labelledby','confirm-heading');
+      dialog.setAttribute('aria-describedby','confirm-description');
+      const form = make('form', undefined, 'stack');
+      form.method = 'dialog';
+      const heading = make('h2',title);
+      heading.id = 'confirm-heading';
+      const description = make('p', message);
+      description.id = 'confirm-description';
+      const buttons = make('div', undefined, 'actions');
+      const cancel = make('button','Cancel');
+      cancel.value = 'cancel';
+      cancel.autofocus = true;
+      const accept = make('button', action, 'danger');
+      accept.value = 'accept';
+      buttons.append(cancel, accept);
+      form.append(heading, description, buttons);
+      dialog.append(form);
+      document.body.append(dialog);
+      dialog.addEventListener('close', () => {
+        const accepted = dialog.returnValue === 'accept';
+        dialog.remove();
+        resolve(accepted);
+      }, {once:true});
+      dialog.showModal();
+    });
+  }
+  byId('help').addEventListener('click', () => byId('help-dialog').showModal());
+  return {byId, make, download, filename, confirmAction};
+})();
+</script>
+<script id="budget-model">
+const Budget = (() => {
+  'use strict';
+  const categories = ['Personnel','Equipment','Community Outreach','Admin Overhead','Other'];
+  const maxCents = 99999999999999n;
+  const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+  const format = cents => cents === null ? '—' : usd.format(Number(cents)/100);
+  const line = (category='Personnel', description='', quantity='1', cost='', base=true) =>
+    ({category,description,quantity,cost,base});
+  const sample = () => ({
+    project:'Neighborhood reading club', limit:'600', rate:'10',
+    items:[line('Personnel','Tutor hours','12','25'),line('Equipment','Reading lamps','3','40'),
+      line('Community Outreach','Family handouts','40','2')]
+  });
+
+  // Read decimal strings exactly. Never turn a missing or malformed field into zero.
+  function fixed(value,places,kind='number') {
+    if (typeof value !== 'string' || value.length > 40) return null;
+    let s = value.trim();
+    if (kind === 'money') s = s.replace(/^\$\s*/,'');
+    if (kind === 'rate') s = s.replace(/\s*%$/,'');
+    if (s.startsWith('.')) s = '0'+s;
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?$/.test(s)) return null;
+    const [whole,fraction=''] = s.replace(/,/g,'').split('.');
+    if (fraction.length > places) return null;
+    return BigInt(whole+fraction.padEnd(places,'0'));
+  }
+  function decimal(value,places=2,trim=false) {
+    const s = String(value).padStart(places+1,'0');
+    const fraction = s.slice(-places);
+    const part = trim ? fraction.replace(/0+$/,'') : fraction;
+    return s.slice(0,-places)+(part?'.'+part:'');
+  }
+  const percent = (part,whole) => whole === 0n ? '0%' : (Number(part)*100/Number(whole)).toFixed(1)+'%';
+  function compute(data) {
+    const errors = [], warnings = [];
+    const error = (id,message) => errors.push({id,message});
+    if (!data.project.trim()) error('project','Enter a project name.');
+    const cap = data.limit.trim() ? fixed(data.limit,2,'money') : null;
+    if (data.limit.trim() && (cap === null || cap > maxCents || cap <= 0n))
+      error('limit','Use a positive dollar limit with up to 2 decimals, or leave the limit blank.');
+    const rate = fixed(data.rate,2,'rate');
+    if (rate === null || rate > 10000n) error('rate','Use a rate from 0 to 100 with up to 2 decimals. Enter 0 for no indirect costs.');
+    if (data.items.length === 0) error('add','Add at least one cost.');
+    const seen = new Map();
+    let direct = 0n, base = 0n;
+    const buckets = categories.map(name => ({name,cents:0n}));
+    const rows = data.items.map((item,i) => {
+      const number = i+1;
+      const problem = (key,message) => error(key+'-'+i,'Item '+number+' — '+message);
+      const bucket = buckets.find(b => b.name === item.category);
+      if (!bucket) problem('category','Choose a category.');
+      const quantity = fixed(item.quantity,3);
+      const cost = fixed(item.cost,2,'money');
+      const desc = item.description.trim();
+      if (!desc) problem('description','Describe this cost.');
+      if (quantity === null || quantity <= 0n || quantity > 1000000000n)
+        problem('quantity','Use a quantity above 0 and at most 1,000,000, with up to 3 decimals.');
+      if (cost === null || cost > maxCents)
+        problem('cost','Enter a nonnegative unit cost in dollars with up to 2 decimals.');
+      let cents = null;
+      if (quantity !== null && quantity > 0n && quantity <= 1000000000n && cost !== null && cost <= maxCents) {
+        // Quantities have three decimal places. Round each line once, half up.
+        cents = (quantity*cost+500n)/1000n;
+        if (cents > maxCents) {
+          problem('cost','Line total must be below $1 trillion. Check the units.');
+          cents = null;
+        } else {
+          if (cents === 0n) warnings.push('Item '+number+' rounds to $0.00. Check whether this belongs in the request.');
+          direct += cents;
+          if (item.base) base += cents;
+          if (bucket) bucket.cents += cents;
+          const key = desc.toLowerCase().replace(/\s+/g,' ')+'|'+quantity+'|'+cost;
+          if (desc && seen.has(key)) warnings.push('Items '+seen.get(key)+' and '+number+' have the same description, quantity and price. Check for a duplicate.');
+          else seen.set(key,number);
+        }
+      }
+      return {category:item.category,description:desc,base:item.base,quantity,cost,cents};
+    });
+    if (errors.length === 0 && direct === 0n) error('cost-0','Include at least one item with a positive line total.');
+    const indirect = rate === null || rate > 10000n ? 0n : (base*rate+5000n)/10000n;
+    const total = direct+indirect;
+    if (total > maxCents) error('rate','Combined budget must be below $1 trillion. Check the quantities, prices and rate.');
+    if (errors.length) return {errors,warnings,rows,valid:false};
+    if (rate > 0n && base === 0n) warnings.push('No costs are in the indirect base. This rate adds $0.00.');
+    if (rate > 0n && buckets[3].cents > 0n) warnings.push('Both admin items and an indirect rate are present. Check for double counting.');
+    if (indirect > 0n) buckets.push({name:'Indirect costs',cents:indirect});
+    const remaining = cap === null ? null : cap-total;
+    if (remaining !== null && remaining < 0n) warnings.unshift('Over the grant limit by '+format(-remaining)+'. Revise before submitting.');
+    return {valid:true,project:data.project.trim(),rate,cap,direct,base,indirect,total,remaining,rows,buckets,errors,warnings};
+  }
+
+  // Saved drafts retain the user's strings even if they are incomplete.
+  function project(data) {
+    return JSON.stringify({format:'open-budget-v1',project:data.project,limit:data.limit,rate:data.rate,items:data.items},null,2);
+  }
+  function readProject(text) {
+    const data = JSON.parse(text);
+    const check = test => { if (!test) throw new Error('Invalid budget format'); };
+    const t = (s,max) => {
+      check(typeof s === 'string' && s.length <= max && !/[\r\n\0]/.test(s));
+      return s;
+    };
+    check(data && data.format === 'open-budget-v1' && Array.isArray(data.items) && data.items.length <= 300);
+    return {project:t(data.project,140),limit:t(data.limit,40),rate:t(data.rate,40),items:data.items.map(row => {
+      check(row && categories.includes(row.category) && typeof row.base === 'boolean');
+      return line(row.category,t(row.description,200),t(row.quantity,40),t(row.cost,40),row.base);
+    })};
+  }
+  function csv(result) {
+    if (!result.valid) throw new Error('Finish correcting the budget first.');
+    // Only user text is escaped as a possible spreadsheet instruction. Computed amounts remain numeric.
+    const literal = s => /^[\s\u0000-\u001f\u200b-\u200f\u202a-\u202e\ufeff]*[=+@\-＝＋＠－]/u.test(s) ? "'"+s : s;
+    const rows = [['Project','Category','Item','Quantity','Unit cost (USD)','In indirect base','Amount (USD)']];
+    const name = literal(result.project);
+    for (const item of result.rows) rows.push([name,item.category,literal(item.description),decimal(item.quantity,3,true),decimal(item.cost),item.base?'Yes':'No',decimal(item.cents)]);
+    const summary = (label,amount) => rows.push([name,'Summary',label,'','','',decimal(amount)]);
+    summary('Direct costs',result.direct);
+    summary('Indirect base',result.base);
+    summary('Indirect costs ('+decimal(result.rate,2,true)+'%)',result.indirect);
+    summary('Budget total',result.total);
+    if (result.cap !== null) {
+      summary('Grant limit',result.cap);
+      summary(result.remaining < 0n?'Over limit':'Remaining',result.remaining < 0n?-result.remaining:result.remaining);
+    }
+    for (const warning of result.warnings) rows.push([name,'Review',warning,'','','','']);
+    const quote = value => '"'+String(value).replace(/"/g,'""')+'"';
+    return '\uFEFF'+rows.map(row => row.map(quote).join(',')).join('\r\n')+'\r\n';
+  }
+  return {categories,fixed,format,decimal,percent,line,sample,compute,project,readProject,csv};
+})();
+</script>
+<script id="budget-app">
+(function planner() {
+  'use strict';
+  const {byId:$,make,download,filename,confirmAction} = UI;
+  const {format,decimal} = Budget;
+  const status = message => { $('notice').textContent = message; };
+  let data = Budget.sample(), dirty = false, tried = false, timer;
+  let touched = new Set();
+  const fieldLabels = {description:'Description',category:'Category',quantity:'Quantity',cost:'Unit cost ($)'};
+  function changed(id) {
+    dirty = true;
+    status('');
+    $('file-note').textContent = 'Changes stay in this tab. Save a budget file before closing or reloading the page.';
+    if (id) touched.add(id);
+    update();
+  }
+  function field(key,item,i) {
+    const id = key+'-'+i;
+    const group = make('div',undefined,'field '+key);
+    const label = make('label', fieldLabels[key]);
+    label.htmlFor = id;
+    const input = make(key === 'category'?'select':'input');
+    input.id = id;
+    input.setAttribute('aria-label',fieldLabels[key]+' for item '+(i+1));
+    if (key === 'category') {
+      for (const name of Budget.categories) input.add(new Option(name,name));
+    } else {
+      input.type = 'text';
+      input.autocomplete = 'off';
+      input.maxLength = key === 'description'?200:40;
+      if (key !== 'description') input.inputMode = 'decimal';
+      input.placeholder = key === 'cost'?'0.00':key === 'description'?'Name the item or service':'1';
+    }
+    input.value = item[key];
+    input.addEventListener(key==='category'?'change':'input',() => {
+      item[key] = input.value;
+      changed(id);
+    });
+    group.append(label,input);
+    return group;
+  }
+  function itemButton(label,icon,callback,cls='quiet') {
+    const button = make('button',undefined,cls);
+    button.type = 'button';
+    button.innerHTML = icon;
+    button.setAttribute('aria-label',label);
+    button.title = label;
+    button.addEventListener('click',callback);
+    return button;
+  }
+  function itemRow(item,i) {
+    const row = make('section',undefined,'card line-item');
+    row.setAttribute('aria-labelledby','row-'+i);
+    const header = make('div',undefined,'between item-heading');
+    const title = make('h3','Item '+(i+1));
+    title.id = 'row-'+i;
+    const tools = make('div', undefined,'actions');
+    const total = make('span',undefined,'total number');
+    total.id = 'line-total-'+i;
+    const clone = itemButton('Duplicate item '+(i+1),'<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="12" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10q0 2 2 2h1"/></svg>',() => add(i));
+    clone.disabled = data.items.length >= 300;
+    tools.append(total,clone,itemButton('Remove item '+(i+1),'<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-16 0 1 15h12l1-15M9 6V3h6v3M10 10v7m4-7v7"/></svg>',async () => {
+      if ((item.description.trim() || item.cost.trim()) && !await confirmAction('Remove item '+(i+1)+'?',item.description || 'This removes this line from the budget.', 'Remove item')) return;
+      data.items.splice(i,1);
+      touched.clear();
+      drawItems();
+      changed();
+      (data.items.length ? $('description-'+Math.min(i,data.items.length-1)) : $('add')).focus();
+      status('Item removed. The totals have been updated.');
+    },'danger'));
+    header.append(title,tools);
+    row.append(header);
+    for (const key of Object.keys(fieldLabels)) row.append(field(key,item,i));
+    const base = make('label','In indirect base','choice base');
+    const box = make('input');
+    box.id = 'base-'+i;
+    box.type = 'checkbox';
+    box.checked = item.base;
+    box.setAttribute('aria-label','In indirect base for item '+(i+1));
+    box.setAttribute('aria-describedby','rate-note');
+    box.addEventListener('change',() => { item.base = box.checked; changed(box.id); });
+    base.prepend(box);
+    row.append(base);
+    return row;
+  }
+  function drawItems() {
+    $('items').replaceChildren(...data.items.map(itemRow));
+    putCount();
+    $('add').disabled = $('add-bottom').disabled = data.items.length >= 300;
+  }
+  function putCount() {
+    $('item-count').textContent = '('+data.items.length+')';
+  }
+  function add(copyAt) {
+    if (data.items.length >= 300) return;
+    const copy = Number.isInteger(copyAt);
+    const i = copy ? copyAt+1 : data.items.length;
+    data.items.splice(i,0,copy?{...data.items[copyAt]}:Budget.line());
+    drawItems();
+    if (copy) touched.clear();
+    changed();
+    $('description-'+i).focus();
+    status(copy?'Item duplicated. Update the new item to avoid double counting.':'Item '+(i+1)+' added.');
+  }
+  function displayIssues(result) {
+    for (const input of document.querySelectorAll('[aria-invalid="true"]')) {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-errormessage');
+    }
+    const issues = $('issues');
+    const errors = result.errors.filter(e => tried || touched.has(e.id));
+    issues.hidden = !errors.length;
+    issues.replaceChildren();
+    if (errors.length) {
+      issues.append(make('h2','Check these fields'));
+      errors.forEach((error,i) => {
+        const field = $(error.id);
+        const jump = make('button',error.message);
+        jump.id = 'error-'+i;
+        jump.type = 'button';
+        jump.addEventListener('click',() => field.focus());
+        issues.append(jump);
+        if (field.tagName !== 'BUTTON') {
+          field.setAttribute('aria-invalid','true');
+          field.setAttribute('aria-errormessage',jump.id);
+        }
+      });
+    }
+    const warnings = $('warnings');
+    warnings.replaceChildren();
+    warnings.hidden = !result.warnings.length;
+    if (result.warnings.length) {
+      const list = make('ul');
+      list.append(...result.warnings.map(text=>make('li',text)));
+      warnings.append(make('h2','Review before sharing'),list);
+    }
+  }
+  function breakdown(result) {
+    const chart = $('chart');
+    chart.replaceChildren();
+    $('breakdown-note').hidden = !result.valid;
+    if (!result.valid) {
+      chart.append(make('p','Complete the budget to see category totals.','small'));
+      return;
+    }
+    for (const bucket of result.buckets) {
+      if (bucket.cents === 0n) continue;
+      const block = make('div');
+      const info = make('div',undefined,'bar-title');
+      const portion = Budget.percent(bucket.cents,result.total);
+      const text = make('span',format(bucket.cents)+' ','number');
+      text.append(make('span','('+portion+')','portion'));
+      info.append(make('strong',bucket.name),text);
+      const track = make('div',undefined,'track');
+      track.setAttribute('aria-hidden','true');
+      const bar = make('div',undefined,'bar');
+      bar.style.width = portion;
+      track.append(bar);
+      block.append(info,track);
+      chart.append(block);
+    }
+  }
+  function update() {
+    const result = Budget.compute(data);
+    const {valid} = result;
+    displayIssues(result);
+    result.rows.forEach((row,i) => { $('line-total-'+i).textContent = format(row.cents); });
+    for (const key of ['total','direct','base','indirect']) $(key).textContent = valid ? format(result[key]) : '—';
+    $('rate-label').textContent = 'Indirect costs'+(valid ? ' ('+decimal(result.rate,2,true)+'%)':'');
+    $('balance').classList.toggle('over',valid && result.remaining !== null && result.remaining < 0n);
+    $('balance').textContent = !valid ? 'Complete all required fields for a total.' :
+      result.remaining === null ? 'No grant limit set' :
+      result.remaining === 0n ? 'Exactly at the grant limit' :
+      result.remaining > 0n ? format(result.remaining)+' under the limit' : format(-result.remaining)+' over the limit';
+    breakdown(result);
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const summary = valid ? 'Budget total '+format(result.total)+'. '+$('balance').textContent+'.' :
+        result.errors.length+' fields need attention. '+result.errors[0].message;
+      $('live').textContent = summary+(result.warnings.length?' '+result.warnings[0]:'');
+    },450);
+    return result;
+  }
+  function printable(result) {
+    const sheet = $('printout');
+    sheet.replaceChildren();
+    if (!result.valid) {
+      sheet.append(make('h1','Budget incomplete'),make('p','Correct these fields before printing a budget summary.'));
+      const list = make('ul');
+      for (const error of result.errors) list.append(make('li',error.message));
+      sheet.append(list);
+      return;
+    }
+    sheet.append(make('p','Program budget · US dollars'),make('h1',result.project),make('h2','Direct expenses'));
+    const table = make('table');
+    const top = table.createTHead().insertRow();
+    for (const label of ['Description and category','Quantity','Unit cost','In base?','Amount']) {
+      const th = make('th',label); th.scope='col'; top.append(th);
+    }
+    const body = table.createTBody();
+    for (const item of result.rows) {
+      const row = body.insertRow();
+      const desc = make('td',item.description);
+      desc.append(make('span',item.category));
+      row.append(desc,make('td',decimal(item.quantity,3,true)),make('td',format(item.cost)),
+        make('td',item.base?'Yes':'No'),make('td',format(item.cents)));
+    }
+    sheet.append(table);
+    const final = make('div',undefined,'final');
+    final.append(make('h2','Budget summary'));
+    const totals = make('dl');
+    const entry = (label,value) => {
+      const pair = make('div');
+      pair.append(make('dt',label),make('dd',format(value))); totals.append(pair);
+    };
+    entry('Direct costs',result.direct);
+    entry('Indirect base (included in direct costs)',result.base);
+    entry('Indirect costs at '+decimal(result.rate,2,true)+'%',result.indirect);
+    entry('Budget total',result.total);
+    if (result.cap !== null) {
+      entry('Grant limit',result.cap);
+      if (result.remaining < 0n) entry('Over limit',-result.remaining);
+      else entry('Remaining',result.remaining);
+    }
+    final.append(totals);
+    if (result.cap === null) final.append(make('p','No grant limit set.'));
+    final.append(make('p','The indirect rate applies only to the amounts marked “Yes” in the base column.'));
+    sheet.append(final);
+    if (result.warnings.length) {
+      const list = make('ul');
+      for (const text of result.warnings) list.append(make('li',text));
+      sheet.append(make('h2','Review before sharing'),list);
+    }
+  }
+  function getExport() {
+    tried = true;
+    const result = update();
+    if (!result.valid) {
+      status('Finish the highlighted fields first. You can still save an editable budget.');
+      $('issues').focus();
+      return null;
+    }
+    return result;
+  }
+  function draw() {
+    for (const key of ['project','limit','rate']) $(key).value = data[key];
+    drawItems();
+    update();
+  }
+  async function replace(next,message) {
+    if (dirty && !await confirmAction('Replace this budget?', 'Save your current budget first if you want to keep your changes.', 'Replace budget')) return;
+    data = next;
+    dirty = tried = false;
+    touched.clear();
+    status('');
+    $('file-note').textContent = message+' Save a budget file to keep changes.';
+    draw();
+    $('project').focus();
+  }
+  for (const key of ['project','limit','rate']) {
+    $(key).addEventListener('input',() => { data[key] = $(key).value; changed(key); });
+  }
+  $('new').addEventListener('click',() => replace({project:'',limit:'',rate:'0',items:[Budget.line()]},'New budget.'));
+  $('sample').addEventListener('click',() => replace(Budget.sample(),'Sample reading club budget loaded.'));
+  for (const id of ['add','add-bottom']) $(id).addEventListener('click',() => add());
+  $('save').addEventListener('click',() => {
+    download(Budget.project(data),'application/json', filename(data.project,'program')+'-budget.json');
+    status('Editable budget download requested. Use Open budget to load the JSON file later.');
+  });
+  $('open').addEventListener('click',() => $('load').click());
+  $('load').addEventListener('change',async () => {
+    const file = $('load').files[0];
+    $('load').value = '';
+    if (!file) return;
+    try {
+      if (file.size > 1200000) throw new Error('Too large');
+      await replace(Budget.readProject(await file.text()),'Saved budget loaded.');
+    } catch {
+      status('Could not open the file. Choose a budget JSON file from Save budget. The current budget is unchanged.');
+    }
+  });
+  $('csv').addEventListener('click',() => {
+    const result = getExport();
+    if (!result) return;
+    download(Budget.csv(result),'text/csv',filename(data.project,'program')+'-budget.csv');
+    status('Spreadsheet download requested. The summary rows already include all line items.');
+  });
+  $('print').addEventListener('click',() => {
+    const result = getExport();
+    if (!result) return;
+    printable(result);
+    window.print();
+  });
+  window.addEventListener('beforeprint',() => printable(Budget.compute(data)));
+  draw();
+})();
+</script>
+</body>
+</html>

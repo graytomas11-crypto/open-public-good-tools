@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Plain language editor | Open Public Good Tools</title>
+<link rel="icon" href="data:,">
+<!--
+MIT License
+
+Copyright (c) 2026 Open Public Good Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --paper:#faf9f3; --surface:#fffefa; --soft:#efefe6; --ink:#152e2a; --muted:#394d48;
+  --line:#ced6cb; --edge:#687c73; --accent:#124e41; --on-accent:#fff;
+  --tint:#e0f0e6; --hover:#0b3b33; --focus:#004bba; --gold:#fac657;
+  --warning:#fff0cb; --danger:#84251e; --danger-bg:#ffede8; --lavender:#e6e6fc;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --shadow:0 2px 0 rgba(24,52,44,.06); --radius:1rem; --measure:73rem;
+  font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.6;
+}
+:root[data-theme="white"] {
+  --paper:#fff; --surface:#fff; --soft:#f5f5f5; --ink:#111; --muted:#242424;
+  --line:#a0a7a4; --edge:#474b4b; --accent:#063b37; --tint:#e5f2ef;
+}
+:root[data-theme="night"] {
+  color-scheme:dark; --paper:#101e1c; --surface:#192b29; --soft:#243c38; --ink:#fffdf2;
+  --muted:#d7e4dc; --line:#48615b; --edge:#98ada4; --accent:#b0f1d2; --on-accent:#0b2d25;
+  --tint:#1d4237; --hover:#d6fce9; --focus:#ffce54; --shadow:none;
+  --warning:#4d3710; --danger:#ffd1c9; --danger-bg:#492321; --lavender:#353251;
+}
+:root.large { font-size:125% }
+:root.spaced { line-height:1.9; word-spacing:.12em; letter-spacing:.03em }
+:root.spaced p { margin-bottom:2em }
+:root.spaced :is(h1,h2,h3,.wordmark,button,.button) { letter-spacing:.015em; line-height:1.5 }
+:root.plain { --serif:var(--sans) }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset { margin:0 }
+body { overflow-wrap:anywhere }
+p,li { max-width:72ch }
+h1,h2,h3,h4 { line-height:1.16; text-wrap:balance }
+h1,h2 { font-family:var(--serif); font-weight:600; letter-spacing:-.035em }
+h1 { font-size:clamp(2.1rem,4.5vw,3.35rem) }
+h2 { font-size:clamp(1.6rem,3vw,2.1rem) }
+h3 { font-size:1.15rem; letter-spacing:-.015em }
+p+p { margin-top:.85rem }
+ul,ol { padding-inline-start:1.4em }
+li+li { margin-top:.48em }
+svg { display:block; flex:none; max-width:100%; height:auto }
+a { color:var(--accent); text-underline-offset:.2em; text-decoration-thickness:.09em }
+a:hover { text-decoration-thickness:.16em }
+button,input,select,textarea { font:inherit; color:inherit; max-width:100%; min-width:0 }
+button,summary,select,label:has(input[type=checkbox]),label:has(input[type=radio]) { cursor:pointer }
+button,.button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em; min-height:2.875rem; min-width:2.875rem;
+  font-size:.96rem; font-weight:660; line-height:1.4; text-align:center; background:var(--surface);
+  border:1px solid var(--edge); border-radius:.65rem; color:var(--ink); padding:.58rem .95rem;
+  text-decoration:none; max-width:100%; white-space:normal;
+}
+button:hover,.button:hover { background:var(--soft); border-color:var(--ink) }
+button.primary,.button.primary,button[aria-pressed="true"],button[aria-selected="true"] {
+  background:var(--accent); color:var(--on-accent); border-color:var(--accent);
+}
+button.primary:hover,.button.primary:hover,button[aria-pressed="true"]:hover,
+button[aria-selected="true"]:hover { background:var(--hover); border-color:var(--hover) }
+button.quiet,.button.quiet { background:transparent; border:1px solid transparent; color:var(--accent) }
+button.quiet:hover,.button.quiet:hover { background:var(--soft); text-decoration:underline; text-underline-offset:.2em }
+button.danger { color:var(--danger); border-color:currentColor }
+button.danger:hover { background:var(--danger-bg) }
+button:disabled,button:disabled:hover { cursor:default; background:var(--soft); border-color:var(--line); color:var(--muted) }
+:focus-visible,.focus-group:focus-within {
+  outline:3px solid var(--focus); outline-offset:3px; box-shadow:0 0 0 3px var(--surface);
+}
+:focus:not(:focus-visible) { outline:none }
+:target,:focus-visible { scroll-margin-block:1.25rem }
+.sr-only,.skip:not(:focus) {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; border:0;
+}
+.skip:focus { position:fixed; top:1rem; left:1rem; z-index:20; background:var(--surface); padding:1rem }
+.icon { width:1.25em; height:1.25em }
+.wrap { width:min(var(--measure), 100% - clamp(2rem,7.6vw,7rem)); margin-inline:auto }
+.mast { border-bottom:1px solid var(--line) }
+.mast-inner,nav,.row,.actions,.between,.wordmark,.tagline,.note-line { display:flex; align-items:center }
+.mast-inner,.between { justify-content:space-between; gap:.9rem; flex-wrap:wrap }
+.mast-inner { padding-block:.95rem }
+.wordmark { gap:.62rem; color:var(--ink); text-decoration:none; line-height:1.2;
+  font-size:1.16rem; font-weight:780; letter-spacing:-.037em }
+.wordmark svg { width:2.65rem }
+nav { flex-wrap:wrap; gap:.35rem 1.75rem }
+nav>a,nav>button.quiet { display:inline-flex; gap:.45rem; align-items:center; min-height:2.85rem;
+  font-size:.965rem; font-weight:620; text-decoration:none; color:var(--ink); padding:.25rem .08rem }
+nav>a:hover { text-decoration:underline }
+nav>button.quiet:hover { background:none }
+#display { background:transparent; border-radius:2rem; padding-inline:.9rem; font-weight:600 }
+#display:hover { background:var(--soft) }
+.aa { font-family:Georgia,serif; font-size:1.14rem; letter-spacing:-.04em }
+.row,.actions { gap:.7rem; flex-wrap:wrap }
+.stack { display:grid; gap:1rem; align-content:start }
+.stack>*,.row>*,.between>* { min-width:0 }
+.sub,.small,.eyebrow { color:var(--muted) }
+.small { font-size:.9rem; line-height:1.55 }
+.eyebrow { font-size:.78rem; font-weight:750; letter-spacing:.095em; text-transform:uppercase }
+.card { padding:clamp(1rem,2.2vw,1.6rem); border:1px solid var(--line);
+  background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow); min-width:0 }
+.note { background:var(--tint); padding:1rem 1.25rem; border-radius:.8rem; line-height:1.6 }
+.note-line { gap:.6rem; align-items:baseline }
+.note-line>.icon { align-self:flex-start; margin-top:.15em }
+.warning { background:var(--warning) }
+.errors { background:var(--danger-bg); color:var(--danger) }
+.errors:empty,.note:empty { display:none }
+.rule { border-top:1px solid var(--line); padding-top:1rem }
+details { min-width:0 }
+summary { font-weight:680; min-height:2.85rem; padding-block:.65rem; color:var(--accent) }
+summary:hover { text-decoration:underline }
+details[open]>summary { margin-bottom:.35rem }
+label,.label,legend { font-weight:660; line-height:1.5 }
+fieldset { border:none; padding:0; min-width:0 }
+legend { padding:0; margin-bottom:.6rem }
+input:not([type=checkbox],[type=radio],[type=range]),select,textarea {
+  display:block; width:100%; min-height:2.95rem; border-radius:.55rem; padding:.58rem .72rem;
+  background:var(--surface); border:1px solid var(--edge); font-size:1rem; font-weight:400;
+}
+select { text-overflow:ellipsis }
+textarea { resize:vertical; line-height:1.65 }
+textarea::placeholder,input::placeholder { color:var(--muted); opacity:1 }
+[type=checkbox],[type=radio] { width:1.35rem; height:1.35rem; accent-color:var(--accent); margin:0; flex:none }
+.choice { min-height:2.85rem; display:flex; align-items:center; gap:.7rem; font-weight:550 }
+.field { display:grid; gap:.38rem; min-width:0; align-content:start }
+[aria-invalid=true]:not([type=checkbox]) { border:2px solid var(--danger)!important; background-color:var(--danger-bg)!important }
+dialog { margin:auto; border:1px solid var(--edge); padding:clamp(1rem,4vw,2rem);
+  color:var(--ink); background:var(--surface); border-radius:var(--radius);
+  width:min(31rem,100% - 2rem); max-height:90vh; max-height:90dvh; overflow:auto }
+dialog::backdrop { background:rgb(8 34 30 / .62) }
+dialog h2 { font-size:1.8rem }
+dialog h3 { line-height:1.4 }
+dialog .actions { justify-content:flex-end; margin-top:.5rem }
+body:has(dialog[open]) { overflow:hidden }
+.foot { border-top:1px solid var(--line); margin-top:clamp(2.5rem,6vw,5rem) }
+.foot-inner { padding-block:1.35rem; gap:.6rem 2rem }
+.foot a { min-height:2.8rem; display:inline-flex; gap:.45rem; align-items:center; font-weight:620 }
+@media(max-width:47rem) {
+  .mast-inner { gap:.5rem; padding-block:.85rem .6rem }
+  nav { width:100%; gap:.4rem 1rem; justify-content:space-between }
+  nav>a,nav>button.quiet,#display { font-size:.92rem }
+  .wordmark { font-size:1.08rem }
+  .wordmark svg { width:2.35rem }
+}
+@media(max-width:26rem) {
+  nav { column-gap:.65rem }
+  nav>a,nav>button.quiet,#display { font-size:.875rem }
+  #display { padding-inline:.55rem }
+}
+@media(forced-colors:active) {
+  :focus-visible { outline:3px solid Highlight }
+  button[aria-selected=true],button[aria-pressed=true],button.primary,.button.primary { border:3px solid Highlight; text-decoration:underline }
+  .card,.note { border:1px solid CanvasText }
+}
+@media print {
+  :root { color-scheme:light; font-size:10pt!important; background:#fff; --ink:#111; --muted:#222;
+    --paper:#fff; --surface:#fff; --soft:#fff; --tint:#fff; --accent:#111; --line:#999; --shadow:none }
+  nav,.foot,.skip,dialog,.no-print,button,.button { display:none!important }
+  .wrap { width:100% }
+  .card { box-shadow:none; break-inside:avoid }
+  a { color:inherit }
+  h1,h2,h3 { break-after:avoid }
+  p,li { orphans:3; widows:3 }
+}
+
+.intro { display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.55rem); padding-block:2.1rem 1.7rem }
+.intro p { font-size:1.05rem; margin-top:.38rem; color:var(--muted) }
+.intro .art { width:5.7rem; padding:.3rem; border-radius:1.35rem }
+.plain-art .art { background:#cde9dc }
+.lesson-art .art { background:#dfe7fa }
+.stem-art .art { background:#fbe7ab }
+.budget-art .art { background:#f9d8c7 }
+.layout { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) minmax(17rem,31%); gap:1.35rem }
+.layout>* { min-width:0 }
+.toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; justify-content:space-between }
+.workspace { display:grid; gap:1.35rem; grid-template-columns:minmax(0,1fr) }
+.workspace h2 { font-family:var(--sans); font-size:1.32rem; line-height:1.3; letter-spacing:-.025em; font-weight:750 }
+.number { font-variant-numeric:tabular-nums }
+.context { display:inline-flex; align-items:center; gap:.4em; font-weight:690; color:var(--accent); font-size:.92rem }
+.segment { display:inline-flex; align-items:stretch; gap:.35rem; flex-wrap:wrap }
+.segment button { flex:1 1 auto; border-radius:.6rem }
+#help-dialog { width:min(37rem,100% - 2rem) }
+#help-dialog li+li { margin-top:.85rem }
+#notice:empty { display:none }
+@media(max-width:60rem) { .layout { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:40rem) {
+  .intro { flex-direction:column; align-items:start; gap:.75rem; padding-block:1.4rem 1.2rem }
+  .intro .art { width:4rem; border-radius:1rem }
+  .intro p { font-size:1rem }
+  .segment { width:100% }
+}
+@media print { .intro .art { display:none } }
+.editors,.review { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.3rem }
+.editor { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr auto auto; gap:1rem }
+.editor textarea { min-height:12rem; padding:1rem; background:var(--paper) }
+.draft { background:var(--tint); border-color:var(--edge) }
+.draft textarea { background:var(--surface) }
+.metrics { display:grid; grid-template-columns:1fr 1.18fr .72fr; gap:.55rem }
+.metrics div+div { padding-left:clamp(.4rem,1.2vw,1.1rem); border-left:1px solid var(--line) }
+.metrics dt { font-size:.88rem; color:var(--muted); font-weight:580 }
+.metrics dd { font-size:clamp(1.2rem,2vw,1.55rem); font-weight:690; line-height:1.45; letter-spacing:-.035em }
+.review { grid-template-columns:minmax(0,1.65fr) minmax(16rem,1fr) }
+.legend { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.7rem }
+.legend label { gap:.45rem; font-size:.94rem }
+.passive,.complex,mark { color:var(--ink) }
+.passive { background:var(--lavender); text-decoration:underline double; text-underline-offset:.2em }
+.complex { background:var(--warning); text-decoration:underline dotted 2px; text-underline-offset:.24em }
+#highlight { min-height:8rem; max-height:22rem; background:var(--paper); border:1px solid var(--line); padding:1rem;
+  border-radius:.75rem; white-space:pre-wrap; overflow:auto; line-height:2; overflow-wrap:anywhere }
+.advice { padding:1.3rem; border-radius:.8rem; background:var(--soft); gap:.7rem }
+.advice p { margin:0 }
+.advice ul { margin-bottom:.25rem }
+@media(max-width:53rem) { .editors,.review { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:25rem) {
+  .metrics { grid-template-columns:minmax(0,1fr); gap:.25rem }
+  .metrics>div,.metrics div+div { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; padding:0; border:0 }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast" id="top">
+  <div class="wrap mast-inner">
+    <div class="wordmark"><svg viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+    <path d="M26 2v5M14 5l3 5M38 5l-3 5M6 13l5 3M46 13l-5 3"/>
+  </g>
+  <path d="M15 22a11 11 0 0 1 22 0L26 29Z" fill="#f3ab32"/>
+  <path fill="currentColor" d="M2 19q12 0 22 9v16Q16 37 2 36ZM50 19q-12 0-22 9v16q8-7 22-8Z"/>
+  <path d="M6 24q7 .5 14 6M46 24q-7 .5-14 6" fill="none" stroke="var(--paper)" stroke-width="2"/>
+</svg> Open Public Good Tools</div>
+    <nav aria-label="Main">
+      <a href="../index.html#tools" data-suite><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" height="7" width="7" rx="1"/><rect x="14" y="3" height="7" width="7" rx="1"/><rect x="3" y="14" height="7" width="7" rx="1"/><rect x="14" y="14" height="7" width="7" rx="1"/></svg> All tools</a>
+      <button class="quiet" type="button" id="help"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.7q-1 .5-1 2M12 17h.05"/></svg> How to use</button>
+      <button type="button" id="display" aria-haspopup="dialog"><span aria-hidden="true" class="aa">Aa</span> Display</button>
+    </nav>
+  </div>
+</header>
+<noscript><p class="wrap note warning">Enable JavaScript in your browser to use this tool. No internet connection is needed.</p></noscript>
+<main class="wrap" id="main" tabindex="-1">
+  <div class="intro plain-art">
+    <svg class="art" viewBox="0 0 156 156" fill="none" aria-hidden="true" focusable="false" stroke="#173b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="rotate(-9 78 83)">
+   <rect x="30" y="25" width="81" height="108" rx="6" fill="#2f7763"/>
+   <path d="M45 19h50l21 22v79q0 6-6 6H45q-6 0-6-6V25q0-6 6-6Z" fill="#fff9e5"/>
+   <path d="M95 19v17q0 5 5 5h16Z" fill="#7ac3ab"/>
+   <path d="M54 40h24" stroke="#266155" stroke-width="6"/>
+   <path d="M54 55h44m-44 12h27m-27 12h40m-40 12h25m-25 17h16"/>
+   <path d="M53 67h28" stroke="#f7b541" stroke-width="8" opacity=".7"/>
+   </g>
+   <g transform="rotate(30 109 85)">
+   <path d="M99 46h19v72l-9 19-10-19Z" fill="#ffc751"/>
+   <path d="M99 115q7-5 10 0 4-5 9 0l-9 22Z" fill="#fff2cb"/>
+   <path d="M105 129h8l-4 8Z" fill="#163b33"/>
+   <path d="M99 57V44q0-7 7-7h5q7 0 7 7v13Z" fill="#ef8965"/>
+   <path d="M99 52h19v8H99Z" fill="#cbe8df"/>
+   <path d="M110 61v49" stroke-width="2.1"/>
+   </g>
+   <path d="M15 44v16m-8-8h16m99-39v10m-5-5h10" stroke-width="2.8"/>
+  </svg>
+    <div>
+      <h1>Plain language editor</h1>
+      <p>Compare two versions of a notice. See the reading level change as you write.</p>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="toolbar">
+      <div class="actions">
+        <button id="example" type="button"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></svg> Try an example</button>
+        <button id="clear" class="quiet" type="button"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg> Clear both</button>
+      </div>
+      <span class="context"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg> Text stays on this page</span>
+    </div>
+    <div class="editors">
+      <section class="card editor" aria-labelledby="original-heading">
+        <h2 id="original-heading"><label for="original">Original</label></h2>
+        <textarea id="original" aria-label="Original" rows="8" placeholder="Paste an English notice, letter or form here…" spellcheck="false" autocomplete="off"></textarea>
+        <dl class="metrics number" id="original-metrics" aria-label="Original reading estimates">
+          <div><dt>Grade level</dt><dd id="original-grade">—</dd></div>
+          <div><dt>Reading time</dt><dd id="original-time">—</dd></div>
+          <div><dt>Words</dt><dd id="original-words">0</dd></div>
+        </dl>
+        <div class="actions"><button id="copy" type="button" disabled>Copy to draft <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="12" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10q0 2 2 2h1"/></svg></button></div>
+      </section>
+      <section class="card editor draft" aria-labelledby="draft-heading">
+        <h2 id="draft-heading"><label for="draft">Plain language draft</label></h2>
+        <textarea id="draft" aria-label="Plain language draft" rows="8" placeholder="Copy the original or write a clearer version here…" spellcheck="false" autocomplete="off"></textarea>
+        <dl class="metrics number" id="draft-metrics" aria-label="Draft reading estimates">
+          <div><dt>Grade level</dt><dd id="draft-grade">—</dd></div>
+          <div><dt>Reading time</dt><dd id="draft-time">—</dd></div>
+          <div><dt>Words</dt><dd id="draft-words">0</dd></div>
+        </dl>
+        <div class="actions">
+          <button class="primary" id="txt" type="button" aria-label="Download draft as .txt" disabled><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> .txt</button>
+          <button id="md" type="button" aria-label="Download draft as .md" disabled><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> .md</button>
+          <span class="small">Download draft</span>
+        </div>
+      </section>
+    </div>
+    <div id="notice" role="status" class="note"></div>
+    <div class="sr-only" role="status" id="readout"></div>
+    <section class="card stack" aria-labelledby="review-title">
+      <div class="toolbar">
+        <h2 id="review-title">Highlights</h2>
+        <div class="segment" role="group" aria-label="Text to review">
+          <button id="review-original" type="button" aria-pressed="true">Original</button>
+          <button id="review-draft" type="button" aria-pressed="false">Draft</button>
+        </div>
+      </div>
+      <div class="review">
+        <div class="stack">
+          <div class="legend">
+            <label class="choice"><input type="checkbox" aria-label="Possible passive voice" id="passive" checked><span class="passive">Possible passive voice</span> <span id="passive-count">0</span></label>
+            <label class="choice"><input type="checkbox" aria-label="Long words" id="complex" checked><span class="complex">Long words</span> <span id="complex-count">0</span></label>
+          </div>
+          <div id="highlight" tabindex="0" role="region" aria-label="Highlighted original text"></div>
+          <p class="small" id="details"></p>
+        </div>
+        <div class="stack advice">
+          <h3 class="row"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9ZM10 21h4"/></svg> What to try</h3>
+          <p id="advice"></p>
+          <ul id="suggestions" hidden></ul>
+          <p class="small">Check every date, amount and rule. Keep terms that have a special meaning.</p>
+        </div>
+      </div>
+      <details class="rule">
+        <summary>How are reading level and highlights estimated?</summary>
+        <div class="stack">
+          <p>The Flesch–Kincaid grade level estimates the US school grade needed to read English text. It uses average sentence and word length. Short samples, names, numbers and abbreviations can skew the estimate.</p>
+          <p><strong>Grade</strong> = 0.39 × words per sentence + 11.8 × syllables per word − 15.59. Scores below 1 are shown as “Below 1.” Reading time assumes 200 words per minute and rounds up to a second.</p>
+          <p>The editor estimates syllables from spelling. It flags words with <strong>more than three syllables</strong> and phrases like “was sent” that may be passive. It can miss phrases or flag useful words. A lower grade cannot tell you whether someone understood the message.</p>
+          <p>Text files keep your draft as typed. The Markdown download uses the same content, including any formatting you type. Review links and markup before publishing.</p>
+        </div>
+      </details>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+
+  <div class="wrap between foot-inner">
+    <span class="small">Open Public Good Tools · Works offline in your browser</span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+<dialog id="display-dialog" aria-labelledby="display-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="display-title">Display settings</h2>
+      <button aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <label class="field" for="theme">Page colors
+      <select id="theme" aria-label="Page colors">
+        <option value="paper">Cream with dark ink</option>
+        <option value="white">White with black text</option>
+        <option value="night">Dark with light text</option>
+      </select>
+    </label>
+    <div>
+      <label class="choice"><input type="checkbox" aria-label="Larger text" id="large"> Larger text</label>
+      <label class="choice"><input type="checkbox" aria-label="Extra spacing" id="spaced"> Extra spacing</label>
+      <label class="choice"><input type="checkbox" aria-label="Simple headings" id="plain"> Simple headings</label>
+    </div>
+    <p class="small">You can also zoom in with your browser. On a keyboard, press Ctrl and +, or Cmd and + on a Mac.</p>
+    <div class="actions">
+      <button type="button" id="restore-display">Reset display</button><button class="primary">Done</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="help-title">How to use this tool</h2>
+      <button aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <ol>
+      <li>Paste English text into <strong>Original</strong>, or choose <strong>Try an example</strong> to see a notice before and after a rewrite.</li>
+      <li>Choose <strong>Copy to draft</strong> or start writing in the draft. Editing one box leaves the other alone.</li>
+      <li>Look at <strong>Highlights</strong> for the last box you used. Switch between the two versions and turn each type of mark on or off.</li>
+      <li>Check who needs to act and when. Ask a reader what they would do next.</li>
+      <li>Save your draft with <strong>.txt</strong> for plain text or <strong>.md</strong> for Markdown. Save the original separately.</li>
+    </ol>
+    <p class="small">This page does not save your writing when you close it. The reading grade and marks are estimates for English.</p>
+    <div class="actions"><button class="primary">Done</button></div>
+  </form>
+</dialog>
+<script id="display-settings">
+// The only preference saved across pages in this tab is how the page looks.
+(function displaySettings() {
+  const byId = id => document.getElementById(id);
+  const options = ['large', 'spaced', 'plain'];
+  const theme = byId('theme');
+  const key = 'opgt.display.v1';
+  function apply(prefs) {
+    theme.value = ['paper','white','night'].includes(prefs.theme) ? prefs.theme : 'paper';
+    document.documentElement.dataset.theme = theme.value;
+    for (const option of options) {
+      byId(option).checked = prefs[option] === true;
+      document.documentElement.classList.toggle(option, byId(option).checked);
+    }
+    window.dispatchEvent(new Event('displaychange'));
+  }
+  function save(prefs) {
+    apply(prefs);
+    try { sessionStorage.setItem(key, JSON.stringify(prefs)); } catch { /* File pages may disallow storage. */ }
+  }
+  try { apply(JSON.parse(sessionStorage.getItem(key)) || {}); } catch { apply({}); }
+  byId('display').addEventListener('click', () => byId('display-dialog').showModal());
+  byId('restore-display').addEventListener('click', () => save({}));
+  byId('display-dialog').addEventListener('change', () => {
+    const prefs = { theme: theme.value };
+    for (const option of options) prefs[option] = byId(option).checked;
+    save(prefs);
+  });
+  // A single file can be copied outside the downloaded collection.
+  if (location.protocol === 'file:' && !/\/(tools|docs)\/[^/]+$/i.test(location.pathname)) {
+    for (const link of document.querySelectorAll('a[data-suite]')) link.hidden = true;
+  }
+})();
+</script>
+<script id="local-utilities">
+const UI = (() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const make = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  function download(content, type, filename) {
+    const url = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'}));
+    const link = make('a');
+    link.href = url;
+    link.download = filename;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function filename(value, fallback) {
+    return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-')
+      .slice(0,65).replace(/^-+|-+$/g,'') || fallback;
+  }
+  // Use a modal with a safe default for actions that would replace work.
+  function confirmAction(title, message, action) {
+    return new Promise(resolve => {
+      const dialog = make('dialog');
+      dialog.setAttribute('aria-labelledby','confirm-heading');
+      dialog.setAttribute('aria-describedby','confirm-description');
+      const form = make('form', undefined, 'stack');
+      form.method = 'dialog';
+      const heading = make('h2',title);
+      heading.id = 'confirm-heading';
+      const description = make('p', message);
+      description.id = 'confirm-description';
+      const buttons = make('div', undefined, 'actions');
+      const cancel = make('button','Cancel');
+      cancel.value = 'cancel';
+      cancel.autofocus = true;
+      const accept = make('button', action, 'danger');
+      accept.value = 'accept';
+      buttons.append(cancel, accept);
+      form.append(heading, description, buttons);
+      dialog.append(form);
+      document.body.append(dialog);
+      dialog.addEventListener('close', () => {
+        const accepted = dialog.returnValue === 'accept';
+        dialog.remove();
+        resolve(accepted);
+      }, {once:true});
+      dialog.showModal();
+    });
+  }
+  byId('help').addEventListener('click', () => byId('help-dialog').showModal());
+  return {byId, make, download, filename, confirmAction};
+})();
+</script>
+<script id="plain-model">
+const Reading = (() => {
+  'use strict';
+  // Spelling is an approximation. These common exceptions reduce predictable errors.
+  const counts = new Map();
+  const groups = [
+    '',
+    'a i one once two three four five eight nine twelve do does done eye eyes are our through though thought brought should would could hour hours word words forms named used use mail mailed school their you there these those know day months were said does girl',
+    'again also any being business city daily even every easy going given into letter money office often other over paper people public program provide reader reading really reason required reviewed simple sentence stated started student today toward under water women written',
+    'agency area carefully company different difficult easily example family idea important interest possible provided requested sentences separate submitted volunteer',
+    'accessible application applications applicable authority available calculation coordinator community communities complicated development education emergency immediate information necessary population regulation regulations usually transportation',
+    'administration communication communications documentation educational evaluation immediately notification organization organizations opportunity participation recommendation university verification vocabulary',
+    'accountability accessibility eligibility identification municipality responsibility responsibilities'
+  ];
+  groups.forEach((list,count) => list.split(' ').filter(Boolean).forEach(word => counts.set(word,count)));
+  function syllables(token) {
+    if (/^\p{N}/u.test(token)) return 1;
+    let w = token.normalize('NFD').toLowerCase().replace(/[^a-z]/g, '');
+    if (counts.has(w)) return counts.get(w);
+    if (w.length < 3) return 1;
+    w = w.replace(/^y/,'');
+    if (/[^td]ed$/.test(w) && !/(eed|ied)$/.test(w)) w = w.slice(0,-2);
+    else if (/[^aeiouysxz]es$/.test(w) && !/(ches|shes|ges|ces|les)$/.test(w)) w = w.slice(0,-2);
+    else if (/[^aeiouy]e$/.test(w) && !/[^aeiouy]le$/.test(w)) w = w.slice(0,-1);
+    let n = (w.match(/[aeiouy]+/g) || []).length;
+    n += (w.match(/ia(?![ln])|io(?![nu])|eo(?!u)|ua(?![lt])/g) || []).length;
+    return Math.max(1, n);
+  }
+  const participles = new Set(('accepted been begun bent bought brought built caught chosen come cut dealt done drawn driven eaten fallen fed felt filed found given gone grown had heard held kept known laid led left lent let lost made meant met paid put read received run said seen sent set shown signed sold spent spoken taken taught told understood won written withdrawn').split(' '));
+  const prefixes = new Set('am is are was were be been being get gets got gotten'.split(' '));
+  const auxiliaries = new Set('can could has have had may might must shall should will would'.split(' '));
+  const adverb = w => /ly$/.test(w) || ['not','never','also','already','just','often'].includes(w);
+  const isParticiple = w => participles.has(w) || (w.length > 3 && /ed$/.test(w) && !['need','speed','feed','seed','indeed','hundred','red'].includes(w));
+  function passiveRanges(words, text) {
+    const ranges = [];
+    const close = i => i > 0 && /^\s+$/.test(text.slice(words[i-1].end, words[i].start)) && words[i-1].sentence === words[i].sentence;
+    for (let i = 0; i < words.length; i++) {
+      if (!prefixes.has(words[i].lower)) continue;
+      let j = i + 1;
+      while (j < words.length && j < i+5 && close(j) && (adverb(words[j].lower) || ['being','been'].includes(words[j].lower))) j++;
+      if (j >= words.length || !close(j) || !isParticiple(words[j].lower) || words[j].lower === 'been') continue;
+      let first = i;
+      if (close(i) && auxiliaries.has(words[i-1].lower)) first--;
+      if (first > 0 && close(first) && auxiliaries.has(words[first-1].lower)) first--;
+      ranges.push({start:words[first].start, end:words[j].end});
+      i = j;
+    }
+    return ranges;
+  }
+  const titles = /^(mr|ms|mrs|dr|prof|rev|sr|jr|st|mt|no|vs|fig|e|g|i)$/;
+  function analyze(text) {
+    const words = [];
+    let sentences = 0, totalSyllables = 0, nonLatin = 0;
+    const complex = [];
+    const token = /\p{L}[\p{L}\p{M}]*(?:['’]\p{L}[\p{L}\p{M}]*)*|\p{N}+(?:[.,]\p{N}+)*/gu;
+    for (const match of text.matchAll(token)) {
+      const word = match[0], start = match.index, end = start + word.length;
+      const prev = words[words.length-1];
+      const between = prev ? text.slice(prev.end,start) : '';
+      const sentenceBreak = /[?!…\n\r]/.test(between) ||
+        (between.includes('.') && !titles.test(prev.lower) && !(prev.lower.length === 1 && /^\p{Lu}/u.test(prev.text)));
+      if (!prev || sentenceBreak) sentences++;
+      if (/\p{L}/u.test(word) && !/\p{Script=Latin}/u.test(word)) nonLatin++;
+      const n = syllables(word);
+      totalSyllables += n;
+      words.push({text:word,lower:word.toLowerCase(),start,end,sentence:sentences});
+      if (n > 3) complex.push({start,end});
+    }
+    const count = words.length;
+    const englishEstimate = count > 0 && nonLatin / count < .2;
+    const grade = englishEstimate ? .39 * (count / sentences) + 11.8 * (totalSyllables / count) - 15.59 : null;
+    return {text,count,sentences,syllables:totalSyllables,grade,seconds:Math.ceil(count * .3),complex,passive:passiveRanges(words,text)};
+  }
+  function gradeText(grade) {
+    if (grade === null) return '—';
+    return grade < 1 ? 'Below 1' : grade.toFixed(1);
+  }
+  function timeText(seconds) {
+    if (!seconds) return '—';
+    const minutes = Math.floor(seconds/60), rest = seconds % 60;
+    return [minutes ? minutes+' min':'', rest ? rest+' sec':''].filter(Boolean).join(' ');
+  }
+  return {syllables, analyze, gradeText, timeText};
+})();
+</script>
+<script id="plain-app">
+(function editor() {
+  'use strict';
+  const {byId:$, make, download, confirmAction} = UI;
+  const example = {
+    original: 'Applications for transportation assistance must be submitted to the community center by May 6. Notification of approval will be provided by mail.',
+    draft: 'Need help paying for a ride? Send your form to the community center by May 6. If we approve your request, we will mail you a letter.'
+  };
+  const simpler = [
+    ['in order to', 'to'], ['prior to', 'before'], ['in the event that', 'if'],
+    ['due to the fact that', 'because'], ['at this time','now'], ['subsequent to','after'],
+    ['utilize','use'], ['purchase','buy'], ['commence','start'], ['terminate','end'],
+    ['assistance','help'], ['additional','more'], ['approximately','about'],
+    ['notification','notice'], ['submit','send'], ['regarding','about'], ['obtain','get'],
+    ['individuals','people'], ['participate','take part'], ['documentation','records']
+  ];
+  const fields = ['original','draft'];
+  const results = {};
+  let selected = 'original';
+  let timer, announce;
+  function calculate(id) {
+    const info = Reading.analyze($(id).value);
+    results[id] = info;
+    $(id+'-grade').textContent = Reading.gradeText(info.grade);
+    $(id+'-time').textContent = Reading.timeText(info.seconds);
+    $(id+'-words').textContent = info.count.toLocaleString('en-US');
+  }
+  function controls() {
+    $('copy').disabled = !$('original').value.trim();
+    $('txt').disabled = $('md').disabled = !$('draft').value.trim();
+    $('clear').disabled = !fields.some(id => $(id).value);
+  }
+  // Build a preview with text nodes. A long word can be inside a passive phrase.
+  function highlight(info) {
+    const preview = $('highlight');
+    preview.setAttribute('aria-label','Highlighted '+selected+' text');
+    if (!info.text.trim()) {
+      preview.textContent = selected === 'original' ? 'Paste text above to see the words and phrases worth a second look.' : 'Start a draft to review it here.';
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    // Limit the number of highlighted nodes for book-length pastes. Counts use the full text.
+    let limit = Math.min(30000,info.text.length);
+    if (/[\uD800-\uDBFF]/.test(info.text[limit-1])) limit--;
+    const ranges = [];
+    for (const type of ['passive','complex']) {
+      if (!$(type).checked) continue;
+      for (const range of info[type]) {
+        if (range.start >= limit) break;
+        ranges.push({...range, type});
+      }
+    }
+    ranges.sort((a,b) => a.start - b.start || b.end - a.end);
+    let cursor = 0, parent = fragment, parentEnd = 0;
+    const append = to => {
+      if (cursor < to) parent.append(document.createTextNode(info.text.slice(cursor,to)));
+      cursor = to;
+    };
+    for (const range of ranges) {
+      if (parent !== fragment && range.start >= parentEnd) {
+        append(parentEnd);
+        parent = fragment;
+      }
+      append(range.start);
+      const node = make('mark', undefined, range.type);
+      parent.append(node);
+      const end = Math.min(range.end,limit);
+      if (range.type === 'passive') {
+        parent = node;
+        parentEnd = end;
+      } else {
+        node.textContent = info.text.slice(cursor,end);
+        cursor = end;
+      }
+    }
+    if (parent !== fragment) {
+      append(parentEnd);
+      parent = fragment;
+    }
+    append(limit);
+    if (info.text.length > limit) fragment.append(make('p','Preview ends at 30,000 characters. Counts and downloads use the full text.','small'));
+    const scroll = preview.scrollTop;
+    preview.replaceChildren(fragment);
+    preview.scrollTop = scroll;
+  }
+  function review(id) {
+    if (id !== selected) $('highlight').scrollTop = 0;
+    selected = id;
+    const info = results[id];
+    for (const type of fields) $('review-'+type).setAttribute('aria-pressed', String(type === id));
+    $('passive-count').textContent = info.passive.length;
+    $('complex-count').textContent = info.complex.length;
+    highlight(info);
+    const label = id === 'original' ? 'Original' : 'Draft';
+    $('details').textContent = info.count ?
+      label+' · '+info.sentences+' sentence'+(info.sentences === 1 ? '' : 's')+' · '+
+      (info.grade === null ? 'Grade unavailable. This estimate is for English.' :
+      info.syllables+' estimated syllable'+(info.syllables === 1 ? '' : 's')+
+      (info.count < 50 ? '. Short texts can give uneven scores.' : '.')) :
+      'Grade levels and syllable counts are estimates for English.';
+    const suggestions = $('suggestions');
+    suggestions.replaceChildren();
+    const phrase = item => info.text.slice(item.start,item.end);
+    if (info.passive.length) {
+      const sample = info.passive.slice(0,3).map(p => '“'+phrase(p)+'”').join(', ');
+      suggestions.append(make('li','Who does the action in '+sample+'? Name them if it helps.'));
+    }
+    if (info.complex.length) {
+      const words = Array.from(new Set(info.complex.slice(0,30).map(p => phrase(p).toLowerCase()))).slice(0,5);
+      suggestions.append(make('li','Check these long words (4+ syllables) — '+words.join(', ')+'.'));
+    }
+    const changes = simpler.filter(([word]) => new RegExp('\\b'+word+'\\b','i').test(info.text)).slice(0,3);
+    for (const [word,alternative] of changes) suggestions.append(make('li','Could “'+alternative+'” replace “'+word+'”?'));
+    suggestions.hidden = !suggestions.childElementCount;
+    $('advice').textContent = !info.count ? 'Start with the action the reader needs to take. Then add the deadline and where to get help.' :
+      info.count / info.sentences > 20 ? 'The average sentence has more than 20 words. Try one action per sentence.' :
+      'Read it aloud. Could someone tell you what to do next and when?';
+    clearTimeout(announce);
+    announce = setTimeout(() => {
+      $('readout').textContent = info.count ? label+', '+info.count+' words. '+
+        (info.grade === null ? 'Grade unavailable.' : 'Estimated grade '+Reading.gradeText(info.grade)+'.')+
+        ' Reading time '+Reading.timeText(info.seconds)+'. '+info.passive.length+' possible passive phrases and '+info.complex.length+' long words.' : label+' is empty.';
+    },550);
+  }
+  function refresh(id) {
+    clearTimeout(timer);
+    for (const field of fields) if (results[field]?.text !== $(field).value) calculate(field);
+    controls();
+    review(id);
+  }
+  for (const id of fields) {
+    $(id).addEventListener('focus', () => refresh(id));
+    $(id).addEventListener('input', () => {
+      $('notice').textContent = '';
+      controls();
+      clearTimeout(timer);
+      if ($(id).value.length < 12000) refresh(id);
+      else timer = setTimeout(() => refresh(id),150);
+    });
+    $('review-'+id).addEventListener('click', () => refresh(id));
+  }
+  for (const type of ['passive','complex']) $(type).addEventListener('change', () => refresh(selected));
+  $('copy').addEventListener('click', async () => {
+    if ($('draft').value && $('draft').value !== $('original').value &&
+        !await confirmAction('Replace the draft?', 'This copies the original over your current draft. Download the draft first if you want to keep it.', 'Replace draft')) return;
+    $('draft').value = $('original').value;
+    refresh('draft');
+    $('draft').focus();
+    $('draft').setSelectionRange(0,0);
+    $('notice').textContent = 'Copied to the draft. You can now edit it without changing the original.';
+  });
+  async function replaceBoth(useExample) {
+    if (fields.some(id => $(id).value) &&
+      !await confirmAction(useExample?'Replace both texts?':'Clear both texts?', 'Any writing you have not saved will be lost.', useExample?'Use example':'Clear both')) return;
+    for (const id of fields) $(id).value = useExample ? example[id] : '';
+    refresh('original');
+    $('original').focus();
+    $('original').setSelectionRange(0,0);
+    $('notice').textContent = useExample ? 'Example loaded. Compare who takes action in each version. The draft assumes the writer approves requests and sends the letters.' : 'Both texts cleared.';
+  }
+  $('example').addEventListener('click', () => replaceBoth(true));
+  $('clear').addEventListener('click', () => replaceBoth(false));
+  for (const ext of ['txt','md']) {
+    $(ext).addEventListener('click', () => {
+      if (!$('draft').value.trim()) return;
+      download($('draft').value, ext === 'txt' ? 'text/plain':'text/markdown', 'plain-language-draft.'+ext);
+      $('notice').textContent = 'Draft download requested. Check your browser’s downloads for plain-language-draft.'+ext+'.';
+    });
+  }
+  refresh('original');
+})();
+</script>
+</body>
+</html>

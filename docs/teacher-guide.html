@@ -210,13 +210,18 @@ strong { font-weight:710 }
 .tasks { list-style:none; padding:0 }
 .tasks li::before { content:""; display:inline-block; width:.85em; height:.85em; margin-right:.65em; border:1.5px solid var(--edge); border-radius:.15em }
 @media(max-width:40rem) { .two { grid-template-columns:minmax(0,1fr) } }
+.worksheet { border-top:1px solid var(--line); padding-top:1.25rem; gap:.75rem }
+.worksheet .lines { height:3.5rem; border-bottom:1px solid var(--edge) }
+.worksheet .lines::before { content:""; height:1.7rem; display:block; border-bottom:1px solid var(--edge) }
 @media print {
  @page { margin:14mm }
  main.wrap { padding:1.2rem 0 0 }
  section.card { padding:1rem; margin:1rem 0 }
  .guide-head { margin-bottom:1rem }
  .card .actions { display:none }
- .exam { break-before:page }
+ .exam,.student-sheet { break-before:page }
+ .student-sheet .lines { height:3.2rem }
+ .worksheet { gap:.55rem }
  h1 { font-size:2rem }
  h2 { font-size:1.5rem }
  .example { border:1px solid var(--line) }
@@ -263,18 +268,34 @@ strong { font-weight:710 }
     <div class="example"><h3>Example question</h3><p>What process turns liquid water into water vapor? A hint could be “Think of a puddle drying in the sun.” After the answer, explain that water can enter the air as a gas even when it is not boiling.</p></div>
     <div class="actions"><a class="button primary" href="../tools/interactive-lesson-builder.html" data-suite>Open quiz &amp; flashcard builder <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </section>
-  <section class="card stack">
-    <h2>For students</h2>
+  <section class="card stack student-sheet">
+    <h2>Student practice sheet</h2>
     <ol>
       <li>Open the HTML file in a browser. If it shows as text, download the file first and use <strong>Open with</strong> to choose your browser.</li>
       <li>In the quiz, try a question before you use its hint. Pick one answer or type your response and check it. Read the feedback before moving on.</li>
       <li>In flashcards, say the answer before you reveal it. Mark whether you knew it. At the end, try the missed cards again.</li>
     </ol>
-    <p><strong>Practice only.</strong> Scores stay in the current page. Your teacher gets no automatic report. The file contains the answer key, so use it for review. Tell a partner one thing you learned.</p>
+    <p><strong>Practice only.</strong> Scores stay in the current page. Your teacher gets no automatic report. The file contains the answers for review. Tell a partner one thing you learned.</p>
+    <div class="worksheet stack">
+      <h3>After the quiz</h3>
+      <p>Which question would you like to try again? Explain the answer in your own words.</p>
+      <div class="lines" aria-hidden="true"></div>
+      <h3>In the STEM lab</h3>
+      <p>Choose one setting. What will you change? What will you keep the same?</p>
+      <div class="lines" aria-hidden="true"></div>
+      <p>Before you try it, what do you think will happen?</p>
+      <div class="lines" aria-hidden="true"></div>
+      <div class="two">
+        <div><strong>First result, with units</strong><div class="lines" aria-hidden="true"></div></div>
+        <div><strong>Second result, with units</strong><div class="lines" aria-hidden="true"></div></div>
+      </div>
+      <p>How did the evidence support or change your prediction?</p>
+      <div class="lines" aria-hidden="true"></div>
+    </div>
   </section>
   <section class="card stack exam">
     <div class="activity"><h2>Investigate a graph</h2><small>10–20 minutes · Grades 6–12</small></div>
-    <p>Pick one lab. Ask students to write a prediction, change one setting, and record two results. Use the data table for exact comparisons. Each graph may use a different scale.</p>
+    <p>Pick one lab. Ask students to write a prediction, change one setting, and record two results. Use the data table to compare values. Each graph may use a different scale.</p>
     <div class="two">
       <div><h3>Functions</h3><p>Try a line with slope 2 and intercept 1. What happens to the height when x rises from 1 to 3? Then change only the intercept.</p></div>
       <div><h3>Teacher check</h3><p>The height increases from 3 to 7, a change of 4. A new intercept shifts the line but keeps the change at 4. In a parabola, look for the turning point halfway between two real roots.</p></div>
