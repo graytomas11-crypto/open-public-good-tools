@@ -28,6 +28,7 @@ The [distribution kit](PUBLIC_DISTRIBUTION_KIT.md) includes an OER Commons entry
 ## Access and privacy
 
 - Use the skip link, Tab, Shift+Tab and Enter or Space. Use arrow keys on sliders, radio buttons and tabs. Escape closes a dialog. No task is timed. **Display** changes contrast, text size, spacing and heading style. Browser zoom also works.
+- If Tab skips links in Safari on a Mac, try Option+Tab. You can also change how Tab works in Safari’s advanced settings.
 - The hub targets [WCAG 2.2 AAA](https://www.w3.org/TR/WCAG22/) readability, contrast, keyboard access and target sizes. Automated checks cannot establish full conformance. Please report barriers with the page, task, browser and assistive technology used. Leave out private data.
 - The tools do their work in the page. They make no background requests and keep no user content in web storage. The only saved browser setting is a display preference for the current tab, where supported. A web host can receive the page request. Visiting external links, browser syncing, spelling services, device history, downloads and printer queues are separate from this software.
 - Use local files on a trusted device for sensitive work. Remove identifiers first. Keep private exports out of the public repository. A student file includes the questions, explanations and answer key. It is for practice and sends no grades to a teacher. Only open HTML from people you trust.

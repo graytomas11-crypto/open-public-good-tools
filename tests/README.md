@@ -24,12 +24,12 @@ Run `python3 tests/validate_suite.py --published` locally first. After GitHub Pa
 ## Human review
 
 1. With the device disconnected, open the extracted hub and every tool. Also move a single tool outside the folder and open it. Check that the tool still works without its neighbors.
-2. Use only the keyboard. Tab to the skip link, change filters, open Display, change all preferences, close it with Escape and check focus. Check visible focus across every action, including dialogs, quiz feedback and budget errors.
+2. Use only the keyboard. Tab to the skip link, change filters, open Display, change all preferences, close it with Escape and check focus. If Safari on a Mac skips links, try Option+Tab. Check visible focus across every action, including dialogs, quiz feedback and budget errors.
 3. Test at 200% and 400% zoom, phone width, with extra spacing, forced colors and a screen reader. Listen for label names, feedback, updated totals and the nonvisual alternatives to graphs.
 4. Try a notice with a long word inside a passive phrase. Compare both boxes. Download both draft formats and compare the text, including punctuation and new lines.
 5. Write a quiz with both question types. Save and reopen the editable lesson. Test a wrong answer, a retry, a hint and a flashcard in the separate student file. Check that a new session starts without teacher entries or previous scores.
 6. In Functions, compare a crossing line's total and signed areas. In Growth, check that a rate of zero makes the lines overlap. In Gravity, pause, step through time, compare the Moon with Earth and check a straight-up toss.
-7. Exclude the lamps in the sample budget. The total should change from $550 to $538. Lower the cap to $525.25 and verify the $12.75 warning in the live page, CSV and print preview. Test a negative cost, a blank quantity and a duplicate row.
+7. Exclude the lamps in the sample budget. The total should change from $550 to $538. Lower the cap to $525.25 and verify the $12.75 warning in the live page, CSV and print preview. Test a negative cost, a blank quantity and a duplicate row. A decimal point alone in a price or rate must block final exports. Entering .5% as the rate should give a total of $501.90.
 8. Print both guides and a long budget to check page breaks. Check the reading level and teaching examples with the intended audience.
 
 Automated tests cannot determine full WCAG conformance, educational suitability, readability for a specific person, or compliance with a grant agreement.
