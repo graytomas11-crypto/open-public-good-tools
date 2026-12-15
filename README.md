@@ -23,6 +23,8 @@ Keep the folders together for the library links. You can also copy any one file 
 
 The [teacher and student guide](docs/teacher-guide.html) has a practice activity, lab prompts and an exit ticket. The [community group guide](docs/nonprofit-guide.html) has a before-and-after notice, a budget you can check by hand and review checklists. Use the **Print guide** button for paper or a PDF.
 
+The [distribution kit](PUBLIC_DISTRIBUTION_KIT.md) includes an OER Commons entry, three directory proposals and community posts. Pick a version that fits the audience and check the destination’s rules.
+
 ## Access and privacy
 
 - Use the skip link, Tab, Shift+Tab and Enter or Space. Use arrow keys on sliders, radio buttons and tabs. Escape closes a dialog. No task is timed. **Display** changes contrast, text size, spacing and heading style. Browser zoom also works.
@@ -31,9 +33,16 @@ The [teacher and student guide](docs/teacher-guide.html) has a practice activity
 - Use local files on a trusted device for sensitive work. Remove identifiers first. Keep private exports out of the public repository. A student file includes the questions, explanations and answer key. It is for practice and sends no grades to a teacher. Only open HTML from people you trust.
 - These are teaching and planning aids. Readability scores are estimates. Check meaning with a person. Check a grant's own rules, cost base and exclusions. Growth and gravity labs use simplified models.
 
+## How to interpret the results
+
+- **Reading.** The [Flesch–Kincaid formula](https://support.microsoft.com/en-us/word/get-your-document-s-readability-and-level-statistics-in-microsoft-word) uses average sentence length and syllables per word. The estimates here use English spelling rules and a reading pace of 200 words per minute. Try the [CDC plain language checklist](https://www.cdc.gov/health-literacy/php/develop-materials/plain-language.html) as a second check.
+- **Practice.** Each multiple-choice or short-answer question counts once per round. Extra spaces and capitalization are ignored for typed answers. A retry starts a separate round containing missed questions. Flashcards are self-assessed.
+- **STEM.** The functions lab splits integrals at real roots to calculate total area. The growth lab follows the [periodic compounding formula](https://openstax.org/books/contemporary-mathematics/pages/6-4-compound-interest). The ball model uses rounded [Earth and Moon gravity](https://science.nasa.gov/moon/by-the-numbers/) and [Mars gravity](https://ssd.jpl.nasa.gov/planets/phys_par.html) in meters per second squared. The animation is a paced replay. Use the on-screen time for calculations.
+- **Grants.** The planner uses whole cents, thousandths of units and hundredths of a percentage point. It rounds each line once and then rounds the indirect amount once, with half cents rounding up. The base is a subset of direct costs. In the CSV, total only the item rows if you recalculate expenses. Summary and review rows are labeled separately. Formula-like text is prefixed with an apostrophe for spreadsheet import.
+
 ## Run or host a copy
 
-Double-click `index.html` to work without a server. For a local web preview, run this in the extracted project folder, then open [the local hub](http://127.0.0.1:8000/). Press Ctrl+C to stop.
+Double-click `index.html` to work without a server. For a local web preview, run this in the extracted project folder, then open `http://127.0.0.1:8000/`. Press Ctrl+C to stop.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
