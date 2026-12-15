@@ -160,6 +160,14 @@ async function run() {
   assert.match(await evaluate("el('printout').textContent"),/Over limit\$12\.75/);
   await evaluate("fill('cost-0','-10');tap('csv')");
   assert.ok(await evaluate("!el('issues').hidden && el('total').textContent==='—'"));
+  await evaluate("fill('cost-0','$.');tap('csv');window.dispatchEvent(new Event('beforeprint'))");
+  assert.ok(await evaluate("el('cost-0').getAttribute('aria-invalid')==='true' && el('total').textContent==='—'"));
+  assert.match(await evaluate("el('printout').textContent"),/Budget incomplete/);
+  await evaluate("fill('cost-0','25');fill('rate','.%');tap('csv')");
+  assert.ok(await evaluate("el('rate').getAttribute('aria-invalid')==='true' && el('total').textContent==='—'"));
+  await evaluate("fill('rate','.5%')");
+  assert.equal(await evaluate("el('total').textContent"),'$501.90');
+  assert.ok(await evaluate("el('issues').hidden && !el('rate').hasAttribute('aria-invalid')"));
   assert.deepEqual(failures,[]);
   console.log('PASS grant totals, CSV, printable summary and invalid input. No page exceptions or web requests.');
 }

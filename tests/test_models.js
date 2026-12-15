@@ -209,6 +209,26 @@ check('invalid amounts and empty budgets block final output',() => {
     assert.equal(Budget.compute({...Budget.sample(),...edit}).valid,false);
   }
 });
+check('decimal separators need a digit, including when currency or percent symbols are present',() => {
+  for (const price of ['.', '$.', ' $ . ']) {
+    const data = Budget.sample();
+    data.items[0].cost = price;
+    const result = Budget.compute(data);
+    assert.equal(result.valid,false,'price '+price);
+    assert.ok(result.errors.some(x => x.id === 'cost-0'));
+    assert.throws(() => Budget.csv(result));
+  }
+  for (const rate of ['.', '.%', ' . % ']) {
+    const result = Budget.compute({...Budget.sample(),rate});
+    assert.equal(result.valid,false,'rate '+rate);
+    assert.ok(result.errors.some(x => x.id === 'rate'));
+    assert.throws(() => Budget.csv(result));
+  }
+  assert.equal(Budget.fixed('$.50',2,'money'),50n);
+  assert.equal(Budget.fixed('.5%',2,'rate'),50n);
+  assert.equal(Budget.fixed('0.',2,'rate'),0n);
+  assert.equal(Budget.fixed('0',2,'money'),0n);
+});
 check('warnings for duplicates, admin and an empty base',() => {
   const data=Budget.sample();
   data.items.push({...data.items[0],category:'Admin Overhead'});
