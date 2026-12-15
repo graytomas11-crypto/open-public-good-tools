@@ -1,8 +1,16 @@
 # Open Public Good Tools
 
-Four free browser tools for teaching, writing and small grant budgets. Each tool is a single HTML file with its own styles, JavaScript, illustrations and instructions. There is no sign-up, build step, server, API key, tracking script, external font or subscription.
+Seven free browser tools for teaching and community work. Make a worksheet, share a quiz, explore a graph, revise a notice, compare two translations, check a grant budget or summarize a survey. Each tool is a single HTML file with its own styles, JavaScript, illustrations and instructions. There is no sign-up, build step, server, API key, tracking script, external font or subscription.
 
 [Open the tool library](https://graytomas11-crypto.github.io/open-public-good-tools/) · [Download the offline ZIP](https://github.com/graytomas11-crypto/open-public-good-tools/archive/refs/heads/main.zip)
+
+## Print without opening a tool
+
+These US Letter PDFs work with JavaScript disabled. Use **Fit** if your paper size differs.
+
+- **For students** — [Water cycle worksheet](assets/print/water-cycle.pdf), [18-point version](assets/print/water-cycle-large-print.pdf) and [two exit tickets on one page](assets/print/exit-tickets.pdf).
+- **For teachers** — [Separate water cycle answer key](assets/print/water-cycle-key.pdf) and [teacher and student guide](assets/print/teacher-guide.pdf). Page two is a student activity sheet.
+- **For community groups** — [Community guide](assets/print/community-guide.pdf) with worked examples and checklists.
 
 ## Start here
 
@@ -16,14 +24,47 @@ Keep the folders together for the library links. You can also copy any one file 
 
 | Open a tool | What to try | Time |
 | --- | --- | --- |
+| [Worksheet & exit ticket builder](tools/worksheet-builder.html) | Reuse a quiz or write questions. Print a handout and separate teacher key. | 5–10 min |
+| [Bilingual notice builder](tools/bilingual-notice-builder.html) | Pair two translations. Check dates, costs and contact details. Share a reviewed notice. | 10–15 min |
+| [Community survey analyzer](tools/community-survey-analyzer.html) | Count single-choice responses in a local table. Export a summary that withholds small groups. | 5–10 min |
 | [Plain language editor](tools/plain-language-translator.html) | Compare an English notice with your rewrite. Check an estimated grade, reading time and highlighted phrases. Save TXT or Markdown. | 5–10 min |
 | [Quiz & flashcard builder](tools/interactive-lesson-builder.html) | Make questions with hints and explanations. Share one student HTML file that works offline. | 10–15 min |
 | [STEM explorer](tools/stem-concept-visualizer.html) | Change a graph, compare growth or track a ball under different gravity settings. Use graphs or data tables. | 10–20 min |
 | [Grant budget planner](tools/grant-budget-planner.html) | Check item costs, indirect costs and a grant limit. Download a CSV or print a clean summary. | 10–15 min |
 
-The [teacher and student guide](docs/teacher-guide.html) has a practice activity, lab prompts and an exit ticket. The [community group guide](docs/nonprofit-guide.html) has a before-and-after notice, a budget you can check by hand and review checklists. Use the **Print guide** button for paper or a PDF.
+The [teacher and student guide](docs/teacher-guide.html) has a student activity sheet, lab prompts, an exit ticket and a family notice activity. The [community group guide](docs/nonprofit-guide.html) has a before-and-after notice, a budget you can check by hand and a survey exercise. Use the **Print guide** button for paper or a PDF.
 
 The [distribution kit](PUBLIC_DISTRIBUTION_KIT.md) includes an OER Commons entry, three directory proposals and community posts. Pick a version that fits the audience and check the destination’s rules.
+
+## Three ways to use the new tools
+
+### Turn a lesson into a paper activity
+
+1. In the quiz builder, choose **Save lesson**. In the [worksheet & exit ticket builder](https://graytomas11-crypto.github.io/open-public-good-tools/tools/worksheet-builder.html), choose **Open lesson or sheet** and select that JSON file. You can also start fresh or edit a sample.
+2. Select questions, adjust their order and writing space, then preview the student copy. Include hints only if they help the activity. For a quick [exit ticket](https://app.education.nsw.gov.au/digital-learning-selector/LearningActivity/Card/543), ask learners to give an example and name one thing they still wonder about.
+3. Print or save the student HTML. **Large print** uses 18-point body text. **Two per page** duplicates a short ticket on paper when it fits. Check the cut line in print preview at 100% on portrait A4 or Letter.
+4. Select **Answer key** and use its own print or save button. The editor’s browser print shortcut always chooses the student version. Keep the answer key and the editable JSON draft (up to 250 questions) with the teacher. The student handout omits solutions and teaching notes. Check your own prompts and hints for accidental answers.
+
+### Review a family notice in two languages
+
+Bring both translations to the [bilingual notice builder](https://graytomas11-crypto.github.io/open-public-good-tools/tools/bilingual-notice-builder.html). Choose the languages and their writing directions, then enter a title on each side. Pair matching paragraphs by hand or paste both texts with a blank line between paragraphs. The limit is 40 pairs with 4,000 characters per side in each pair.
+
+The tool highlights differences in recognized dates, times, amounts, phone numbers, web links, email addresses and other numbers. Check corrections or acknowledge an intentional difference. A new edit to the pair clears that decision. Numeric dates use month/day for US English and day/month otherwise. Year-month-day works on both sides. Common month names are recognized in English, Spanish, French and Portuguese.
+
+A fluent person should [review both versions](https://digital.gov/resources/introduction-to-translation-technology/), including meaning, exceptions, currency, dates, time zones and the action each reader should take. The tool cannot translate or verify meaning. It can miss details written as words. Save an editable draft, print, or download plain text or HTML. The HTML carries [language](https://www.w3.org/International/questions/qa-html-language-declarations) and [direction](https://www.w3.org/International/questions/qa-html-dir) information for the two versions.
+
+### Summarize one survey question
+
+Try the [community survey analyzer](https://graytomas11-crypto.github.io/open-public-good-tools/tools/community-survey-analyzer.html) with its fictional library survey first. At Central, 12 of 25 people chose evenings (48%). A third branch has small counts and stays out of the report. **Example CSV** downloads the fictional input. **Export CSV** downloads the displayed summary.
+
+1. Remove personal details, identifiers and free text in a separate copy. Use one row per person with distinct column headers and one answer per question. Open a UTF-8 [CSV](https://www.rfc-editor.org/rfc/rfc4180.html) or paste spreadsheet cells. Commas, semicolons and tabs work. Some headers that suggest private information are blocked. This check cannot recognize all identifiers.
+2. Select a question and enter a safe public title. Review the suggested choices or type one per line from your questionnaire. For example, `1 | Morning` displays Morning for code 1. Give related codes the same public label to combine them. The comparison ignores case and extra spaces. Unmatched codes block the report. For a comparison, choose a group column and enter its public labels too.
+3. Choose a minimum count. **Five is a starting setting. These checks cannot guarantee anonymity.** Use your organization’s rules and consider the sensitivity of the data. A group needs at least two different answers. A positive answer count below the minimum or a small positive number of blanks withholds the whole group, including its label and total. No overall total is shown alongside grouped results.
+4. Percentages use nonblank answers in each shown group. Empty records and rows missing the selected group are skipped. In the CSV, the group size repeats for each choice. Sum the **Count** column within one group to check the denominator. Percentages are rounded to one decimal.
+5. Review the public title, labels and results before printing or saving a CSV or HTML summary. The raw table and source headers stay out of these summaries. Consider [disclosure risk](https://studentprivacy.ed.gov/content/disclosure-avoidance) and whether comparing this summary with another release could reveal a small count by subtraction. Keep results internal if in doubt. **Clear data** removes the table from the tool. It leaves your files, clipboard and downloads alone.
+
+The analyzer handles up to 5 MB, 50,000 nonempty response rows, 100 columns, 500,000 cells including headers, 20,000 characters per cell and 60 codes per list. It cannot detect duplicate respondents, apply weights, interpret multiple selections or determine whether the responses represent the wider community.
+
 
 ## Access and privacy
 
@@ -31,7 +72,7 @@ The [distribution kit](PUBLIC_DISTRIBUTION_KIT.md) includes an OER Commons entry
 - If Tab skips links in Safari on a Mac, try Option+Tab. You can also change how Tab works in Safari’s advanced settings.
 - The hub targets [WCAG 2.2 AAA](https://www.w3.org/TR/WCAG22/) readability, contrast, keyboard access and target sizes. Automated checks cannot establish full conformance. Please report barriers with the page, task, browser and assistive technology used. Leave out private data.
 - The tools do their work in the page. They make no background requests and keep no user content in web storage. The only saved browser setting is a display preference for the current tab, where supported. A web host can receive the page request. Visiting external links, browser syncing, spelling services, device history, downloads and printer queues are separate from this software.
-- Use local files on a trusted device for sensitive work. Remove identifiers first. Keep private exports out of the public repository. A student file includes the questions, explanations and answer key. It is for practice and sends no grades to a teacher. Only open HTML from people you trust.
+- Use local files on a trusted device for sensitive work. Remove identifiers first. Keep private exports out of the public repository. An interactive student quiz file includes the questions, explanations and answer key. It is for practice and sends no grades to a teacher. Only open HTML from people you trust.
 - These are teaching and planning aids. Readability scores are estimates. Check meaning with a person. Check a grant's own rules, cost base and exclusions. Growth and gravity labs use simplified models.
 
 ## How to interpret the results
@@ -59,7 +100,7 @@ For a copy under your own account, fork the project or create a new public repos
 gh repo create open-public-good-tools --public --source=. --remote=origin --push
 ```
 
-In your repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, choose **main** and **/(root)**, then **Save**. The root holds the hub. Publishing only `/docs` would leave out all four tools. Check the deployment in **Actions** and open the URL shown in Pages settings. See [GitHub's branch publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+In your repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, choose **main** and **/(root)**, then **Save**. The root holds the hub. Publishing only `/docs` would leave out all seven tools. Check the deployment in **Actions** and open the URL shown in Pages settings. See [GitHub's branch publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 An administrator can instead enable a new site from the repository directory with this [Pages API](https://docs.github.com/en/rest/pages/pages#create-a-github-pages-site) call. The two nested fields form the required source object.
 
@@ -80,6 +121,7 @@ The project site is under a path. Crawlers look for [robots.txt at a host’s ro
 
 - `index.html` is the tool library. Keep the relative links intact.
 - `tools/` contains standalone applications. Edit each HTML file directly. Shared styles and helpers are deliberately inline so each file can travel alone.
+- `assets/print/` contains the six ready-to-print PDFs. Regenerate the relevant copies after changing sample content.
 - `docs/` contains printable HTML guides. Keep their examples in sync with the tools.
 - `tests/` contains developer checks. Python and Node.js are for testing only. People using the tools do not need either.
 
@@ -95,4 +137,4 @@ node tests/browser_smoke.js
 
 ## Reuse
 
-The software, artwork and guides use the [MIT License](LICENSE). Keep its notice when redistributing the software. The original example questions, sample notice and sample budget data are also available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) for reuse in class and community materials. Your own writing, lessons, budgets and personal data are not covered by this dedication.
+The software, artwork and guides use the [MIT License](LICENSE). Keep its notice when redistributing the software. The original example questions, exit ticket prompts, sample notices, grant budget data and fictional survey responses are also available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) for reuse in class and community materials. Your own writing, translations, lessons, budgets, survey responses and personal data are not covered by this dedication.

@@ -4,11 +4,15 @@
 
 **Short listing**
 
-> Four free browser tools for classrooms and community groups. Rewrite a notice, create a quiz, explore a graph or check a grant budget. Each tool works offline as a single file.
+> Seven free tools for classrooms and community groups. Make a worksheet, quiz or exit ticket. Explore STEM, rewrite a notice, compare translations, check a grant budget or summarize a survey. Save any tool as one file and use it offline.
 
 **Offline instructions**
 
 > Download the ZIP, extract it and open `index.html` in a browser. For just one tool, open it online and choose **Save this tool** at the bottom. Open the downloaded HTML file in a browser with JavaScript enabled. Download your own work separately before closing the tab.
+
+**For devices that block interactive files**
+
+> You can download the [water cycle worksheet](https://graytomas11-crypto.github.io/open-public-good-tools/assets/print/water-cycle.pdf), [large print copy](https://graytomas11-crypto.github.io/open-public-good-tools/assets/print/water-cycle-large-print.pdf) or [two exit tickets](https://graytomas11-crypto.github.io/open-public-good-tools/assets/print/exit-tickets.pdf) as PDFs. Each fits on one sheet of US Letter paper.
 
 ## OER Commons
 
@@ -16,24 +20,24 @@ Use [Submit from Web](https://help.oercommons.org/support/solutions/articles/420
 
 | Field | Ready to enter |
 | --- | --- |
-| Title | Open Public Good Tools — Offline quizzes, STEM labs and community projects |
+| Title | Open Public Good Tools — Offline quizzes, printable exit tickets, STEM labs and community projects |
 | Direct URL | [Teacher and student activity guide](https://graytomas11-crypto.github.io/open-public-good-tools/docs/teacher-guide.html) |
-| Collection URL | [All four tools](https://graytomas11-crypto.github.io/open-public-good-tools/) |
+| Collection URL | [All seven tools](https://graytomas11-crypto.github.io/open-public-good-tools/) |
 | Author | Open Public Good Tools contributors |
 | Subject areas | Education, Mathematics, Physical Science, English Language Arts, Business and Communication |
 | Education levels | Lower Primary and Upper Primary with teacher support, Middle School, High School, Adult Education |
 | Material type | Activity/Lab, Interactive, Lesson Plan, Student Guide |
-| Language and format | English · HTML · downloadable and printable |
-| Conditions of use | MIT for software, artwork and guides. Original sample questions, notice and budget data are also available under CC0 1.0. See the [license](https://github.com/graytomas11-crypto/open-public-good-tools/blob/main/LICENSE) and [reuse terms](https://github.com/graytomas11-crypto/open-public-good-tools#reuse). |
-| Tags | offline learning, formative assessment, flashcards, water cycle, graphing, compound growth, gravity, plain language, grant budgets, civic education |
-| Accessibility | Keyboard controls, display settings, visible feedback, graph summaries and data tables, printable student sheet. Full WCAG conformance has not been independently assessed. |
-| AI disclosure | AI assisted with code, example activities, design and testing. All four tools run locally without an AI service. |
+| Language and format | English interface · English and Spanish notice example · HTML and PDF · downloadable and printable |
+| Conditions of use | MIT for software, artwork and guides. Original sample questions, exit ticket prompts, notices, budget data and fictional survey responses are also available under CC0 1.0. See the [license](https://github.com/graytomas11-crypto/open-public-good-tools/blob/main/LICENSE) and [reuse terms](https://github.com/graytomas11-crypto/open-public-good-tools#reuse). |
+| Tags | offline learning, formative assessment, flashcards, water cycle, graphing, compound growth, gravity, plain language, grant budgets, civic education, exit tickets, bilingual notices, surveys |
+| Accessibility | Keyboard controls, display settings, visible feedback, graph summaries and data tables, printable student sheet, optional 18-point handouts and right-to-left notice text. Full WCAG conformance has not been independently assessed. |
+| AI disclosure | AI assisted with code, example activities, design and testing. All seven tools run locally without an AI service. |
 
 **Abstract / overview**
 
-> Students practice the water cycle with hints and explanations, then predict how changing one input affects a graph. They can compare simple and compound growth, move the roots of a parabola, or time a ball’s path on Earth and the Moon. A printable worksheet asks students to record two results and explain the difference. Teachers can edit the questions and export one offline file with a quiz and flashcards. Two community activities extend the collection to adult learning by comparing a dense notice with a rewrite and checking a reading club budget. The activities take about 5–20 minutes each. No account is needed to use the tools.
+> Students practice the water cycle with hints and explanations, then predict how changing one input affects a graph. They can compare simple and compound growth, move the roots of a parabola, or time a ball’s path on Earth and the Moon. A printable worksheet asks students to record two results and explain the difference. Teachers can reuse the quiz questions in a printable handout with a separate teacher key, then collect a short exit ticket. Community activities include rewriting a notice, reviewing an English and Spanish family invitation, checking a reading club budget and interpreting a fictional library survey. The activities take about 5–20 minutes each. No account is needed to use the tools.
 
-If the form offers no MIT option, use its custom license field to supply the terms. Avoid marking the whole collection as public domain. Student files include answers for self-study.
+If the form offers no MIT option, use its custom license field to supply the terms. Avoid marking the whole collection as public domain. Interactive quiz files include answers for self-study. Printed student handouts leave the key out.
 
 ## GitHub Awesome Lists
 
@@ -84,6 +88,36 @@ For [awelist/awesome-civic-tech](https://github.com/awelist/awesome-civic-tech),
 
 **Destination note** — The requested name did not resolve to an exact public repository in the directory search. Use the entry for a list that accepts universally free nonprofit tools. [Awesome Free Nonprofits](https://github.com/athman3/awesome-free-nonprofits) is a different list. Its [guidelines](https://github.com/athman3/awesome-free-nonprofits/blob/main/contributing.md) focus on nonprofit-specific offers and use a JSON entry. This planner is free to everyone.
 
+## Short listings for the new tools
+
+Use one entry at a time if a directory accepts individual resources. These examples use fictional data.
+
+### Classroom assessment · awesome-education
+
+```md
+- [Worksheet & exit ticket builder](https://graytomas11-crypto.github.io/open-public-good-tools/tools/worksheet-builder.html) — Make printable handouts and short checks for understanding with optional large print and a separate answer key. Works offline.
+```
+
+> I maintain this resource. Teachers can start with a lesson file from the quiz builder or type their own prompts. The short reflection example prints twice on one page when space allows. It asks for an idea, an example and one unanswered question.
+
+### Language access · awesome-civic-tech
+
+```md
+- [Bilingual notice builder](https://graytomas11-crypto.github.io/open-public-good-tools/tools/bilingual-notice-builder.html) — Pair two staff-written versions of a notice, compare dates, costs and contact details, then print or save a reviewed copy.
+```
+
+> I maintain this resource. The English and Spanish reading night example lets a reviewer try changing one fee. The tool highlights the paragraph to check. It uses local rules and supports right-to-left text. The team supplies the translations and checks the meaning.
+
+### Community feedback · awesome-for-nonprofits
+
+```md
+- [Community survey analyzer](https://graytomas11-crypto.github.io/open-public-good-tools/tools/community-survey-analyzer.html) — Summarize a local single-choice survey by group, withhold small counts and export an accessible table or CSV.
+```
+
+> I maintain this resource. The fictional library survey shows how to compare hours across branches without including the source spreadsheet in a report. Remove identifiers before use, choose a suitable minimum and review the disclosure risk before sharing.
+
+
+
 ## Reddit and educator communities
 
 Use a resource-sharing thread that welcomes creator posts and AI-assisted work. Check the community’s current rules first. A free resource can still count as self-promotion. If project links are disallowed, skip the project post. The activity below also works by itself.
@@ -96,7 +130,7 @@ Use a resource-sharing thread that welcomes creator posts and AI-assisted work. 
 >
 > I maintain a free [quiz and flashcard builder](https://graytomas11-crypto.github.io/open-public-good-tools/tools/interactive-lesson-builder.html) with this example. Open Student practice to try it. In Teacher mode, edit the questions and use Export standalone student HTML. Put that file in an approved class folder before the lesson. Students can download it and open it offline.
 >
-> The answer key is in the file and scores stay on the device. I’d use it for practice. Check that school devices allow local HTML files first. The [printable guide](https://graytomas11-crypto.github.io/open-public-good-tools/docs/teacher-guide.html) includes a student worksheet.
+> The answer key is in the file and scores stay on the device. I’d use it for practice. Check that school devices allow local HTML files first. For a paper version, use Save lesson and open that JSON file in the [worksheet builder](https://graytomas11-crypto.github.io/open-public-good-tools/tools/worksheet-builder.html). Print the student copy and keep the separate key. The [printable guide](https://graytomas11-crypto.github.io/open-public-good-tools/docs/teacher-guide.html) includes a student worksheet.
 
 ### For community groups such as r/nonprofit
 
@@ -108,13 +142,21 @@ Use a resource-sharing thread that welcomes creator posts and AI-assisted work. 
 >
 > Check the agreement for eligible costs and rates. The [community guide](https://graytomas11-crypto.github.io/open-public-good-tools/docs/nonprofit-guide.html) also has a checklist for rewriting a public notice without losing dates or exceptions.
 
+### For community groups planning library hours
+
+**Title** — Does the most popular time work for most people?
+
+> If 12 of 25 people choose evenings, 8 choose weekends and 5 choose mornings, evenings are the most common choice. They still account for only 48% of responses. That distinction can change how you explain a schedule to the community.
+>
+> I maintain a free [survey tool](https://graytomas11-crypto.github.io/open-public-good-tools/tools/community-survey-analyzer.html) with this example. Open it in a browser or save the HTML file for offline use. Choose Example CSV to see how the table is arranged. For a real survey, remove names and comments first. The tool withholds small groups. Consider what people could still infer before you share any report.
+
 ### For the r/opensource project showcase
 
-**Subject** — Open Public Good Tools · four single-file HTML tools under MIT
+**Subject** — Open Public Good Tools · seven single-file HTML tools under MIT
 
 > I maintain [Open Public Good Tools](https://github.com/graytomas11-crypto/open-public-good-tools) and used AI to help build and test it. The code, artwork and guides use MIT. The included sample content is also available under CC0.
 >
-> The collection includes a plain language editor, quiz and flashcard builder, STEM labs and a grant budget planner. [Try the live library](https://graytomas11-crypto.github.io/open-public-good-tools/) or download the repository ZIP, extract it and open `index.html`. Each tool also works as one HTML file copied to another device.
+> The collection includes printable worksheets, bilingual notices, survey summaries, a plain language editor, quiz and flashcard practice, STEM labs and a grant budget planner. [Try the live library](https://graytomas11-crypto.github.io/open-public-good-tools/) or download the repository ZIP, extract it and open `index.html`. Each tool also works as one HTML file copied to another device.
 >
 > A teacher can share a quiz without running a learning platform. A nonprofit can check a budget locally. The tradeoff is that there’s no shared gradebook, account sync or automatic backup. The repository includes a validator and an offline browser check.
 
