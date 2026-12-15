@@ -66,6 +66,14 @@ For a downloaded ZIP without Git history, start a repository first with `git ini
 
 When editing, keep dependencies offline, label every input, include a text equivalent for graphics, use invented examples and test with keyboard input and a narrow screen. Test exported files separately after disconnecting.
 
+Run the offline checks with the following commands from the project root. The last one uses an installed Chrome or Chromium. See the [test guide](tests/README.md) for requirements, exported quiz checks and manual review steps.
+
+```sh
+python3 tests/validate_suite.py
+python3 tests/test_validator.py
+node tests/browser_smoke.js
+```
+
 ## Reuse
 
 The software, artwork and guides use the [MIT License](LICENSE). Keep its notice when redistributing the software. The original example questions, sample notice and sample budget data are also available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) for reuse in class and community materials. Your own writing, lessons, budgets and personal data are not covered by this dedication.

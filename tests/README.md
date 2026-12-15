@@ -1,0 +1,31 @@
+# Checking the tools
+
+Run these from the project root. The tools themselves do not require Python, Node or a development server.
+
+```sh
+python3 tests/validate_suite.py
+python3 tests/test_validator.py
+node tests/browser_smoke.js
+```
+
+The first two commands require Python 3.9+ and Node.js 18+ with no additional modules. The last command also needs an installed Chrome or Chromium. If needed, set `CHROME_BIN` to the executable path and `PYTHON` to your Python 3 executable.
+
+## What each check covers
+
+- **validate_suite.py** parses all HTML, checks language, landmarks, labels, fragment IDs, the hub's direct links, resource dependencies, offline policy, and JavaScript syntax in Node. It checks metadata, footer links, robots rules and sitemap coverage when publication files are present. Use `--published` to require these unconditionally. Use `--student /path/to/lesson-student.html` to check a download as well. Only validate your own trusted project files.
+- **test_models.js** is run by the validator. It exercises the actual inline calculation and serialization code. The tests include reading statistics, lesson validation, literal text in exports, a numerical cross-check for area, zero growth, ball motion, fractional quantities, cent rounding and CSV quoting.
+- **test_validator.py** adds deliberate faults to temporary copies. The original pages are never changed.
+- **browser_smoke.js** opens local files in an isolated, temporary Chrome profile. It switches the page offline, checks dynamic labels and small screens, exercises each tool, validates actual downloads and opens an exported student file. It removes its own temporary profile and downloads when finished. It opens no ports and uses no installed extensions.
+
+## Human review
+
+1. With the device disconnected, open the extracted hub and every tool. Also move a single tool outside the folder and open it. Check that the tool still works without its neighbors.
+2. Use only the keyboard. Tab to the skip link, change filters, open Display, change all preferences, close it with Escape and check focus. Check visible focus across every action, including dialogs, quiz feedback and budget errors.
+3. Test at 200% and 400% zoom, phone width, with extra spacing, forced colors and a screen reader. Listen for label names, feedback, updated totals and the nonvisual alternatives to graphs.
+4. Try a notice with a long word inside a passive phrase. Compare both boxes. Download both draft formats and compare the text, including punctuation and new lines.
+5. Write a quiz with both question types. Save and reopen the editable lesson. Test a wrong answer, a retry, a hint and a flashcard in the separate student file. Check that a new session starts without teacher entries or previous scores.
+6. In Functions, compare a crossing line's total and signed areas. In Growth, check that a rate of zero makes the lines overlap. In Gravity, pause, step through time, compare the Moon with Earth and check a straight-up toss.
+7. Exclude the lamps in the sample budget. The total should change from $550 to $538. Lower the cap to $525.25 and verify the $12.75 warning in the live page, CSV and print preview. Test a negative cost, a blank quantity and a duplicate row.
+8. Print both guides and a long budget to check page breaks. Check the reading level and teaching examples with the intended audience.
+
+Automated tests cannot determine full WCAG conformance, educational suitability, readability for a specific person, or compliance with a grant agreement.
