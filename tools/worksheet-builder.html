@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Worksheet &amp; exit ticket builder | Open Public Good Tools</title>
+<meta name="description" content="Make printable worksheets and short exit tickets from your own questions or saved quizzes. Choose large print and download a separate teacher answer key.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Open Public Good Tools contributors">
+<meta property="og:title" content="Worksheet &amp; exit ticket builder | Open Public Good Tools">
+<meta property="og:description" content="Make printable worksheets and short exit tickets from your own questions or saved quizzes. Choose large print and download a separate teacher answer key.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Public Good Tools">
+<meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/tools/worksheet-builder.html">
+<meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/assets/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Free offline tools for writing, quizzes, STEM and grant budgets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<!--
+MIT License
+
+Copyright (c) 2026 Open Public Good Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --paper:#faf9f3; --surface:#fffefa; --soft:#efefe6; --ink:#152e2a; --muted:#394d48;
+  --line:#ced6cb; --edge:#687c73; --accent:#124e41; --on-accent:#fff;
+  --tint:#e0f0e6; --hover:#0b3b33; --focus:#004bba; --gold:#fac657;
+  --warning:#fff0cb; --danger:#84251e; --danger-bg:#ffede8; --lavender:#e6e6fc;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --shadow:0 2px 0 rgba(24,52,44,.06); --radius:1rem; --measure:73rem;
+  font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.6;
+}
+:root[data-theme="white"] {
+  --paper:#fff; --surface:#fff; --soft:#f5f5f5; --ink:#111; --muted:#242424;
+  --line:#a0a7a4; --edge:#474b4b; --accent:#063b37; --tint:#e5f2ef;
+}
+:root[data-theme="night"] {
+  color-scheme:dark; --paper:#101e1c; --surface:#192b29; --soft:#243c38; --ink:#fffdf2;
+  --muted:#d7e4dc; --line:#48615b; --edge:#98ada4; --accent:#b0f1d2; --on-accent:#0b2d25;
+  --tint:#1d4237; --hover:#d6fce9; --focus:#ffce54; --shadow:none;
+  --warning:#4d3710; --danger:#ffd1c9; --danger-bg:#492321; --lavender:#353251;
+}
+:root.large { font-size:125% }
+:root.spaced { line-height:1.9; word-spacing:.12em; letter-spacing:.03em }
+:root.spaced p { margin-bottom:2.85em }
+:root.spaced :is(h1,h2,h3,.wordmark,button,.button) { letter-spacing:.015em; line-height:1.5 }
+:root.plain { --serif:var(--sans) }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset { margin:0 }
+body { overflow-wrap:anywhere }
+p,li { max-width:72ch }
+h1,h2,h3,h4 { line-height:1.16; text-wrap:balance }
+h1,h2 { font-family:var(--serif); font-weight:600; letter-spacing:-.035em }
+h1 { font-size:clamp(2.1rem,4.5vw,3.35rem) }
+h2 { font-size:clamp(1.6rem,3vw,2.1rem) }
+h3 { font-size:1.15rem; letter-spacing:-.015em }
+p+p { margin-top:.85rem }
+ul,ol { padding-inline-start:1.4em }
+li+li { margin-top:.48em }
+svg { display:block; flex:none; max-width:100%; height:auto }
+a { color:var(--accent); text-underline-offset:.2em; text-decoration-thickness:.09em }
+a:hover { text-decoration-thickness:.16em }
+button,input,select,textarea { font:inherit; color:inherit; max-width:100%; min-width:0 }
+button,summary,select,label:has(input[type=checkbox]),label:has(input[type=radio]) { cursor:pointer }
+button,.button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em; min-height:2.875rem; min-width:2.875rem;
+  font-size:.96rem; font-weight:660; line-height:1.4; text-align:center; background:var(--surface);
+  border:1px solid var(--edge); border-radius:.65rem; color:var(--ink); padding:.58rem .95rem;
+  text-decoration:none; max-width:100%; white-space:normal;
+}
+button:hover,.button:hover { background:var(--soft); border-color:var(--ink) }
+button.primary,.button.primary,button[aria-pressed="true"],button[aria-selected="true"] {
+  background:var(--accent); color:var(--on-accent); border-color:var(--accent);
+}
+button.primary:hover,.button.primary:hover,button[aria-pressed="true"]:hover,
+button[aria-selected="true"]:hover { background:var(--hover); border-color:var(--hover) }
+button.quiet,.button.quiet { background:transparent; border:1px solid transparent; color:var(--accent) }
+button.quiet:hover,.button.quiet:hover { background:var(--soft); text-decoration:underline; text-underline-offset:.2em }
+button.danger { color:var(--danger); border-color:currentColor }
+button.danger:hover { background:var(--danger-bg) }
+button:disabled,button:disabled:hover { cursor:default; background:var(--soft); border-color:var(--line); color:var(--muted) }
+:focus-visible,.focus-group:focus-within {
+  outline:3px solid var(--focus); outline-offset:3px; box-shadow:0 0 0 3px var(--surface);
+}
+:focus:not(:focus-visible) { outline:none }
+:target,:focus-visible { scroll-margin-block:1.25rem }
+.sr-only,.skip:not(:focus) {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; border:0;
+}
+.skip:focus { position:fixed; top:1rem; left:1rem; z-index:20; background:var(--surface); padding:1rem }
+.icon { width:1.25em; height:1.25em }
+.wrap { width:min(var(--measure), 100% - clamp(2rem,7.6vw,7rem)); margin-inline:auto }
+.mast { border-bottom:1px solid var(--line) }
+.mast-inner,nav,.row,.actions,.between,.wordmark,.tagline,.note-line { display:flex; align-items:center }
+.mast-inner,.between { justify-content:space-between; gap:.9rem; flex-wrap:wrap }
+.mast-inner { padding-block:.95rem }
+.wordmark { gap:.62rem; color:var(--ink); text-decoration:none; line-height:1.2;
+  font-size:1.16rem; font-weight:780; letter-spacing:-.037em }
+.wordmark svg { width:2.65rem }
+nav { flex-wrap:wrap; gap:.35rem 1.75rem }
+nav>a,nav>button.quiet { display:inline-flex; gap:.45rem; align-items:center; min-height:2.85rem;
+  font-size:.965rem; font-weight:620; text-decoration:none; color:var(--ink); padding:.25rem .08rem }
+nav>a { min-width:2.8rem; justify-content:center }
+nav>a:hover { text-decoration:underline }
+nav>button.quiet:hover { background:none }
+#display { background:transparent; border-radius:2rem; padding-inline:.9rem; font-weight:600 }
+#display:hover { background:var(--soft) }
+.aa { font-family:Georgia,serif; font-size:1.14rem; letter-spacing:-.04em }
+.row,.actions { gap:.7rem; flex-wrap:wrap }
+.stack { display:grid; gap:1rem; align-content:start }
+.stack>*,.row>*,.between>* { min-width:0 }
+.sub,.small,.eyebrow { color:var(--muted) }
+.small { font-size:.9rem; line-height:1.55 }
+.eyebrow { font-size:.78rem; font-weight:750; letter-spacing:.095em; text-transform:uppercase }
+.card { padding:clamp(1rem,2.2vw,1.6rem); border:1px solid var(--line);
+  background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow); min-width:0 }
+.note { background:var(--tint); padding:1rem 1.25rem; border-radius:.8rem; line-height:1.6 }
+.note-line { gap:.6rem; align-items:baseline }
+.note-line>.icon { align-self:flex-start; margin-top:.15em }
+.warning { background:var(--warning) }
+.errors { background:var(--danger-bg); color:var(--danger) }
+.errors:empty,.note:empty { display:none }
+.rule { border-top:1px solid var(--line); padding-top:1rem }
+details { min-width:0 }
+summary { font-weight:680; min-height:2.85rem; padding-block:.65rem; color:var(--accent) }
+summary:hover { text-decoration:underline }
+details[open]>summary { margin-bottom:.35rem }
+label,.label,legend { font-weight:660; line-height:1.5 }
+fieldset { border:none; padding:0; min-width:0 }
+legend { padding:0; margin-bottom:.6rem }
+input:not([type=checkbox],[type=radio],[type=range]),select,textarea {
+  display:block; width:100%; min-height:2.95rem; border-radius:.55rem; padding:.58rem .72rem;
+  background:var(--surface); border:1px solid var(--edge); font-size:1rem; font-weight:400;
+}
+select { text-overflow:ellipsis }
+/* Keep a full-height target on all platforms, including WebKit. */
+@supports selector(.field:has(>select)) {
+  .field:has(>select) { position:relative }
+  .field>select { appearance:none; -webkit-appearance:none; padding-right:2.2rem }
+  .field:has(>select)::after {
+    content:""; position:absolute; right:1rem; bottom:1.32rem; width:.48rem; height:.48rem;
+    border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); pointer-events:none;
+  }
+}
+@media(forced-colors:active) {
+  .field>select { appearance:auto; padding-right:.45rem }
+  .field:has(>select)::after { display:none }
+}
+textarea { resize:vertical; line-height:1.65 }
+textarea::placeholder,input::placeholder { color:var(--muted); opacity:1 }
+[type=checkbox],[type=radio] { width:1.35rem; height:1.35rem; accent-color:var(--accent); margin:0; flex:none }
+.choice { min-height:2.85rem; display:flex; align-items:center; gap:.7rem; font-weight:550 }
+.field { display:grid; gap:.38rem; min-width:0; align-content:start }
+[aria-invalid=true]:not([type=checkbox]) { border:2px solid var(--danger)!important; background-color:var(--danger-bg)!important }
+dialog { margin:auto; border:1px solid var(--edge); padding:clamp(1rem,4vw,2rem);
+  color:var(--ink); background:var(--surface); border-radius:var(--radius);
+  width:min(31rem,100% - 2rem); max-height:90vh; max-height:90dvh; overflow:auto }
+dialog::backdrop { background:rgb(8 34 30 / .62) }
+dialog h2 { font-size:1.8rem }
+dialog h3 { line-height:1.4 }
+dialog .actions { justify-content:flex-end; margin-top:.5rem }
+body:has(dialog[open]) { overflow:hidden }
+.foot { border-top:1px solid var(--line); margin-top:clamp(2.5rem,6vw,5rem) }
+.foot-inner { padding-block:1.35rem; gap:.6rem 2rem }
+.foot a { min-height:2.8rem; display:inline-flex; gap:.45rem; align-items:center; font-weight:620 }
+@media(max-width:47rem) {
+  .mast-inner { gap:.5rem; padding-block:.85rem .6rem }
+  nav { width:100%; gap:.4rem 1rem; justify-content:space-between }
+  nav>a,nav>button.quiet,#display { font-size:.92rem }
+  .wordmark { font-size:1.08rem }
+  .wordmark svg { width:2.35rem }
+}
+@media(max-width:26rem) {
+  nav { column-gap:.65rem }
+  nav>a,nav>button.quiet,#display { font-size:.875rem }
+  #display { padding-inline:.55rem }
+}
+@media(forced-colors:active) {
+  :focus-visible { outline:3px solid Highlight }
+  button[aria-selected=true],button[aria-pressed=true],button.primary,.button.primary { border:3px solid Highlight; text-decoration:underline }
+  .card,.note { border:1px solid CanvasText }
+}
+@media print {
+  :root { color-scheme:light; font-size:10pt!important; background:#fff; --ink:#111; --muted:#222;
+    --paper:#fff; --surface:#fff; --soft:#fff; --tint:#fff; --accent:#111; --line:#999; --shadow:none }
+  nav,.foot,.skip,dialog,.no-print,button,.button { display:none!important }
+  .wrap { width:100% }
+  .card { box-shadow:none; break-inside:avoid }
+  a { color:inherit }
+  h1,h2,h3 { break-after:avoid }
+  p,li { orphans:3; widows:3 }
+}
+
+.foot { border-top:0 }
+.license { background:var(--tint); border-block:1px solid var(--line) }
+.license-inner { display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between; padding-block:1.8rem }
+.license h2 { font:720 1.12rem/1.5 var(--sans); letter-spacing:-.012em; text-wrap:pretty }
+.license p { margin-top:.35rem; max-width:76ch }
+.license kbd { font:640 .96em var(--sans) }
+.license-links { display:flex; flex-direction:column; gap:.25rem; align-items:center }
+.license-links .button { min-height:2.9rem }
+.license-links a { text-align:center }
+.license-links a .icon { width:1.05rem }
+@media(max-width:62rem) {
+  .license-links { flex-direction:row; gap:.5rem 1rem; flex-wrap:wrap }
+  .license-inner { padding-block:1.4rem }
+}
+
+.intro { display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.55rem); padding-block:2.1rem 1.7rem }
+.intro p { font-size:1.05rem; margin-top:.38rem; color:var(--muted) }
+.intro .art { width:5.7rem; padding:.3rem; border-radius:1.35rem }
+.plain-art .art { background:#cde9dc }
+.lesson-art .art { background:#dfe7fa }
+.stem-art .art { background:#fbe7ab }
+.budget-art .art { background:#f9d8c7 }
+.layout { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) minmax(17rem,31%); gap:1.35rem }
+.layout>* { min-width:0 }
+.toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; justify-content:space-between }
+.workspace { display:grid; gap:1.35rem; grid-template-columns:minmax(0,1fr) }
+.workspace h2 { font-family:var(--sans); font-size:1.32rem; line-height:1.3; letter-spacing:-.025em; font-weight:750 }
+.number { font-variant-numeric:tabular-nums }
+.context { display:inline-flex; align-items:center; gap:.4em; font-weight:690; color:var(--accent); font-size:.92rem }
+.segment { display:inline-flex; align-items:stretch; gap:.35rem; flex-wrap:wrap }
+.segment button { flex:1 1 auto; border-radius:.6rem }
+#help-dialog { width:min(37rem,100% - 2rem) }
+#help-dialog li+li { margin-top:.85rem }
+#notice:empty { display:none }
+@media(max-width:60rem) { .layout { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:40rem) {
+  .intro { flex-direction:column; align-items:start; gap:.75rem; padding-block:1.4rem 1.2rem }
+  .intro .art { width:4rem; border-radius:1rem }
+  .intro p { font-size:1rem }
+  .segment { width:100% }
+}
+@media print { .intro .art { display:none } }
+.sheet-layout { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); gap:1.5rem; align-items:start }
+.sheet-layout>* { min-width:0 }
+.switches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:.25rem .7rem }
+.switches label { font-size:.94rem }
+#bank-list { display:grid; gap:.46rem; max-height:19.5rem; padding:.45rem; margin:-.45rem; overflow:auto; scroll-padding:.5rem }
+.entry { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.15rem; align-items:center }
+.entry label { padding:.35rem; justify-content:center; min-width:2.8rem }
+.entry .pick { text-align:left; justify-content:flex-start; align-items:baseline; padding:.7rem; gap:.72rem }
+.pick small { display:block; font-weight:480; margin-top:.15rem; font-size:.85rem }
+.bank-actions { justify-content:space-between }
+#option-list { gap:.55rem; margin:.7rem 0 }
+.option-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.55rem; align-items:center }
+.option-row label { min-width:2.85rem; font-weight:650 }
+.option-row button { padding:.52rem }
+#preview { max-height:70vh; overflow:auto; scrollbar-gutter:stable; }
+.sheet-layout .segment button { font-size:.91rem }
+#preview-heading:focus-visible { outline-offset:2px }
+@media(min-width:61rem) and (min-height:46rem) {
+  .sheet-layout .preview-box { position:sticky; top:1rem }
+  #preview { max-height:min(67vh,100vh - 22rem) }
+}
+@media(max-width:60.99rem) {
+  .sheet-layout { grid-template-columns:minmax(0,1fr) }
+  #preview { max-height:none; overflow:visible }
+}
+@media(max-width:38rem) { .sheet-layout .output-actions { display:grid; grid-template-columns:minmax(0,1fr) } }
+.sheet-art .art { background:#d1ebf4 }
+.bilingual-art .art { background:#fae0df }
+.survey-art .art { background:#e5e0fa }
+.workspace .stack { grid-template-columns:minmax(0,1fr) }
+.workspace .stack,.workspace .card { min-width:0 }
+.workspace .small { max-width:78ch }
+.workspace .between { gap:.55rem 1rem }
+.workspace .note:empty,#feedback:empty { display:none }
+.workspace p+p { margin-top:0 }
+.workspace [type=button] .icon { pointer-events:none }
+.workspace .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.95rem }
+.workspace .pair>* { min-width:0 }
+.workspace .action-note { margin-top:.65rem }
+.workspace .pill { padding:.32rem .72rem; background:var(--tint); border-radius:1.2rem; font-weight:660; font-size:.88rem }
+.workspace .down { transform:rotate(180deg) }
+.workspace .output-actions { display:flex; flex-wrap:wrap; gap:.65rem }
+.workspace .output-actions>* { flex:1 1 auto }
+.workspace .paper-view { overflow-wrap:anywhere; background:var(--surface); padding:clamp(1rem,2.6vw,2.3rem);
+  border-radius:.65rem; border:1px solid var(--edge); box-shadow:0 3px 0 var(--line); min-width:0 }
+.workspace .preview-box { background:var(--soft); border:1px solid var(--line); padding:clamp(.8rem,1.6vw,1.35rem); border-radius:1rem }
+.workspace .control-strip { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center }
+.workspace .control-strip button { padding:.5rem; min-width:2.85rem }
+.workspace .callout { align-items:flex-start; display:flex; gap:.8rem }
+.workspace .callout .icon { margin-top:.15rem }
+.workspace .load-note { margin-top:-.45rem }
+.workspace .subline { border-bottom:1px solid var(--line); padding-bottom:.85rem }
+.workspace .toolbar { gap:.65rem 1.5rem }
+.workspace .toolbar .actions { gap:.6rem }
+.workspace .issue-list { display:grid; justify-items:start; gap:.48rem }
+.workspace .issue-list button { background:transparent; color:var(--danger); text-align:left; border:1px solid transparent;
+  text-decoration:underline; text-underline-offset:.2rem; justify-content:flex-start; padding:.4rem }
+.workspace .issue-list button:hover { border-color:currentColor }
+dialog .field>textarea { min-width:0 }
+a.helper { display:inline-flex; align-items:center; gap:.4rem; min-height:2.85rem; font-weight:650 }
+#printout { display:none }
+@media(max-width:42rem) {
+ .workspace .pair { grid-template-columns:minmax(0,1fr) }
+ .workspace .toolbar .actions { width:100%; gap:.5rem }
+ .workspace .toolbar .actions button { flex:auto }
+}
+@media print {
+ @page { margin:13mm }
+ body .mast,main .intro,main .workspace>:not(#printout),body>noscript { display:none!important }
+ html:root,html:root body,main.wrap { background:white!important; margin:0!important; width:100%!important; max-width:none!important }
+ .workspace,#printout { display:block!important }
+ #printout { color:#101816; background:white; line-height:1.45; letter-spacing:normal; word-spacing:normal }
+ #printout p,#printout li { max-width:none }
+}
+</style>
+<style id="document-css">
+.copy-page { overflow-wrap:anywhere; font:normal 1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:normal; word-spacing:normal; font-variant-numeric:tabular-nums; min-width:0 }
+.copy-page * { box-sizing:border-box }
+.copy-page p,.copy-page ul,.copy-page ol,.copy-page li,.copy-page dd,.copy-page dl,
+.copy-page h1,.copy-page h2,.copy-page h3,.copy-page h4 { margin:0; max-width:none }
+.copy-page .doc-title { font:720 1.65em/1.22 Georgia,serif; letter-spacing:-.025em; margin:0; text-wrap:pretty }
+.copy-page .doc-label { font-size:.84em; font-weight:750; margin-bottom:.42em; letter-spacing:.055em; text-transform:uppercase }
+.copy-page .doc-block { white-space:pre-wrap; text-align:start }
+.copy-page .doc-line { border-bottom:1.5px solid currentColor; padding-bottom:.9em; margin-bottom:1.12em }
+.copy-page .doc-note { margin-top:1.15em; font-size:.92em; border-top:1px solid currentColor; padding-top:.8em }
+.copy-page .doc-intro { margin-top:.75em; line-height:1.55 }
+.copy-page.big-type { font-size:1.5rem }
+:root.plain .copy-page .doc-title { font-family:system-ui,sans-serif }
+:root.spaced .paper-view .copy-page { line-height:1.9; letter-spacing:.03em; word-spacing:.12em }
+@media print {
+ @page { margin:13mm }
+ .copy-page { font-size:12pt; color:#111; line-height:1.45; letter-spacing:normal; word-spacing:normal }
+ .copy-page.big-type { font-size:18pt }
+ .copy-page h1,.copy-page h2,.copy-page h3,.copy-page h4,.copy-page .doc-label { break-after:avoid }
+ .copy-page p,.copy-page li { orphans:2; widows:2 }
+ .copy-page .doc-line { break-inside:avoid }
+}
+.copy-page .name-row { display:flex; gap:1em; flex-wrap:wrap; margin-bottom:1.1em; font-size:.92em; font-weight:600 }
+.copy-page .name-row span { flex:1 1 6em; display:flex; gap:.48em; align-items:baseline }
+.copy-page .name-row span:first-child { flex-grow:1.9 }
+.copy-page .name-row span:after { content:""; display:block; flex:1; border-bottom:1px solid currentColor }
+.copy-page .problems { padding-inline-start:1.5em }
+.copy-page .problems>li { padding-inline-start:.36em; margin:0 0 1.25em; break-inside:avoid }
+.copy-page .problems>li::marker { font-weight:730 }
+.copy-page .question-text { font-weight:640; white-space:pre-wrap; line-height:1.45 }
+.copy-page .responses { margin:.48em 0 0; padding-inline-start:1.6em; list-style-type:upper-alpha }
+.copy-page .responses li { padding-inline-start:.28em; margin:.18em 0; white-space:pre-wrap }
+.copy-page .write-line { border-bottom:1px solid currentColor; height:2.05em }
+.copy-page .clue,.copy-page .solution,.copy-page .teacher-note { margin:.45em 0 0; white-space:pre-wrap }
+.copy-page .solution { font-weight:680 }
+.copy-page .teacher-note { border-inline-start:3px solid currentColor; padding-inline-start:.72em }
+.copy-page .clue { font-size:.94em; font-style:italic }
+.copy-page .ticket .doc-title { font-size:1.34em }
+.copy-page .ticket .doc-line { margin:0 0 .8em; padding-bottom:.5em }
+.copy-page .ticket .name-row { margin-bottom:.7em }
+.copy-page .ticket .problems>li { margin-bottom:.65em }
+.copy-page .ticket .write-line { height:1.75em }
+.copy-page .ticket .doc-label { margin-bottom:.18em }
+.copy-page .second { display:none }
+.copy-page.measure { position:fixed; inset:0 auto auto -20000px; visibility:hidden; width:178mm; font-size:12pt; line-height:1.45; display:flow-root }
+.copy-page.measure.big-type { font-size:18pt }
+@media print {
+ .copy-page.twice .ticket { min-height:119mm; display:flow-root; break-inside:avoid }
+ .copy-page.twice .second { display:flow-root; border-top:1.6px dashed currentColor; padding-top:6mm }
+ .copy-page .question-text { break-after:avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast" id="top">
+  <div class="wrap mast-inner">
+    <div class="wordmark"><svg viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+    <path d="M26 2v5M14 5l3 5M38 5l-3 5M6 13l5 3M46 13l-5 3"/>
+  </g>
+  <path d="M15 22a11 11 0 0 1 22 0L26 29Z" fill="#f3ab32"/>
+  <path fill="currentColor" d="M2 19q12 0 22 9v16Q16 37 2 36ZM50 19q-12 0-22 9v16q8-7 22-8Z"/>
+  <path d="M6 24q7 .5 14 6M46 24q-7 .5-14 6" fill="none" stroke="var(--paper)" stroke-width="2"/>
+</svg> Open Public Good Tools</div>
+    <nav aria-label="Main">
+      <a href="../index.html#tools" data-suite><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" height="7" width="7" rx="1"/><rect x="14" y="3" height="7" width="7" rx="1"/><rect x="3" y="14" height="7" width="7" rx="1"/><rect x="14" y="14" height="7" width="7" rx="1"/></svg> All tools</a>
+      <button class="quiet" type="button" id="help"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.7q-1 .5-1 2M12 17h.05"/></svg> How to use</button>
+      <button type="button" id="display" aria-haspopup="dialog"><span aria-hidden="true" class="aa">Aa</span> Display</button>
+    </nav>
+  </div>
+</header>
+<noscript><p class="wrap note warning">Enable JavaScript in your browser to use this tool. No internet connection is needed.</p></noscript>
+<main class="wrap" id="main" tabindex="-1">
+  <div class="intro sheet-art">
+    <svg class="art" viewBox="0 0 156 156" fill="none" aria-hidden="true" focusable="false" stroke="#173b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="rotate(8 76 86)">
+    <rect x="29" y="23" width="94" height="112" rx="7" fill="#558ac2"/>
+    <rect x="36" y="28" width="82" height="97" rx="3" fill="#fffdee"/>
+    <path d="M57 22h9c0-15 20-15 20 0h9v15H57Z" fill="#f8bb54"/>
+    <circle cx="76" cy="20" r="3" stroke="none" fill="#173b34"/>
+    <path d="M50 56h8v8h-8ZM50 82h8v8h-8ZM50 106h8v8h-8Z" fill="#c7e7df"/>
+    <path d="M68 54h35M68 63h20M68 81h27M68 90h19M68 107h30"/>
+    <path d="m45 53 7 8 12-17M45 79l7 8 12-16" stroke="#167050" stroke-width="4"/>
+   </g>
+   <g transform="rotate(-18 115 108)">
+    <path d="M89 91h55v38H89q11-18 0-38Z" fill="#ffcb5c"/>
+    <path d="m102 111 8 7 19-17" stroke-width="5"/>
+   </g>
+   <path d="M16 25v15M9 32h14m111 20v12m-6-6h12M20 115l-9 5"/>
+  </svg>
+    <div>
+      <h1>Worksheet &amp; exit ticket builder</h1>
+      <p>Write questions or open a saved quiz. Print the student copy and answer key separately.</p>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="toolbar">
+      <div class="actions">
+        <button type="button" id="new"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> New sheet</button>
+        <button type="button" id="open"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 15V3M7 8l5-5 5 5"/></svg> Open lesson or sheet</button>
+        <input id="load" type="file" accept=".json,application/json" aria-label="Open a worksheet or quiz lesson JSON file" hidden>
+        <button type="button" id="save"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h14l4 4v14H3ZM7 21v-8h10v8M7 3v5h9V3"/></svg> Save draft</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="sample" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></svg> Water cycle</button>
+        <button type="button" id="reflection"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Try an exit ticket</button>
+      </div>
+    </div>
+    <div class="note" id="notice" role="status"></div>
+    <div id="issues" role="alert" hidden tabindex="-1" class="note errors issue-list"></div>
+    <div class="sheet-layout">
+      <div class="stack tools-side">
+        <section class="card stack" aria-labelledby="settings">
+          <div class="between">
+            <h2 id="settings">Handout</h2>
+            <span id="included-count" class="pill" role="status"></span>
+          </div>
+          <div class="segment" role="group" aria-label="Handout format">
+            <button type="button" id="worksheet" aria-pressed="true">Worksheet</button>
+            <button type="button" id="ticket" aria-pressed="false">Exit ticket</button>
+          </div>
+          <div class="field">
+            <label id="title-label" for="sheet-title">Title</label>
+            <input type="text" id="sheet-title" aria-labelledby="title-label" maxlength="140" autocomplete="off" placeholder="Today’s topic">
+          </div>
+          <div class="field">
+            <label id="directions-label" for="directions">Directions <span class="small">(optional)</span></label>
+            <textarea id="directions" aria-labelledby="directions-label" rows="2" maxlength="1200" autocomplete="off" placeholder="What should students do?"></textarea>
+          </div>
+          <div class="switches">
+            <label class="choice"><input id="nameLine" type="checkbox" aria-label="Name and date"> Name and date</label>
+            <label class="choice"><input id="large-print" type="checkbox" aria-label="Large print (18 pt)"> Large print (18 pt)</label>
+            <label class="choice"><input id="hints" type="checkbox" aria-label="Show hints"> Show hints</label>
+            <label class="choice" id="double-field" hidden><input id="double" type="checkbox" aria-label="Two per page"> Two per page</label>
+          </div>
+          <p id="file-note" class="small">Edit this example or open a JSON file from Save lesson in the quiz builder. Drafts include the key.</p>
+        </section>
+        <section class="card stack" aria-labelledby="bank">
+          <div class="between">
+            <h2 id="bank">Questions</h2>
+            <button type="button" id="add" class="primary"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> Add question</button>
+          </div>
+          <p class="small">Check the questions to include. Choose a question to edit it.</p>
+          <div id="bank-list" role="group" aria-labelledby="bank"></div>
+          <div class="actions bank-actions">
+            <button type="button" class="quiet" id="all">Include all</button>
+            <button type="button" class="quiet" id="none">Clear selection</button>
+          </div>
+          <div class="stack rule" id="editor">
+            <div class="between">
+              <h3 id="editing">Question 1</h3>
+              <div class="control-strip">
+                <button id="up" type="button" aria-label="Move question up" title="Move up"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+                <button id="down" type="button" aria-label="Move question down" title="Move down"><span class="down"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></span></button>
+                <button id="duplicate" type="button" aria-label="Duplicate question" title="Duplicate"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="12" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10q0 2 2 2h1"/></svg></button>
+                <button id="remove" type="button" class="danger" aria-label="Remove question" title="Remove"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-16 0 1 15h12l1-15M9 6V3h6v3M10 10v7m4-7v7"/></svg></button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="prompt" id="prompt-label">Question or prompt</label>
+              <textarea id="prompt" rows="3" maxlength="1500" aria-labelledby="prompt-label" autocomplete="off"></textarea>
+            </div>
+            <div class="pair">
+              <div class="field">
+                <label for="type" id="type-label">Response</label>
+                <select id="type" aria-labelledby="type-label"><option value="short">Written</option><option value="choice">Multiple choice</option></select>
+              </div>
+              <div class="field">
+                <label for="lines" id="lines-label">Writing lines</label>
+                <select id="lines" aria-labelledby="lines-label"></select>
+              </div>
+            </div>
+            <div class="field" id="written">
+              <label for="answers" id="answers-label">Sample answer <span class="small">(key only)</span></label>
+              <textarea id="answers" aria-labelledby="answers-label" rows="2" maxlength="1500" placeholder="Leave blank for an open response" autocomplete="off"></textarea>
+            </div>
+            <fieldset id="choices" hidden>
+              <legend>Options</legend>
+              <p class="small">Select the circle beside the correct answer for the key.</p>
+              <div id="option-list" class="stack"></div>
+              <button type="button" id="add-option"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> Add option</button>
+            </fieldset>
+            <div class="field">
+              <label id="hint-label" for="hint">Hint <span class="small">(optional)</span></label>
+              <textarea id="hint" aria-labelledby="hint-label" rows="2" maxlength="800" placeholder="Included only when Show hints is checked" autocomplete="off"></textarea>
+            </div>
+            <div class="field">
+              <label id="explanation-label" for="explanation">Teaching note <span class="small">(key only)</span></label>
+              <textarea id="explanation" aria-labelledby="explanation-label" rows="2" maxlength="2000" placeholder="Look for these ideas…" autocomplete="off"></textarea>
+            </div>
+            <div class="between">
+              <button id="add-last" type="button"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> Add question</button>
+              <button id="see-preview" class="quiet" type="button">View preview <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="preview-box stack" aria-labelledby="preview-heading">
+        <div class="between">
+          <h2 id="preview-heading" tabindex="-1">Preview</h2>
+          <div class="segment" role="group" aria-label="Preview and export">
+            <button id="student-copy" type="button" aria-pressed="true">Student sheet</button>
+            <button id="key" type="button" aria-pressed="false">Answer key</button>
+          </div>
+        </div>
+        <p class="small" id="copy-note">Check the student copy before printing.</p>
+        <div class="output-actions">
+          <button type="button" id="print" class="primary"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 18H3V8h18v10h-4M7 14h10v7H7ZM17 11h.1"/></svg> <span id="print-label">Print student sheet</span></button>
+          <button type="button" id="html"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> <span id="html-label">Save student HTML</span></button>
+        </div>
+        <div class="paper-view" id="preview"></div>
+        <p class="small" id="fit-note"></p>
+        <p class="small">Use the Print button for the copy shown. Ctrl+P or Cmd+P in the editor always prints the student version. For a PDF, choose Save as PDF in your print dialog.</p>
+      </section>
+    </div>
+    <template id="trash-icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-16 0 1 15h12l1-15M9 6V3h6v3M10 10v7m4-7v7"/></svg></template>
+    <div id="printout"></div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="license">
+    <div class="wrap license-inner">
+      <div>
+        <h2>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</h2>
+        <p>Press <kbd>Ctrl+S</kbd> or <kbd>Cmd+S</kbd> on a Mac. Choose “HTML only” if offered. Save your work separately.</p>
+        <p class="small">CC0 covers the project’s sample content. MIT covers the code, artwork and guides.</p>
+      </div>
+      <div class="license-links">
+        <a class="button primary" href="worksheet-builder.html" data-suite data-single download="worksheet-builder.html"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> Save this tool</a>
+        <a href="https://github.com/graytomas11-crypto/open-public-good-tools">GitHub repository <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap between foot-inner">
+    <span class="small">Open Public Good Tools · Works offline in your browser</span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+<dialog id="display-dialog" aria-labelledby="display-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="display-title">Display settings</h2>
+      <button type="submit" aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="field">
+      <label for="theme" id="theme-label">Page colors</label>
+      <select id="theme" aria-labelledby="theme-label">
+        <option value="paper">Cream with dark ink</option>
+        <option value="white">White with black text</option>
+        <option value="night">Dark with light text</option>
+      </select>
+    </div>
+    <div>
+      <label class="choice"><input type="checkbox" aria-label="Larger text" id="large"> Larger text</label>
+      <label class="choice"><input type="checkbox" aria-label="Extra spacing" id="spaced"> Extra spacing</label>
+      <label class="choice"><input type="checkbox" aria-label="Simple headings" id="plain"> Simple headings</label>
+    </div>
+    <p class="small">You can also zoom in with your browser. On a keyboard, press Ctrl and +, or Cmd and + on a Mac.</p>
+    <div class="actions">
+      <button type="button" id="restore-display">Reset display</button><button type="submit" class="primary">Done</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="help-title">How to use this tool</h2>
+      <button type="submit" aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <ol>
+      <li>Choose <strong>New sheet</strong>, edit a sample, or open an editable JSON file from <strong>Save lesson</strong> in the quiz builder. A student practice HTML file cannot be used as a draft.</li>
+      <li>Choose Worksheet for a longer task. For an exit ticket, select one to three prompts that will tell you what to teach next.</li>
+      <li>Check the questions to include. Choose a question to edit it, give it more writing space or change its order. Optional hints go on the student page only when requested.</li>
+      <li>Preview the student sheet. Choose <strong>Large print</strong> for 18-point body text. When an exit ticket fits, print two copies and cut along the dashed line. Use standard margins and verify the print preview.</li>
+      <li>Print or save the student HTML, then choose <strong>Answer key</strong> for a separate teacher copy. Student files omit the key and teacher notes. Check your own prompts and hints for accidental answers.</li>
+    </ol>
+    <p>Save draft keeps up to 250 questions and all answer information in an editable JSON file. Keep that file private. Download it before leaving this page.</p>
+    <a class="helper" data-suite href="interactive-lesson-builder.html">Open the quiz builder <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <div class="actions"><button type="submit" class="primary">Done</button></div>
+  </form>
+</dialog>
+<script id="display-settings">
+// The only preference saved across pages in this tab is how the page looks.
+(function displaySettings() {
+  const byId = id => document.getElementById(id);
+  const options = ['large', 'spaced', 'plain'];
+  const theme = byId('theme');
+  const key = 'opgt.display.v1';
+  function apply(prefs) {
+    theme.value = ['paper','white','night'].includes(prefs.theme) ? prefs.theme : 'paper';
+    document.documentElement.dataset.theme = theme.value;
+    for (const option of options) {
+      byId(option).checked = prefs[option] === true;
+      document.documentElement.classList.toggle(option, byId(option).checked);
+    }
+    window.dispatchEvent(new Event('displaychange'));
+  }
+  function save(prefs) {
+    apply(prefs);
+    try { sessionStorage.setItem(key, JSON.stringify(prefs)); } catch { /* File pages may disallow storage. */ }
+  }
+  try { apply(JSON.parse(sessionStorage.getItem(key)) || {}); } catch { apply({}); }
+  byId('display').addEventListener('click', () => byId('display-dialog').showModal());
+  byId('restore-display').addEventListener('click', () => save({}));
+  byId('display-dialog').addEventListener('change', () => {
+    const prefs = { theme: theme.value };
+    for (const option of options) prefs[option] = byId(option).checked;
+    save(prefs);
+  });
+  // A single file can be copied outside the downloaded collection.
+  if (location.protocol === 'file:' && !/\/(tools|docs)\/[^/]+$/i.test(location.pathname)) {
+    for (const link of document.querySelectorAll('a[data-suite]')) link.hidden = true;
+  }
+})();
+</script>
+<script id="local-utilities">
+const UI = (() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const make = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  function download(content, type, filename) {
+    const url = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'}));
+    const link = make('a');
+    link.href = url;
+    link.download = filename;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function filename(value, fallback) {
+    return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-')
+      .slice(0,65).replace(/^-+|-+$/g,'') || fallback;
+  }
+  // Use a modal with a safe default for actions that would replace work.
+  function confirmAction(title, message, action) {
+    return new Promise(resolve => {
+      const dialog = make('dialog');
+      dialog.setAttribute('aria-labelledby','confirm-heading');
+      dialog.setAttribute('aria-describedby','confirm-description');
+      const form = make('form', undefined, 'stack');
+      form.method = 'dialog';
+      const heading = make('h2',title);
+      heading.id = 'confirm-heading';
+      const description = make('p', message);
+      description.id = 'confirm-description';
+      const buttons = make('div', undefined, 'actions');
+      const cancel = make('button','Cancel');
+      cancel.value = 'cancel';
+      cancel.autofocus = true;
+      const accept = make('button', action, 'danger');
+      accept.value = 'accept';
+      buttons.append(cancel, accept);
+      form.append(heading, description, buttons);
+      dialog.append(form);
+      document.body.append(dialog);
+      dialog.addEventListener('close', () => {
+        const accepted = dialog.returnValue === 'accept';
+        dialog.remove();
+        resolve(accepted);
+      }, {once:true});
+      dialog.showModal();
+    });
+  }
+  byId('help').addEventListener('click', () => byId('help-dialog').showModal());
+  return {byId, make, download, filename, confirmAction};
+})();
+</script>
+<script id="paper-copy">
+// Shared export helpers. Only the newly built document travels with a printed or saved copy.
+const Paper = (() => {
+  'use strict';
+  const {byId:$,make,download} = UI;
+  const status = message => { $('notice').textContent = message; };
+  function page(large=false) {
+    return make('div',undefined,large?'copy-page big-type':'copy-page');
+  }
+  function save(content,title,filename) {
+    const doc = document.implementation.createHTMLDocument('');
+    const meta = pairs => {
+      const tag = doc.createElement('meta');
+      for (const [name,value] of Object.entries(pairs)) tag.setAttribute(name,value);
+      doc.head.append(tag);
+    };
+    doc.documentElement.lang = 'en';
+    doc.head.replaceChildren();
+    meta({charset:'utf-8'});
+    meta({name:'viewport',content:'width=device-width, initial-scale=1'});
+    meta({name:'robots',content:'noindex, nofollow'});
+    meta({name:'referrer',content:'no-referrer'});
+    meta({'http-equiv':'Content-Security-Policy', content:"default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"});
+    doc.title = title;
+    const icon = doc.createElement('link');
+    icon.rel = 'icon';
+    icon.href = 'data:,';
+    doc.head.append(icon);
+    const notice = Array.from(document.head.childNodes).find(n => n.nodeType === 8 && n.data.includes('MIT License'));
+    if (notice) doc.head.append(notice.cloneNode(true));
+    const style = doc.createElement('style');
+    style.textContent = 'body{margin:0;color:#142b28;background:white}main{max-width:50rem;margin:auto;padding:clamp(1rem,4vw,2.7rem)}@media print{main{padding:0;max-width:none}}'+'\n'+$('document-css').textContent;
+    doc.head.append(style);
+    const main = doc.createElement('main');
+    main.append(content);
+    doc.body.append(main);
+    download('<!DOCTYPE html>\n'+doc.documentElement.outerHTML+'\n','text/html',filename+'.html');
+  }
+  function onPrint(render) {
+    let requested = '';
+    const prepare = () => {
+      const printout = $('printout');
+      printout.replaceChildren();
+      const content = render(requested);
+      if (content) printout.append(content);
+    };
+    window.addEventListener('beforeprint',prepare);
+    window.addEventListener('afterprint',() => {
+      requested = '';
+      $('printout').replaceChildren();
+    });
+    return (which='') => {
+      requested = which;
+      prepare();
+      try { window.print(); } finally { requested = ''; }
+    };
+  }
+  // Read text strictly, before changing the active project. Never display a path or parse error containing user data.
+  async function read(file,limit) {
+    if (!file || file.size > limit || !file.size) throw new Error('File size');
+    return new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  }
+  function action(text,label,icon,fn,style='') {
+    const button = make('button',text,style);
+    button.type = 'button';
+    button.setAttribute('aria-label',label);
+    button.title = label;
+    if (icon) button.prepend($(icon).content.cloneNode(true));
+    button.addEventListener('click',fn);
+    return button;
+  }
+  function explain(list,getField,jump) {
+    const box = $('issues');
+    for (const e of document.querySelectorAll('[data-invalid]')) {
+      e.removeAttribute('aria-invalid');
+      e.removeAttribute('aria-errormessage');
+      e.removeAttribute('data-invalid');
+    }
+    box.replaceChildren();
+    box.hidden = !list.length;
+    if (!list.length) return true;
+    box.append(make('h2','Check these fields'));
+    for (const [i,problem] of list.slice(0,8).entries()) {
+      const button = make('button',problem.message);
+      button.type = 'button';
+      button.id = 'problem-'+i;
+      button.addEventListener('click',() => getField(problem,true)?.focus());
+      box.append(button);
+      const field = getField(problem,false);
+      if (field) {
+        field.dataset.invalid = 'true';
+        field.setAttribute('aria-invalid','true');
+        field.setAttribute('aria-errormessage',button.id);
+      }
+    }
+    if (list.length>8) box.append(make('p','Showing the first 8 of '+list.length+' items.'));
+    if (jump) box.focus();
+    return false;
+  }
+  return {page,save,onPrint,read,status,action,explain};
+})();
+</script>
+<script id="lesson-model">
+const Lessons = (() => {
+  'use strict';
+  const levels = ['Warm-up','Core','Challenge'];
+  const types = ['choice','short'];
+  function blank() {
+    return {type:'choice',prompt:'',level:'Core',choices:['',''],correct:0,answers:'',hint:'',explanation:''};
+  }
+  function sample() {
+    return {title:'The water cycle', questions:[
+      {...blank(),prompt:'What process turns liquid water into water vapor?', level:'Warm-up',
+        choices:['Freezing','Evaporation','Condensation'], correct:1,
+        hint:'Think of a puddle drying in the sun.',
+        explanation:'During evaporation, liquid water enters the air as a gas. This can happen even when water is not boiling.'},
+      {...blank(),type:'short',prompt:'What is the process called when water vapor cools and turns into liquid drops?', answers:'Condensation\nWater condensation',
+        hint:'Think of the tiny drops on the outside of a cold glass.',
+        explanation:'Condensation forms liquid drops from water vapor in the air. Clouds can form this way too.'},
+      {...blank(),prompt:'Two identical wet towels hang in the shade. One is in moving air. Which will usually dry faster?',level:'Challenge',
+        choices:['The towel in moving air','The towel in still air','Neither can dry without sunlight'],
+        hint:'What happens to the damp air right next to each towel?',
+        explanation:'Moving air carries water vapor away. That leaves room for more water to evaporate from the towel.'}
+    ]};
+  }
+  function normalize(value) {
+    return value.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
+  }
+  function accepted(question) {
+    return question.answers.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  }
+  function problems(lesson) {
+    const errors = [];
+    if (!lesson.title.trim()) errors.push({index:-1,id:'lesson-title',message:'Give the lesson a title.'});
+    lesson.questions.forEach((q,i) => {
+      const add = (id,message) => errors.push({index:i,id,message:'Question '+(i+1)+' — '+message});
+      if (!q.prompt.trim()) add('prompt','Enter a question.');
+      if (q.type === 'choice') {
+        const seen = new Set();
+        q.choices.forEach((value,choice) => {
+          const label = String.fromCharCode(65+choice);
+          const clean = normalize(value);
+          if (!clean) add('choice-'+choice,'Fill in option '+label+' or remove it.');
+          else if (seen.has(clean)) add('choice-'+choice,'Option '+label+' repeats an earlier option.');
+          seen.add(clean);
+        });
+      } else if (!accepted(q).length) add('answers','Enter at least one accepted answer.');
+    });
+    return errors;
+  }
+  // Project files can include work in progress. Recreate only known keys and field types.
+  function readProject(text) {
+    const data = JSON.parse(text);
+    function check(condition) { if (!condition) throw new Error('Invalid lesson format'); }
+    const t = (s,max,single=false) => {
+      check(typeof s === 'string' && s.length <= max && !s.includes('\0') && !(single && /[\r\n]/.test(s)));
+      return s;
+    };
+    check(data && data.format === 'open-lesson-v1' && Array.isArray(data.questions));
+    check(data.questions.length > 0 && data.questions.length <= 250);
+    const title = t(data.title,140,true);
+    const questions = data.questions.map(q => {
+      check(q && types.includes(q.type) && levels.includes(q.level));
+      check(Array.isArray(q.choices) && q.choices.length >= 2 && q.choices.length <= 6);
+      check(Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.choices.length);
+      return {type:q.type, level:q.level, prompt:t(q.prompt,1500), hint:t(q.hint,800),
+        explanation:t(q.explanation,2000), answers:t(q.answers,1500), correct:q.correct,
+        choices:q.choices.map(s => t(s,500,true))};
+    });
+    return {title,questions};
+  }
+  function project(lesson) {
+    return JSON.stringify({format:'open-lesson-v1',title:lesson.title,questions:lesson.questions},null,2);
+  }
+  function studentCopy(lesson) {
+    if (problems(lesson).length) throw new Error('Complete each question before sharing.');
+    const questions = lesson.questions.map(q => {
+      const common = {prompt:q.prompt.trim(), type:q.type, level:q.level, hint:q.hint.trim(), explanation:q.explanation.trim()};
+      if (q.type === 'choice') return {...common, choices:q.choices.map(x => x.trim()),correct:q.correct};
+      return {...common, answers:accepted(q)};
+    });
+    return {title:lesson.title.trim(),questions};
+  }
+  function safeJSON(data) {
+    return JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, c => '\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+  }
+  return {blank,sample,problems,accepted,readProject,project,studentCopy,safeJSON};
+})();
+</script>
+<script id="sheet-model">
+const Sheets = (() => {
+  'use strict';
+  const blank = () => ({...Lessons.blank(),type:'short',lines:3,include:true});
+  function fresh() {
+    return {title:'',mode:'worksheet',directions:'',nameLine:true,hints:false,large:false,double:false,questions:[blank()]};
+  }
+  function fromLesson(lesson) {
+    return {...fresh(),title:lesson.title,questions:lesson.questions.map(q => ({
+      ...q,choices:[...q.choices],lines:q.type==='choice'?0:2,include:true
+    }))};
+  }
+  function sample() {
+    const sheet = fromLesson(Lessons.sample());
+    sheet.directions = 'Circle one choice or write a short answer. Then explain one answer to a partner.';
+    return sheet;
+  }
+  function ticket() {
+    const prompts = [
+      ['Write one idea you can explain now.','Look for a specific idea in the student’s own words.'],
+      ['Give an example that shows how it works.','Check that the example fits the idea.'],
+      ['What question do you still have?','Use common questions to plan the next lesson.']
+    ];
+    return {...fresh(),mode:'ticket',title:'Before you go',double:true,
+      questions:prompts.map(([prompt,explanation],i)=>({...blank(),prompt,explanation,lines:i<2?2:1}))};
+  }
+  const selected = sheet => sheet.questions.filter(q=>q.include);
+  function project(sheet) {
+    return JSON.stringify({...sheet,format:'open-sheet-v1'},null,2);
+  }
+  function readProject(text) {
+    const raw = JSON.parse(text);
+    if (raw && raw.format === 'open-lesson-v1') return fromLesson(Lessons.readProject(text));
+    const check = test => { if (!test) throw new Error('Invalid worksheet format'); };
+    check(raw && raw.format === 'open-sheet-v1' && ['worksheet','ticket'].includes(raw.mode));
+    check(typeof raw.directions === 'string' && raw.directions.length<=1200 && !raw.directions.includes('\0'));
+    for (const k of ['nameLine','hints','large','double']) check(typeof raw[k]==='boolean');
+    const data = Lessons.readProject(JSON.stringify({format:'open-lesson-v1',title:raw.title,questions:raw.questions}));
+    const questions = data.questions.map((q,i)=>{
+      const {lines,include} = raw.questions[i];
+      check(typeof include==='boolean' && Number.isInteger(lines) && lines>=0 && lines<=10);
+      return {...q,lines,include};
+    });
+    return {title:data.title,questions,mode:raw.mode,directions:raw.directions,nameLine:raw.nameLine,
+      hints:raw.hints,large:raw.large,double:raw.double};
+  }
+  function problems(sheet) {
+    const errors = [];
+    if (!sheet.title.trim()) errors.push({id:'sheet-title',message:'Give the handout a title.'});
+    if (!selected(sheet).length) errors.push({id:'all',message:'Include at least one question.'});
+    sheet.questions.forEach((q,index) => {
+      if (!q.include) return;
+      const issue = (id,text) => errors.push({id,index,message:'Question '+(index+1)+' — '+text});
+      if (!q.prompt.trim()) issue('prompt','Write a question or leave it out of the handout.');
+      if (q.type==='choice') {
+        const seen = new Set();
+        q.choices.forEach((text,i) => {
+          const value = text.trim().replace(/\s+/g,' ').normalize('NFC').toLowerCase();
+          if (!value) issue('choice-'+i,'Enter text for option '+String.fromCharCode(65+i)+'.');
+          else if (seen.has(value)) issue('choice-'+i,'Change the repeated option '+String.fromCharCode(65+i)+'.');
+          seen.add(value);
+        });
+      }
+    });
+    return errors;
+  }
+  // Keep drafts and teacher-only fields out of the student copy, even when printing from a teacher preview.
+  function copy(sheet,isKey) {
+    if (problems(sheet).length) throw new Error('Finish the worksheet first.');
+    return {
+      title:sheet.title.trim(),mode:sheet.mode,directions:sheet.directions.trim(),large:sheet.large,
+      nameLine:sheet.nameLine&&!isKey,double:sheet.mode==='ticket'&&sheet.double&&!isKey,isKey,
+      questions:selected(sheet).map(q => {
+        const entry = {prompt:q.prompt.trim(),choices:q.type==='choice'?q.choices.map(t=>t.trim()):[],
+          lines:isKey?0:q.lines,hint:sheet.hints?q.hint.trim():''};
+        if (isKey) {
+          entry.solution = q.type==='choice' ? String.fromCharCode(65+q.correct)+'. '+q.choices[q.correct].trim() :
+            Lessons.accepted(q).join(' / ') || 'Open response. Review individually.';
+          entry.explanation = q.explanation.trim();
+        }
+        return entry;
+      })
+    };
+  }
+  return {blank,fresh,fromLesson,sample,ticket,project,readProject,problems,selected,copy};
+})();
+</script>
+<script id="sheet-app">
+(function handouts(){
+  'use strict';
+  const {byId:$,make,download,filename,confirmAction} = UI;
+  const {status} = Paper;
+  let sheet = Sheets.sample(), current = 0, key = false, dirty = false, tried = false, pending = 0;
+  const item = () => sheet.questions[current];
+  const title = () => sheet.mode==='ticket'?'Exit ticket':'Worksheet';
+  const labels = {nameLine:'nameLine','large-print':'large',double:'double',hints:'hints'};
+  for (let i=0;i<=10;i++) $('lines').add(new Option(i===0?'None':String(i),String(i)));
+  function render(data,preview=false) {
+    const body = Paper.page(data.large);
+    const part = make('div',undefined,data.mode==='ticket'?'ticket':'sheet');
+    const top = make('div',undefined,'doc-line');
+    top.append(make('p',data.isKey?'Teacher answer key':title(),'doc-label'),
+      make(preview?'h3':'h1',data.title,'doc-title'));
+    if (data.directions) top.append(make('p',data.directions,'doc-intro doc-block'));
+    part.append(top);
+    if (data.nameLine) {
+      const identity = make('div',undefined,'name-row');
+      identity.append(make('span','Name'),make('span','Date'));
+      part.append(identity);
+    }
+    const list = make('ol',undefined,'problems');
+    for (const q of data.questions) {
+      const row = make('li');
+      row.append(make('p',q.prompt,'question-text'));
+      if (q.hint) row.append(make('p','Hint — '+q.hint,'clue'));
+      if (data.isKey) {
+        row.append(make('p',q.solution,'solution'));
+        if (q.explanation) row.append(make('p',q.explanation,'teacher-note'));
+      } else {
+        if (q.choices.length) {
+          const answers = make('ol',undefined,'responses');
+          for (const text of q.choices) answers.append(make('li',text));
+          row.append(answers);
+        }
+        for (let line=0;line<q.lines;line++) {
+          const space = make('div',undefined,'write-line');
+          space.setAttribute('aria-hidden','true');
+          row.append(space);
+        }
+      }
+      list.append(row);
+    }
+    part.append(list);
+    body.append(part);
+    if (data.double && data.questions.length<=5) {
+      // Measure a conservative usable area shared by portrait Letter and A4 at the intended print size.
+      const test = body.cloneNode(true);
+      test.classList.add('measure');
+      test.setAttribute('aria-hidden','true');
+      document.body.append(test);
+      const fit = test.getBoundingClientRect().height <= 116*96/25.4;
+      test.remove();
+      if (fit) {
+        body.classList.add('twice');
+        const extra = part.cloneNode(true);
+        extra.querySelector('.doc-title').replaceWith(make('p',data.title,'doc-title'));
+        extra.classList.add('second');
+        extra.setAttribute('aria-hidden','true');
+        body.append(extra);
+      }
+    }
+    return body;
+  }
+  function getField(issue,focus) {
+    if (issue.index!==undefined && issue.index!==current) {
+      if (!focus) return null;
+      current = issue.index;
+      edit();
+    }
+    return $(issue.id);
+  }
+  function validate(jump=false) {
+    const errors = Sheets.problems(sheet);
+    if (jump) tried = true;
+    if (!errors.length) tried = false;
+    Paper.explain(tried?errors:[],getField,jump);
+    return !errors.length;
+  }
+  function preview() {
+    clearTimeout(pending);
+    const count = Sheets.selected(sheet).length;
+    $('included-count').textContent = count+' of '+sheet.questions.length+' included';
+    $('student-copy').setAttribute('aria-pressed',String(!key));
+    $('key').setAttribute('aria-pressed',String(key));
+    $('student-copy').textContent = sheet.mode==='ticket'?'Student ticket':'Student sheet';
+    $('copy-note').textContent = key ? 'Teacher copy. Keep these answers and notes separate from student copies.' :
+      (sheet.mode==='ticket'?'Choose a few prompts to check before students leave.':'Only the checked questions will appear on this handout.');
+    $('copy-note').className = key?'note warning':'small';
+    $('print-label').textContent = key?'Print answer key':sheet.mode==='ticket'?'Print tickets':'Print student sheet';
+    $('html-label').textContent = key?'Save key HTML':'Save student HTML';
+    let fit = '';
+    if (validate()) {
+      const copy = Sheets.copy(sheet,key);
+      const node = render(copy,true);
+      $('preview').replaceChildren(node);
+      if (copy.double) fit = node.classList.contains('twice')?
+        'One ticket is shown here. Print at 100% on portrait Letter or A4 for two copies. Cut along the dashed line.' :
+        'This ticket needs more space. The printout will contain one copy. Shorten the text or use fewer writing lines to fit two.';
+    } else {
+      $('preview').replaceChildren(make('p',Sheets.problems(sheet)[0].message,'note warning'));
+    }
+    $('fit-note').hidden = !fit;
+    $('fit-note').textContent = fit;
+    const box = $('preview');
+    const scroll = box.scrollHeight > box.clientHeight+2;
+    if (scroll) {
+      box.tabIndex=0;
+      box.setAttribute('role','region');
+      box.setAttribute('aria-label',key?'Answer key preview':'Student copy preview');
+    } else {
+      for (const attr of ['tabindex','role','aria-label']) box.removeAttribute(attr);
+    }
+  }
+  function change(slow=false) {
+    dirty = true;
+    status('');
+    $('file-note').textContent = 'Save draft to keep your changes. This JSON file includes teacher notes and answers.';
+    clearTimeout(pending);
+    if (slow && sheet.questions.length>30) pending = setTimeout(preview,150);
+    else preview();
+  }
+  function bankText(button,q,i) {
+    const prompt = q.prompt.trim().replace(/\s+/g,' ') || 'Untitled question';
+    const text = make('span',prompt.length>75?prompt.slice(0,74)+'…':prompt);
+    text.append(make('small',q.level+' · '+(q.type==='choice'?'Multiple choice':'Written')));
+    button.replaceChildren(make('strong',String(i+1)),text);
+    button.setAttribute('aria-pressed',String(i===current));
+  }
+  function refreshPick() {
+    bankText($('pick-'+current),item(),current);
+  }
+  function drawBank() {
+    const bank = $('bank-list');
+    const previous = bank.scrollTop;
+    bank.replaceChildren();
+    sheet.questions.forEach((q,i)=>{
+      const group = make('div',undefined,'entry');
+      const toggle = make('label',undefined,'choice');
+      const input = make('input');
+      input.id = 'include-'+i;
+      input.type = 'checkbox';
+      input.checked = q.include;
+      input.setAttribute('aria-label','Include question '+(i+1));
+      input.addEventListener('change',()=>{q.include=input.checked;change();});
+      toggle.append(input);
+      const button = make('button',undefined,'pick');
+      button.id='pick-'+i;
+      button.type = 'button';
+      bankText(button,q,i);
+      button.addEventListener('click',()=>{current=i;edit();$('prompt').focus();});
+      group.append(toggle,button);
+      bank.append(group);
+    });
+    bank.scrollTop = previous;
+    const active = $('pick-'+current).getBoundingClientRect(), bounds = bank.getBoundingClientRect();
+    if (active.top<bounds.top) bank.scrollTop += active.top-bounds.top-8;
+    else if (active.bottom>bounds.bottom) bank.scrollTop += active.bottom-bounds.bottom+8;
+    $('up').disabled=current===0;
+    $('down').disabled=current===sheet.questions.length-1;
+    $('add').disabled=$('add-last').disabled=$('duplicate').disabled=sheet.questions.length>=250;
+  }
+  function drawOptions() {
+    const q = item(), choice = q.type==='choice';
+    $('written').hidden = choice;
+    $('choices').hidden = !choice;
+    const list = $('option-list');
+    list.replaceChildren();
+    if (!choice) return;
+    q.choices.forEach((value,i)=>{
+      const row = make('div',undefined,'option-row');
+      const letter = String.fromCharCode(65+i);
+      const radio = make('input');
+      radio.type='radio';
+      radio.name='correct';
+      radio.checked=i===q.correct;
+      radio.setAttribute('aria-label',letter+' — mark correct');
+      radio.addEventListener('change',()=>{q.correct=i;change();});
+      const label = make('label',letter,'choice');
+      label.prepend(radio);
+      const input = make('input');
+      input.type='text';
+      input.value=value;
+      input.maxLength=500;
+      input.autocomplete='off';
+      input.id='choice-'+i;
+      input.setAttribute('aria-label','Option '+letter);
+      input.addEventListener('input',()=>{q.choices[i]=input.value;change(true);});
+      row.append(label,input);
+      if (q.choices.length>2) row.append(Paper.action('','Remove option '+letter,'trash-icon',async()=>{
+        if (q.choices[i].trim() && !await confirmAction('Remove option '+letter+'?','Check the answer key after removing a choice.','Remove option')) return;
+        q.choices.splice(i,1);
+        if (q.correct===i) q.correct=0;
+        else if (q.correct>i) q.correct--;
+        drawOptions();change();
+        $('choice-'+Math.min(i,q.choices.length-1)).focus();
+        status('Option removed. Check the selected answer.');
+      },'danger'));
+      list.append(row);
+    });
+    $('add-option').disabled=q.choices.length>=6;
+  }
+  function edit() {
+    drawBank();
+    $('editing').textContent='Question '+(current+1);
+    for (const id of ['prompt','type','lines','answers','hint','explanation']) $(id).value=item()[id];
+    drawOptions();
+    preview();
+  }
+  function format() {
+    for (const id of ['worksheet','ticket']) $(id).setAttribute('aria-pressed',String(sheet.mode===id));
+    $('double-field').hidden=sheet.mode!=='ticket';
+  }
+  function draw() {
+    $('sheet-title').value=sheet.title;
+    $('directions').value=sheet.directions;
+    for (const [id,field] of Object.entries(labels)) $(id).checked=sheet[field];
+    format();
+    edit();
+  }
+  for (const id of ['worksheet','ticket']) $(id).addEventListener('click',()=>{
+    if (sheet.mode===id) return;
+    sheet.mode=id;format();change();
+  });
+  $('sheet-title').addEventListener('input',()=>{sheet.title=$('sheet-title').value;change(true);});
+  $('directions').addEventListener('input',()=>{sheet.directions=$('directions').value;change(true);});
+  for (const [id,field] of Object.entries(labels)) $(id).addEventListener('change',()=>{
+    sheet[field]=$(id).checked;change();
+  });
+  for (const id of ['prompt','type','lines','answers','hint','explanation']) {
+    $(id).addEventListener(id==='type'||id==='lines'?'change':'input',()=>{
+      const q = item();
+      q[id]=id==='lines'?Number($(id).value):$(id).value;
+      if (id==='type') {
+        q.lines=q.type==='choice'?0:3;
+        $('lines').value=q.lines;
+        drawOptions();
+      }
+      refreshPick();
+      change(true);
+    });
+  }
+  $('add-option').addEventListener('click',()=>{
+    if (item().choices.length>=6) return;
+    item().choices.push('');
+    drawOptions();change();$('choice-'+(item().choices.length-1)).focus();
+  });
+  for (const id of ['all','none']) $(id).addEventListener('click',()=>{
+    sheet.questions.forEach((q,i)=>{q.include=$( 'include-'+i).checked=id==='all';});
+    change();
+  });
+  for (const id of ['add','add-last','duplicate']) $(id).addEventListener('click',()=>{
+    if (sheet.questions.length>=250) return;
+    const next = id==='duplicate'?{...item(),choices:[...item().choices],include:true}:Sheets.blank();
+    current = id==='duplicate'?current+1:sheet.questions.length;
+    sheet.questions.splice(current,0,next);
+    edit();change();$('prompt').focus();
+    status('Question '+(current+1)+' added.');
+  });
+  $('remove').addEventListener('click',async()=>{
+    if (!await confirmAction('Remove question '+(current+1)+'?','This also removes its answer and teaching note.','Remove question')) return;
+    sheet.questions.splice(current,1);
+    if (!sheet.questions.length) sheet.questions.push(Sheets.blank());
+    current=Math.min(current,sheet.questions.length-1);
+    edit();change();$('prompt').focus();status('Question removed.');
+  });
+  for (const id of ['up','down']) $(id).addEventListener('click',()=>{
+    const next=current+(id==='up'?-1:1);
+    if (next<0||next>=sheet.questions.length) return;
+    const q=sheet.questions.splice(current,1)[0];
+    sheet.questions.splice(next,0,q);
+    current=next;
+    edit();change();($(id).disabled?$('prompt'):$(id)).focus();
+    status('Moved to position '+(current+1)+'.');
+  });
+  for (const id of ['student-copy','key']) $(id).addEventListener('click',()=>{
+    key=id==='key';
+    preview();$('preview').scrollTop=0;
+  });
+  $('see-preview').addEventListener('click',()=>{preview();$('preview-heading').focus();});
+  async function replace(next,note) {
+    if (dirty && !await confirmAction('Replace this handout?','Save your draft first if you want to keep your edits.','Replace handout')) return;
+    sheet=next;
+    current=0;
+    tried=dirty=key=false;
+    draw();
+    $('file-note').textContent=note+' Save a draft to keep changes. The draft includes teacher notes and answers.';
+    status('');
+    $('preview').scrollTop=0;
+    $('sheet-title').focus();
+  }
+  $('new').addEventListener('click',()=>replace(Sheets.fresh(),'New worksheet.'));
+  $('sample').addEventListener('click',()=>replace(Sheets.sample(),'Water cycle example loaded.'));
+  $('reflection').addEventListener('click',()=>replace(Sheets.ticket(),'Reflection ticket loaded.'));
+  $('open').addEventListener('click',()=>$('load').click());
+  $('load').addEventListener('change',async()=>{
+    const file=$('load').files[0];
+    $('load').value='';
+    if (!file) return;
+    try {
+      const draft = Sheets.readProject(await Paper.read(file,16000000));
+      await replace(draft,'Questions loaded.');
+    } catch {status('Could not open this file. Choose a JSON draft from Save lesson or Save draft, up to 16 MB. Your current sheet is unchanged.');}
+  });
+  $('save').addEventListener('click',()=>{
+    download(Sheets.project(sheet),'application/json',filename(sheet.title,'class')+'-sheet.json');
+    status('Editable draft requested. Keep this file with your teacher materials.');
+  });
+  const print = Paper.onPrint(which=>{
+    const errors=Sheets.problems(sheet);
+    return errors.length?make('p','Handout incomplete. '+errors[0].message):render(Sheets.copy(sheet,which==='key'));
+  });
+  $('print').addEventListener('click',()=>{if (validate(true)) print(key?'key':'student');});
+  $('html').addEventListener('click',()=>{
+    if (!validate(true)) return;
+    const data=Sheets.copy(sheet,key);
+    Paper.save(render(data),data.title+' | '+(key?'Teacher answer key':title()),
+      filename(sheet.title,'class')+(key?'-answer-key':'-student-'+sheet.mode));
+    status(key?'Teacher key requested. Keep it separate from student files.':'Student HTML requested. This copy omits the answer key and teaching notes.');
+  });
+  let resize;
+  function onSize(){ clearTimeout(resize); resize=setTimeout(preview,120); }
+  window.addEventListener('resize',onSize);
+  window.addEventListener('displaychange',onSize);
+  draw();
+})();
+</script>
+</body>
+</html>
