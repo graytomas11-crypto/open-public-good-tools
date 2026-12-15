@@ -2,12 +2,15 @@
 
 Four free browser tools for teaching, writing and small grant budgets. Each tool is a single HTML file with its own styles, JavaScript, illustrations and instructions. There is no sign-up, build step, server, API key, tracking script, external font or subscription.
 
+[Open the tool library](https://graytomas11-crypto.github.io/open-public-good-tools/) · [Download the offline ZIP](https://github.com/graytomas11-crypto/open-public-good-tools/archive/refs/heads/main.zip)
+
 ## Start here
 
 1. In the GitHub repository, choose **Code → Download ZIP**. If someone gave you the folder, skip this step.
 2. Extract the ZIP. Open [index.html](index.html) with a recent browser such as Chrome, Edge, Firefox or Safari. On a Chromebook, use the Files app to extract the ZIP and open the HTML file in Chrome.
 3. Pick a tool. JavaScript must be enabled. Once the folder is on the device, you can disconnect from the internet and reopen it.
-4. Save your work before closing or reloading a page. The downloads go to the location your browser uses for files.
+4. On the live site, choose **Save this tool** for a single HTML download. Ctrl+S or Cmd+S and “HTML only” also work in browsers that offer this choice. A saved hub by itself needs the other files, so use the ZIP for the collection.
+5. Save your work before closing or reloading a page. The downloads go to the location your browser uses for files.
 
 Keep the folders together for the library links. You can also copy any one file from `tools/` to a USB drive or classroom folder. Its calculations, instructions and downloads work on their own. In a web preview that blocks scripts, download the file and open it in a browser instead.
 
@@ -56,6 +59,12 @@ gh api 'repos/{owner}/{repo}/pages' --jq '{html_url,status,source}'
 ```
 
 For a downloaded ZIP without Git history, start a repository first with `git init -b main`, `git add .` and `git commit -m "Import Open Public Good Tools"` in the extracted folder. A fork already has a repository. Skip the create command in that case.
+
+### If you publish a fork
+
+Update the absolute GitHub and Pages URLs in the footer links, ZIP links, metadata, [sitemap](sitemap.xml), [crawler rules](robots.txt), documentation and tests. The social preview in `assets/` is used by link previews. None of the tools load it during use.
+
+The project site is under a path. Crawlers look for [robots.txt at a host’s root](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt), so the file in this project does not set host-wide policy on GitHub Pages. Each public HTML page allows indexing. If you control a domain root, you can serve the file there. Search providers decide when and whether a page is indexed.
 
 ## Project layout and contributions
 

@@ -17,6 +17,10 @@ The first two commands require Python 3.9+ and Node.js 18+ with no additional mo
 - **test_validator.py** adds deliberate faults to temporary copies. The original pages are never changed.
 - **browser_smoke.js** opens local files in an isolated, temporary Chrome profile. It switches the page offline, checks dynamic labels and small screens, exercises each tool, validates actual downloads and opens an exported student file. It removes its own temporary profile and downloads when finished. It opens no ports and uses no installed extensions.
 
+## Checking a deployed release
+
+Run `python3 tests/validate_suite.py --published` locally first. After GitHub Pages finishes deploying the same commit, run `python3 tests/check_live.py`. This separate, opt-in check uses the internet. It compares the public hub, direct HTML links, image, crawler files and public ZIP with the local files, without signing in or uploading anything. The test requires the published version and checkout to match.
+
 ## Human review
 
 1. With the device disconnected, open the extracted hub and every tool. Also move a single tool outside the folder and open it. Check that the tool still works without its neighbors.

@@ -6,6 +6,20 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Teacher and student guide | Open Public Good Tools</title>
+<meta name="description" content="Run an offline quiz, use flashcards and teach hands-on science and math with free printable activities for the classroom.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Open Public Good Tools contributors">
+<meta property="og:title" content="Teacher and student guide | Open Public Good Tools">
+<meta property="og:description" content="Run an offline quiz, use flashcards and teach hands-on science and math with free printable activities for the classroom.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Public Good Tools">
+<meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/docs/teacher-guide.html">
+<meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/assets/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Free offline tools for writing, quizzes, STEM and grant budgets.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!--
 MIT License
@@ -199,6 +213,21 @@ body:has(dialog[open]) { overflow:hidden }
   p,li { orphans:3; widows:3 }
 }
 
+.foot { border-top:0 }
+.license { background:var(--tint); border-block:1px solid var(--line) }
+.license-inner { display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between; padding-block:1.8rem }
+.license h2 { font:720 1.12rem/1.5 var(--sans); letter-spacing:-.012em; text-wrap:pretty }
+.license p { margin-top:.35rem; max-width:76ch }
+.license kbd { font:640 .96em var(--sans) }
+.license-links { display:flex; flex-direction:column; gap:.25rem; align-items:center }
+.license-links .button { min-height:2.9rem }
+.license-links a { text-align:center }
+.license-links a .icon { width:1.05rem }
+@media(max-width:62rem) {
+  .license-links { flex-direction:row; gap:.5rem 1rem; flex-wrap:wrap }
+  .license-inner { padding-block:1.4rem }
+}
+
 main.wrap { max-width:59rem; padding-block:2.4rem 0 }
 .guide-head p { font-size:1.13rem; margin-top:.75rem; max-width:65ch }
 .guide-head { margin-bottom:1.7rem }
@@ -325,7 +354,19 @@ strong { font-weight:710 }
   </section>
 </main>
 <footer class="foot">
-
+  <div class="license">
+    <div class="wrap license-inner">
+      <div>
+        <h2>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</h2>
+        <p>Press <kbd>Ctrl+S</kbd> or <kbd>Cmd+S</kbd> on a Mac. Choose “HTML only” if offered. Save your work separately.</p>
+        <p class="small">CC0 covers the project’s sample content. MIT covers the code, artwork and guides.</p>
+      </div>
+      <div class="license-links">
+        <a class="button primary" href="https://github.com/graytomas11-crypto/open-public-good-tools/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> Download all (.zip)</a>
+        <a href="https://github.com/graytomas11-crypto/open-public-good-tools">GitHub repository <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+  </div>
   <div class="wrap between foot-inner">
     <span class="small">Open Public Good Tools · Works offline in your browser</span>
     <a href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
