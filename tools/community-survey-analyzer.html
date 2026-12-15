@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Community survey analyzer | Open Public Good Tools</title>
+<meta name="description" content="Summarize multiple-choice survey results from a local CSV. Withhold small groups, compare counts and percentages, and export accessible tables offline.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Open Public Good Tools contributors">
+<meta property="og:title" content="Community survey analyzer | Open Public Good Tools">
+<meta property="og:description" content="Summarize multiple-choice survey results from a local CSV. Withhold small groups, compare counts and percentages, and export accessible tables offline.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Public Good Tools">
+<meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/tools/community-survey-analyzer.html">
+<meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/assets/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Free offline tools for writing, quizzes, STEM and grant budgets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<!--
+MIT License
+
+Copyright (c) 2026 Open Public Good Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --paper:#faf9f3; --surface:#fffefa; --soft:#efefe6; --ink:#152e2a; --muted:#394d48;
+  --line:#ced6cb; --edge:#687c73; --accent:#124e41; --on-accent:#fff;
+  --tint:#e0f0e6; --hover:#0b3b33; --focus:#004bba; --gold:#fac657;
+  --warning:#fff0cb; --danger:#84251e; --danger-bg:#ffede8; --lavender:#e6e6fc;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --shadow:0 2px 0 rgba(24,52,44,.06); --radius:1rem; --measure:73rem;
+  font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.6;
+}
+:root[data-theme="white"] {
+  --paper:#fff; --surface:#fff; --soft:#f5f5f5; --ink:#111; --muted:#242424;
+  --line:#a0a7a4; --edge:#474b4b; --accent:#063b37; --tint:#e5f2ef;
+}
+:root[data-theme="night"] {
+  color-scheme:dark; --paper:#101e1c; --surface:#192b29; --soft:#243c38; --ink:#fffdf2;
+  --muted:#d7e4dc; --line:#48615b; --edge:#98ada4; --accent:#b0f1d2; --on-accent:#0b2d25;
+  --tint:#1d4237; --hover:#d6fce9; --focus:#ffce54; --shadow:none;
+  --warning:#4d3710; --danger:#ffd1c9; --danger-bg:#492321; --lavender:#353251;
+}
+:root.large { font-size:125% }
+:root.spaced { line-height:1.9; word-spacing:.12em; letter-spacing:.03em }
+:root.spaced p { margin-bottom:2.85em }
+:root.spaced :is(h1,h2,h3,.wordmark,button,.button) { letter-spacing:.015em; line-height:1.5 }
+:root.plain { --serif:var(--sans) }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset { margin:0 }
+body { overflow-wrap:anywhere }
+p,li { max-width:72ch }
+h1,h2,h3,h4 { line-height:1.16; text-wrap:balance }
+h1,h2 { font-family:var(--serif); font-weight:600; letter-spacing:-.035em }
+h1 { font-size:clamp(2.1rem,4.5vw,3.35rem) }
+h2 { font-size:clamp(1.6rem,3vw,2.1rem) }
+h3 { font-size:1.15rem; letter-spacing:-.015em }
+p+p { margin-top:.85rem }
+ul,ol { padding-inline-start:1.4em }
+li+li { margin-top:.48em }
+svg { display:block; flex:none; max-width:100%; height:auto }
+a { color:var(--accent); text-underline-offset:.2em; text-decoration-thickness:.09em }
+a:hover { text-decoration-thickness:.16em }
+button,input,select,textarea { font:inherit; color:inherit; max-width:100%; min-width:0 }
+button,summary,select,label:has(input[type=checkbox]),label:has(input[type=radio]) { cursor:pointer }
+button,.button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em; min-height:2.875rem; min-width:2.875rem;
+  font-size:.96rem; font-weight:660; line-height:1.4; text-align:center; background:var(--surface);
+  border:1px solid var(--edge); border-radius:.65rem; color:var(--ink); padding:.58rem .95rem;
+  text-decoration:none; max-width:100%; white-space:normal;
+}
+button:hover,.button:hover { background:var(--soft); border-color:var(--ink) }
+button.primary,.button.primary,button[aria-pressed="true"],button[aria-selected="true"] {
+  background:var(--accent); color:var(--on-accent); border-color:var(--accent);
+}
+button.primary:hover,.button.primary:hover,button[aria-pressed="true"]:hover,
+button[aria-selected="true"]:hover { background:var(--hover); border-color:var(--hover) }
+button.quiet,.button.quiet { background:transparent; border:1px solid transparent; color:var(--accent) }
+button.quiet:hover,.button.quiet:hover { background:var(--soft); text-decoration:underline; text-underline-offset:.2em }
+button.danger { color:var(--danger); border-color:currentColor }
+button.danger:hover { background:var(--danger-bg) }
+button:disabled,button:disabled:hover { cursor:default; background:var(--soft); border-color:var(--line); color:var(--muted) }
+:focus-visible,.focus-group:focus-within {
+  outline:3px solid var(--focus); outline-offset:3px; box-shadow:0 0 0 3px var(--surface);
+}
+:focus:not(:focus-visible) { outline:none }
+:target,:focus-visible { scroll-margin-block:1.25rem }
+.sr-only,.skip:not(:focus) {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; border:0;
+}
+.skip:focus { position:fixed; top:1rem; left:1rem; z-index:20; background:var(--surface); padding:1rem }
+.icon { width:1.25em; height:1.25em }
+.wrap { width:min(var(--measure), 100% - clamp(2rem,7.6vw,7rem)); margin-inline:auto }
+.mast { border-bottom:1px solid var(--line) }
+.mast-inner,nav,.row,.actions,.between,.wordmark,.tagline,.note-line { display:flex; align-items:center }
+.mast-inner,.between { justify-content:space-between; gap:.9rem; flex-wrap:wrap }
+.mast-inner { padding-block:.95rem }
+.wordmark { gap:.62rem; color:var(--ink); text-decoration:none; line-height:1.2;
+  font-size:1.16rem; font-weight:780; letter-spacing:-.037em }
+.wordmark svg { width:2.65rem }
+nav { flex-wrap:wrap; gap:.35rem 1.75rem }
+nav>a,nav>button.quiet { display:inline-flex; gap:.45rem; align-items:center; min-height:2.85rem;
+  font-size:.965rem; font-weight:620; text-decoration:none; color:var(--ink); padding:.25rem .08rem }
+nav>a { min-width:2.8rem; justify-content:center }
+nav>a:hover { text-decoration:underline }
+nav>button.quiet:hover { background:none }
+#display { background:transparent; border-radius:2rem; padding-inline:.9rem; font-weight:600 }
+#display:hover { background:var(--soft) }
+.aa { font-family:Georgia,serif; font-size:1.14rem; letter-spacing:-.04em }
+.row,.actions { gap:.7rem; flex-wrap:wrap }
+.stack { display:grid; gap:1rem; align-content:start }
+.stack>*,.row>*,.between>* { min-width:0 }
+.sub,.small,.eyebrow { color:var(--muted) }
+.small { font-size:.9rem; line-height:1.55 }
+.eyebrow { font-size:.78rem; font-weight:750; letter-spacing:.095em; text-transform:uppercase }
+.card { padding:clamp(1rem,2.2vw,1.6rem); border:1px solid var(--line);
+  background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow); min-width:0 }
+.note { background:var(--tint); padding:1rem 1.25rem; border-radius:.8rem; line-height:1.6 }
+.note-line { gap:.6rem; align-items:baseline }
+.note-line>.icon { align-self:flex-start; margin-top:.15em }
+.warning { background:var(--warning) }
+.errors { background:var(--danger-bg); color:var(--danger) }
+.errors:empty,.note:empty { display:none }
+.rule { border-top:1px solid var(--line); padding-top:1rem }
+details { min-width:0 }
+summary { font-weight:680; min-height:2.85rem; padding-block:.65rem; color:var(--accent) }
+summary:hover { text-decoration:underline }
+details[open]>summary { margin-bottom:.35rem }
+label,.label,legend { font-weight:660; line-height:1.5 }
+fieldset { border:none; padding:0; min-width:0 }
+legend { padding:0; margin-bottom:.6rem }
+input:not([type=checkbox],[type=radio],[type=range]),select,textarea {
+  display:block; width:100%; min-height:2.95rem; border-radius:.55rem; padding:.58rem .72rem;
+  background:var(--surface); border:1px solid var(--edge); font-size:1rem; font-weight:400;
+}
+select { text-overflow:ellipsis }
+/* Keep a full-height target on all platforms, including WebKit. */
+@supports selector(.field:has(>select)) {
+  .field:has(>select) { position:relative }
+  .field>select { appearance:none; -webkit-appearance:none; padding-right:2.2rem }
+  .field:has(>select)::after {
+    content:""; position:absolute; right:1rem; bottom:1.32rem; width:.48rem; height:.48rem;
+    border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); pointer-events:none;
+  }
+}
+@media(forced-colors:active) {
+  .field>select { appearance:auto; padding-right:.45rem }
+  .field:has(>select)::after { display:none }
+}
+textarea { resize:vertical; line-height:1.65 }
+textarea::placeholder,input::placeholder { color:var(--muted); opacity:1 }
+[type=checkbox],[type=radio] { width:1.35rem; height:1.35rem; accent-color:var(--accent); margin:0; flex:none }
+.choice { min-height:2.85rem; display:flex; align-items:center; gap:.7rem; font-weight:550 }
+.field { display:grid; gap:.38rem; min-width:0; align-content:start }
+[aria-invalid=true]:not([type=checkbox]) { border:2px solid var(--danger)!important; background-color:var(--danger-bg)!important }
+dialog { margin:auto; border:1px solid var(--edge); padding:clamp(1rem,4vw,2rem);
+  color:var(--ink); background:var(--surface); border-radius:var(--radius);
+  width:min(31rem,100% - 2rem); max-height:90vh; max-height:90dvh; overflow:auto }
+dialog::backdrop { background:rgb(8 34 30 / .62) }
+dialog h2 { font-size:1.8rem }
+dialog h3 { line-height:1.4 }
+dialog .actions { justify-content:flex-end; margin-top:.5rem }
+body:has(dialog[open]) { overflow:hidden }
+.foot { border-top:1px solid var(--line); margin-top:clamp(2.5rem,6vw,5rem) }
+.foot-inner { padding-block:1.35rem; gap:.6rem 2rem }
+.foot a { min-height:2.8rem; display:inline-flex; gap:.45rem; align-items:center; font-weight:620 }
+@media(max-width:47rem) {
+  .mast-inner { gap:.5rem; padding-block:.85rem .6rem }
+  nav { width:100%; gap:.4rem 1rem; justify-content:space-between }
+  nav>a,nav>button.quiet,#display { font-size:.92rem }
+  .wordmark { font-size:1.08rem }
+  .wordmark svg { width:2.35rem }
+}
+@media(max-width:26rem) {
+  nav { column-gap:.65rem }
+  nav>a,nav>button.quiet,#display { font-size:.875rem }
+  #display { padding-inline:.55rem }
+}
+@media(forced-colors:active) {
+  :focus-visible { outline:3px solid Highlight }
+  button[aria-selected=true],button[aria-pressed=true],button.primary,.button.primary { border:3px solid Highlight; text-decoration:underline }
+  .card,.note { border:1px solid CanvasText }
+}
+@media print {
+  :root { color-scheme:light; font-size:10pt!important; background:#fff; --ink:#111; --muted:#222;
+    --paper:#fff; --surface:#fff; --soft:#fff; --tint:#fff; --accent:#111; --line:#999; --shadow:none }
+  nav,.foot,.skip,dialog,.no-print,button,.button { display:none!important }
+  .wrap { width:100% }
+  .card { box-shadow:none; break-inside:avoid }
+  a { color:inherit }
+  h1,h2,h3 { break-after:avoid }
+  p,li { orphans:3; widows:3 }
+}
+
+.foot { border-top:0 }
+.license { background:var(--tint); border-block:1px solid var(--line) }
+.license-inner { display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between; padding-block:1.8rem }
+.license h2 { font:720 1.12rem/1.5 var(--sans); letter-spacing:-.012em; text-wrap:pretty }
+.license p { margin-top:.35rem; max-width:76ch }
+.license kbd { font:640 .96em var(--sans) }
+.license-links { display:flex; flex-direction:column; gap:.25rem; align-items:center }
+.license-links .button { min-height:2.9rem }
+.license-links a { text-align:center }
+.license-links a .icon { width:1.05rem }
+@media(max-width:62rem) {
+  .license-links { flex-direction:row; gap:.5rem 1rem; flex-wrap:wrap }
+  .license-inner { padding-block:1.4rem }
+}
+
+.intro { display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.55rem); padding-block:2.1rem 1.7rem }
+.intro p { font-size:1.05rem; margin-top:.38rem; color:var(--muted) }
+.intro .art { width:5.7rem; padding:.3rem; border-radius:1.35rem }
+.plain-art .art { background:#cde9dc }
+.lesson-art .art { background:#dfe7fa }
+.stem-art .art { background:#fbe7ab }
+.budget-art .art { background:#f9d8c7 }
+.layout { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) minmax(17rem,31%); gap:1.35rem }
+.layout>* { min-width:0 }
+.toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; justify-content:space-between }
+.workspace { display:grid; gap:1.35rem; grid-template-columns:minmax(0,1fr) }
+.workspace h2 { font-family:var(--sans); font-size:1.32rem; line-height:1.3; letter-spacing:-.025em; font-weight:750 }
+.number { font-variant-numeric:tabular-nums }
+.context { display:inline-flex; align-items:center; gap:.4em; font-weight:690; color:var(--accent); font-size:.92rem }
+.segment { display:inline-flex; align-items:stretch; gap:.35rem; flex-wrap:wrap }
+.segment button { flex:1 1 auto; border-radius:.6rem }
+#help-dialog { width:min(37rem,100% - 2rem) }
+#help-dialog li+li { margin-top:.85rem }
+#notice:empty { display:none }
+@media(max-width:60rem) { .layout { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:40rem) {
+  .intro { flex-direction:column; align-items:start; gap:.75rem; padding-block:1.4rem 1.2rem }
+  .intro .art { width:4rem; border-radius:1rem }
+  .intro p { font-size:1rem }
+  .segment { width:100% }
+}
+@media print { .intro .art { display:none } }
+.source { gap:1.05rem }
+.source .separator,.source-info { display:flex; gap:.65rem 1rem; flex-wrap:wrap; align-items:center }
+.source .separator label { font-size:.94rem }
+.source .separator .field { flex:1; min-width:9.8rem }
+.source-info { justify-content:space-between; border-top:1px solid var(--line); padding-top:1rem }
+.source-info h2 { font-size:1.1rem; margin-bottom:.2rem }
+.source .note { max-width:none }
+.analysis { display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:1.55rem; align-items:start }
+.analysis>* { min-width:0 }
+.analysis .field p { margin-top:.18rem }
+.analysis .controls { gap:.95rem }
+.controls details { padding-top:.15rem }
+.controls li { font-size:.94rem }
+#jump { display:none }
+#paste-dialog { width:min(42rem,100% - 2rem) }
+#source-text { font-family:ui-monospace,monospace; font-size:.97rem }
+#message { font-size:.96rem }
+#message button { margin-top:.75rem }
+#preview:empty { display:none }
+.result .output-actions { gap:.6rem }
+@media(max-width:60rem) {
+  .analysis { grid-template-columns:minmax(0,1fr) }
+  #jump { display:inline-flex }
+}
+@media(max-width:39rem) {
+ .source .separator { width:100% }
+ .source .separator .field { min-width:8.2rem }
+ .result .output-actions button { flex:1 1 45% }
+}
+.sheet-art .art { background:#d1ebf4 }
+.bilingual-art .art { background:#fae0df }
+.survey-art .art { background:#e5e0fa }
+.workspace .stack { grid-template-columns:minmax(0,1fr) }
+.workspace .stack,.workspace .card { min-width:0 }
+.workspace .small { max-width:78ch }
+.workspace .between { gap:.55rem 1rem }
+.workspace .note:empty,#feedback:empty { display:none }
+.workspace p+p { margin-top:0 }
+.workspace [type=button] .icon { pointer-events:none }
+.workspace .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.95rem }
+.workspace .pair>* { min-width:0 }
+.workspace .action-note { margin-top:.65rem }
+.workspace .pill { padding:.32rem .72rem; background:var(--tint); border-radius:1.2rem; font-weight:660; font-size:.88rem }
+.workspace .down { transform:rotate(180deg) }
+.workspace .output-actions { display:flex; flex-wrap:wrap; gap:.65rem }
+.workspace .output-actions>* { flex:1 1 auto }
+.workspace .paper-view { overflow-wrap:anywhere; background:var(--surface); padding:clamp(1rem,2.6vw,2.3rem);
+  border-radius:.65rem; border:1px solid var(--edge); box-shadow:0 3px 0 var(--line); min-width:0 }
+.workspace .preview-box { background:var(--soft); border:1px solid var(--line); padding:clamp(.8rem,1.6vw,1.35rem); border-radius:1rem }
+.workspace .control-strip { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center }
+.workspace .control-strip button { padding:.5rem; min-width:2.85rem }
+.workspace .callout { align-items:flex-start; display:flex; gap:.8rem }
+.workspace .callout .icon { margin-top:.15rem }
+.workspace .load-note { margin-top:-.45rem }
+.workspace .subline { border-bottom:1px solid var(--line); padding-bottom:.85rem }
+.workspace .toolbar { gap:.65rem 1.5rem }
+.workspace .toolbar .actions { gap:.6rem }
+.workspace .issue-list { display:grid; justify-items:start; gap:.48rem }
+.workspace .issue-list button { background:transparent; color:var(--danger); text-align:left; border:1px solid transparent;
+  text-decoration:underline; text-underline-offset:.2rem; justify-content:flex-start; padding:.4rem }
+.workspace .issue-list button:hover { border-color:currentColor }
+dialog .field>textarea { min-width:0 }
+a.helper { display:inline-flex; align-items:center; gap:.4rem; min-height:2.85rem; font-weight:650 }
+#printout { display:none }
+@media(max-width:42rem) {
+ .workspace .pair { grid-template-columns:minmax(0,1fr) }
+ .workspace .toolbar .actions { width:100%; gap:.5rem }
+ .workspace .toolbar .actions button { flex:auto }
+}
+@media print {
+ @page { margin:13mm }
+ body .mast,main .intro,main .workspace>:not(#printout),body>noscript { display:none!important }
+ html:root,html:root body,main.wrap { background:white!important; margin:0!important; width:100%!important; max-width:none!important }
+ .workspace,#printout { display:block!important }
+ #printout { color:#101816; background:white; line-height:1.45; letter-spacing:normal; word-spacing:normal }
+ #printout p,#printout li { max-width:none }
+}
+</style>
+<style id="document-css">
+.copy-page { overflow-wrap:anywhere; font:normal 1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:normal; word-spacing:normal; font-variant-numeric:tabular-nums; min-width:0 }
+.copy-page * { box-sizing:border-box }
+.copy-page p,.copy-page ul,.copy-page ol,.copy-page li,.copy-page dd,.copy-page dl,
+.copy-page h1,.copy-page h2,.copy-page h3,.copy-page h4 { margin:0; max-width:none }
+.copy-page .doc-title { font:720 1.65em/1.22 Georgia,serif; letter-spacing:-.025em; margin:0; text-wrap:pretty }
+.copy-page .doc-label { font-size:.84em; font-weight:750; margin-bottom:.42em; letter-spacing:.055em; text-transform:uppercase }
+.copy-page .doc-block { white-space:pre-wrap; text-align:start }
+.copy-page .doc-line { border-bottom:1.5px solid currentColor; padding-bottom:.9em; margin-bottom:1.12em }
+.copy-page .doc-note { margin-top:1.15em; font-size:.92em; border-top:1px solid currentColor; padding-top:.8em }
+.copy-page .doc-intro { margin-top:.75em; line-height:1.55 }
+.copy-page.big-type { font-size:1.5rem }
+:root.plain .copy-page .doc-title { font-family:system-ui,sans-serif }
+:root.spaced .paper-view .copy-page { line-height:1.9; letter-spacing:.03em; word-spacing:.12em }
+@media print {
+ @page { margin:13mm }
+ .copy-page { font-size:12pt; color:#111; line-height:1.45; letter-spacing:normal; word-spacing:normal }
+ .copy-page.big-type { font-size:18pt }
+ .copy-page h1,.copy-page h2,.copy-page h3,.copy-page h4,.copy-page .doc-label { break-after:avoid }
+ .copy-page p,.copy-page li { orphans:2; widows:2 }
+ .copy-page .doc-line { break-inside:avoid }
+}
+.copy-page .results { padding-block:.7em 1em; break-inside:avoid }
+.copy-page .results+.results { padding-top:1.4em; border-top:1px solid currentColor }
+.copy-page .results table { width:100%; table-layout:fixed; border-collapse:collapse; font-variant-numeric:tabular-nums }
+.copy-page .results caption { font-weight:740; text-align:start; margin-bottom:.65em; font-size:1.08em; line-height:1.35 }
+.copy-page .results caption span { display:block; font-size:.86em; font-weight:480; margin-top:.25em }
+.copy-page .results th,.copy-page .results td { padding:.63em 0; vertical-align:middle; text-align:end }
+.copy-page .results thead th { font-size:.92em; padding-top:0; border-bottom:1px solid currentColor }
+.copy-page .results tr { break-inside:avoid }
+.copy-page .results th:first-child { width:50%; text-align:start; padding-right:.6em }
+.copy-page .results th:nth-child(2) { width:22% }
+.copy-page .results th:nth-child(3) { width:28% }
+.copy-page .results tbody th { font-weight:620; line-height:1.45 }
+.copy-page .track { display:block; height:.56em; margin-top:.35em; background:var(--soft,#edf1eb); border-radius:4em; overflow:hidden }
+.copy-page .bar { background:var(--accent,#124e41); display:block; height:100%; border-radius:4em }
+.copy-page .results p { font-size:.95em; margin-top:.55em }
+.copy-page .doc-note { font-size:.91em }
+.copy-page .results bdi { overflow-wrap:anywhere }
+@media(forced-colors:active) {
+ .copy-page .track { outline:1px solid CanvasText }
+ .copy-page .bar { background:CanvasText; forced-color-adjust:none }
+}
+@media screen and (max-width:30rem) {
+ .copy-page .results th:first-child { width:43% }
+ .copy-page .results th:nth-child(2) { width:24% }
+ .copy-page .results th:nth-child(3) { width:33% }
+}
+@media print {
+ .copy-page .track { outline:.4pt solid #969d98; background:white }
+ .copy-page .bar { border-top:.52em solid #2d534b }
+ .copy-page .results caption { break-after:avoid }
+ .copy-page .results thead { display:table-header-group }
+ .copy-page .results th,.copy-page .results td { padding-block:.38em }
+ .copy-page .results { break-inside:avoid; padding-block:.55em }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast" id="top">
+  <div class="wrap mast-inner">
+    <div class="wordmark"><svg viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+    <path d="M26 2v5M14 5l3 5M38 5l-3 5M6 13l5 3M46 13l-5 3"/>
+  </g>
+  <path d="M15 22a11 11 0 0 1 22 0L26 29Z" fill="#f3ab32"/>
+  <path fill="currentColor" d="M2 19q12 0 22 9v16Q16 37 2 36ZM50 19q-12 0-22 9v16q8-7 22-8Z"/>
+  <path d="M6 24q7 .5 14 6M46 24q-7 .5-14 6" fill="none" stroke="var(--paper)" stroke-width="2"/>
+</svg> Open Public Good Tools</div>
+    <nav aria-label="Main">
+      <a href="../index.html#tools" data-suite><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" height="7" width="7" rx="1"/><rect x="14" y="3" height="7" width="7" rx="1"/><rect x="3" y="14" height="7" width="7" rx="1"/><rect x="14" y="14" height="7" width="7" rx="1"/></svg> All tools</a>
+      <button class="quiet" type="button" id="help"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.7q-1 .5-1 2M12 17h.05"/></svg> How to use</button>
+      <button type="button" id="display" aria-haspopup="dialog"><span aria-hidden="true" class="aa">Aa</span> Display</button>
+    </nav>
+  </div>
+</header>
+<noscript><p class="wrap note warning">Enable JavaScript in your browser to use this tool. No internet connection is needed.</p></noscript>
+<main class="wrap" id="main" tabindex="-1">
+  <div class="intro survey-art">
+    <svg class="art" viewBox="0 0 156 156" fill="none" aria-hidden="true" focusable="false" stroke="#173b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="rotate(-7 70 80)">
+   <rect x="24" y="25" width="99" height="101" rx="7" fill="#468173"/>
+   <rect x="28" y="20" width="101" height="100" rx="6" fill="#fffbef"/>
+   <path d="M42 36h37M42 45h25" stroke-width="4"/>
+   <path d="M44 79h14v25H44Z" fill="#ef9971"/>
+   <path d="M67 63h14v41H67Z" fill="#f6bf52"/>
+   <path d="M90 52h14v52H90Z" fill="#83b8da"/>
+   <path d="M41 105h70"/>
+   </g>
+   <path d="M111 78q16 11 27 10v17c0 18-12 29-27 35-16-7-27-17-27-35V88q13-1 27-10Z" fill="#edb445"/>
+   <path d="m98 108 9 9 17-20" stroke-width="5.5"/>
+   <path d="M13 36v14m-7-7h14m115 3v13m-6-7h12M15 114l-5 7"/>
+   <circle cx="72" cy="136" r="4" fill="#ef9971"/>
+  </svg>
+    <div>
+      <h1>Community survey analyzer</h1>
+      <p>Count choices in a local spreadsheet and check what you can share without exposing small groups.</p>
+    </div>
+  </div>
+  <div class="workspace">
+    <section class="card stack source" aria-labelledby="source-title">
+      <div class="toolbar">
+        <div class="actions">
+          <button type="button" id="open" class="primary"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 15V3M7 8l5-5 5 5"/></svg> Open CSV</button>
+          <input type="file" id="load" hidden aria-label="Choose a CSV or tab-separated text file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
+          <button type="button" id="paste"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="12" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10q0 2 2 2h1"/></svg> Paste table</button>
+          <button type="button" id="sample" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></svg> Example</button>
+          <button type="button" id="clear"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-16 0 1 15h12l1-15M9 6V3h6v3M10 10v7m4-7v7"/></svg> Clear data</button>
+        </div>
+        <div class="separator">
+          <label for="separator" id="separator-label">Separator</label>
+          <div class="field">
+            <select id="separator" aria-labelledby="separator-label">
+              <option value="auto">Detect on open</option>
+              <option value="comma">Comma</option>
+              <option value="tab">Tab</option>
+              <option value="semicolon">Semicolon</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="source-info">
+        <div>
+          <h2 id="source-title">Library hours example</h2>
+          <p id="source-info" class="small"></p>
+        </div>
+        <button type="button" id="template" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> Example CSV</button>
+      </div>
+      <p class="small note callout"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg> <span>Remove names, identifiers and comments first. Use one response per person and one choice per question. Your file stays in this tab. Clear data before leaving a shared device.</span></p>
+    </section>
+    <div id="notice" role="status" class="note"></div>
+    <div id="problem" class="note errors" tabindex="-1" role="alert" hidden></div>
+    <div id="analysis" class="analysis">
+      <section class="card stack controls" aria-labelledby="setup">
+        <div class="between">
+          <h2 id="setup">Choose what to count</h2>
+          <button type="button" class="quiet" id="jump">See report <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div class="field">
+          <label for="question" id="question-label">Question column</label>
+          <select id="question" aria-labelledby="question-label"></select>
+        </div>
+        <div class="field">
+          <label for="report-title" id="report-title-label">Public report title</label>
+          <input type="text" id="report-title" aria-labelledby="report-title-label" maxlength="120" autocomplete="off" spellcheck="false" placeholder="What did you ask?">
+        </div>
+        <div class="field">
+          <label id="preset-label" for="preset">Answer list</label>
+          <select id="preset" aria-labelledby="preset-label"></select>
+        </div>
+        <div class="field">
+          <label id="answers-label" for="answers">Answer choices</label>
+          <textarea id="answers" aria-labelledby="answers-label" aria-describedby="answer-note" rows="3" maxlength="12000" spellcheck="false" autocomplete="off" placeholder="One answer choice per line"></textarea>
+          <p id="answer-note" class="small">Use the choices from your questionnaire. To give a code a public label, type <strong>1 | Morning</strong>. Never type a person’s name.</p>
+        </div>
+        <div class="field rule">
+          <label for="group" id="group-label">Group by <span class="small">(optional)</span></label>
+          <select id="group" aria-labelledby="group-label"></select>
+        </div>
+        <div class="field" id="group-fields" hidden>
+          <label id="groups-label" for="groups">Group choices</label>
+          <textarea id="groups" aria-labelledby="groups-label" aria-describedby="group-note" rows="3" maxlength="12000" spellcheck="false" autocomplete="off" placeholder="One group per line"></textarea>
+          <p id="group-note" class="small">Choose broad categories. Use <strong>N | North</strong> to display North for a group coded N. Repeat a public label to combine related codes.</p>
+        </div>
+        <div class="field rule">
+          <label id="minimum-label" for="minimum">Minimum count per answer</label>
+          <select id="minimum" aria-labelledby="minimum-label" aria-describedby="minimum-note"></select>
+        </div>
+        <p id="minimum-note" class="small">Five is the starting setting. Use a higher minimum when your organization or the sensitivity of the data calls for it.</p>
+        <details id="rules">
+          <summary>How the privacy checks work</summary>
+          <ul>
+            <li>Each group needs at least two different answers. Every nonzero answer count must reach your minimum. Otherwise the whole group stays out of the report.</li>
+            <li>Blank answers stay out of percentages. A small nonzero number of blank answers also withholds the group. Empty rows and rows missing the selected group are skipped.</li>
+            <li>Grouped reports omit overall totals to reduce the risk of working backwards from a larger number. Only your public labels and approved counts go into downloads.</li>
+            <li>These rules reduce risk. They cannot guarantee anonymity. Avoid comparing overlapping reports, especially across different dates or groupings.</li>
+          </ul>
+        </details>
+      </section>
+      <section class="stack result" aria-labelledby="report-heading">
+        <div class="between">
+          <h2 id="report-heading" tabindex="-1">Report preview</h2>
+          <span id="report-state" class="pill"></span>
+        </div>
+        <div id="message" role="status" class="note"></div>
+        <div class="output-actions">
+          <button type="button" id="csv" class="primary"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> Export CSV</button>
+          <button type="button" id="html"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Save HTML</button>
+          <button type="button" id="print"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 18H3V8h18v10h-4M7 14h10v7H7ZM17 11h.1"/></svg> Print report</button>
+        </div>
+        <div id="preview" class="paper-view"></div>
+        <p id="release-note" class="small">Before sharing, check every public label. Consider what someone could infer from other reports. The original file and column headers stay out of the downloads.</p>
+      </section>
+    </div>
+    <div id="printout"></div>
+    <dialog id="paste-dialog" aria-labelledby="paste-heading">
+      <div class="stack">
+        <h2 id="paste-heading">Paste a table</h2>
+        <p>Copy the header row and the responses from your spreadsheet. Use only the single-choice columns you need. Leave out names and free text.</p>
+        <div class="field">
+          <label for="source-text" id="source-label">CSV or tab-separated values</label>
+          <textarea id="source-text" aria-labelledby="source-label" rows="9" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Include a header above the answers"></textarea>
+        </div>
+        <p class="small">Opening a new table clears the current one. The pasted text is cleared when this dialog closes.</p>
+        <div class="actions">
+          <button type="button" id="cancel">Cancel</button>
+          <button type="button" id="analyze" class="primary">Use table</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</main>
+<footer class="foot">
+  <div class="license">
+    <div class="wrap license-inner">
+      <div>
+        <h2>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</h2>
+        <p>Press <kbd>Ctrl+S</kbd> or <kbd>Cmd+S</kbd> on a Mac. Choose “HTML only” if offered. Save your work separately.</p>
+        <p class="small">CC0 covers the project’s sample content. MIT covers the code, artwork and guides.</p>
+      </div>
+      <div class="license-links">
+        <a class="button primary" href="community-survey-analyzer.html" data-suite data-single download="community-survey-analyzer.html"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> Save this tool</a>
+        <a href="https://github.com/graytomas11-crypto/open-public-good-tools">GitHub repository <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap between foot-inner">
+    <span class="small">Open Public Good Tools · Works offline in your browser</span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+<dialog id="display-dialog" aria-labelledby="display-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="display-title">Display settings</h2>
+      <button type="submit" aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="field">
+      <label for="theme" id="theme-label">Page colors</label>
+      <select id="theme" aria-labelledby="theme-label">
+        <option value="paper">Cream with dark ink</option>
+        <option value="white">White with black text</option>
+        <option value="night">Dark with light text</option>
+      </select>
+    </div>
+    <div>
+      <label class="choice"><input type="checkbox" aria-label="Larger text" id="large"> Larger text</label>
+      <label class="choice"><input type="checkbox" aria-label="Extra spacing" id="spaced"> Extra spacing</label>
+      <label class="choice"><input type="checkbox" aria-label="Simple headings" id="plain"> Simple headings</label>
+    </div>
+    <p class="small">You can also zoom in with your browser. On a keyboard, press Ctrl and +, or Cmd and + on a Mac.</p>
+    <div class="actions">
+      <button type="button" id="restore-display">Reset display</button><button type="submit" class="primary">Done</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog" class="stack">
+    <div class="between">
+      <h2 id="help-title">How to use this tool</h2>
+      <button type="submit" aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <ol>
+      <li>Try the library example. Central and West each have 25 answers. A third branch stays hidden because some answers occur fewer than five times. Choose <strong>Example CSV</strong> for a sample layout.</li>
+      <li>Prepare a copy of your spreadsheet with column names in row one. Use one row per person and one answer per question. Delete personal and open-text fields. Open a UTF-8 CSV or paste cells including the header.</li>
+      <li>Select a question. The analyzer recognizes some common choice lists. For other questions, enter the choices from your blank survey. A line like <strong>A | After school</strong> reads code A and displays After school. Each code must have a match.</li>
+      <li>Use <strong>Group by</strong> to compare broad categories. Supply those codes and public labels too. Case and extra spaces are ignored. The same public label combines several codes. Check that the combined categories make sense.</li>
+      <li>Review the minimum count and the report. Low counts, groups with just one answer type and small sets of blanks cause the entire group to be withheld. The analyzer cannot verify that each row is a different person.</li>
+      <li>Print or save the summary only after reviewing the labels and risks. Clear data when you finish. Avoid releasing multiple overlapping summaries that could expose small groups by subtraction.</li>
+    </ol>
+    <p class="small">Up to 5 MB, 50,000 nonempty rows, 100 columns, 500,000 cells, 20,000 characters per cell and 60 codes per list. Use distinct headers. Multi-select, weighted responses and free text need a different method. Results describe the responses supplied.</p>
+    <div class="actions"><button type="submit" class="primary">Done</button></div>
+  </form>
+</dialog>
+<script id="display-settings">
+// The only preference saved across pages in this tab is how the page looks.
+(function displaySettings() {
+  const byId = id => document.getElementById(id);
+  const options = ['large', 'spaced', 'plain'];
+  const theme = byId('theme');
+  const key = 'opgt.display.v1';
+  function apply(prefs) {
+    theme.value = ['paper','white','night'].includes(prefs.theme) ? prefs.theme : 'paper';
+    document.documentElement.dataset.theme = theme.value;
+    for (const option of options) {
+      byId(option).checked = prefs[option] === true;
+      document.documentElement.classList.toggle(option, byId(option).checked);
+    }
+    window.dispatchEvent(new Event('displaychange'));
+  }
+  function save(prefs) {
+    apply(prefs);
+    try { sessionStorage.setItem(key, JSON.stringify(prefs)); } catch { /* File pages may disallow storage. */ }
+  }
+  try { apply(JSON.parse(sessionStorage.getItem(key)) || {}); } catch { apply({}); }
+  byId('display').addEventListener('click', () => byId('display-dialog').showModal());
+  byId('restore-display').addEventListener('click', () => save({}));
+  byId('display-dialog').addEventListener('change', () => {
+    const prefs = { theme: theme.value };
+    for (const option of options) prefs[option] = byId(option).checked;
+    save(prefs);
+  });
+  // A single file can be copied outside the downloaded collection.
+  if (location.protocol === 'file:' && !/\/(tools|docs)\/[^/]+$/i.test(location.pathname)) {
+    for (const link of document.querySelectorAll('a[data-suite]')) link.hidden = true;
+  }
+})();
+</script>
+<script id="local-utilities">
+const UI = (() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const make = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  function download(content, type, filename) {
+    const url = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'}));
+    const link = make('a');
+    link.href = url;
+    link.download = filename;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function filename(value, fallback) {
+    return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-')
+      .slice(0,65).replace(/^-+|-+$/g,'') || fallback;
+  }
+  // Use a modal with a safe default for actions that would replace work.
+  function confirmAction(title, message, action) {
+    return new Promise(resolve => {
+      const dialog = make('dialog');
+      dialog.setAttribute('aria-labelledby','confirm-heading');
+      dialog.setAttribute('aria-describedby','confirm-description');
+      const form = make('form', undefined, 'stack');
+      form.method = 'dialog';
+      const heading = make('h2',title);
+      heading.id = 'confirm-heading';
+      const description = make('p', message);
+      description.id = 'confirm-description';
+      const buttons = make('div', undefined, 'actions');
+      const cancel = make('button','Cancel');
+      cancel.value = 'cancel';
+      cancel.autofocus = true;
+      const accept = make('button', action, 'danger');
+      accept.value = 'accept';
+      buttons.append(cancel, accept);
+      form.append(heading, description, buttons);
+      dialog.append(form);
+      document.body.append(dialog);
+      dialog.addEventListener('close', () => {
+        const accepted = dialog.returnValue === 'accept';
+        dialog.remove();
+        resolve(accepted);
+      }, {once:true});
+      dialog.showModal();
+    });
+  }
+  byId('help').addEventListener('click', () => byId('help-dialog').showModal());
+  return {byId, make, download, filename, confirmAction};
+})();
+</script>
+<script id="paper-copy">
+// Shared export helpers. Only the newly built document travels with a printed or saved copy.
+const Paper = (() => {
+  'use strict';
+  const {byId:$,make,download} = UI;
+  const status = message => { $('notice').textContent = message; };
+  function page(large=false) {
+    return make('div',undefined,large?'copy-page big-type':'copy-page');
+  }
+  function save(content,title,filename) {
+    const doc = document.implementation.createHTMLDocument('');
+    const meta = pairs => {
+      const tag = doc.createElement('meta');
+      for (const [name,value] of Object.entries(pairs)) tag.setAttribute(name,value);
+      doc.head.append(tag);
+    };
+    doc.documentElement.lang = 'en';
+    doc.head.replaceChildren();
+    meta({charset:'utf-8'});
+    meta({name:'viewport',content:'width=device-width, initial-scale=1'});
+    meta({name:'robots',content:'noindex, nofollow'});
+    meta({name:'referrer',content:'no-referrer'});
+    meta({'http-equiv':'Content-Security-Policy', content:"default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"});
+    doc.title = title;
+    const icon = doc.createElement('link');
+    icon.rel = 'icon';
+    icon.href = 'data:,';
+    doc.head.append(icon);
+    const notice = Array.from(document.head.childNodes).find(n => n.nodeType === 8 && n.data.includes('MIT License'));
+    if (notice) doc.head.append(notice.cloneNode(true));
+    const style = doc.createElement('style');
+    style.textContent = 'body{margin:0;color:#142b28;background:white}main{max-width:50rem;margin:auto;padding:clamp(1rem,4vw,2.7rem)}@media print{main{padding:0;max-width:none}}'+'\n'+$('document-css').textContent;
+    doc.head.append(style);
+    const main = doc.createElement('main');
+    main.append(content);
+    doc.body.append(main);
+    download('<!DOCTYPE html>\n'+doc.documentElement.outerHTML+'\n','text/html',filename+'.html');
+  }
+  function onPrint(render) {
+    let requested = '';
+    const prepare = () => {
+      const printout = $('printout');
+      printout.replaceChildren();
+      const content = render(requested);
+      if (content) printout.append(content);
+    };
+    window.addEventListener('beforeprint',prepare);
+    window.addEventListener('afterprint',() => {
+      requested = '';
+      $('printout').replaceChildren();
+    });
+    return (which='') => {
+      requested = which;
+      prepare();
+      try { window.print(); } finally { requested = ''; }
+    };
+  }
+  // Read text strictly, before changing the active project. Never display a path or parse error containing user data.
+  async function read(file,limit) {
+    if (!file || file.size > limit || !file.size) throw new Error('File size');
+    return new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  }
+  function action(text,label,icon,fn,style='') {
+    const button = make('button',text,style);
+    button.type = 'button';
+    button.setAttribute('aria-label',label);
+    button.title = label;
+    if (icon) button.prepend($(icon).content.cloneNode(true));
+    button.addEventListener('click',fn);
+    return button;
+  }
+  function explain(list,getField,jump) {
+    const box = $('issues');
+    for (const e of document.querySelectorAll('[data-invalid]')) {
+      e.removeAttribute('aria-invalid');
+      e.removeAttribute('aria-errormessage');
+      e.removeAttribute('data-invalid');
+    }
+    box.replaceChildren();
+    box.hidden = !list.length;
+    if (!list.length) return true;
+    box.append(make('h2','Check these fields'));
+    for (const [i,problem] of list.slice(0,8).entries()) {
+      const button = make('button',problem.message);
+      button.type = 'button';
+      button.id = 'problem-'+i;
+      button.addEventListener('click',() => getField(problem,true)?.focus());
+      box.append(button);
+      const field = getField(problem,false);
+      if (field) {
+        field.dataset.invalid = 'true';
+        field.setAttribute('aria-invalid','true');
+        field.setAttribute('aria-errormessage',button.id);
+      }
+    }
+    if (list.length>8) box.append(make('p','Showing the first 8 of '+list.length+' items.'));
+    if (jump) box.focus();
+    return false;
+  }
+  return {page,save,onPrint,read,status,action,explain};
+})();
+</script>
+<script id="survey-model">
+const Survey = (() => {
+  'use strict';
+  const limits = {bytes:5000000,rows:50000,columns:100,cells:500000,field:20000,definitions:60};
+  const thresholds=[5,10,15,20,25,50];
+  const presets=[
+    ['yes','Yes / No','Yes\nNo'],
+    ['maybe','Yes / No / Maybe','Yes\nNo\nMaybe'],
+    ['si','Sí / No','Sí\nNo'],
+    ['five','Rating from 1 to 5','1\n2\n3\n4\n5'],
+    ['ten','Rating from 0 to 10',Array.from({length:11},(_,i)=>i).join('\n')],
+    ['agree','Agreement','Strongly agree\nAgree\nNeutral\nDisagree\nStrongly disagree'],
+    ['satisfied','Satisfaction','Very satisfied\nSatisfied\nNeutral\nDissatisfied\nVery dissatisfied'],
+    ['often','Frequency','Always\nOften\nSometimes\nRarely\nNever'],
+    ['time','Time of day','Morning\nAfternoon\nEvening'],
+    ['library','Library example','Evenings\nWeekends\nMornings']
+  ];
+  const norm=value=>value.normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
+  const fail=message=>{throw new Error(message);};
+  function sample() {
+    const rows=['Branch,Preferred time,Would visit'];
+    const settings=[['Central',12,8,5],['West',6,11,8],['Park',5,2,1]];
+    for (const [branch,...numbers] of settings) {
+      const choices=['Evenings','Weekends','Mornings'];
+      let ix=0;
+      numbers.forEach((n,i)=>{
+        for(let j=0;j<n;j++) rows.push([branch,choices[i],ix++%3?'Yes':'No'].join(','));
+      });
+    }
+    return rows.join('\r\n')+'\r\n';
+  }
+  function separator(text) {
+    let quoted=false;
+    for(let i=0;i<text.length;i++) {
+      const ch=text[i];
+      if(ch==='"'){
+        if(quoted && text[i+1]==='"'){i++;continue;}
+        quoted=!quoted;
+      } else if(!quoted) {
+        if([',','\t',';'].includes(ch)) return ch;
+        if(ch==='\r'||ch==='\n') break;
+      }
+    }
+    return ',';
+  }
+  function unsafeHeader(label) {
+    const s=norm(label).replace(/[_./-]+/g,' ');
+    return /(?:^|[^\p{L}\d])(?:name|names|first name|last name|full name|surname|firstname|lastname|fullname|nombre|apellido|nom|email|e mail|mail|correo|phone|mobile|telephone|tel[eé]fono|contact|address|street|direcci[oó]n|postal|zip|zipcode|ssn|identifier|id|uuid|ip|disability notes|comment|comments|notes|feedback text|details|free text|open text|birth|birthday|birthdate|dob|date|timestamp|username|student number|respondent|participant number)(?:$|[^\p{L}\d])/u.test(s) ||
+      /@|https?:|www\.|\d{6}|^[=+\-]/u.test(s);
+  }
+  // A single scan handles doubled quotes, embedded newlines, blank records and CRLF files.
+  // Keep only normalized codes from eligible columns. Never keep values from blocked columns.
+  function parse(input,delimiter='auto') {
+    if (typeof input!=='string'||input.length>limits.bytes) fail('Use a text file up to 5 MB.');
+    if (input.includes('\0')) fail('Save the file as UTF-8 CSV, then try again.');
+    const text=input.replace(/^\uFEFF/,'').replace(/^(?:[ ]*(?:\r\n|\n|\r))+/,'');
+    const sep=delimiter==='auto'?separator(text):delimiter;
+    if (![',','\t',';'].includes(sep)) fail('Choose comma, semicolon or tab.');
+    let value='',row=[],quoted=false,closed=false,started=false,records=0,cells=0;
+    let headers=null,columns;
+    function endField(){
+      if (row.length>=limits.columns) fail('Use a file with up to 100 columns.');
+      if (++cells>limits.cells) fail('Use a file with up to 500,000 cells, including the header.');
+      row.push(value.trim());
+      value='';started=closed=false;
+    }
+    function endRecord(){
+      endField();
+      if (row.length===1 && !row[0]) {row=[];return;}
+      if (!headers) {
+        if (row.some(h=>!h||h.length>180)) fail('Give each column a short header, up to 180 characters.');
+        if (new Set(row.map(norm)).size!==row.length) fail('Use distinct column names in the first row.');
+        headers=row;
+        columns=row.map((header,index)=>{
+          const blocked=unsafeHeader(header);
+          return {index,blocked,label:blocked?'Private field '+(index+1):header.replace(/\s+/g,' '),codes:[]};
+        });
+      } else {
+        if (row.length!==headers.length) fail('A row has a different number of fields than the header. Check the separator and quoted fields.');
+        if (row.some(Boolean)) {
+          if (++records>limits.rows) fail('Use a file with up to 50,000 response rows.');
+          columns.forEach(c=>{
+            if (!c.blocked) c.codes.push(norm(row[c.index]));
+          });
+        }
+      }
+      row=[];
+    }
+    for(let i=0;i<text.length;i++) {
+      const ch=text[i];
+      if(quoted) {
+        if(ch!=='"') value+=ch;
+        else if(text[i+1]==='"'){value+='"';i++;}
+        else {quoted=false;closed=true;}
+      } else if(ch===sep) endField();
+      else if(ch==='\r'||ch==='\n'){
+        if (ch==='\r'&&text[i+1]==='\n') i++;
+        endRecord();
+      } else if(closed) {
+        if (ch!==' '&&ch!=='\t') fail('Unexpected text after a closing quote. Check the separator and quoted fields.');
+      } else if(ch==='"') {
+        if(started) fail('A quote appeared inside an unquoted field. Save the spreadsheet as CSV and try again.');
+        quoted=started=true;
+      } else {started=true;value+=ch;}
+      if (value.length>limits.field) fail('A cell is too long. Check for a missing closing quote or remove long text fields.');
+    }
+    if(quoted) fail('A quoted field is missing its closing quote.');
+    if(started||row.length||value) endRecord();
+    if(!headers||!records) fail('Include a header row and at least one row of answers.');
+    if(!columns.some(c=>!c.blocked)) fail('No suitable columns found. Use a file of single-choice answers without personal information.');
+    return {columns,separator:sep};
+  }
+  function suggest(column) {
+    if (!column || column.blocked) return '';
+    const values=new Set();
+    for(const code of column.codes){
+      if(code) values.add(code);
+      if(values.size>11) return '';
+    }
+    if (!values.size) return '';
+    for(const [id,,text] of presets){
+      const allowed=new Set(text.split('\n').map(norm));
+      if (Array.from(values).every(x=>allowed.has(x))) return id;
+    }
+    return '';
+  }
+  function labelOK(text) {
+    const s=norm(text);
+    return !!s && s.length<=120 && !/[@<>]|https?:|www\.|[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/u.test(text) &&
+      !/^[=+\-]|[@<>]|https?:|www\.|(?:\p{Nd}[ ().-]*){7}/u.test(s) && !s.includes('|');
+  }
+  function definitions(text,isGroup) {
+    const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    const kind=isGroup?'group':'answer';
+    if (!lines.length) fail('Enter the '+kind+' choices from the questionnaire, one per line.');
+    if (lines.length>limits.definitions) fail('Use up to 60 '+kind+' codes. Choose a single-choice column.');
+    const mappings=new Map(), names=new Map();
+    for (const line of lines) {
+      const parts=line.split('|').map(x=>x.trim());
+      if (parts.length>2||!parts[0]||parts[0].length>160) fail('Use one '+kind+' per line. To rename a code, use one vertical bar between the code and the public label.');
+      const key=norm(parts[0]),label=parts.at(-1);
+      if (!labelOK(label)) fail('Use short public '+kind+' labels without contact information, formulas or special markup.');
+      if(mappings.has(key)) fail('Each '+kind+' code must appear only once.');
+      if(!names.has(norm(label))) names.set(norm(label),label);
+      mappings.set(key,names.get(norm(label)));
+    }
+    if (!isGroup && names.size<2) fail('Enter at least two different public answer choices.');
+    return {mappings,names:Array.from(names.values())};
+  }
+  function analyze(dataset,options) {
+    const {question,group,minimum,answers,groups,title}=options;
+    const error=(id,message)=>({ok:false,id,message,sections:[]});
+    const valid=i=>Number.isInteger(i)&&i>=0&&i<dataset.columns.length&&!dataset.columns[i].blocked;
+    if(!valid(question)) return error('question','Choose a single-choice question column.');
+    if(group!==-1&&(!valid(group)||group===question)) return error('group','Choose a different group column or use all responses.');
+    if(!thresholds.includes(minimum)) return error('minimum','Choose a minimum count of at least five.');
+    if(!labelOK(title)) return error('report-title','Use a short report title without private data, formulas or special markup.');
+    let choices,segments;
+    try {choices=definitions(answers,false);} catch(e){return error('answers',e.message);}
+    if(group!==-1) {
+      try{segments=definitions(groups,true);}catch(e){return error('groups',e.message);}
+    }
+    const grouped=group!==-1;
+    const bins = new Map();
+    for(const name of grouped?segments.names:['All responses']){
+      bins.set(name,{counts:new Map(choices.names.map(label=>[label,0])),valid:0,blank:0});
+    }
+    const x=dataset.columns[question].codes, y=grouped?dataset.columns[group].codes:null;
+    let skipped=false;
+    for(let i=0;i<x.length;i++) {
+      if (grouped&&!y[i]) {skipped=true;continue;}
+      const name=grouped?segments.mappings.get(y[i]):'All responses';
+      if(name===undefined) return error('groups','Some group codes are missing from your list. Check the questionnaire or choose all responses. No values have been displayed.');
+      const bucket=bins.get(name);
+      if (!x[i]) {bucket.blank++;continue;}
+      const answer=choices.mappings.get(x[i]);
+      if (answer===undefined) return error('answers','Your list does not cover every answer. Check the original choices or use another column. No raw answers have been displayed.');
+      bucket.counts.set(answer,bucket.counts.get(answer)+1);
+      bucket.valid++;
+    }
+    // Suppress entire distributions, including labels and denominators, instead of hiding just one cell.
+    // A grouped result never contains an overall total, and the exporter only receives these released rows.
+    const sections=[];
+    let withheld=false;
+    for(const [name,bin] of bins){
+      if (!bin.valid&&!bin.blank) continue;
+      const positive=Array.from(bin.counts).filter(([,n])=>n>0);
+      if (positive.length<2 || positive.some(([,n])=>n<minimum) || (bin.blank>0&&bin.blank<minimum)) {
+        withheld=true;continue;
+      }
+      const rows=positive.map(([choice,count])=>({choice,count,pct:(Math.round(1000*count/bin.valid)/10).toFixed(1)}));
+      sections.push({name,total:bin.valid,rows});
+    }
+    if (!sections.length) return error('minimum','No group meets the sharing rules. Check the selected columns, collect more responses or use a broader grouping.');
+    return {ok:true,title:title.trim(),minimum,grouped,sections,withheld,skipped};
+  }
+  function csv(report) {
+    if(!report.ok||!report.sections.length) fail('No shareable results.');
+    const rows=[['Question','Group','Answer','Count','Responses in group','Percent of group','Minimum count']];
+    for(const group of report.sections){
+      for(const r of group.rows) rows.push([report.title,group.name,r.choice,r.count,group.total,r.pct,report.minimum]);
+    }
+    const field=value=>{
+      const s=String(value);
+      const safe=/^[=+@\-]/u.test(norm(s))?"'"+s:s;
+      return '"'+safe.replace(/"/g,'""')+'"';
+    };
+    return '\uFEFF'+rows.map(row=>row.map(field).join(',')).join('\r\n')+'\r\n';
+  }
+  return {limits,thresholds,presets,sample,parse,norm,unsafeHeader,suggest,definitions,labelOK,analyze,csv};
+})();
+</script>
+<script id="survey-app">
+(function surveys(){
+  'use strict';
+  const {byId:$,make,download} = UI;
+  const {status}=Paper;
+  let source=null,example=false,pending=0,token=0,current=null;
+  const buttons=['print','html','csv'];
+  const fields=['answers','groups','report-title'];
+  const separators={auto:'auto',comma:',',tab:'\t',semicolon:';'};
+  const separatorNames={',':'Comma','\t':'Tab',';':'Semicolon'};
+  $('preset').add(new Option('My own choices',''));
+  for(const [id,title] of Survey.presets) $('preset').add(new Option(title,id));
+  for(const n of Survey.thresholds) $('minimum').add(new Option(n+' or more',String(n)));
+  const choiceList=id=>Survey.presets.find(opt=>opt[0]===id)?.[2]||'';
+  const title=()=>$('report-title').value.trim()||'Community survey';
+  const options=()=>({
+    question:$('question').value===''?-1:Number($('question').value),group:Number($('group').value||-1),
+    minimum:Number($('minimum').value),answers:$('answers').value,groups:$('groups').value,title:title()
+  });
+  function render(report,preview=false) {
+    const copy=Paper.page();
+    const head=make('div',undefined,'doc-line');
+    head.append(make('p','Survey summary','doc-label'),make(preview?'h3':'h1',report.title,'doc-title'));
+    head.append(make('p','Minimum count per answer — '+report.minimum+'. '+(report.grouped?
+      'Percentages use the answers in each group.':'Percentages use all included answers.'),'doc-intro'));
+    copy.append(head);
+    for(const part of report.sections){
+      const box=make('div',undefined,'results');
+      const table=make('table');
+      const caption=table.createCaption();
+      const heading=make('bdi',part.name);
+      caption.append(heading,make('span',part.total.toLocaleString('en-US')+' answers'));
+      const headingRow=table.createTHead().insertRow();
+      for(const word of ['Choice','Count','Share']){
+        const th=make('th',word);th.scope='col';headingRow.append(th);
+      }
+      const body=table.createTBody();
+      for(const r of part.rows){
+        const row=body.insertRow();
+        const cell=make('th');
+        cell.scope='row';
+        cell.append(make('bdi',r.choice));
+        const track=make('span',undefined,'track');
+        track.setAttribute('aria-hidden','true');
+        const bar=make('span',undefined,'bar');
+        bar.style.width=r.pct+'%';
+        track.append(bar);cell.append(track);
+        row.append(cell,make('td',r.count.toLocaleString('en-US')),make('td',r.pct+'%'));
+      }
+      box.append(table);copy.append(box);
+    }
+    copy.append(make('p','Only groups with at least two different answers and no small counts are shown. Blank answers are excluded. '+
+      (report.grouped?'There is no combined total. ':'')+'Percentages may differ slightly from 100% due to rounding.','doc-note'));
+    return copy;
+  }
+  function resetView() {
+    clearTimeout(pending);
+    current=null;
+    $('preview').replaceChildren();
+    $('printout').replaceChildren();
+    $('release-note').hidden=true;
+    $('report-state').textContent='Checking';
+    for(const id of buttons) $(id).disabled=true;
+    for(const input of document.querySelectorAll('[aria-invalid=true]')){
+      input.removeAttribute('aria-invalid');input.removeAttribute('aria-errormessage');
+    }
+    $('message').replaceChildren();
+    $('message').classList.remove('warning');
+    status('');
+  }
+  function update() {
+    resetView();
+    if (!source) return;
+    const result=Survey.analyze(source,options());
+    const message=$('message');
+    if(!result.ok){
+      const privacy=result.id==='minimum'&&Survey.thresholds.includes(Number($('minimum').value));
+      $('report-state').textContent=privacy?'Withheld':'Check setup';
+      message.classList.add('warning');
+      const explanation=make('p',result.message);
+      explanation.id='message-text';
+      message.append(explanation);
+      const field=$(result.id);
+      if(!privacy) {
+        field.setAttribute('aria-invalid','true');
+        field.setAttribute('aria-errormessage','message-text');
+      }
+      const go=make('button',privacy?'Read the sharing rules':'Go to field');
+      go.type='button';
+      go.addEventListener('click',()=>{
+        if(privacy) { $('rules').open=true; $('rules').querySelector('summary').focus(); }
+        else field.focus();
+      });
+      message.append(go);
+      return;
+    }
+    current=result;
+    const shown=result.sections.length;
+    $('report-state').textContent=result.grouped?shown+' group'+(shown===1?'':'s')+' shown':'All responses';
+    let text=result.withheld?'Some groups are withheld. The report leaves out their names and counts.':
+      'The displayed choices meet the minimum. Review public labels before sharing.';
+    if(result.skipped) text+=' Rows with no group were skipped.';
+    if(example) text='Fictional example. '+text;
+    message.textContent=text;
+    $('preview').append(render(result,true));
+    for (const id of buttons) $(id).disabled=false;
+    $('release-note').hidden=false;
+  }
+  function schedule() {
+    resetView();
+    pending=setTimeout(update,220);
+  }
+  function erase() {
+    token++;
+    resetView();
+    source=null;example=false;
+    $('analysis').hidden=true;
+    $('problem').hidden=true;
+    $('problem').textContent='';
+    $('question').replaceChildren();
+    $('group').replaceChildren();
+    $('load').value='';
+    $('source-text').value='';
+    for (const id of fields) $(id).value='';
+    $('preset').value='';
+    $('source-title').textContent='Choose a table';
+    $('source-info').textContent='Use a CSV with headers or paste spreadsheet cells. The separator setting applies to the next table.';
+    $('clear').disabled=true;
+    $('source-title').removeAttribute('aria-busy');
+  }
+  function fail(message) {
+    erase();
+    $('problem').hidden=false;
+    $('problem').textContent=message+' The previous table was cleared.';
+    $('problem').focus();
+  }
+  function syncGroup() {
+    const selected=$('group').value;
+    $('group-fields').hidden=selected==='-1';
+    $('groups').value=selected==='-1'?'':example&&selected==='0'?'Central\nWest\nPark':
+      choiceList(Survey.suggest(source.columns[Number(selected)]));
+  }
+  function syncQuestion() {
+    const selected=$('question').value;
+    for (const opt of $('group').options) opt.disabled=opt.value===selected;
+    if ($('group').value===selected) {$('group').value='-1';syncGroup();}
+    const column=selected===''?null:source.columns[Number(selected)];
+    $('preset').value=Survey.suggest(column);
+    $('answers').value=choiceList($('preset').value);
+    $('report-title').value=example&&selected==='1'?'When should the library stay open?':
+      example&&selected==='2'?'Would you visit the library?':'';
+  }
+  function load(text,separator,isExample=false) {
+    let data;
+    try {
+      if (new TextEncoder().encode(text).length>Survey.limits.bytes) throw new Error('Use a table up to 5 MB.');
+      data=Survey.parse(text,separator);
+    } catch(error) {fail(error.message);return;}
+    erase();
+    source=data;example=isExample;
+    const eligible=source.columns.filter(c=>!c.blocked);
+    const format=separatorNames[source.separator];
+    const n=eligible.length;
+    $('source-title').textContent=example?'Library hours example':'Local table loaded';
+    $('source-info').textContent=(example?'Fictional responses. ':'')+format+' separator · '+n+' usable column'+(n===1?'':'s')+
+      (n<source.columns.length?'. Possible identifying or comment fields are unavailable.':'.')+
+      (example?' Open your own table to replace the example.':' Opening another table clears this one.');
+    $('question').add(new Option('Choose a column',''));
+    $('group').add(new Option('All responses','-1'));
+    for(const column of eligible){
+      for(const k of ['question','group']) $(k).add(new Option(column.label,String(column.index)));
+    }
+    const pick=eligible.find(c=>Survey.suggest(c))||eligible[0];
+    $('question').value=example?'1':String(pick.index);
+    $('group').value=example?'0':'-1';
+    if (example) $('minimum').value='5';
+    $('analysis').hidden=false;
+    $('clear').disabled=false;
+    syncGroup();syncQuestion();update();
+  }
+  window.addEventListener('pagehide',erase);
+  $('open').addEventListener('click',()=>$('load').click());
+  $('load').addEventListener('change',async()=>{
+    const file=$('load').files[0];
+    if (!file) return;
+    const delimiter=separators[$('separator').value];
+    erase();
+    const job=token;
+    $('source-title').setAttribute('aria-busy','true');
+    $('source-title').textContent='Reading local file…';
+    $('clear').disabled=false;
+    try {
+      const text=await Paper.read(file,Survey.limits.bytes);
+      if (job!==token) return;
+      load(text,delimiter);
+      if (source) $('question').focus();
+    } catch {if(job===token) fail('Use a nonempty UTF-8 CSV or tab-separated file up to 5 MB.');}
+  });
+  $('sample').addEventListener('click',()=>{load(Survey.sample(),',',true);$('question').focus();});
+  $('template').addEventListener('click',()=>{
+    download('\uFEFF'+Survey.sample(),'text/csv','library-survey-example.csv');
+    status('Example CSV requested. It contains only fictional responses.');
+  });
+  $('clear').addEventListener('click',()=>{
+    erase();status('Table and labels cleared from this tool. Your original file and downloads are unchanged.');
+    $('open').focus();
+  });
+  const dialog=$('paste-dialog');
+  $('paste').addEventListener('click',()=>{dialog.showModal();$('source-text').focus();});
+  $('cancel').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{$('source-text').value='';});
+  $('analyze').addEventListener('click',()=>{
+    const text=$('source-text').value;
+    $('source-text').value='';dialog.close();
+    load(text,separators[$('separator').value]);
+    if(source) $('question').focus();
+  });
+  $('question').addEventListener('change',()=>{syncQuestion();update();});
+  $('group').addEventListener('change',()=>{syncGroup();update();});
+  $('preset').addEventListener('change',()=>{$('answers').value=choiceList($('preset').value);update();$('answers').focus();});
+  $('minimum').addEventListener('change',update);
+  for(const id of fields) $(id).addEventListener('input',()=>{
+    if(id==='answers') $('preset').value='';
+    schedule();
+  });
+  $('jump').addEventListener('click',()=>{update();$('report-heading').focus();});
+  function ready() {
+    update();
+    if (!current) $('report-heading').focus();
+    return current;
+  }
+  // Recalculate on every print path, including the browser's own shortcut.
+  const print=Paper.onPrint(()=>{
+    const report=source&&Survey.analyze(source,options());
+    return report?.ok?render(report):make('p','No report is available. Check the selected fields and sharing rules.');
+  });
+  $('print').addEventListener('click',()=>{if(ready()) print();});
+  $('html').addEventListener('click',()=>{
+    const report=ready();
+    if (!report) return;
+    Paper.save(render(report),report.title,'community-survey-summary');
+    status('Summary HTML requested. Check your downloads.');
+  });
+  $('csv').addEventListener('click',()=>{
+    const report=ready();
+    if (!report) return;
+    download(Survey.csv(report),'text/csv','community-survey-summary.csv');
+    status('Summary CSV requested. Each group size repeats for its choices. Sum only the Count column within each group.');
+  });
+  load(Survey.sample(),',',true);
+})();
+</script>
+</body>
+</html>

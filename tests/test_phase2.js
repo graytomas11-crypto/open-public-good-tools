@@ -147,4 +147,107 @@ test('notice drafts preserve language and paragraph settings and reject unrelate
   assert.throws(()=>Notices.readProject(Sheets.project(Sheets.fresh())));
 });
 
+const Survey=scripts('community-survey-analyzer',['survey-model'],'Survey');
+const defaults={question:1,group:0,minimum:5,answers:'Evenings\nWeekends\nMornings',groups:'Central\nWest\nPark',title:'Library hours'};
+const summarize=(text,overrides={})=>Survey.analyze(Survey.parse(text),{...defaults,...overrides});
+test('the library example only releases two distributions with correct denominators',()=>{
+  const report=summarize(Survey.sample());
+  assert.ok(report.ok && report.withheld && !report.skipped);
+  assert.deepEqual(plain(report.sections.map(s=>[s.name,s.total,...s.rows.map(r=>r.pct)])),[
+    ['Central',25,'48.0','32.0','20.0'],['West',25,'24.0','44.0','32.0']
+  ]);
+  const csv=Survey.csv(report);
+  assert.equal(csv.charCodeAt(0),0xfeff);
+  assert.equal(csv.trim().split('\r\n').length,7);
+  assert.doesNotMatch(csv+JSON.stringify(report),/Park|Branch|Preferred time|Would visit|"58"/);
+  assert.match(csv,/"Central","Evenings","12","25","48.0","5"/);
+});
+test('UTF-8 text, quoted separators, escaped quotes, newlines, CRLF and tabs work',()=>{
+  const t=Survey.parse('\uFEFF\r\n"Choice, ""please""";Area\r\n"Friday;\nAfternoon";México\r\n"SATURDAY";"日本"');
+  assert.equal(t.separator,';');
+  assert.equal(t.columns[0].label,'Choice, "please"');
+  assert.deepEqual(plain(t.columns[0].codes),['friday; afternoon','saturday']);
+  assert.deepEqual(plain(t.columns[1].codes),['méxico','日本']);
+  assert.equal(Survey.parse('A\tB\rSí\tX\rNo\tY').separator,'\t');
+  assert.equal(Survey.suggest(Survey.parse('A\nSí\nNo').columns[0]),'si');
+  assert.equal(Survey.suggest(Survey.parse('A\nx\n"y"').columns[0]),'');
+  assert.equal(Survey.parse('A;B\nx;', ';').columns[1].codes[0],'');
+});
+test('malformed, ambiguous and oversized tables fail before analysis',()=>{
+  for (const bad of ['',null,'Question\n','Q,q\nX,Y','Q,\nX,Y','Q,G\nX','Q,G\nX,Y,Z','Q\n"X','Q\nX"Y','Q\n"X"Y',
+    'Q\nA\0B','Q\n'+'x'.repeat(20001),'Q\n'+'Y\n'.repeat(50001),'Q,'.repeat(100)+'A\nX','Q\n'+'X'.repeat(5000000)]) {
+    assert.throws(()=>Survey.parse(bad));
+  }
+  assert.throws(()=>Survey.parse('A,B\nX,Y','|'));
+});
+test('excluded fields are unavailable and their original names and values are discarded',()=>{
+  const input='Email,Student_ID,First Name,Notes,Question\nprivate@example.org,123456,SECRET,"field\nnote",Yes';
+  const table=Survey.parse(input);
+  assert.deepEqual(plain(table.columns.map(col=>col.blocked)),[true,true,true,true,false]);
+  assert.doesNotMatch(JSON.stringify(table),/private@|Email|Student|First Name|SECRET|123456|note/);
+  assert.throws(()=>Survey.parse('Email,Phone,Address\nA,B,C'),/No suitable/);
+  assert.equal(Survey.analyze(table,defaults).id,'question');
+  assert.equal(Survey.analyze(table,{...defaults,question:4}).id,'group');
+  assert.equal(summarize(Survey.sample(),{group:1}).id,'group');
+});
+test('every data code needs a public label and no unmapped value is reflected',()=>{
+  const unexpected=summarize(Survey.sample()+'Central,SECRET,Yes');
+  assert.equal(unexpected.id,'answers');
+  assert.doesNotMatch(JSON.stringify(unexpected),/SECRET/);
+  assert.throws(()=>Survey.csv(unexpected));
+  const wrong=summarize(Survey.sample()+'PRIVATE,Evenings,Yes');
+  assert.equal(wrong.id,'groups');
+  assert.doesNotMatch(JSON.stringify(wrong),/PRIVATE/);
+  for(const text of ['X','X\nx','A | x\nB | X','A|B|C\nD','X|\nY','a\n=1+3','|b\nc','a\nb\na|other']) {
+    assert.throws(()=>Survey.definitions(text,false));
+  }
+  for (const label of ['@name',' user@example.org','+1 202 555 0100','1234567','＋SUM(A1)','a＠b','١٢٣٤٥٦٧','<a>','\u202EText','\t=secret']) {
+    assert.equal(Survey.labelOK(label),false);
+    assert.equal(summarize(Survey.sample(),{title:label}).id,'report-title');
+  }
+});
+test('public codes can be combined without copying source strings into CSV',()=>{
+  const input='PrivateHeader,Code\n'+'A1,Y1\n'.repeat(2)+'a2,y2\n'.repeat(3)+'A2,N\n'.repeat(5)+',N\n';
+  const r=summarize(input,{groups:'A1 | North\nA2 | North',answers:'Y1 | Yes\nY2 | Yes\nN | No',title:'A "title", here'});
+  assert.ok(r.ok&&r.skipped);
+  assert.equal(r.sections[0].total,10);
+  assert.deepEqual(plain(r.sections[0].rows.map(i=>i.count)),[5,5]);
+  const csv=Survey.csv(r);
+  assert.match(csv,/"A ""title"", here","North","Yes","5","10","50.0","5"/);
+  assert.doesNotMatch(csv,/PrivateHeader|A1|A2|Y1|Y2/);
+});
+test('a small answer, a small set of blanks or a unanimous group withholds the whole distribution',()=>{
+  const query=(a,b,missing,min=5)=>summarize('G,Q\n'+'X,A\n'.repeat(a)+'X,B\n'.repeat(b)+'X,\n'.repeat(missing),
+    {answers:'A\nB\nC',groups:'X',minimum:min});
+  for(const counts of [[0,30,0],[100,4,0],[5,5,1],[5,5,4],[10,9,0,10],[0,0,15],[20,20,0,1]]){
+    const fail=query(...counts);
+    assert.equal(fail.ok,false);
+    assert.equal(fail.sections.length,0);
+    assert.throws(()=>Survey.csv(fail));
+  }
+  const ok=query(5,5,5);
+  assert.equal(ok.sections[0].total,10);
+  assert.equal(ok.sections[0].rows.length,2);
+  assert.equal(ok.sections[0].rows[0].pct,'50.0');
+  assert.equal(query(10,10,0,10).ok,true);
+});
+test('thresholds protect every shown group and all response totals are separate',()=>{
+  const overall=summarize(Survey.sample(),{group:-1});
+  assert.equal(overall.sections.length,1);
+  assert.equal(overall.sections[0].total,58);
+  assert.equal(overall.sections[0].name,'All responses');
+  for(const k of Survey.thresholds) {
+    for(const a of [0,k-1,k,k+1,2*k]) for(const b of [0,1,k-1,k,k+2]) {
+      const text='Group,Answer\n'+'public,A\n'.repeat(k)+'public,B\n'.repeat(k)+'test,A\n'.repeat(a)+'test,B\n'.repeat(b);
+      const r=summarize(text,{minimum:k,groups:'public\ntest',answers:'A\nB'});
+      assert.equal(r.sections.length,(a>=k&&b>=k)?2:1);
+      for(const section of r.sections){
+        assert.ok(section.rows.length>=2);
+        assert.ok(section.rows.every(row=>row.count>=k));
+        assert.equal(section.total,section.rows.reduce((sum,row)=>sum+row.count,0));
+      }
+    }
+  }
+});
+
 console.log('PASS '+count+' worksheet, notice and survey checks.');
