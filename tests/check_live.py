@@ -8,7 +8,7 @@ import argparse
 import hashlib
 import sys
 
-from validate_suite import ARCHIVE, REPO, ROOT, SITE, REQUIRED
+from validate_suite import ARCHIVE, REPO, ROOT, SITE, REQUIRED, PRINT_FILES
 
 
 def fetch(url):
@@ -25,7 +25,7 @@ def fetch(url):
 
 def public_files():
     paths = {f.relative_to(ROOT).as_posix() for f in ROOT.rglob("*.html") if ".git" not in f.parts}
-    paths |= REQUIRED | {"robots.txt", "sitemap.xml", "assets/preview.png"}
+    paths |= REQUIRED | PRINT_FILES | {"robots.txt", "sitemap.xml", "assets/preview.png"}
     return sorted(paths)
 
 
@@ -43,11 +43,14 @@ def verify_archive():
     if b"open-public-good-tools" not in fetch(REPO):
         raise ValueError("repository page is not public")
     archive = fetch(ARCHIVE)
-    files = public_files()+["README.md", "LICENSE", ".nojekyll"]
-    if (ROOT/"PUBLIC_DISTRIBUTION_KIT.md").is_file():
-        files.append("PUBLIC_DISTRIBUTION_KIT.md")
+    files = set(public_files()) | {"README.md", "LICENSE", ".nojekyll", ".gitignore", "PUBLIC_DISTRIBUTION_KIT.md"}
+    files.update("tests/"+f.name for f in (ROOT/"tests").iterdir() if f.is_file() and f.suffix in {".py", ".js", ".md"})
     with ZipFile(BytesIO(archive)) as bundle:
-        for local in files:
+        names = {entry.filename for entry in bundle.infolist() if not entry.is_dir()}
+        expected = {"open-public-good-tools-main/"+name for name in files}
+        if names != expected:
+            raise ValueError("unexpected or missing ZIP files: "+", ".join(sorted(names ^ expected)))
+        for local in sorted(files):
             member = "open-public-good-tools-main/"+local
             if bundle.getinfo(member).file_size > 2_000_000 or bundle.read(member) != (ROOT/local).read_bytes():
                 raise ValueError(f"download mismatch for {local}")

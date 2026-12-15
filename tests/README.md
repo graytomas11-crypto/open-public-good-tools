@@ -12,14 +12,15 @@ The first two commands require Python 3.9+ and Node.js 18+ with no additional mo
 
 ## What each check covers
 
-- **validate_suite.py** parses all HTML, checks language, landmarks, labels, fragment IDs, the hub's direct links, resource dependencies, offline policy, and JavaScript syntax in Node. It checks metadata, footer links, robots rules and sitemap coverage when publication files are present. Use `--published` to require these unconditionally. Use `--student /path/to/lesson-student.html` to check a download as well. Only validate your own trusted project files.
+- **validate_suite.py** parses all HTML, checks language, landmarks, labels, fragment IDs, the hub's direct links, resource dependencies, offline policy, and JavaScript syntax in Node. It checks metadata, footer links, robots rules, sitemap coverage and the six tagged PDFs when publication files are present. Use `--published` to require these unconditionally. Use `--student /path/to/lesson-student.html` to check a download as well. Only validate your own trusted project files.
 - **test_models.js** is run by the validator. It exercises the actual inline calculation and serialization code. The tests include reading statistics, lesson validation, literal text in exports, a numerical cross-check for area, zero growth, ball motion, fractional quantities, cent rounding and CSV quoting.
+- **test_phase2.js** also runs as part of validation. It checks lesson imports, student and teacher data separation, multilingual details and dates, CSV parsing, code mapping, hidden groups, blank responses, all six minimum count settings and raw data exclusion.
 - **test_validator.py** adds deliberate faults to temporary copies. The original pages are never changed.
-- **browser_smoke.js** opens local files in an isolated, temporary Chrome profile. It switches the page offline, checks dynamic labels and small screens, exercises each tool, validates actual downloads and opens an exported student file. It removes its own temporary profile and downloads when finished. It opens no ports and uses no installed extensions.
+- **browser_smoke.js** opens local files in an isolated, temporary Chrome profile. It switches the page offline, checks dynamic labels and small screens, exercises each tool, validates actual downloads and opens an exported student quiz. It checks separate worksheet and answer key downloads, a changed fee, a bilingual export, missing small groups in survey exports and clearing the source table. It removes its own temporary profile and downloads when finished. It opens no ports and uses no installed extensions.
 
 ## Checking a deployed release
 
-Run `python3 tests/validate_suite.py --published` locally first. After GitHub Pages finishes deploying the same commit, run `python3 tests/check_live.py`. This separate, opt-in check uses the internet. It compares the public hub, direct HTML links, image, crawler files and public ZIP with the local files, without signing in or uploading anything. The test requires the published version and checkout to match.
+Run `python3 tests/validate_suite.py --published` locally first. After GitHub Pages finishes deploying the same commit, run `python3 tests/check_live.py`. This separate, opt-in check uses the internet. It compares the public hub, direct HTML links, PDFs, image, crawler files and public ZIP with the local files, without signing in or uploading anything. The test requires the published version and checkout to match.
 
 ## Human review
 
@@ -30,6 +31,9 @@ Run `python3 tests/validate_suite.py --published` locally first. After GitHub Pa
 5. Write a quiz with both question types. Save and reopen the editable lesson. Test a wrong answer, a retry, a hint and a flashcard in the separate student file. Check that a new session starts without teacher entries or previous scores.
 6. In Functions, compare a crossing line's total and signed areas. In Growth, check that a rate of zero makes the lines overlap. In Gravity, pause, step through time, compare the Moon with Earth and check a straight-up toss.
 7. Exclude the lamps in the sample budget. The total should change from $550 to $538. Lower the cap to $525.25 and verify the $12.75 warning in the live page, CSV and print preview. Test a negative cost, a blank quantity and a duplicate row. A decimal point alone in a price or rate must block final exports. Entering .5% as the rate should give a total of $501.90.
-8. Print both guides and a long budget to check page breaks. Check the reading level and teaching examples with the intended audience.
+8. Load the quiz JSON into the worksheet builder. Give a short-answer question a unique solution and a teacher note. Save both copies and search the student file for the note and solution. They should appear only in the key. Test large print and a two-copy ticket on Letter and A4.
+9. In the bilingual example, change the optional bag fee on one side. Try to save, check the flagged panel, correct the price and save again. Try a right-to-left version. Confirm reading order, dates, phone numbers and the printout with a fluent reader.
+10. In the survey example, expect two groups and 48% for evenings at Central. Look for the withheld branch in the saved HTML and CSV. Neither summary should contain it. A minimum of 10 should withhold both remaining groups. Try a synthetic table with blanks, unknown answers and an excluded identifier column. Check that invalid input and Clear data leave no stale printout.
+11. Print both guides and a long budget to check page breaks. Check the reading level and teaching examples with the intended audience.
 
-Automated tests cannot determine full WCAG conformance, educational suitability, readability for a specific person, or compliance with a grant agreement.
+Automated tests cannot determine full WCAG conformance, educational suitability, readability for a specific person, translation quality, disclosure risk or compliance with a grant agreement.

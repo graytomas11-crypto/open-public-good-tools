@@ -26,8 +26,19 @@ REQUIRED = {
     "tools/interactive-lesson-builder.html",
     "tools/stem-concept-visualizer.html",
     "tools/grant-budget-planner.html",
+    "tools/worksheet-builder.html",
+    "tools/bilingual-notice-builder.html",
+    "tools/community-survey-analyzer.html",
     "docs/teacher-guide.html",
     "docs/nonprofit-guide.html",
+}
+PRINT_FILES = {
+    "assets/print/community-guide.pdf",
+    "assets/print/exit-tickets.pdf",
+    "assets/print/teacher-guide.pdf",
+    "assets/print/water-cycle-key.pdf",
+    "assets/print/water-cycle-large-print.pdf",
+    "assets/print/water-cycle.pdf",
 }
 ASSET_TAGS = {"script", "img", "iframe", "embed", "audio", "video", "source", "track", "image"}
 NETWORK_CODE = re.compile(
@@ -187,7 +198,7 @@ class Document(HTMLParser):
             if not student:
                 relative = self.path.relative_to(ROOT).as_posix()
                 url = SITE + ("" if relative == "index.html" else relative)
-                for key in ("description", "og:title", "og:description", "og:type", "og:url", "robots"):
+                for key in ("description", "og:title", "og:description", "og:type", "og:url", "og:image", "og:image:alt", "robots"):
                     self.check(self.meta.get(key), f"missing {key}")
                 self.check(self.meta.get("og:title") == self.title, "Open Graph title differs from title")
                 self.check(len(self.meta.get("description", "")) >= 60, "description is too short")
@@ -227,6 +238,16 @@ class Document(HTMLParser):
 
 def check_public_files(pages):
     problems = []
+    for name in sorted(PRINT_FILES):
+        path = ROOT/name
+        if not path.is_file():
+            problems.append(f"missing printable file: {name}")
+            continue
+        data = path.read_bytes()
+        if not data.startswith(b"%PDF-") or not data.rstrip().endswith(b"%%EOF"):
+            problems.append(f"incomplete PDF: {name}")
+        if b"/StructTreeRoot" not in data or b"/Marked true" not in data:
+            problems.append(f"missing PDF structure tags: {name}")
     robots, sitemap = ROOT/"robots.txt", ROOT/"sitemap.xml"
     expected = ["User-agent: *", "Allow: /", "Sitemap: "+SITE+"sitemap.xml"]
     if not robots.is_file() or robots.read_text(encoding="utf-8").strip().splitlines() != expected:
@@ -266,6 +287,9 @@ def main():
         doc.inspect(published, student)
         targets = doc.check_links({path:doc} if student else pages, student)
         if path == ROOT/"index.html":
+            if published:
+                for name in sorted(PRINT_FILES):
+                    doc.check((ROOT/name).resolve() in targets, f"no hub link to {name}")
             for folder in ("tools", "docs"):
                 for target in sorted((ROOT/folder).rglob("*")):
                     if target.is_file() and not target.name.startswith("."):
@@ -280,9 +304,11 @@ def main():
         return 1
     print(f"PASS {len(pages)} pages and {len(args.student)} student exports. "
           + ("Publication metadata checked. " if published else "")+"No external runtime dependencies found.", flush=True)
-    model_tests = ROOT/"tests/test_models.js"
-    if model_tests.is_file():
-        return subprocess.run(["node",str(model_tests)],cwd=ROOT).returncode
+    for filename in ("test_models.js", "test_phase2.js"):
+        model_tests = ROOT/"tests"/filename
+        result = subprocess.run(["node", str(model_tests)], cwd=ROOT)
+        if result.returncode:
+            return result.returncode
     return 0
 
 

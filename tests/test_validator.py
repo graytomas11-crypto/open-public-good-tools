@@ -30,6 +30,15 @@ class ValidatorTests(unittest.TestCase):
     def test_unresolved_label(self):
         self.assertIn("missing ID", self.insert('<textarea aria-labelledby="missing"></textarea>'))
 
+    def test_metadata(self):
+        self.assertIn("duplicate metadata", self.insert('<meta property="og:title" content="Extra">'))
+        doc = suite.Document(suite.ROOT / "index.html")
+        doc.meta.pop("og:image:alt", None)
+        doc.meta["og:url"] = suite.SITE + "wrong"
+        doc.inspect(published=True)
+        self.assertIn("missing og:image:alt", "\n".join(doc.problems))
+        self.assertIn("wrong public URL", "\n".join(doc.problems))
+
     def test_duplicate_element(self):
         self.assertIn("duplicate ID", self.insert('<div id="main"></div>'))
 
