@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -68,7 +68,7 @@ SOFTWARE.
 }
 :root.large { font-size:125% }
 :root.spaced { line-height:1.9; word-spacing:.12em; letter-spacing:.03em }
-:root.spaced p { margin-bottom:2em }
+:root.spaced p { margin-bottom:2.85em }
 :root.spaced :is(h1,h2,h3,.wordmark,button,.button) { letter-spacing:.015em; line-height:1.5 }
 :root.plain { --serif:var(--sans) }
 * { box-sizing:border-box }
@@ -160,14 +160,20 @@ input:not([type=checkbox],[type=radio],[type=range]),select,textarea {
   display:block; width:100%; min-height:2.95rem; border-radius:.55rem; padding:.58rem .72rem;
   background:var(--surface); border:1px solid var(--edge); font-size:1rem; font-weight:400;
 }
-select {
-  appearance:none; -webkit-appearance:none; padding-right:2.25rem; text-overflow:ellipsis;
-  background-image:linear-gradient(45deg,transparent 48%,var(--ink) 49% 70%,transparent 71%),
-    linear-gradient(-45deg,transparent 48%,var(--ink) 49% 70%,transparent 71%);
-  background-position:right 1.12rem center, right .75rem center;
-  background-size:.4rem .45rem; background-repeat:no-repeat;
+select { text-overflow:ellipsis }
+/* Keep a full-height target on all platforms, including WebKit. */
+@supports selector(.field:has(>select)) {
+  .field:has(>select) { position:relative }
+  .field>select { appearance:none; -webkit-appearance:none; padding-right:2.2rem }
+  .field:has(>select)::after {
+    content:""; position:absolute; right:1rem; bottom:1.32rem; width:.48rem; height:.48rem;
+    border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); pointer-events:none;
+  }
 }
-@media(forced-colors:active) { select { appearance:auto; padding-right:.45rem } }
+@media(forced-colors:active) {
+  .field>select { appearance:auto; padding-right:.45rem }
+  .field:has(>select)::after { display:none }
+}
 textarea { resize:vertical; line-height:1.65 }
 textarea::placeholder,input::placeholder { color:var(--muted); opacity:1 }
 [type=checkbox],[type=radio] { width:1.35rem; height:1.35rem; accent-color:var(--accent); margin:0; flex:none }
@@ -395,8 +401,8 @@ body:has(dialog[open]) { overflow:hidden }
     <section id="author" class="stack" aria-label="Teacher workspace">
       <div class="lesson-bar card">
         <div class="field">
-          <label for="lesson-title">Lesson title</label>
-          <input id="lesson-title" aria-label="Lesson title" type="text" maxlength="140" autocomplete="off" placeholder="Name this lesson">
+          <label id="label-lesson-title" for="lesson-title">Lesson title</label>
+          <input id="lesson-title" aria-labelledby="label-lesson-title" type="text" maxlength="140" autocomplete="off" placeholder="Name this lesson">
         </div>
         <div class="actions">
           <button type="button" id="new-lesson"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> New lesson</button>
@@ -428,22 +434,22 @@ body:has(dialog[open]) { overflow:hidden }
           </div>
           <div class="two">
             <div class="field">
-              <label for="type">Question type</label>
-              <select id="type" aria-label="Question type">
+              <label id="label-type" for="type">Question type</label>
+              <select id="type" aria-labelledby="label-type">
                 <option value="choice">Multiple choice</option>
                 <option value="short">Short answer</option>
               </select>
             </div>
             <div class="field">
-              <label for="level">Difficulty</label>
-              <select id="level" aria-label="Difficulty">
+              <label id="label-level" for="level">Difficulty</label>
+              <select id="level" aria-labelledby="label-level">
                 <option>Warm-up</option><option>Core</option><option>Challenge</option>
               </select>
             </div>
           </div>
           <div class="field">
-            <label for="prompt">Question</label>
-            <textarea id="prompt" aria-label="Question" rows="2" maxlength="1500" placeholder="What do you want students to explain?"></textarea>
+            <label id="label-prompt" for="prompt">Question</label>
+            <textarea id="prompt" aria-labelledby="label-prompt" rows="2" maxlength="1500" placeholder="What do you want students to explain?"></textarea>
           </div>
           <fieldset id="choice-fields">
             <legend>Answer options</legend>
@@ -452,18 +458,18 @@ body:has(dialog[open]) { overflow:hidden }
             <button id="add-option" type="button"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> Add option</button>
           </fieldset>
           <div class="field" id="short-fields" hidden>
-            <label for="answers">Accepted answers</label>
+            <label id="label-answers" for="answers">Accepted answers</label>
             <p id="answers-note" class="small">Put one answer per line. Capital letters and extra spaces are ignored. Spelling and punctuation count.</p>
-            <textarea id="answers" aria-label="Accepted answers" aria-describedby="answers-note" rows="3" maxlength="1500"></textarea>
+            <textarea id="answers" aria-labelledby="label-answers" aria-describedby="answers-note" rows="3" maxlength="1500"></textarea>
           </div>
           <div class="two">
             <div class="field">
-              <label for="hint">Hint <span class="small">(optional)</span></label>
-              <textarea id="hint" aria-label="Hint (optional)" rows="4" maxlength="800" placeholder="Give a clue without revealing the answer."></textarea>
+              <label id="label-hint" for="hint">Hint <span class="small">(optional)</span></label>
+              <textarea id="hint" aria-labelledby="label-hint" rows="4" maxlength="800" placeholder="Give a clue without revealing the answer."></textarea>
             </div>
             <div class="field">
-              <label for="explanation">Explanation <span class="small">(optional)</span></label>
-              <textarea id="explanation" aria-label="Explanation (optional)" rows="4" maxlength="2000" placeholder="Why does this answer fit?"></textarea>
+              <label id="label-explanation" for="explanation">Explanation <span class="small">(optional)</span></label>
+              <textarea id="explanation" aria-labelledby="label-explanation" rows="4" maxlength="2000" placeholder="Why does this answer fit?"></textarea>
             </div>
           </div>
           <div class="toolbar rule">
@@ -477,7 +483,7 @@ body:has(dialog[open]) { overflow:hidden }
     <div id="student-view" hidden>
         <section id="practice" class="stack study" tabindex="-1" aria-labelledby="study-title">
         <div class="study-bar">
-          <h2 id="study-title" tabindex="-1"></h2>
+          <h2 id="study-title" tabindex="-1">Student practice</h2>
           <div class="segment" role="group" aria-label="Study format">
             <button type="button" id="quiz-mode" aria-pressed="true">Quiz</button>
             <button type="button" id="cards-mode" aria-pressed="false">Flashcards</button>
@@ -520,15 +526,16 @@ body:has(dialog[open]) { overflow:hidden }
   <form method="dialog" class="stack">
     <div class="between">
       <h2 id="display-title">Display settings</h2>
-      <button aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button type="submit" aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
-    <label class="field" for="theme">Page colors
-      <select id="theme" aria-label="Page colors">
+    <div class="field">
+      <label for="theme" id="theme-label">Page colors</label>
+      <select id="theme" aria-labelledby="theme-label">
         <option value="paper">Cream with dark ink</option>
         <option value="white">White with black text</option>
         <option value="night">Dark with light text</option>
       </select>
-    </label>
+    </div>
     <div>
       <label class="choice"><input type="checkbox" aria-label="Larger text" id="large"> Larger text</label>
       <label class="choice"><input type="checkbox" aria-label="Extra spacing" id="spaced"> Extra spacing</label>
@@ -536,7 +543,7 @@ body:has(dialog[open]) { overflow:hidden }
     </div>
     <p class="small">You can also zoom in with your browser. On a keyboard, press Ctrl and +, or Cmd and + on a Mac.</p>
     <div class="actions">
-      <button type="button" id="restore-display">Reset display</button><button class="primary">Done</button>
+      <button type="button" id="restore-display">Reset display</button><button type="submit" class="primary">Done</button>
     </div>
   </form>
 </dialog>
@@ -544,7 +551,7 @@ body:has(dialog[open]) { overflow:hidden }
   <form method="dialog" class="stack">
     <div class="between">
       <h2 id="help-title">How to use this tool</h2>
-      <button aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button type="submit" aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
     <ol>
       <li>Try the example in <strong>Student practice</strong>. Switch between quiz and flashcards. Each has its own score. Return to <strong>Teacher</strong> to edit.</li>
@@ -554,7 +561,7 @@ body:has(dialog[open]) { overflow:hidden }
       <li><strong>Export standalone student HTML</strong> makes a separate file for practice. Open it offline to check your lesson before sharing it. The file includes answers, so avoid using it as a secure test.</li>
     </ol>
     <p class="small">Up to 250 questions per lesson. Nothing is uploaded. You do not need to enter student names.</p>
-    <div class="actions"><button class="primary">Done</button></div>
+    <div class="actions"><button type="submit" class="primary">Done</button></div>
   </form>
 </dialog>
 
@@ -996,7 +1003,7 @@ function startPractice(root, lesson) {
     const start = make('script');
     start.textContent = "startPractice(document.getElementById('practice'), JSON.parse(document.getElementById('student-data').textContent));";
     body.append($('display-settings').cloneNode(true),payload,$('practice-engine').cloneNode(true),start);
-    return '<!doctype html>\n<html lang="en">\n'+head.outerHTML+'\n'+body.outerHTML+'\n</html>\n';
+    return '<!DOCTYPE html>\n<html lang="en">\n'+head.outerHTML+'\n' + body.outerHTML.replace(/^[ \t]+$/gm,'') + '\n</html>\n';
   }
 
   function showMode(practice) {

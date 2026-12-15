@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -68,7 +68,7 @@ SOFTWARE.
 }
 :root.large { font-size:125% }
 :root.spaced { line-height:1.9; word-spacing:.12em; letter-spacing:.03em }
-:root.spaced p { margin-bottom:2em }
+:root.spaced p { margin-bottom:2.85em }
 :root.spaced :is(h1,h2,h3,.wordmark,button,.button) { letter-spacing:.015em; line-height:1.5 }
 :root.plain { --serif:var(--sans) }
 * { box-sizing:border-box }
@@ -160,14 +160,20 @@ input:not([type=checkbox],[type=radio],[type=range]),select,textarea {
   display:block; width:100%; min-height:2.95rem; border-radius:.55rem; padding:.58rem .72rem;
   background:var(--surface); border:1px solid var(--edge); font-size:1rem; font-weight:400;
 }
-select {
-  appearance:none; -webkit-appearance:none; padding-right:2.25rem; text-overflow:ellipsis;
-  background-image:linear-gradient(45deg,transparent 48%,var(--ink) 49% 70%,transparent 71%),
-    linear-gradient(-45deg,transparent 48%,var(--ink) 49% 70%,transparent 71%);
-  background-position:right 1.12rem center, right .75rem center;
-  background-size:.4rem .45rem; background-repeat:no-repeat;
+select { text-overflow:ellipsis }
+/* Keep a full-height target on all platforms, including WebKit. */
+@supports selector(.field:has(>select)) {
+  .field:has(>select) { position:relative }
+  .field>select { appearance:none; -webkit-appearance:none; padding-right:2.2rem }
+  .field:has(>select)::after {
+    content:""; position:absolute; right:1rem; bottom:1.32rem; width:.48rem; height:.48rem;
+    border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); pointer-events:none;
+  }
 }
-@media(forced-colors:active) { select { appearance:auto; padding-right:.45rem } }
+@media(forced-colors:active) {
+  .field>select { appearance:auto; padding-right:.45rem }
+  .field:has(>select)::after { display:none }
+}
 textarea { resize:vertical; line-height:1.65 }
 textarea::placeholder,input::placeholder { color:var(--muted); opacity:1 }
 [type=checkbox],[type=radio] { width:1.35rem; height:1.35rem; accent-color:var(--accent); margin:0; flex:none }
@@ -424,16 +430,16 @@ body:has(dialog[open]) { overflow:hidden }
     <div class="card stack settings">
       <div class="settings-grid">
         <div class="field">
-          <label for="project">Project name</label>
-          <input id="project" aria-label="Project name" type="text" maxlength="140" autocomplete="off" placeholder="Name this program">
+          <label id="label-project" for="project">Project name</label>
+          <input id="project" aria-labelledby="label-project" type="text" maxlength="140" autocomplete="off" placeholder="Name this program">
         </div>
         <div class="field">
-          <label for="limit">Grant limit ($) <span class="small">Optional</span></label>
-          <input id="limit" type="text" aria-label="Grant limit ($) Optional" placeholder="No limit" autocomplete="off" maxlength="40" inputmode="decimal">
+          <label id="label-limit" for="limit">Grant limit ($) <span class="small">Optional</span></label>
+          <input id="limit" type="text" aria-labelledby="label-limit" placeholder="No limit" autocomplete="off" maxlength="40" inputmode="decimal">
         </div>
         <div class="field">
-          <label for="rate">Indirect rate (%)</label>
-          <input id="rate" aria-label="Indirect rate (%)" type="text" maxlength="40" inputmode="decimal" autocomplete="off" aria-describedby="rate-note">
+          <label id="label-rate" for="rate">Indirect rate (%)</label>
+          <input id="rate" aria-labelledby="label-rate" type="text" maxlength="40" inputmode="decimal" autocomplete="off" aria-describedby="rate-note">
         </div>
       </div>
       <p class="small" id="rate-note">The rate applies only to items marked <strong>In indirect base</strong>. Enter 0 for no indirect costs.</p>
@@ -507,15 +513,16 @@ body:has(dialog[open]) { overflow:hidden }
   <form method="dialog" class="stack">
     <div class="between">
       <h2 id="display-title">Display settings</h2>
-      <button aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button type="submit" aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
-    <label class="field" for="theme">Page colors
-      <select id="theme" aria-label="Page colors">
+    <div class="field">
+      <label for="theme" id="theme-label">Page colors</label>
+      <select id="theme" aria-labelledby="theme-label">
         <option value="paper">Cream with dark ink</option>
         <option value="white">White with black text</option>
         <option value="night">Dark with light text</option>
       </select>
-    </label>
+    </div>
     <div>
       <label class="choice"><input type="checkbox" aria-label="Larger text" id="large"> Larger text</label>
       <label class="choice"><input type="checkbox" aria-label="Extra spacing" id="spaced"> Extra spacing</label>
@@ -523,7 +530,7 @@ body:has(dialog[open]) { overflow:hidden }
     </div>
     <p class="small">You can also zoom in with your browser. On a keyboard, press Ctrl and +, or Cmd and + on a Mac.</p>
     <div class="actions">
-      <button type="button" id="restore-display">Reset display</button><button class="primary">Done</button>
+      <button type="button" id="restore-display">Reset display</button><button type="submit" class="primary">Done</button>
     </div>
   </form>
 </dialog>
@@ -531,7 +538,7 @@ body:has(dialog[open]) { overflow:hidden }
   <form method="dialog" class="stack">
     <div class="between">
       <h2 id="help-title">How to use this tool</h2>
-      <button aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button type="submit" aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
     <ol>
       <li>Change the reading club example, or select <strong>New budget</strong> for a clean sheet. A grant limit is optional.</li>
@@ -541,7 +548,7 @@ body:has(dialog[open]) { overflow:hidden }
       <li>Use <strong>Save budget</strong> to keep an editable JSON file and <strong>Open budget</strong> to resume. <strong>Export CSV</strong> makes a spreadsheet copy. Print the summary or choose Save as PDF in your browser.</li>
     </ol>
     <p class="small">This planner handles up to 300 items. Limit, prices and total must each be below $1 trillion. A supported rate is 0% to 100%. No entries are saved when you close the page.</p>
-    <div class="actions"><button class="primary">Done</button></div>
+    <div class="actions"><button type="submit" class="primary">Done</button></div>
   </form>
 </dialog>
 <script id="display-settings">

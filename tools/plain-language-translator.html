@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -68,7 +68,7 @@ SOFTWARE.
 }
 :root.large { font-size:125% }
 :root.spaced { line-height:1.9; word-spacing:.12em; letter-spacing:.03em }
-:root.spaced p { margin-bottom:2em }
+:root.spaced p { margin-bottom:2.85em }
 :root.spaced :is(h1,h2,h3,.wordmark,button,.button) { letter-spacing:.015em; line-height:1.5 }
 :root.plain { --serif:var(--sans) }
 * { box-sizing:border-box }
@@ -160,14 +160,20 @@ input:not([type=checkbox],[type=radio],[type=range]),select,textarea {
   display:block; width:100%; min-height:2.95rem; border-radius:.55rem; padding:.58rem .72rem;
   background:var(--surface); border:1px solid var(--edge); font-size:1rem; font-weight:400;
 }
-select {
-  appearance:none; -webkit-appearance:none; padding-right:2.25rem; text-overflow:ellipsis;
-  background-image:linear-gradient(45deg,transparent 48%,var(--ink) 49% 70%,transparent 71%),
-    linear-gradient(-45deg,transparent 48%,var(--ink) 49% 70%,transparent 71%);
-  background-position:right 1.12rem center, right .75rem center;
-  background-size:.4rem .45rem; background-repeat:no-repeat;
+select { text-overflow:ellipsis }
+/* Keep a full-height target on all platforms, including WebKit. */
+@supports selector(.field:has(>select)) {
+  .field:has(>select) { position:relative }
+  .field>select { appearance:none; -webkit-appearance:none; padding-right:2.2rem }
+  .field:has(>select)::after {
+    content:""; position:absolute; right:1rem; bottom:1.32rem; width:.48rem; height:.48rem;
+    border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); pointer-events:none;
+  }
 }
-@media(forced-colors:active) { select { appearance:auto; padding-right:.45rem } }
+@media(forced-colors:active) {
+  .field>select { appearance:auto; padding-right:.45rem }
+  .field:has(>select)::after { display:none }
+}
 textarea { resize:vertical; line-height:1.65 }
 textarea::placeholder,input::placeholder { color:var(--muted); opacity:1 }
 [type=checkbox],[type=radio] { width:1.35rem; height:1.35rem; accent-color:var(--accent); margin:0; flex:none }
@@ -338,9 +344,9 @@ body:has(dialog[open]) { overflow:hidden }
     </div>
     <div class="editors">
       <section class="card editor" aria-labelledby="original-heading">
-        <h2 id="original-heading"><label for="original">Original</label></h2>
-        <textarea id="original" aria-label="Original" rows="8" placeholder="Paste an English notice, letter or form here…" spellcheck="false" autocomplete="off"></textarea>
-        <dl class="metrics number" id="original-metrics" aria-label="Original reading estimates">
+        <h2 id="original-heading"><label id="label-original" for="original">Original</label></h2>
+        <textarea id="original" aria-labelledby="label-original" rows="8" placeholder="Paste an English notice, letter or form here…" spellcheck="false" autocomplete="off"></textarea>
+        <dl class="metrics number" id="original-metrics">
           <div><dt>Grade level</dt><dd id="original-grade">—</dd></div>
           <div><dt>Reading time</dt><dd id="original-time">—</dd></div>
           <div><dt>Words</dt><dd id="original-words">0</dd></div>
@@ -348,9 +354,9 @@ body:has(dialog[open]) { overflow:hidden }
         <div class="actions"><button id="copy" type="button" disabled>Copy to draft <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="12" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10q0 2 2 2h1"/></svg></button></div>
       </section>
       <section class="card editor draft" aria-labelledby="draft-heading">
-        <h2 id="draft-heading"><label for="draft">Plain language draft</label></h2>
-        <textarea id="draft" aria-label="Plain language draft" rows="8" placeholder="Copy the original or write a clearer version here…" spellcheck="false" autocomplete="off"></textarea>
-        <dl class="metrics number" id="draft-metrics" aria-label="Draft reading estimates">
+        <h2 id="draft-heading"><label id="label-draft" for="draft">Plain language draft</label></h2>
+        <textarea id="draft" aria-labelledby="label-draft" rows="8" placeholder="Copy the original or write a clearer version here…" spellcheck="false" autocomplete="off"></textarea>
+        <dl class="metrics number" id="draft-metrics">
           <div><dt>Grade level</dt><dd id="draft-grade">—</dd></div>
           <div><dt>Reading time</dt><dd id="draft-time">—</dd></div>
           <div><dt>Words</dt><dd id="draft-words">0</dd></div>
@@ -378,7 +384,7 @@ body:has(dialog[open]) { overflow:hidden }
             <label class="choice"><input type="checkbox" aria-label="Possible passive voice" id="passive" checked><span class="passive">Possible passive voice</span> <span id="passive-count">0</span></label>
             <label class="choice"><input type="checkbox" aria-label="Long words" id="complex" checked><span class="complex">Long words</span> <span id="complex-count">0</span></label>
           </div>
-          <div id="highlight" tabindex="0" role="region" aria-label="Highlighted original text"></div>
+          <section id="highlight" tabindex="0" aria-label="Highlighted original text"></section>
           <p class="small" id="details"></p>
         </div>
         <div class="stack advice">
@@ -423,15 +429,16 @@ body:has(dialog[open]) { overflow:hidden }
   <form method="dialog" class="stack">
     <div class="between">
       <h2 id="display-title">Display settings</h2>
-      <button aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button type="submit" aria-label="Close display settings" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
-    <label class="field" for="theme">Page colors
-      <select id="theme" aria-label="Page colors">
+    <div class="field">
+      <label for="theme" id="theme-label">Page colors</label>
+      <select id="theme" aria-labelledby="theme-label">
         <option value="paper">Cream with dark ink</option>
         <option value="white">White with black text</option>
         <option value="night">Dark with light text</option>
       </select>
-    </label>
+    </div>
     <div>
       <label class="choice"><input type="checkbox" aria-label="Larger text" id="large"> Larger text</label>
       <label class="choice"><input type="checkbox" aria-label="Extra spacing" id="spaced"> Extra spacing</label>
@@ -439,7 +446,7 @@ body:has(dialog[open]) { overflow:hidden }
     </div>
     <p class="small">You can also zoom in with your browser. On a keyboard, press Ctrl and +, or Cmd and + on a Mac.</p>
     <div class="actions">
-      <button type="button" id="restore-display">Reset display</button><button class="primary">Done</button>
+      <button type="button" id="restore-display">Reset display</button><button type="submit" class="primary">Done</button>
     </div>
   </form>
 </dialog>
@@ -447,7 +454,7 @@ body:has(dialog[open]) { overflow:hidden }
   <form method="dialog" class="stack">
     <div class="between">
       <h2 id="help-title">How to use this tool</h2>
-      <button aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button type="submit" aria-label="Close instructions" class="quiet"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
     <ol>
       <li>Paste English text into <strong>Original</strong>, or choose <strong>Try an example</strong> to see a notice before and after a rewrite.</li>
@@ -457,7 +464,7 @@ body:has(dialog[open]) { overflow:hidden }
       <li>Save your draft with <strong>.txt</strong> for plain text or <strong>.md</strong> for Markdown. Save the original separately.</li>
     </ol>
     <p class="small">This page does not save your writing when you close it. The reading grade and marks are estimates for English.</p>
-    <div class="actions"><button class="primary">Done</button></div>
+    <div class="actions"><button type="submit" class="primary">Done</button></div>
   </form>
 </dialog>
 <script id="display-settings">
@@ -560,7 +567,7 @@ const Reading = (() => {
   const counts = new Map();
   const groups = [
     '',
-    'a i one once two three four five eight nine twelve do does done eye eyes are our through though thought brought should would could hour hours word words forms named used use mail mailed school their you there these those know day months were said does girl',
+    'a i one once two three four five eight nine twelve do does done eye eyes are our through though thought brought should would could hour hours word words forms named used use mail mailed school their you there these those know day months were said girl',
     'again also any being business city daily even every easy going given into letter money office often other over paper people public program provide reader reading really reason required reviewed simple sentence stated started student today toward under water women written',
     'agency area carefully company different difficult easily example family idea important interest possible provided requested sentences separate submitted volunteer',
     'accessible application applications applicable authority available calculation coordinator community communities complicated development education emergency immediate information necessary population regulation regulations usually transportation',
