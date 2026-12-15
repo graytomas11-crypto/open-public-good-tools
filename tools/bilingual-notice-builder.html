@@ -18,7 +18,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Free offline tools for writing, quizzes, STEM and grant budgets.">
+<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Seven offline tools for worksheets, bilingual notices, surveys, writing, quizzes, STEM and grant budgets.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!--
@@ -279,11 +279,11 @@ body:has(dialog[open]) { overflow:hidden }
 .review-banner div { flex:1 1 23rem }
 .review-banner h2 { margin-bottom:.28rem; font-size:1.15rem }
 .review-banner p { font-size:.99rem }
-#pairs .check-detail { gap:.55rem; min-width:0 }
+#pairs .check-detail { display:flex; flex-direction:column; gap:.55rem; min-width:0 }
 #pairs .check-detail h3 { font-size:1.02rem; line-height:1.5 }
 #pairs .check-detail p { font-size:.95rem }
 #pairs .check-detail .pair { gap:.6rem 1.3rem }
-#pairs .check-detail .choice { font-size:.96rem; align-items:center }
+#pairs .check-detail .choice { flex:none; align-self:stretch; flex-wrap:nowrap; font-size:.96rem; align-items:center }
 #pairs .control-strip { gap:.45rem }
 #preview .translations { min-width:0 }
 #pairs .check-detail p+p { margin:0 }
@@ -609,7 +609,7 @@ a.helper { display:inline-flex; align-items:center; gap:.4rem; min-height:2.85re
     <ol>
       <li>Start a notice or edit the fictional reading night example. Choose two languages. You can also enter a language tag, such as fr-CA. Supply both translations. This tool does not translate your words.</li>
       <li>Write two titles. Put the same idea in each half of a paragraph pair. To use existing text, choose <strong>Pair paragraphs</strong> and separate paragraphs with blank lines. Move a whole pair with the arrow buttons.</li>
-      <li>Review highlighted differences in dates, times, fees, phone numbers, email addresses, web links or other digits. Correct the text or mark an intentional difference as reviewed. Editing the pair clears that mark.</li>
+      <li>Review highlighted differences in dates, times, fees, phone numbers, email addresses, web links or other digits. If the order changed, check which detail goes with each event or item. Correct the text or mark an intentional difference as reviewed. Editing the pair clears that mark.</li>
       <li>The check can miss details, including numbers written as words. A match cannot verify the meaning, currency, day of the week or time zone. Ask a fluent reader to check the entire message.</li>
       <li>Preview both languages together or one after the other. Print the family copy, save it as HTML, or save both language versions as plain text. Save draft keeps a separate editable file. Check the differences again when you reopen it.</li>
     </ol>
@@ -781,13 +781,22 @@ const Paper = (() => {
     button.addEventListener('click',fn);
     return button;
   }
+  function clearErrors() {
+    for (const field of document.querySelectorAll('[data-invalid]')) {
+      field.removeAttribute('aria-invalid');
+      if (field.dataset.invalid) field.setAttribute('aria-describedby',field.dataset.invalid);
+      else field.removeAttribute('aria-describedby');
+      field.removeAttribute('data-invalid');
+    }
+  }
+  function markError(field,id) {
+    if (!field.hasAttribute('data-invalid')) field.dataset.invalid=field.getAttribute('aria-describedby')||'';
+    field.setAttribute('aria-invalid','true');
+    field.setAttribute('aria-describedby',[(field.getAttribute('aria-describedby')||''),id].filter(Boolean).join(' '));
+  }
   function explain(list,getField,jump) {
     const box = $('issues');
-    for (const e of document.querySelectorAll('[data-invalid]')) {
-      e.removeAttribute('aria-invalid');
-      e.removeAttribute('aria-errormessage');
-      e.removeAttribute('data-invalid');
-    }
+    clearErrors();
     box.replaceChildren();
     box.hidden = !list.length;
     if (!list.length) return true;
@@ -799,17 +808,13 @@ const Paper = (() => {
       button.addEventListener('click',() => getField(problem,true)?.focus());
       box.append(button);
       const field = getField(problem,false);
-      if (field) {
-        field.dataset.invalid = 'true';
-        field.setAttribute('aria-invalid','true');
-        field.setAttribute('aria-errormessage',button.id);
-      }
+      if (field) markError(field,button.id);
     }
     if (list.length>8) box.append(make('p','Showing the first 8 of '+list.length+' items.'));
     if (jump) box.focus();
     return false;
   }
-  return {page,save,onPrint,read,status,action,explain};
+  return {page,save,onPrint,read,status,action,explain,markError,clearErrors};
 })();
 </script>
 <script id="bilingual-model">
@@ -983,12 +988,16 @@ const Notices = (() => {
   function compare(block,a,b) {
     const first=details(block.a,a), second=details(block.b,b);
     const issues=[];
-    const signature=items=>JSON.stringify(items.map(x=>x.value).sort());
+    const signature=(items,sort=false)=>{
+      const values=items.map(x=>x.value);
+      return JSON.stringify(sort?values.sort():values);
+    };
     for(const label of groups){
       const left=first[label],right=second[label];
       const invalid=[...left,...right].some(item=>item.value===null);
       if(invalid||signature(left)!==signature(right)) issues.push({
-        label,invalid,a:left.map(x=>x.raw),b:right.map(x=>x.raw)
+        label,invalid,reordered:!invalid&&signature(left,true)===signature(right,true),
+        a:left.map(x=>x.raw),b:right.map(x=>x.raw)
       });
     }
     return issues;
@@ -1084,7 +1093,7 @@ const Notices = (() => {
     if (!diff.length) return;
     panel.append(make('h3','Compare the details in '+describe(i).toLowerCase()));
     for (const item of diff) {
-      panel.append(make('strong',item.label+(item.invalid?' · check the format':'')));
+      panel.append(make('strong',item.label+(item.invalid?' · check the format':item.reordered?' · same values in a different order':'')));
       const values=make('div',undefined,'pair');
       for (const k of sides) {
         const line=make('p');

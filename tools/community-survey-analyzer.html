@@ -18,7 +18,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Free offline tools for writing, quizzes, STEM and grant budgets.">
+<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Seven offline tools for worksheets, bilingual notices, surveys, writing, quizzes, STEM and grant budgets.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!--
@@ -374,14 +374,14 @@ a.helper { display:inline-flex; align-items:center; gap:.4rem; min-height:2.85re
 .copy-page .results th:nth-child(2) { width:22% }
 .copy-page .results th:nth-child(3) { width:28% }
 .copy-page .results tbody th { font-weight:620; line-height:1.45 }
-.copy-page .track { display:block; height:.56em; margin-top:.35em; background:var(--soft,#edf1eb); border-radius:4em; overflow:hidden }
-.copy-page .bar { background:var(--accent,#124e41); display:block; height:100%; border-radius:4em }
+.copy-page .track { display:block; width:100%; height:.56em; margin-top:.35em; background:var(--soft,#edf1eb); border-radius:4em; overflow:hidden }
+.copy-page .bar { fill:var(--accent,#124e41) }
 .copy-page .results p { font-size:.95em; margin-top:.55em }
 .copy-page .doc-note { font-size:.91em }
 .copy-page .results bdi { overflow-wrap:anywhere }
 @media(forced-colors:active) {
  .copy-page .track { outline:1px solid CanvasText }
- .copy-page .bar { background:CanvasText; forced-color-adjust:none }
+ .copy-page .bar { fill:CanvasText; forced-color-adjust:none }
 }
 @media screen and (max-width:30rem) {
  .copy-page .results th:first-child { width:43% }
@@ -390,7 +390,7 @@ a.helper { display:inline-flex; align-items:center; gap:.4rem; min-height:2.85re
 }
 @media print {
  .copy-page .track { outline:.4pt solid #969d98; background:white }
- .copy-page .bar { border-top:.52em solid #2d534b }
+ .copy-page .bar { fill:#2d534b }
  .copy-page .results caption { break-after:avoid }
  .copy-page .results thead { display:table-header-group }
  .copy-page .results th,.copy-page .results td { padding-block:.38em }
@@ -779,13 +779,22 @@ const Paper = (() => {
     button.addEventListener('click',fn);
     return button;
   }
+  function clearErrors() {
+    for (const field of document.querySelectorAll('[data-invalid]')) {
+      field.removeAttribute('aria-invalid');
+      if (field.dataset.invalid) field.setAttribute('aria-describedby',field.dataset.invalid);
+      else field.removeAttribute('aria-describedby');
+      field.removeAttribute('data-invalid');
+    }
+  }
+  function markError(field,id) {
+    if (!field.hasAttribute('data-invalid')) field.dataset.invalid=field.getAttribute('aria-describedby')||'';
+    field.setAttribute('aria-invalid','true');
+    field.setAttribute('aria-describedby',[(field.getAttribute('aria-describedby')||''),id].filter(Boolean).join(' '));
+  }
   function explain(list,getField,jump) {
     const box = $('issues');
-    for (const e of document.querySelectorAll('[data-invalid]')) {
-      e.removeAttribute('aria-invalid');
-      e.removeAttribute('aria-errormessage');
-      e.removeAttribute('data-invalid');
-    }
+    clearErrors();
     box.replaceChildren();
     box.hidden = !list.length;
     if (!list.length) return true;
@@ -797,17 +806,13 @@ const Paper = (() => {
       button.addEventListener('click',() => getField(problem,true)?.focus());
       box.append(button);
       const field = getField(problem,false);
-      if (field) {
-        field.dataset.invalid = 'true';
-        field.setAttribute('aria-invalid','true');
-        field.setAttribute('aria-errormessage',button.id);
-      }
+      if (field) markError(field,button.id);
     }
     if (list.length>8) box.append(make('p','Showing the first 8 of '+list.length+' items.'));
     if (jump) box.focus();
     return false;
   }
-  return {page,save,onPrint,read,status,action,explain};
+  return {page,save,onPrint,read,status,action,explain,markError,clearErrors};
 })();
 </script>
 <script id="survey-model">
@@ -1064,10 +1069,16 @@ const Survey = (() => {
         const cell=make('th');
         cell.scope='row';
         cell.append(make('bdi',r.choice));
-        const track=make('span',undefined,'track');
+        const svg='http://www.w3.org/2000/svg';
+        const track=document.createElementNS(svg,'svg');
+        track.setAttribute('class','track');
         track.setAttribute('aria-hidden','true');
-        const bar=make('span',undefined,'bar');
-        bar.style.width=r.pct+'%';
+        track.setAttribute('focusable','false');
+        const bar=document.createElementNS(svg,'rect');
+        bar.setAttribute('class','bar');
+        bar.setAttribute('height','100%');
+        bar.setAttribute('width',r.pct+'%');
+        bar.setAttribute('rx','4');
         track.append(bar);cell.append(track);
         row.append(cell,make('td',r.count.toLocaleString('en-US')),make('td',r.pct+'%'));
       }
@@ -1085,9 +1096,7 @@ const Survey = (() => {
     $('release-note').hidden=true;
     $('report-state').textContent='Checking';
     for(const id of buttons) $(id).disabled=true;
-    for(const input of document.querySelectorAll('[aria-invalid=true]')){
-      input.removeAttribute('aria-invalid');input.removeAttribute('aria-errormessage');
-    }
+    Paper.clearErrors();
     $('message').replaceChildren();
     $('message').classList.remove('warning');
     status('');
@@ -1105,10 +1114,7 @@ const Survey = (() => {
       explanation.id='message-text';
       message.append(explanation);
       const field=$(result.id);
-      if(!privacy) {
-        field.setAttribute('aria-invalid','true');
-        field.setAttribute('aria-errormessage','message-text');
-      }
+      if(!privacy) Paper.markError(field,explanation.id);
       const go=make('button',privacy?'Read the sharing rules':'Go to field');
       go.type='button';
       go.addEventListener('click',()=>{

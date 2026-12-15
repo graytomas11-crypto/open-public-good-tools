@@ -118,13 +118,13 @@ test('calendar dates, invalid dates, numeric dates and duplicate dates',()=>{
   assert.deepEqual(compare('Dec 25, 2027','25/12/2027'),[]);
 });
 test('12-hour, 24-hour and localized digits',()=>{
-  assert.deepEqual(compare('12:00 AM, 12 p.m. and 6:30 pm','18:30, 00:00, 12:00'),[]);
+  assert.deepEqual(compare('12:00 AM, 12 p.m. and 6:30 pm','00:00, 12:00, 18:30'),[]);
   assert.deepEqual(compare('9 a.m.','9 p.m.'),['Times']);
   assert.deepEqual(compare('14:30','$7 at ١٤:٣٠','en-US','ar'),['Fees']);
   assert.deepEqual(compare('At 6:35 pm','a las 18:35'),[]);
 });
 test('currency, phone, email and web differences stay separate',()=>{
-  assert.deepEqual(compare('$1,250.50 and $5.00','$5,00 y $1.250,50'),[]);
+  assert.deepEqual(compare('$1,250.50 and $5.00','$1.250,50 y $5,00'),[]);
   assert.deepEqual(compare('Fee $5','Tarifa $15'),['Fees']);
   assert.deepEqual(compare('EUR 20','20 €'),[]);
   assert.deepEqual(compare('Cost £12','Cost $12'),['Fees']);
@@ -135,6 +135,13 @@ test('currency, phone, email and web differences stay separate',()=>{
   assert.deepEqual(compare('Room 42','Sala 24'),['Other numbers']);
   assert.deepEqual(compare('Pay $35 on May 2. Call (202) 555-0142.','Pague $38 el 2 de junio. Llame al 202-555-0143.'),
     ['Dates','Fees','Phone numbers']);
+});
+test('reordered amounts and times require review even when both versions contain the same numbers',()=>{
+  const changed=Notices.compare({a:'Adults $10, children $5','b':'Adultos $5, niños $10'},'en-US','es');
+  assert.equal(changed[0].label,'Fees');
+  assert.equal(changed[0].reordered,true);
+  assert.deepEqual(compare('12:00 AM, 12 p.m. and 6:30 pm','18:30, 00:00, 12:00'),['Times']);
+  assert.equal(Notices.compare({a:'$5 and $8',b:'$8 y $6'},'en-US','es')[0].reordered,false);
 });
 test('notice drafts preserve language and paragraph settings and reject unrelated files',()=>{
   const sample=Notices.sample();

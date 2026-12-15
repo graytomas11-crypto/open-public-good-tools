@@ -18,7 +18,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Free offline tools for writing, quizzes, STEM and grant budgets.">
+<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Seven offline tools for worksheets, bilingual notices, surveys, writing, quizzes, STEM and grant budgets.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!--
@@ -265,10 +265,10 @@ body:has(dialog[open]) { overflow:hidden }
 .sheet-layout>* { min-width:0 }
 .switches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:.25rem .7rem }
 .switches label { font-size:.94rem }
-#bank-list { display:grid; gap:.46rem; max-height:19.5rem; padding:.45rem; margin:-.45rem; overflow:auto; scroll-padding:.5rem }
-.entry { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.15rem; align-items:center }
-.entry label { padding:.35rem; justify-content:center; min-width:2.8rem }
-.entry .pick { text-align:left; justify-content:flex-start; align-items:baseline; padding:.7rem; gap:.72rem }
+#bank-list { display:flex; flex-direction:column; gap:.46rem; max-height:19.5rem; padding:.45rem; margin:-.45rem; overflow:auto; scroll-padding:.5rem }
+.entry { flex:none; display:flex; gap:.15rem; align-items:center }
+.entry label { flex:none; padding:.35rem; justify-content:center; min-width:2.8rem }
+.entry .pick { flex:1; min-width:0; display:grid; grid-template-columns:auto minmax(0,1fr); text-align:left; justify-content:flex-start; align-items:baseline; padding:.7rem; gap:.72rem }
 .pick small { display:block; font-weight:480; margin-top:.15rem; font-size:.85rem }
 .bank-actions { justify-content:space-between }
 #option-list { gap:.55rem; margin:.7rem 0 }
@@ -783,13 +783,22 @@ const Paper = (() => {
     button.addEventListener('click',fn);
     return button;
   }
+  function clearErrors() {
+    for (const field of document.querySelectorAll('[data-invalid]')) {
+      field.removeAttribute('aria-invalid');
+      if (field.dataset.invalid) field.setAttribute('aria-describedby',field.dataset.invalid);
+      else field.removeAttribute('aria-describedby');
+      field.removeAttribute('data-invalid');
+    }
+  }
+  function markError(field,id) {
+    if (!field.hasAttribute('data-invalid')) field.dataset.invalid=field.getAttribute('aria-describedby')||'';
+    field.setAttribute('aria-invalid','true');
+    field.setAttribute('aria-describedby',[(field.getAttribute('aria-describedby')||''),id].filter(Boolean).join(' '));
+  }
   function explain(list,getField,jump) {
     const box = $('issues');
-    for (const e of document.querySelectorAll('[data-invalid]')) {
-      e.removeAttribute('aria-invalid');
-      e.removeAttribute('aria-errormessage');
-      e.removeAttribute('data-invalid');
-    }
+    clearErrors();
     box.replaceChildren();
     box.hidden = !list.length;
     if (!list.length) return true;
@@ -801,17 +810,13 @@ const Paper = (() => {
       button.addEventListener('click',() => getField(problem,true)?.focus());
       box.append(button);
       const field = getField(problem,false);
-      if (field) {
-        field.dataset.invalid = 'true';
-        field.setAttribute('aria-invalid','true');
-        field.setAttribute('aria-errormessage',button.id);
-      }
+      if (field) markError(field,button.id);
     }
     if (list.length>8) box.append(make('p','Showing the first 8 of '+list.length+' items.'));
     if (jump) box.focus();
     return false;
   }
-  return {page,save,onPrint,read,status,action,explain};
+  return {page,save,onPrint,read,status,action,explain,markError,clearErrors};
 })();
 </script>
 <script id="lesson-model">
