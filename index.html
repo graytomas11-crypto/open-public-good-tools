@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Open Public Good Tools | Free offline tools for schools and nonprofits</title>
-<meta name="description" content="Four free, offline browser tools for teachers, students and nonprofits. Rewrite notices, make quizzes, explore STEM and plan grant budgets without an account.">
+<meta name="description" content="Seven free offline tools for teachers and nonprofits. Make quizzes and worksheets, share bilingual notices, explore STEM, plan budgets and summarize surveys.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Open Public Good Tools contributors">
 <meta property="og:title" content="Open Public Good Tools | Free offline tools for schools and nonprofits">
-<meta property="og:description" content="Four free, offline browser tools for teachers, students and nonprofits. Rewrite notices, make quizzes, explore STEM and plan grant budgets without an account.">
+<meta property="og:description" content="Seven free offline tools for teachers and nonprofits. Make quizzes and worksheets, share bilingual notices, explore STEM, plan budgets and summarize surveys.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Public Good Tools">
 <meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/">
@@ -18,7 +18,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Free offline tools for writing, quizzes, STEM and grant budgets.">
+<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Seven offline tools for worksheets, bilingual notices, surveys, writing, quizzes, STEM and grant budgets.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!--
@@ -278,6 +278,12 @@ body:has(dialog[open]) { overflow:hidden }
 .guide-link>.icon:first-child { width:1.65rem; height:1.65rem }
 .guide-link>.icon:last-child { margin-left:auto }
 .guide-link small { display:block; font-size:.94rem; color:var(--muted); font-weight:450; margin-top:.18rem }
+.print-links.card { padding:.5rem 1.25rem }
+.print-links summary { font-weight:700; min-height:2.85rem; padding-block:.68rem }
+.print-links p { margin:.3rem 0 1.2rem }
+.print-files { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1.1rem; padding-bottom:.6rem }
+.print-files h3 { font-size:1rem; margin-bottom:.35rem }
+.print-files a { display:flex; gap:.6rem; align-items:center; min-height:2.9rem; font-weight:550; padding-block:.42rem }
 .offline { display:grid; grid-template-columns:1.4fr 1fr; align-items:center; gap:2.1rem; padding:clamp(1.2rem,3.5vw,2.2rem) }
 .offline p { margin:0 }
 .offline .button { justify-self:start }
@@ -331,6 +337,30 @@ body:has(dialog[open]) { overflow:hidden }
   .picture { position:static; margin-bottom:.5rem }
 }
 @media print { .filters { display:none } .hero { padding:1rem 0 } .neighborhood { width:20rem } .tile { break-inside:avoid } }
+.sheet-art .picture { background:#d1ebf4 }
+.bilingual-art .picture { background:#fae0df }
+.survey-art .picture { background:#e5e0fa }
+@media (min-width:56.01rem) {
+  .library .tools:has(.tile:nth-child(7)):not(:has(.tile[hidden])) { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile { grid-column:span 3 }
+  .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile:nth-child(-n+3) {
+    grid-column:span 2; display:block; position:relative; padding:1.22rem
+  }
+  .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile:nth-child(-n+3) .picture {
+    position:absolute; width:4.7rem; height:4.7rem; border-radius:1.1rem; padding:.22rem }
+  .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile:nth-child(-n+3) .tile-info {
+    padding:0; gap:.95rem; height:100% }
+  .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile:nth-child(-n+3) .tile-heading {
+    padding-left:5.55rem; min-height:4.7rem }
+  .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile:nth-child(-n+3) h3 {
+    font-size:clamp(1.12rem,1.68vw,1.38rem) }
+  .tools:has(.tile[hidden]) .tile:last-child:nth-child(odd of .tile:not([hidden])) { grid-column:1/-1 }
+}
+@media (min-width:56.01rem) and (max-width:65rem) {
+  .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile:nth-child(-n+3) { padding:1rem }
+  .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile:nth-child(-n+3) .picture { width:3.9rem; height:3.9rem }
+  .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile:nth-child(-n+3) .tile-heading { padding-left:4.55rem; min-height:3.9rem }
+}
 </style>
 </head>
 <body>
@@ -358,7 +388,7 @@ body:has(dialog[open]) { overflow:hidden }
   <section class="hero" aria-labelledby="main-title">
     <div class="hero-copy">
       <h1 id="main-title">Tools for the <br><em>public good.</em></h1>
-      <p>Free tools for classrooms and community groups. No accounts, no ads, and no internet needed after download.</p>
+      <p>Seven free tools for classrooms and community groups. No accounts, no ads, and no internet needed after download.</p>
     </div>
     <svg class="neighborhood" viewBox="0 0 620 330" aria-hidden="true" focusable="false">
    <defs>
@@ -483,6 +513,66 @@ body:has(dialog[open]) { overflow:hidden }
     </div>
     <div class="sr-only" role="status" id="count"></div>
     <div class="tools">
+      <a class="tile sheet-art" href="tools/worksheet-builder.html" data-audience="teachers students">
+    <div class="picture"><svg class="art" viewBox="0 0 156 156" fill="none" aria-hidden="true" focusable="false" stroke="#173b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="rotate(8 76 86)">
+    <rect x="29" y="23" width="94" height="112" rx="7" fill="#558ac2"/>
+    <rect x="36" y="28" width="82" height="97" rx="3" fill="#fffdee"/>
+    <path d="M57 22h9c0-15 20-15 20 0h9v15H57Z" fill="#f8bb54"/>
+    <circle cx="76" cy="20" r="3" stroke="none" fill="#173b34"/>
+    <path d="M50 56h8v8h-8ZM50 82h8v8h-8ZM50 106h8v8h-8Z" fill="#c7e7df"/>
+    <path d="M68 54h35M68 63h20M68 81h27M68 90h19M68 107h30"/>
+    <path d="m45 53 7 8 12-17M45 79l7 8 12-16" stroke="#167050" stroke-width="4"/>
+   </g>
+   <g transform="rotate(-18 115 108)">
+    <path d="M89 91h55v38H89q11-18 0-38Z" fill="#ffcb5c"/>
+    <path d="m102 111 8 7 19-17" stroke-width="5"/>
+   </g>
+   <path d="M16 25v15M9 32h14m111 20v12m-6-6h12M20 115l-9 5"/>
+  </svg></div>
+    <div class="tile-info">
+      <div class="tile-heading"><h3>Worksheet &amp; exit ticket builder</h3><span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div>
+      <p>Turn a saved quiz or new questions into a handout with a separate answer key.</p>
+      <div class="meta"><span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5m2 2q4 1.5 4 6"/></svg> Teachers, students</span><span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> 5–10 min</span></div>
+    </div>
+  </a>
+      <a class="tile bilingual-art" href="tools/bilingual-notice-builder.html" data-audience="teachers nonprofits">
+    <div class="picture"><svg class="art" viewBox="0 0 156 156" fill="none" aria-hidden="true" focusable="false" stroke="#173b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M17 32q0-10 10-10h66q10 0 10 10v41q0 10-10 10H51l-20 16 3-16h-7q-10 0-10-10Z" fill="#fffcdf"/>
+   <path d="m34 66 12-29h2l12 29m-21-9h16M70 39h18M70 51h13M70 63h7" stroke-width="4"/>
+   <path d="M61 75q0-10 10-10h58q10 0 10 10v38q0 10-10 10h-8l4 16-22-16H71q-10 0-10-10Z" fill="#72bca3"/>
+   <path d="M100 102c-4-6-11-5-13 1-1 10 14 9 14-3V91c0-8-8-9-14-5m14 11v12M91 75l6-4M113 88h12m-12 11h9" stroke-width="4" />
+   <circle cx="39" cy="122" r="12" fill="#ffb653"/>
+   <path d="m34 122 4 4 8-9M125 27v13m-6-6h12m-13 14 6 3M8 92v7m-4-3h8"/>
+  </svg></div>
+    <div class="tile-info">
+      <div class="tile-heading"><h3>Bilingual notice builder</h3><span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div>
+      <p>Pair two versions of a family notice and check dates, fees and phone numbers.</p>
+      <div class="meta"><span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5m2 2q4 1.5 4 6"/></svg> Teachers, nonprofits</span><span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> 10–15 min</span></div>
+    </div>
+  </a>
+      <a class="tile survey-art" href="tools/community-survey-analyzer.html" data-audience="nonprofits">
+    <div class="picture"><svg class="art" viewBox="0 0 156 156" fill="none" aria-hidden="true" focusable="false" stroke="#173b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="rotate(-7 70 80)">
+   <rect x="24" y="25" width="99" height="101" rx="7" fill="#468173"/>
+   <rect x="28" y="20" width="101" height="100" rx="6" fill="#fffbef"/>
+   <path d="M42 36h37M42 45h25" stroke-width="4"/>
+   <path d="M44 79h14v25H44Z" fill="#ef9971"/>
+   <path d="M67 63h14v41H67Z" fill="#f6bf52"/>
+   <path d="M90 52h14v52H90Z" fill="#83b8da"/>
+   <path d="M41 105h70"/>
+   </g>
+   <path d="M111 78q16 11 27 10v17c0 18-12 29-27 35-16-7-27-17-27-35V88q13-1 27-10Z" fill="#edb445"/>
+   <path d="m98 108 9 9 17-20" stroke-width="5.5"/>
+   <path d="M13 36v14m-7-7h14m115 3v13m-6-7h12M15 114l-5 7"/>
+   <circle cx="72" cy="136" r="4" fill="#ef9971"/>
+  </svg></div>
+    <div class="tile-info">
+      <div class="tile-heading"><h3>Community survey analyzer</h3><span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div>
+      <p>Count survey answers from a CSV and share a summary that hides small groups.</p>
+      <div class="meta"><span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5m2 2q4 1.5 4 6"/></svg> Nonprofits, agencies</span><span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> 5–10 min</span></div>
+    </div>
+  </a>
       <a class="tile plain-art" href="tools/plain-language-translator.html" data-audience="nonprofits">
     <div class="picture"><svg class="art" viewBox="0 0 156 156" fill="none" aria-hidden="true" focusable="false" stroke="#173b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
    <g transform="rotate(-9 78 83)">
@@ -591,9 +681,30 @@ body:has(dialog[open]) { overflow:hidden }
   <section class="guide-section stack" aria-labelledby="guides">
     <h2 id="guides" tabindex="-1">Quick guides</h2>
     <div class="tools">
-      <a href="docs/teacher-guide.html" class="guide-link"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></svg> <span>For teachers and students<small>Run a practice session or lead a STEM lab.</small></span> <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      <a href="docs/nonprofit-guide.html" class="guide-link"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></svg> <span>For community groups<small>Rewrite a notice and check a grant budget.</small></span> <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a href="docs/teacher-guide.html" class="guide-link"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></svg> <span>For teachers and students<small>Make a handout, run a quiz or lead a STEM lab.</small></span> <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a href="docs/nonprofit-guide.html" class="guide-link"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></svg> <span>For community groups<small>Review notices, check budgets and summarize surveys.</small></span> <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
+    <details class="print-links card no-print">
+      <summary>Ready-to-print PDFs</summary>
+      <p>If your school or library blocks interactive files, open these printable examples and guides. No JavaScript is needed.</p>
+      <div class="print-files">
+        <div>
+          <h3>Student copies</h3>
+          <a href="assets/print/water-cycle.pdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Water cycle worksheet</a>
+          <a href="assets/print/water-cycle-large-print.pdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Water cycle in large print</a>
+          <a href="assets/print/exit-tickets.pdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Two exit tickets</a>
+        </div>
+        <div>
+          <h3>Teacher materials</h3>
+          <a href="assets/print/water-cycle-key.pdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Water cycle answer key</a>
+          <a href="assets/print/teacher-guide.pdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Teacher and student guide</a>
+        </div>
+        <div>
+          <h3>Community groups</h3>
+          <a href="assets/print/community-guide.pdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Community group guide</a>
+        </div>
+      </div>
+    </details>
   </section>
   <section class="offline card" aria-labelledby="offline">
     <div class="stack">
@@ -611,6 +722,8 @@ body:has(dialog[open]) { overflow:hidden }
         <ul>
           <li><strong>HTML</strong> stands for HyperText Markup Language. An HTML file is a page you can open in a web browser.</li>
           <li><strong>ZIP</strong> is a file format that packs many files together. Extract the ZIP to get the full folder.</li>
+          <li><strong>CSV</strong> means comma-separated values. It stores spreadsheet rows as plain text.</li>
+          <li><strong>JSON</strong> is a text format the tools use to save editable drafts. Open a draft in the tool that made it.</li>
           <li><strong>STEM</strong> means science, technology, engineering and math.</li>
           <li><strong>CC0</strong> means Creative Commons Zero. You can copy and adapt the project examples.</li>
           <li>The <strong>MIT license</strong> is named for the Massachusetts Institute of Technology. Keep the license notice with copies of the software.</li>

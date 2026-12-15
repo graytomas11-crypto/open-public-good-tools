@@ -7,3 +7,19 @@ __pycache__/
 *-lesson.json
 *-budget.json
 *-student.html
+*-sheet.json
+*-notice.json
+*-notice.txt
+*-notice.html
+*-answer-key.html
+*-student-worksheet.html
+*-student-ticket.html
+community-survey-summary.html
+
+# Only the reviewed examples and guides are distributed.
+!/assets/print/community-guide.pdf
+!/assets/print/exit-tickets.pdf
+!/assets/print/teacher-guide.pdf
+!/assets/print/water-cycle-key.pdf
+!/assets/print/water-cycle-large-print.pdf
+!/assets/print/water-cycle.pdf

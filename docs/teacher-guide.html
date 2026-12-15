@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Teacher and student guide | Open Public Good Tools</title>
-<meta name="description" content="Run an offline quiz, use flashcards and teach hands-on science and math with free printable activities for the classroom.">
+<meta name="description" content="Lead an offline quiz or STEM lab, print worksheets and exit tickets, and prepare bilingual family notices with step-by-step classroom activities.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Open Public Good Tools contributors">
 <meta property="og:title" content="Teacher and student guide | Open Public Good Tools">
-<meta property="og:description" content="Run an offline quiz, use flashcards and teach hands-on science and math with free printable activities for the classroom.">
+<meta property="og:description" content="Lead an offline quiz or STEM lab, print worksheets and exit tickets, and prepare bilingual family notices with step-by-step classroom activities.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Public Good Tools">
 <meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/docs/teacher-guide.html">
@@ -18,7 +18,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Free offline tools for writing, quizzes, STEM and grant budgets.">
+<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Seven offline tools for worksheets, bilingual notices, surveys, writing, quizzes, STEM and grant budgets.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!--
@@ -237,6 +237,8 @@ body:has(dialog[open]) { overflow:hidden }
 main.wrap { max-width:59rem; padding-block:2.4rem 0 }
 .guide-head p { font-size:1.13rem; margin-top:.75rem; max-width:65ch }
 .guide-head { margin-bottom:1.7rem }
+main>.actions { margin-block:-.65rem 1.3rem }
+main>.actions:not(:has(a:not([hidden]))) { display:none }
 section { margin-block:1.5rem }
 section.stack { gap:.9rem }
 h2 { font-weight:550 }
@@ -294,7 +296,14 @@ strong { font-weight:710 }
 <main class="wrap" id="main" tabindex="-1">
   <div class="guide-head">
     <h1>Teacher and student guide</h1>
-    <p>Try a short quiz, then lead a lab where students test a prediction. Both activities work on a single shared screen or on separate devices.</p>
+    <p>Try a quiz and lead a lab on a shared screen or on separate devices. Print a handout, collect exit tickets and prepare a family notice in two languages.</p>
+  </div>
+  <div class="actions no-print" data-suite>
+    <a class="button" data-suite href="../assets/print/teacher-guide.pdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Guide PDF</a>
+    <a class="button" data-suite href="../assets/print/water-cycle.pdf">Worksheet PDF</a>
+    <a class="button" data-suite href="../assets/print/water-cycle-large-print.pdf">Large print PDF</a>
+    <a class="button" data-suite href="../assets/print/exit-tickets.pdf">Exit tickets PDF</a>
+    <a class="button" data-suite href="../assets/print/water-cycle-key.pdf">Teacher key PDF</a>
   </div>
   <div class="note note-line"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M2 21h20M12 6v8m-3-3 3 3 3-3"/></svg> <div><strong>Before class</strong><p>Unzip the collection and open a tool in a browser. Disconnect from Wi-Fi and open it again. Test a student file on a school device. Some schools limit downloads or block HTML attachments.</p></div></div>
   <section class="card stack">
@@ -357,6 +366,27 @@ strong { font-weight:710 }
       <li>I explained how those results support or change my prediction.</li>
     </ul>
     <p class="small">Use Tab to move between controls, arrow keys on sliders or tabs, and Enter or Space to activate buttons. Select Display for larger text, extra spacing or different colors. No activity has a time limit.</p>
+  </section>
+  <section class="card stack exam">
+    <div class="activity"><h2>Turn a quiz into a handout</h2><small>5–10 minutes · K–12</small></div>
+    <ol>
+      <li>In the quiz builder, choose <strong>Save lesson</strong>. In the worksheet builder, use <strong>Open lesson or sheet</strong> and select the JSON file. Or start with the water cycle example.</li>
+      <li>Keep the questions you want. Change the order, add space to write or include hints. Choose <strong>Large print</strong> for 18-point body text.</li>
+      <li>Read the student preview. Check that the prompts and hints give students room to think. Print or save the student sheet as HTML. Open the saved copy to check it.</li>
+      <li>Choose <strong>Answer key</strong> and use its print or save button for a separate teacher copy. Keep both the key and the editable draft with your teaching materials.</li>
+    </ol>
+    <div class="example">
+      <h3>Three minutes before the bell</h3>
+      <p>Choose <strong>Try an exit ticket</strong>. Ask for one idea, one example and one question. If two copies fit on a page, cut them apart before handing them out.</p>
+      <p>Sort responses by the next step. Which examples could a student explain to a partner? Which question came up often enough to start tomorrow’s lesson?</p>
+    </div>
+    <div class="actions"><a class="button primary" href="../tools/worksheet-builder.html" data-suite>Open worksheet &amp; exit ticket builder <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </section>
+  <section class="card stack">
+    <div class="activity"><h2>Send a family notice in two languages</h2><small>10–15 minutes with both texts ready</small></div>
+    <p>Try the reading night example. Change the bag price on just one side and see which paragraph needs review. Fix the fee and check again.</p>
+    <p>For your event, enter both versions and pair each idea with its translation. Have a fluent reader check the meaning, date, time, place, cost and how to ask for help. Share only the reviewed family copy.</p>
+    <div class="actions"><a class="button primary" href="../tools/bilingual-notice-builder.html" data-suite>Open bilingual notice builder <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </section>
 </main>
 <footer class="foot">

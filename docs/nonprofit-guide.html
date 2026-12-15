@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Community group guide | Open Public Good Tools</title>
-<meta name="description" content="Make a public notice easier to read and plan a grant budget with step-by-step examples and printable checklists for nonprofits.">
+<meta name="description" content="Review public notices in two languages, plan a grant budget and summarize survey responses with printable checklists for nonprofits.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Open Public Good Tools contributors">
 <meta property="og:title" content="Community group guide | Open Public Good Tools">
-<meta property="og:description" content="Make a public notice easier to read and plan a grant budget with step-by-step examples and printable checklists for nonprofits.">
+<meta property="og:description" content="Review public notices in two languages, plan a grant budget and summarize survey responses with printable checklists for nonprofits.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Public Good Tools">
 <meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/docs/nonprofit-guide.html">
@@ -18,7 +18,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Free offline tools for writing, quizzes, STEM and grant budgets.">
+<meta property="og:image:alt" content="Open Public Good Tools. A library and a park rise from an open book. Seven offline tools for worksheets, bilingual notices, surveys, writing, quizzes, STEM and grant budgets.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!--
@@ -237,6 +237,8 @@ body:has(dialog[open]) { overflow:hidden }
 main.wrap { max-width:59rem; padding-block:2.4rem 0 }
 .guide-head p { font-size:1.13rem; margin-top:.75rem; max-width:65ch }
 .guide-head { margin-bottom:1.7rem }
+main>.actions { margin-block:-.65rem 1.3rem }
+main>.actions:not(:has(a:not([hidden]))) { display:none }
 section { margin-block:1.5rem }
 section.stack { gap:.9rem }
 h2 { font-weight:550 }
@@ -294,7 +296,10 @@ strong { font-weight:710 }
 <main class="wrap" id="main" tabindex="-1">
   <div class="guide-head">
     <h1>Community group guide</h1>
-    <p>Use this guide to rewrite a notice and check a small grant budget. The examples are made up. You can print the checklists for a second reader.</p>
+    <p>Prepare a notice in one or two languages, check a budget and read survey results. Try the fictional examples and print the checklists for a second reader.</p>
+  </div>
+  <div class="actions no-print" data-suite>
+    <a class="button" data-suite href="../assets/print/community-guide.pdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg> Community group guide PDF</a>
   </div>
   <div class="note note-line"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg> <div><strong>Before you start</strong><p>Use a copy with personal details removed. The tools work in the browser. Download your drafts before you close the tab. Choose a secure folder if you share a computer.</p></div></div>
   <section class="card stack">
@@ -341,6 +346,27 @@ strong { font-weight:710 }
       <li>The total matches the request. I checked any matching funds or limits separately.</li>
     </ul>
     <p class="small">The planner checks arithmetic. A person needs to review eligibility, match rules and funder-specific categories. Use Display for larger type, extra spacing or different colors.</p>
+  </section>
+  <section class="card stack exam">
+    <div class="activity"><h2>Compare a notice in two languages</h2><small>10–15 minutes with both texts ready</small></div>
+    <ol>
+      <li>Choose the two languages. Supply both versions. The tool checks details and leaves translation to you and your language partners.</li>
+      <li>Put matching ideas together. To paste existing text, choose <strong>Pair paragraphs</strong> and leave a blank line between paragraphs in each language.</li>
+      <li>Check flagged differences. Fix the text, or mark a difference as reviewed if you know it is intentional. A fluent reader should check every line, including dates, fees and contact details.</li>
+      <li>Print or save the reviewed notice. Keep the editable draft for your team.</li>
+    </ol>
+    <div class="actions"><a class="button primary" href="../tools/bilingual-notice-builder.html" data-suite>Open bilingual notice builder <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </section>
+  <section class="card stack">
+    <div class="activity"><h2>Read survey results together</h2><small>5–10 minutes</small></div>
+    <div class="example"><h3>Which library hours do people prefer?</h3><p>At Central, 12 of 25 people chose evenings, or 48%. At West, 11 of 25 chose weekends, or 44%. These were the most common choices. Neither received a majority. A third branch stays out of the report because some counts are small.</p></div>
+    <ol>
+      <li>Remove names, identifying details and comments before opening a file. Use a header row and one row per person. Each question should have one answer per person.</li>
+      <li>Open the CSV or paste the cells. Pick a question. Enter missing choices from the blank survey. Use <strong>1 | Morning</strong> to display Morning for code 1. To compare groups, choose a broad category and enter its choices too.</li>
+      <li>Choose a minimum appropriate for your community. Five is the starting setting. A group with a small count, a small number of blanks or only one answer type stays hidden.</li>
+      <li>Check the labels and ask whether someone could identify a respondent by comparing reports. Share one safe summary or keep it internal. Use <strong>Clear data</strong> when you finish.</li>
+    </ol>
+    <div class="actions"><a class="button primary" href="../tools/community-survey-analyzer.html" data-suite>Open community survey analyzer <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </section>
 </main>
 <footer class="foot">
