@@ -2057,7 +2057,7 @@ function pathPage(){
  <details><summary>Check your thinking</summary><p>${esc(z.check)}</p></details>
  ${l===4?investigation(pathIndex):''}
  <div class="line actions">${btn('complete',done?icon('check')+' Finished · Undo':'Mark as finished',done?'soft':'go')+
- (l<4?btn('step:'+(l+1),'Next step '+icon('arrow'),done?'go':'soft'):btn('mix','Try another subject','soft'))}</div>
+ (l<4?btn('step:'+(l+1),'Next step '+icon('arrow'),done?'go':'soft'):btn('mix','Another advanced project','soft'))}</div>
  <p class="small">Mark your own progress. These activities are separate from the pilot questions.</p>
  ${btn('write:'+(pathIndex+3),'Add a portfolio note','link')}
  ${a.subject==='Technology'?btn('quantum','Launch the quantum lab','soft'):''}
@@ -2137,10 +2137,16 @@ function expandAction(cmd,v,z){
  case 'skill':index=v;setLevel(z);break;
  case 'different':case 'mix':case 'path':case 'openpath':case 'extend':{
    const random=cmd==='mix'||cmd==='different',skip=cmd==='different'?v:x.last;
+   const advanced=cmd==='mix'&&page==='path'&&r.step===4;
    const choices=x.paths.map((_,j)=>j).filter(j=>j!==skip);
-   pathIndex=random?choices[Math.floor(Math.random()*choices.length)]:v;
+   const fresh=choices.filter(j=>!(x.paths[j].done&16));
+   const pool=advanced&&fresh.length?fresh:choices;
+   pathIndex=random?pool[Math.floor(Math.random()*pool.length)]:v;
    const state=x.paths[pathIndex];
-   state.step=cmd==='openpath'||cmd==='extend'?z:random?nextStep(p,pathIndex):entryStep(p,pathIndex);
+   // A previous search at a lower level must not override an explicit advanced request.
+   if(advanced)state.step=4;
+   else if(cmd==='openpath'||cmd==='extend')state.step=z;
+   else state.step=random?nextStep(p,pathIndex):entryStep(p,pathIndex);
    x.last=pathIndex;commit();go('path');
    if(cmd==='extend'){$('investigation').focus();$('investigation').scrollIntoView({block:'center'})}
    break;
