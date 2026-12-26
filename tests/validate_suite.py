@@ -23,6 +23,9 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 FAMILY_GUIDES = {"Family-guide.pdf", "Guia-familiar.pdf"}
 EDTECH_KITS = {
+    "edtech/Engine-and-pump.zip": FAMILY_GUIDES | {
+        "Engine-lab.html", "Pump-lab.html", "Engine-investigation.pdf", "Pump-investigation.pdf",
+    },
     "edtech/Home-learning-pilot.zip": FAMILY_GUIDES | {"Home-learning.html"},
     "edtech/Engineering-kit.zip": FAMILY_GUIDES | {
         "Workshop.html", "Maker-space.html", "Free-build.html",

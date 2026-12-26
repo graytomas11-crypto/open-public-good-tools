@@ -88,7 +88,7 @@ async function visit(file,width=1280) {
     'edtech/Free-build.html':['fbFile','fbOpen','Open build']
   }[file];
   if (opener) await checkPicker(...opener);
-  await layout(opener?.[0]);
+  await layout(opener?.[0],file.startsWith('edtech/'));
 }
 // The lab's named button is the user control. Check its accessible name and
 // verify the button opens the corresponding hidden input without a native dialog.
@@ -109,12 +109,13 @@ async function checkPicker(input,button,name) {
     return clicked;
   })()`),'Inaccessible or disconnected picker '+input);
 }
-async function layout(picker=null) {
+async function layout(picker=null,nativeLabels=false) {
   const data=await evaluate(`({
     overflow:document.documentElement.scrollWidth > innerWidth+1,
     noLabel:[...document.querySelectorAll('input,textarea,select')].filter(e=>
       !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby') &&
-      !(${JSON.stringify(picker)} && (e.labels?.length || e.id===${JSON.stringify(picker)}))).map(e=>e.id||e.tagName),
+      !(${nativeLabels} && [...(e.labels||[])].some(label=>label.textContent.trim())) &&
+      e.id!==${JSON.stringify(picker)}).map(e=>e.id||e.tagName),
     title:document.title
   })`);
   assert.ok(data.title);
@@ -264,8 +265,23 @@ async function run() {
   assert.match(await day(),/12 of 16/);
   await evaluate("tap('fbUndo')");
   assert.match(await day(),/16 of 16/);
+  await visit('edtech/Engine-lab.html',375);
+  assert.match(await evaluate("el('mRate').textContent"),/^60 /);
+  await evaluate(`tap('mTractor');document.querySelector('[data-stroke="2"]').click()`);
+  assert.match(await evaluate("el('mExplain').textContent"),/compressed air/);
+  assert.equal(await evaluate("tap('mFail');el('mIndicator').textContent"),'No injection');
+  assert.match(await evaluate("el('mRate').textContent"),/^45 /);
+  assert.match(await evaluate("tap('mFail');el('mRate').textContent"),/^60 /);
+  await visit('edtech/Pump-lab.html',375);
+  assert.equal(await evaluate("el('mRate').textContent"),'4.52 L/min');
+  assert.equal(await evaluate("tap('mOut');tap('mFail');el('mNow').textContent"),'Back to supply');
+  assert.equal(await evaluate("el('mKeep').disabled"),true);
+  assert.equal(await evaluate("tap('mFail');el('mNow').textContent"),'Water leaves');
+  await evaluate("fill('mRPM','120');tap('mKeep');fill('mBore','8');fill('mRPM','30')");
+  assert.equal(await evaluate("el('mRate').textContent"),'9.05 L/min');
+  assert.match(await evaluate("el('mCompare').textContent"),/^Same delivery/);
   assert.deepEqual(failures,[]);
-  console.log('PASS seven tools and three engineering labs offline with no page exceptions or web requests.');
+  console.log('PASS seven tools and five engineering labs offline with no page exceptions or web requests.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{
   if (child.exitCode===null && !child.signalCode) {

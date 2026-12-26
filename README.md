@@ -23,8 +23,13 @@ Choose a lab to try in your browser. You can also work through the printable cha
 | [Engineering Workshop](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Workshop.html) | Wire a motor and fan. Predict which way the fan will turn when you add a gear, then test it. | [Fan investigation (PDF)](edtech/Workshop-investigation.pdf) |
 | [Maker Space](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Maker-space.html) | Program a robotic arm to put a parcel on a conveyor. Can you deliver it by electric rover using wind power? | [Parcel challenges (PDF)](edtech/Maker-challenges.pdf) |
 | [Free Build](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Free-build.html) | Connect two robots in a factory or design a city that can keep the lights on after sunset. | [Factory and city challenges (PDF)](edtech/Build-challenges.pdf) |
+| [Engine Lab](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Engine-lab.html) | Follow a piston through four strokes. It moves down twice. Which time does burning fuel push it down? Compare the gasoline car with the diesel tractor. | [Engine investigation (PDF)](edtech/Engine-investigation.pdf) |
+| [Water Pump Lab](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Pump-lab.html) | Trace water through two valves. Predict what will happen if the inlet sticks open, then test your idea in the model. | [Water pump investigation (PDF)](edtech/Pump-investigation.pdf) |
 
-[Download the engineering kit (ZIP)](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Engineering-kit.zip). Extract the folder and open `Workshop.html`, `Maker-space.html` or `Free-build.html` in a browser. No headset is required. Choose **Export design** or **Export build** before closing or reloading the page. Open the saved file in the same lab to use your design again.
+For offline use, download a kit, extract the folder and open a lab in your browser. No headset is required.
+
+- [Download Workshop, Maker Space and Free Build (ZIP)](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Engineering-kit.zip). Open `Workshop.html`, `Maker-space.html` or `Free-build.html`. Choose **Export design** or **Export build** before closing or reloading the page. Open the saved file in the same lab to use your design again.
+- [Download the Engine and Water Pump labs (ZIP)](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Engine-and-pump.zip). Open `Engine-lab.html` or `Pump-lab.html`. Use the printable investigations to record your predictions and observations.
 
 These simulations use simplified models and virtual parts. Keep the experiments on screen or on paper.
 
