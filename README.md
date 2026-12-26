@@ -1,6 +1,6 @@
 # Open Public Good Tools
 
-Seven free browser tools for teaching and community work. Make a worksheet, share a quiz, explore a graph, revise a notice, compare two translations, check a grant budget or summarize a survey. Each tool is a single HTML file with its own styles, JavaScript, illustrations and instructions. There is no sign-up, build step, server, API key, tracking script, external font or subscription.
+Free EdTech lessons and engineering labs, plus seven browser tools for teaching and community work. Make a worksheet, share a quiz, explore a graph, revise a notice, compare two translations, check a grant budget or summarize a survey. Each tool is a single HTML file with its own styles, JavaScript, illustrations and instructions. There is no sign-up, build step, server, API key, tracking script, external font or subscription.
 
 [Open the tool library](https://graytomas11-crypto.github.io/open-public-good-tools/) · [Download the offline ZIP](https://github.com/graytomas11-crypto/open-public-good-tools/archive/refs/heads/main.zip)
 
@@ -13,6 +13,20 @@ Unzip all three files together and open Home-learning.html in a browser. The app
 Open **Family → All 15 skills** to find untried challenges. **Today** offers optional ideas based on saved topics and the level you chose. You can pick a different subject or starting point at any time.
 
 Progress starts in memory. Save on this browser only if you want to, or export a backup. Anyone with the browser profile or a backup can read learner aliases, work, notes and progress. Keep backups private. Clearing the browser does not erase downloaded files. The optional adult feedback file includes only selected reflection responses. Nothing is submitted automatically. Use a fresh browser profile for group demonstrations.
+
+## EdTech engineering labs
+
+Choose a lab to try in your browser. You can also work through the printable challenges on paper.
+
+| Lab | First challenge | Printable activity |
+| --- | --- | --- |
+| [Engineering Workshop](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Workshop.html) | Wire a motor and fan. Predict which way the fan will turn when you add a gear, then test it. | [Fan investigation (PDF)](edtech/Workshop-investigation.pdf) |
+| [Maker Space](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Maker-space.html) | Program a robotic arm to put a parcel on a conveyor. Can you deliver it by electric rover using wind power? | [Parcel challenges (PDF)](edtech/Maker-challenges.pdf) |
+| [Free Build](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Free-build.html) | Connect two robots in a factory or design a city that can keep the lights on after sunset. | [Factory and city challenges (PDF)](edtech/Build-challenges.pdf) |
+
+[Download the engineering kit (ZIP)](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Engineering-kit.zip). Extract the folder and open `Workshop.html`, `Maker-space.html` or `Free-build.html` in a browser. No headset is required. Choose **Export design** or **Export build** before closing or reloading the page. Open the saved file in the same lab to use your design again.
+
+These simulations use simplified models and virtual parts. Keep the experiments on screen or on paper.
 
 ## Print without opening a tool
 
@@ -130,6 +144,7 @@ The project site is under a path. Crawlers look for [robots.txt at a host’s ro
 ## Project layout and contributions
 
 - `index.html` is the tool library. Keep the relative links intact.
+- `edtech/` contains the homeschool pilot, engineering labs, printable activities and offline kits.
 - `tools/` contains standalone applications. Edit each HTML file directly. Shared styles and helpers are deliberately inline so each file can travel alone.
 - `assets/print/` contains the six ready-to-print PDFs. Regenerate the relevant copies after changing sample content.
 - `docs/` contains printable HTML guides. Keep their examples in sync with the tools.

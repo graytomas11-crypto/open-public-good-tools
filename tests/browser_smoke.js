@@ -82,13 +82,39 @@ async function visit(file,width=1280) {
       const e=el(id); e.value=value;
       e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}));
     }; true`);
-  await layout();
+  const opener = {
+    'edtech/Workshop.html':['wsFile','wsImport','Open design'],
+    'edtech/Maker-space.html':['mkFile','mkOpen','Open design'],
+    'edtech/Free-build.html':['fbFile','fbOpen','Open build']
+  }[file];
+  if (opener) await checkPicker(...opener);
+  await layout(opener?.[0]);
 }
-async function layout() {
+// The lab's named button is the user control. Check its accessible name and
+// verify the button opens the corresponding hidden input without a native dialog.
+async function checkPicker(input,button,name) {
+  const {root} = await call('DOM.getDocument');
+  const {nodeId} = await call('DOM.querySelector',{nodeId:root.nodeId, selector:'#'+button});
+  const {nodes} = await call('Accessibility.getPartialAXTree',{nodeId,fetchRelatives:false});
+  assert.equal(nodes[0].role.value,'button');
+  assert.equal(nodes[0].name.value,name);
+  assert.ok(await evaluate(`(()=>{
+    const field=el('${input}'), open=el('${button}');
+    if(!field.hidden || field.type!=='file' || field.getClientRects().length) return false;
+    open.focus();
+    if(document.activeElement!==open) return false;
+    let clicked=false;
+    field.addEventListener('click',e=>{clicked=true;e.preventDefault()},{once:true});
+    open.click();
+    return clicked;
+  })()`),'Inaccessible or disconnected picker '+input);
+}
+async function layout(picker=null) {
   const data=await evaluate(`({
     overflow:document.documentElement.scrollWidth > innerWidth+1,
     noLabel:[...document.querySelectorAll('input,textarea,select')].filter(e=>
-      !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby')).map(e=>e.id||e.tagName),
+      !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby') &&
+      !(${JSON.stringify(picker)} && (e.labels?.length || e.id===${JSON.stringify(picker)}))).map(e=>e.id||e.tagName),
     title:document.title
   })`);
   assert.ok(data.title);
@@ -223,8 +249,23 @@ async function run() {
   assert.equal(await evaluate("el('analysis').hidden && !el('preview').textContent && !el('answers').value"),true);
   assert.match(await printCopy(),/No report/);
   console.log('PASS aggregate survey downloads, withheld groups, paste, print and clearing');
+  await visit('edtech/Workshop.html',375);
+  assert.equal(await evaluate("tap('wsPower');el('wsCurrent').textContent"),'0.42 A');
+  await evaluate(`document.querySelector('[data-pane="Gears"]').click();tap('wsAdd')`);
+  assert.match(await evaluate("el('wsDirection').textContent"),/^Counterclockwise/);
+  await visit('edtech/Maker-space.html',375);
+  assert.equal(await evaluate("for(let n=0;n<3;n++)tap('mkStep');el('mkSensor').textContent"),'Detected');
+  assert.match(await evaluate("for(let n=0;n<3;n++)tap('mkStep');el('mkStatus').textContent"),/Delivered in 20.63 s with 100 J/);
+  await visit('edtech/Free-build.html',375);
+  const day = () => evaluate("tap('fbDay');el('fbTotals').textContent");
+  await evaluate("fill('fbTemplate','green');tap('fbLoad')");
+  assert.match(await day(),/16 of 16/);
+  await evaluate(`document.querySelector('[data-square="D1"]').click();tap('fbRemove')`);
+  assert.match(await day(),/12 of 16/);
+  await evaluate("tap('fbUndo')");
+  assert.match(await day(),/16 of 16/);
   assert.deepEqual(failures,[]);
-  console.log('PASS all seven tools offline with no page exceptions or web requests.');
+  console.log('PASS seven tools and three engineering labs offline with no page exceptions or web requests.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{
   if (child.exitCode===null && !child.signalCode) {

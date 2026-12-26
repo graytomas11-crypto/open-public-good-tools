@@ -8,7 +8,7 @@ import argparse
 import hashlib
 import sys
 
-from validate_suite import ARCHIVE, REPO, ROOT, SITE, REQUIRED, PRINT_FILES
+from validate_suite import ARCHIVE, REPO, ROOT, SITE, REQUIRED, PRINT_FILES, EDTECH_KITS, check_edtech_kit
 
 
 def fetch(url):
@@ -25,8 +25,8 @@ def fetch(url):
 
 def public_files():
     paths = {f.relative_to(ROOT).as_posix() for f in ROOT.rglob("*.html") if ".git" not in f.parts}
-    paths |= REQUIRED | PRINT_FILES | {"robots.txt", "sitemap.xml", "assets/preview.png",
-        "edtech/preview.png", "edtech/Home-learning-pilot.zip", "edtech/reading.md"}
+    paths |= REQUIRED | PRINT_FILES | set(EDTECH_KITS) | {"robots.txt", "sitemap.xml",
+        "assets/preview.png", "edtech/preview.png", "edtech/reading.md"}
     return sorted(paths)
 
 
@@ -37,6 +37,10 @@ def verify_page(item):
     if remote != source:
         checksum = hashlib.sha256(remote).hexdigest()[:12]
         raise ValueError(f"{route or '/'} differs from the local release (live SHA-256 begins {checksum})")
+    if local in EDTECH_KITS:
+        problems = check_edtech_kit(local, BytesIO(remote))
+        if problems:
+            raise ValueError(", ".join(problems))
     return f"PASS {route or '/'} · {len(remote):,} bytes"
 
 
@@ -47,7 +51,10 @@ def verify_archive():
     files = set(public_files()) | {"README.md", "LICENSE", ".nojekyll", ".gitignore", "PUBLIC_DISTRIBUTION_KIT.md"}
     files.update("tests/"+f.name for f in (ROOT/"tests").iterdir() if f.is_file() and f.suffix in {".py", ".js", ".md"})
     with ZipFile(BytesIO(archive)) as bundle:
-        names = {entry.filename for entry in bundle.infolist() if not entry.is_dir()}
+        entries = [entry.filename for entry in bundle.infolist() if not entry.is_dir()]
+        names = set(entries)
+        if len(entries) != len(names):
+            raise ValueError("duplicate files in the public ZIP")
         expected = {"open-public-good-tools-main/"+name for name in files}
         if names != expected:
             raise ValueError("unexpected or missing ZIP files: "+", ".join(sorted(names ^ expected)))

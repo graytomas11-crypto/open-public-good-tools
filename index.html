@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Open Public Good Tools | Free offline tools for schools and nonprofits</title>
-<meta name="description" content="Explore EdTech for lifelong learning and seven free tools for educators and nonprofits. Try offline lessons, worksheets, STEM labs, budgets and surveys.">
+<meta name="description" content="Build machines, program robots and power a city in free EdTech labs. Explore offline homeschool lessons, worksheets, quizzes, budgets and surveys.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Open Public Good Tools contributors">
 <meta property="og:title" content="Open Public Good Tools | Free offline tools for schools and nonprofits">
-<meta property="og:description" content="Explore EdTech for lifelong learning and seven free tools for educators and nonprofits. Try offline lessons, worksheets, STEM labs, budgets and surveys.">
+<meta property="og:description" content="Build machines, program robots and power a city in free EdTech labs. Explore offline homeschool lessons, worksheets, quizzes, budgets and surveys.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Public Good Tools">
 <meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/">
@@ -370,6 +370,25 @@ body:has(dialog[open]) { overflow:hidden }
 #edtech a:focus-visible {outline:3px solid white;outline-offset:3px}
 #edtech .edopen {border-radius:.6rem;background:white;color:#121212;padding:.7rem 1rem;text-decoration:none}
 #edtech a:hover {text-decoration:underline;text-underline-offset:.22em}
+#engineering { flex:1 0 100%; min-width:0; border-top:1px solid #646464; padding-top:1.2rem }
+#engineering h3 { font-size:clamp(1.35rem,2.8vw,1.75rem); letter-spacing:-.035em }
+.lab-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; margin-top:1rem }
+.lab-grid>div { display:flex; flex-direction:column; min-width:0; break-inside:avoid }
+#engineering .edopen { min-height:3.5rem; font-size:1.05rem; font-weight:700; line-height:1.35 }
+#engineering .edopen svg { width:1.7rem }
+#engineering p { flex:1; margin:.7rem 0 .25rem }
+#engineering .handout { justify-content:flex-start; text-align:left; align-self:flex-start; font-size:.9rem }
+@media(min-width:56.01rem) and (max-width:65rem) {
+  #engineering .edopen { min-height:4.6rem }
+}
+@media(max-width:56rem) {
+  .lab-grid { grid-template-columns:minmax(0,1fr) }
+  #engineering .between { gap:.25rem }
+}
+@media print {
+  #edtech,#edtech a,#edtech p { background:white; color:black }
+  #engineering .edopen { border:1px solid }
+}
 </style>
 </head>
 <body>
@@ -386,6 +405,7 @@ body:has(dialog[open]) { overflow:hidden }
 </svg> Open Public Good Tools</div>
     <nav aria-label="Main">
       <a href="#edtech">EdTech</a>
+      <a href="#engineering">Engineering</a>
       <a href="#tools">Tools</a>
       <a href="#guides">Guides</a>
       <a href="#offline">Offline help</a>
@@ -398,7 +418,7 @@ body:has(dialog[open]) { overflow:hidden }
   <section class="hero" aria-labelledby="main-title">
     <div class="hero-copy">
       <h1 id="main-title">Tools for the <br><em>public good.</em></h1>
-      <p>EdTech for lifelong learning and seven free tools for classrooms and community groups. No accounts, no ads, and no internet needed after download.</p>
+      <p>Explore EdTech’s homeschool lessons and engineering labs, plus seven free tools for classrooms and community groups. No accounts, no ads, and no internet needed after download.</p>
     </div>
     <svg class="neighborhood" viewBox="0 0 620 330" aria-hidden="true" focusable="false">
    <defs>
@@ -522,6 +542,46 @@ body:has(dialog[open]) { overflow:hidden }
       <a href="edtech/Family-guide.pdf">Family guide (PDF)</a>
       <a href="edtech/Guia-familiar.pdf" lang="es">Guía familiar (PDF)</a>
     </div>
+    <section id="engineering" aria-labelledby="engineering-title">
+      <div class="between">
+        <h3 id="engineering-title">Engineering labs</h3>
+        <a href="edtech/Engineering-kit.zip" download>Download all three labs (ZIP) <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="lab-grid">
+        <div>
+          <h4><a class="edopen" href="edtech/Workshop.html">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="16" cy="16" r="4"/>
+              <path d="M14 2h4l.6 3.5 2.9 1.2 3-2 2.8 2.8-2 3 1.2 2.9 3.5.6v4l-3.5.6-1.2 2.9 2 3-2.8 2.8-3-2-2.9 1.2L18 30h-4l-.6-3.5-2.9-1.2-3 2-2.8-2.8 2-3-1.2-2.9L2 18v-4l3.5-.6 1.2-2.9-2-3 2.8-2.8 3 2 2.9-1.2Z"/>
+            </svg>
+            Engineering Workshop
+          </a></h4>
+          <p>Wire a motor to a fan. Can you reverse the fan by adding a gear?</p>
+          <a class="handout" href="edtech/Workshop-investigation.pdf">Fan investigation (PDF)</a>
+        </div>
+        <div>
+          <h4><a class="edopen" href="edtech/Maker-space.html">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 28h16l-2-5H4Zm5-5L4 10m7 13L9 11m1-5 13-2m-12 6 12-2m2 1v4l-4 3 2 3m2-6 4 3-2 3"/>
+              <circle cx="7" cy="8" r="4"/><circle cx="25" cy="6" r="3"/><rect x="21" y="22" width="8" height="6" rx="1"/>
+            </svg>
+            Maker Space
+          </a></h4>
+          <p>Program a robotic arm, conveyor belt and electric rover to deliver a parcel using wind power.</p>
+          <a class="handout" href="edtech/Maker-challenges.pdf">Parcel challenges (PDF)</a>
+        </div>
+        <div>
+          <h4><a class="edopen" href="edtech/Free-build.html">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 28h28M4 28V15l8-5v5l8-5v18m-12-8h2m4 0h2m8 8V8h4v20M24 4h4"/>
+            </svg>
+            Free Build
+          </a></h4>
+          <p>Link robots to build a factory, then try to keep a city running after the sun goes down.</p>
+          <a class="handout" href="edtech/Build-challenges.pdf">Factory and city challenges (PDF)</a>
+        </div>
+      </div>
+    </section>
   </section>
 
   <section aria-labelledby="tools" class="library">
@@ -732,7 +792,7 @@ body:has(dialog[open]) { overflow:hidden }
   <section class="offline card" aria-labelledby="offline">
     <div class="stack">
       <h2 id="offline" tabindex="-1">Take the tools offline</h2>
-      <p>Save the whole collection once. Unzip the folder, then open <strong>index.html</strong> in your browser. Keep the <strong>tools</strong> and <strong>docs</strong> folders beside it so the links work.</p>
+      <p>Save the whole collection once. Unzip the folder, then open <strong>index.html</strong> in your browser. Keep all the folders beside it so the links work.</p>
       <p>Need just one tool? Copy its HTML file to another computer. Everything it needs is inside that file.</p>
       <a href="https://github.com/graytomas11-crypto/open-public-good-tools/archive/refs/heads/main.zip" class="button primary"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> Download all tools (.zip)</a>
       <details>

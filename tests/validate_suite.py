@@ -21,8 +21,17 @@ from zipfile import ZipFile, BadZipFile
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = {
-    "edtech/Home-learning.html",
+FAMILY_GUIDES = {"Family-guide.pdf", "Guia-familiar.pdf"}
+EDTECH_KITS = {
+    "edtech/Home-learning-pilot.zip": FAMILY_GUIDES | {"Home-learning.html"},
+    "edtech/Engineering-kit.zip": FAMILY_GUIDES | {
+        "Workshop.html", "Maker-space.html", "Free-build.html",
+        "Workshop-investigation.pdf", "Maker-challenges.pdf", "Build-challenges.pdf",
+    },
+}
+EDTECH_FILES = {"edtech/" + member for members in EDTECH_KITS.values() for member in members}
+EDTECH_PAGES = {name for name in EDTECH_FILES if name.endswith(".html")}
+REQUIRED = EDTECH_PAGES | {
     "index.html",
     "tools/plain-language-translator.html",
     "tools/interactive-lesson-builder.html",
@@ -34,9 +43,7 @@ REQUIRED = {
     "docs/teacher-guide.html",
     "docs/nonprofit-guide.html",
 }
-PRINT_FILES = {
-    "edtech/Family-guide.pdf",
-    "edtech/Guia-familiar.pdf",
+PRINT_FILES = {name for name in EDTECH_FILES if name.endswith(".pdf")} | {
     "assets/print/community-guide.pdf",
     "assets/print/exit-tickets.pdf",
     "assets/print/teacher-guide.pdf",
@@ -240,6 +247,23 @@ class Document(HTMLParser):
         return paths
 
 
+def check_edtech_kit(name, source):
+    """Check a local path or a downloaded ZIP, including duplicate and nested entries."""
+    expected = EDTECH_KITS[name]
+    problems = []
+    try:
+        with ZipFile(source) as kit:
+            if sorted(kit.namelist()) != sorted(expected):
+                return [f"unexpected, duplicate or missing files in {name}"]
+            for member in sorted(expected):
+                data = (ROOT / "edtech" / member).read_bytes()
+                if kit.getinfo(member).file_size != len(data) or kit.read(member) != data:
+                    problems.append(f"{name} differs from published copy of {member}")
+    except (OSError, BadZipFile, RuntimeError) as exc:
+        problems.append(f"invalid {name}: {exc}")
+    return problems
+
+
 def check_public_files(pages):
     problems = []
     for name in sorted(PRINT_FILES):
@@ -252,19 +276,8 @@ def check_public_files(pages):
             problems.append(f"incomplete PDF: {name}")
         if b"/StructTreeRoot" not in data or b"/Marked true" not in data:
             problems.append(f"missing PDF structure tags: {name}")
-    folder = ROOT / "edtech"
-    expected = sorted(["Home-learning.html", "Family-guide.pdf", "Guia-familiar.pdf"])
-    try:
-        with ZipFile(folder / "Home-learning-pilot.zip") as kit:
-            if sorted(kit.namelist()) != expected:
-                problems.append("unexpected or missing files in the EdTech family ZIP")
-            else:
-                for member in expected:
-                    data = (folder / member).read_bytes()
-                    if kit.getinfo(member).file_size != len(data) or kit.read(member) != data:
-                        problems.append(f"family ZIP differs from published copy of {member}")
-    except (OSError, BadZipFile, RuntimeError) as exc:
-        problems.append(f"invalid EdTech family ZIP: {exc}")
+    for name in EDTECH_KITS:
+        problems.extend(check_edtech_kit(name, ROOT / name))
     robots, sitemap = ROOT/"robots.txt", ROOT/"sitemap.xml"
     expected = ["User-agent: *", "Allow: /", "Sitemap: "+SITE+"sitemap.xml"]
     if not robots.is_file() or robots.read_text(encoding="utf-8").strip().splitlines() != expected:
@@ -307,7 +320,7 @@ def main():
             if published:
                 for name in sorted(PRINT_FILES):
                     doc.check((ROOT/name).resolve() in targets, f"no hub link to {name}")
-            for name in ("edtech/Home-learning.html", "edtech/Home-learning-pilot.zip"):
+            for name in sorted(EDTECH_PAGES | set(EDTECH_KITS)):
                 doc.check((ROOT/name).resolve() in targets, f"no hub link to {name}")
             for folder in ("tools", "docs"):
                 for target in sorted((ROOT/folder).rglob("*")):
