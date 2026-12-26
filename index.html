@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Open Public Good Tools | Free offline tools for schools and nonprofits</title>
-<meta name="description" content="Seven free offline tools for teachers and nonprofits. Make quizzes and worksheets, share bilingual notices, explore STEM, plan budgets and summarize surveys.">
+<meta name="description" content="Explore EdTech for lifelong learning and seven free tools for educators and nonprofits. Try offline lessons, worksheets, STEM labs, budgets and surveys.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Open Public Good Tools contributors">
 <meta property="og:title" content="Open Public Good Tools | Free offline tools for schools and nonprofits">
-<meta property="og:description" content="Seven free offline tools for teachers and nonprofits. Make quizzes and worksheets, share bilingual notices, explore STEM, plan budgets and summarize surveys.">
+<meta property="og:description" content="Explore EdTech for lifelong learning and seven free tools for educators and nonprofits. Try offline lessons, worksheets, STEM labs, budgets and surveys.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Public Good Tools">
 <meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/">
@@ -361,6 +361,15 @@ body:has(dialog[open]) { overflow:hidden }
   .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile:nth-child(-n+3) .picture { width:3.9rem; height:3.9rem }
   .library .tools:not(:has(.tile[hidden])):has(.tile:nth-child(7)) .tile:nth-child(-n+3) .tile-heading { padding-left:4.55rem; min-height:3.9rem }
 }
+
+#edtech {display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between;padding:clamp(1.4rem,3vw,2.4rem);color:white;background:#131313;border-radius:1.2rem;margin:0 0 2rem}
+#edtech h2 {font:700 clamp(2rem,4vw,3rem)/1.15 system-ui,sans-serif;letter-spacing:-.05em;margin:0;color:inherit}
+#edtech p {max-width:52ch;margin:.7em 0 0;color:#eee}
+#edtech .edlinks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));flex:1 1 22rem;gap:.4rem 1rem;max-width:29rem;align-items:center}
+#edtech a {display:flex;gap:.75em;align-items:center;justify-content:center;min-height:44px;font:600 .96rem/1.4 system-ui,sans-serif;color:white;text-align:center}
+#edtech a:focus-visible {outline:3px solid white;outline-offset:3px}
+#edtech .edopen {border-radius:.6rem;background:white;color:#121212;padding:.7rem 1rem;text-decoration:none}
+#edtech a:hover {text-decoration:underline;text-underline-offset:.22em}
 </style>
 </head>
 <body>
@@ -376,6 +385,7 @@ body:has(dialog[open]) { overflow:hidden }
   <path d="M6 24q7 .5 14 6M46 24q-7 .5-14 6" fill="none" stroke="var(--paper)" stroke-width="2"/>
 </svg> Open Public Good Tools</div>
     <nav aria-label="Main">
+      <a href="#edtech">EdTech</a>
       <a href="#tools">Tools</a>
       <a href="#guides">Guides</a>
       <a href="#offline">Offline help</a>
@@ -388,7 +398,7 @@ body:has(dialog[open]) { overflow:hidden }
   <section class="hero" aria-labelledby="main-title">
     <div class="hero-copy">
       <h1 id="main-title">Tools for the <br><em>public good.</em></h1>
-      <p>Seven free tools for classrooms and community groups. No accounts, no ads, and no internet needed after download.</p>
+      <p>EdTech for lifelong learning and seven free tools for classrooms and community groups. No accounts, no ads, and no internet needed after download.</p>
     </div>
     <svg class="neighborhood" viewBox="0 0 620 330" aria-hidden="true" focusable="false">
    <defs>
@@ -501,6 +511,19 @@ body:has(dialog[open]) { overflow:hidden }
    </g>
   </svg>
   </section>
+  <section aria-labelledby="edtech-title" id="edtech">
+    <div>
+      <h2 id="edtech-title">EdTech</h2>
+      <p>Start a four-week homeschool pilot or follow your curiosity through 12 subjects, from storytelling to quantum computing.</p>
+    </div>
+    <div class="edlinks">
+      <a class="edopen" href="edtech/Home-learning.html">Open EdTech <span aria-hidden="true">↗</span></a>
+      <a href="edtech/Home-learning-pilot.zip" download>Offline kit (ZIP)</a>
+      <a href="edtech/Family-guide.pdf">Family guide (PDF)</a>
+      <a href="edtech/Guia-familiar.pdf" lang="es">Guía familiar (PDF)</a>
+    </div>
+  </section>
+
   <section aria-labelledby="tools" class="library">
     <div class="between shelf">
       <h2 id="tools" tabindex="-1">Tool library</h2>

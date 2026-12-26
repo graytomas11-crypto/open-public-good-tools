@@ -25,7 +25,8 @@ def fetch(url):
 
 def public_files():
     paths = {f.relative_to(ROOT).as_posix() for f in ROOT.rglob("*.html") if ".git" not in f.parts}
-    paths |= REQUIRED | PRINT_FILES | {"robots.txt", "sitemap.xml", "assets/preview.png"}
+    paths |= REQUIRED | PRINT_FILES | {"robots.txt", "sitemap.xml", "assets/preview.png",
+        "edtech/preview.png", "edtech/Home-learning-pilot.zip", "edtech/reading.md"}
     return sorted(paths)
 
 

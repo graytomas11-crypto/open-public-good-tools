@@ -21,6 +21,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {
+    "edtech/Home-learning.html",
     "index.html",
     "tools/plain-language-translator.html",
     "tools/interactive-lesson-builder.html",
@@ -33,6 +34,8 @@ REQUIRED = {
     "docs/nonprofit-guide.html",
 }
 PRINT_FILES = {
+    "edtech/Family-guide.pdf",
+    "edtech/Guia-familiar.pdf",
     "assets/print/community-guide.pdf",
     "assets/print/exit-tickets.pdf",
     "assets/print/teacher-guide.pdf",
@@ -290,6 +293,8 @@ def main():
             if published:
                 for name in sorted(PRINT_FILES):
                     doc.check((ROOT/name).resolve() in targets, f"no hub link to {name}")
+            for name in ("edtech/Home-learning.html", "edtech/Home-learning-pilot.zip"):
+                doc.check((ROOT/name).resolve() in targets, f"no hub link to {name}")
             for folder in ("tools", "docs"):
                 for target in sorted((ROOT/folder).rglob("*")):
                     if target.is_file() and not target.name.startswith("."):

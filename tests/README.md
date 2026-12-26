@@ -20,7 +20,7 @@ The first two commands require Python 3.9+ and Node.js 18+ with no additional mo
 
 ## Checking a deployed release
 
-Run `python3 tests/validate_suite.py --published` locally first. After GitHub Pages finishes deploying the same commit, run `python3 tests/check_live.py`. This separate, opt-in check uses the internet. It compares the public hub, direct HTML links, PDFs, image, crawler files and public ZIP with the local files, without signing in or uploading anything. The test requires the published version and checkout to match.
+Run `python3 tests/validate_suite.py --published` locally first. After GitHub Pages finishes deploying the same commit, run `python3 tests/check_live.py`. This separate, opt-in check uses the internet. It compares the public hub, direct HTML links, PDFs, preview images, EdTech family ZIP and reading list, crawler files and public ZIP with the local files, without signing in or uploading anything. The test requires the published version and checkout to match.
 
 ## Human review
 

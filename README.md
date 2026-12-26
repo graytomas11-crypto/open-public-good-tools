@@ -4,6 +4,14 @@ Seven free browser tools for teaching and community work. Make a worksheet, shar
 
 [Open the tool library](https://graytomas11-crypto.github.io/open-public-good-tools/) · [Download the offline ZIP](https://github.com/graytomas11-crypto/open-public-good-tools/archive/refs/heads/main.zip)
 
+## EdTech · Lifelong learning
+
+[Start EdTech](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Home-learning.html) · [Download the family ZIP](edtech/Home-learning-pilot.zip) · [English guide](edtech/Family-guide.pdf) · [Guía en español](edtech/Guia-familiar.pdf) · [Sources and extensions](edtech/reading.md)
+
+Unzip all three files together and open Home-learning.html in a browser. The app is in English. Both printable guides include a paper route. Choose levels for each of three adaptive units, try hands-on models and return a week later for a fresh question. The separate library offers 60 open projects across 12 subjects and a simulated quantum experiment. These are starting points for children through adults. They do not establish grade completion.
+
+Progress starts in memory. Save on this browser only if you want to, or export a backup. Anyone with the browser profile or a backup can read learner aliases, work, notes and progress. Keep backups private. Clearing the browser does not erase downloaded files. The optional adult feedback file includes only selected reflection responses. Nothing is submitted automatically. Use a fresh browser profile for group demonstrations.
+
 ## Print without opening a tool
 
 These US Letter PDFs work with JavaScript disabled. Use **Fit** if your paper size differs.
@@ -71,7 +79,7 @@ The analyzer handles up to 5 MB, 50,000 nonempty response rows, 100 columns, 500
 - Use the skip link, Tab, Shift+Tab and Enter or Space. Use arrow keys on sliders, radio buttons and tabs. Escape closes a dialog. No task is timed. **Display** changes contrast, text size, spacing and heading style. Browser zoom also works.
 - If Tab skips links in Safari on a Mac, try Option+Tab. You can also change how Tab works in Safari’s advanced settings.
 - The hub targets [WCAG 2.2 AAA](https://www.w3.org/TR/WCAG22/) readability, contrast, keyboard access and target sizes. Automated checks cannot establish full conformance. Please report barriers with the page, task, browser and assistive technology used. Leave out private data.
-- The tools do their work in the page. They make no background requests and keep no user content in web storage. The only saved browser setting is a display preference for the current tab, where supported. A web host can receive the page request. Visiting external links, browser syncing, spelling services, device history, downloads and printer queues are separate from this software.
+- The seven utility tools do their work in the page. They make no background requests and keep no user content in web storage. The only saved browser setting is a display preference for the current tab, where supported. A web host can receive the page request. Visiting external links, browser syncing, spelling services, device history, downloads and printer queues are separate from this software.
 - Use local files on a trusted device for sensitive work. Remove identifiers first. Keep private exports out of the public repository. An interactive student quiz file includes the questions, explanations and answer key. It is for practice and sends no grades to a teacher. Only open HTML from people you trust.
 - These are teaching and planning aids. Readability scores are estimates. Check meaning with a person. Check a grant's own rules, cost base and exclusions. Growth and gravity labs use simplified models.
 
