@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+from zipfile import ZipFile, BadZipFile
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -251,6 +252,19 @@ def check_public_files(pages):
             problems.append(f"incomplete PDF: {name}")
         if b"/StructTreeRoot" not in data or b"/Marked true" not in data:
             problems.append(f"missing PDF structure tags: {name}")
+    folder = ROOT / "edtech"
+    expected = sorted(["Home-learning.html", "Family-guide.pdf", "Guia-familiar.pdf"])
+    try:
+        with ZipFile(folder / "Home-learning-pilot.zip") as kit:
+            if sorted(kit.namelist()) != expected:
+                problems.append("unexpected or missing files in the EdTech family ZIP")
+            else:
+                for member in expected:
+                    data = (folder / member).read_bytes()
+                    if kit.getinfo(member).file_size != len(data) or kit.read(member) != data:
+                        problems.append(f"family ZIP differs from published copy of {member}")
+    except (OSError, BadZipFile, RuntimeError) as exc:
+        problems.append(f"invalid EdTech family ZIP: {exc}")
     robots, sitemap = ROOT/"robots.txt", ROOT/"sitemap.xml"
     expected = ["User-agent: *", "Allow: /", "Sitemap: "+SITE+"sitemap.xml"]
     if not robots.is_file() or robots.read_text(encoding="utf-8").strip().splitlines() != expected:

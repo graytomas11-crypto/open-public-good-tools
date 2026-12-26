@@ -1713,6 +1713,22 @@ const pathways = [
   }
 ];
 
+// Independent work after the final step. One prompt per subject, in library order.
+const inquiries=[
+ 'Give your garden a gate of adjustable width. How does moving the gate from the wall to a fenced side affect the largest possible area? Define the gate cost and prove when your design wins.',
+ 'Invent two different light pulses that would give identical readings on a detector of your design. Add one measurement to tell them apart. Would your solution still work if one photon were missed?',
+ 'Use the lab to compare a phase flip with a midway measurement. Predict the outcome of each before running trials. Find a sequence of simulated results that could fit both explanations and propose a stronger test.',
+ 'Build three paper bridge designs with equal amounts of paper. Repeat the load test after changing the span. Decide whether your ranking depends on span and explain a failure you did not predict.',
+ 'Create two exhibit labels about the same fictional town from different sets of records. Identify a source that could overturn each interpretation. Explain why an absent record cannot settle either account.',
+ 'Compare two dated public accounts of service, one from each of two traditions or secular groups. Separate what the writers say from your interpretation. Find a second voice within one group and revise a generalization.',
+ 'Make two original graphic scores for the same sequence of movements. Invite two interpretations or try both yourself. Change one symbol to make a particular contrast easier to perform, then document the difference.',
+ 'Draft two translations or plain-language versions of a public notice. Ask a reader to explain the intended action or try reversing the rewrite yourself. Find an ambiguity and preserve the meaning in a shorter revision.',
+ 'Design a rota that still works when any one helper is absent. Compare two ways to share the extra work and identify a case where equal time and equal access lead to different choices.',
+ 'Keep the same nine ballots. Try three pairwise voting orders, with the first winner facing the remaining option. Can the organizer make any option win by changing the order? Propose a safeguard and test its limits.',
+ 'Try a cooperative game with two different ways to participate. Define a measure of participation before you begin. Look for a case where that measure misses a useful contribution, then revise it.',
+ 'Compare two lending plans over four rounds using invented return rates. Change one assumption until your preferred plan switches. Explain which observation would be most valuable before expanding.'
+];
+
 const quantumLab = (() => {
   'use strict';
   // Amplitude pairs in the computational basis. H and Z preserve real states.
@@ -1962,6 +1978,28 @@ const gradeNames=['K–2 · Learn together','Grades 3–5','Grades 6–8','Grade
 function discover(){
  return `<section class="discover"><div class="stack compact"><span>EdTech / Library</span><h2>Go beyond the pilot</h2><p>Explore 12 subjects at your own pace. Start with a story or design, then try an experiment with a qubit.</p></div>${btn('library','Open library '+icon('arrow'),'go')}</section>`;
 }
+// Manual levels in each subject take precedence. For an unexplored topic,
+// offer the learner's latest library level or the middle of the three pilot settings.
+function entryStep(p,i){
+ const x=p.extra,r=x.paths[i];
+ if(r.done||r.step||x.last===i)return r.step;
+ return x.last>=0?x.paths[x.last].step:p.units.map(u=>u.level).sort((a,b)=>a-b)[1];
+}
+function nextStep(p,i){
+ const r=p.extra.paths[i],start=entryStep(p,i);
+ for(let j=start;j<5;j++)if(!(r.done&(1<<j)))return j;
+ return 4; // Continue into the advanced investigation. Earlier steps stay optional.
+}
+function investigation(i){
+ return `<section class="overlay stack compact" id="investigation" tabindex="-1"><h3>Independent investigation</h3><p>${esc(inquiries[i])}</p>
+ <p class="small">Record your claim, your evidence and one limitation. Ask a trusted person you choose to challenge the claim, or write the strongest objection yourself. Revise one part and explain why.</p>
+ </section>`;
+}
+function coverage(p){
+ return `<details class="topspace"><summary>All 15 skills · See what’s untried</summary>
+ <p class="small">Choose any skill to open it at that level. You can skip earlier material. A completion records practice, not mastery.</p>
+ ${p.units.map((u,i)=>`<div class="stack compact topspace"><h3>${esc(units[i].title)}</h3>${u.skills.map((r,l)=>btn('skill:'+i+':'+l,esc(units[i].skill[l])+' · '+(r.n?r.solo+' without clues, '+(r.n-r.solo)+' with help':r.draft?'In progress':'Untried'),'soft')).join('')}</div>`).join('')}</details>`;
+}
 function dailyIdea(){
  const p=who(),x=p.extra,day=Home.day(),all=x.paths.map((r,i)=>i).filter(i=>x.paths[i].done!==31);
  const pool=all.length?all:x.paths.map((_,i)=>i);
@@ -1969,15 +2007,16 @@ function dailyIdea(){
  const i=fav.length&&day%3!==0?fav[(day+p.id)%fav.length]:pool[(day+p.id)%pool.length];
  const a=pathways[i],r=x.paths[i];
  const goal=goals().find(g=>!g[3]&&g[0]!=='reviews')||['explore','Explore the units'];
- const resume=x.resume,stepIndex=r.done===31?r.step:((r.done&(1<<r.step))?a.steps.findIndex((_,j)=>!(r.done&(1<<j))):r.step);
- return `<section class="panel rowsplit daily"><div><div class="mini">Today · ${dateText(day)}</div><h2>${esc(goal[1])}</h2><p class="small">Optional detour · ${esc(a.subject)} / ${esc(a.steps[stepIndex].name)}</p></div><div class="actions">${(resume>=0?btn('lesson:'+resume,'Resume '+units[resume].title,'soft'):btn(goal[0],'Next step','go'))+btn('openpath:'+i+':'+stepIndex,'Try the detour','soft')}</div></section>`;
+ const resume=x.resume,stepIndex=nextStep(p,i),more=stepIndex===4&&!!(r.done&16);
+ const why=r.saved?'Saved topic':'Explore a topic';
+ return `<section class="panel rowsplit daily"><div><div class="mini">Today · ${dateText(day)}</div><h2>${esc(goal[1])}</h2><p class="small">${why} · ${esc(a.subject)} / ${esc(a.steps[stepIndex].name)} · ${gradeNames[stepIndex]}</p></div><div class="actions">${(resume>=0?btn('lesson:'+resume,'Resume '+units[resume].title,'soft'):btn(goal[0],'Next step','go'))+btn((more?'extend:':'openpath:')+i+':'+stepIndex,more?'Go deeper':'Try the detour','soft')+btn('different:'+i,'Another idea','flat')}</div></section>`;
 }
 function familyExtra(){
  const p=who();
  return `<section class="panel topspace stack"><div class="rowsplit"><h2>Beyond practice</h2>${badge(progressTotal(p)+' of 60 library activities')}</div>
  <p>Library activities are self-reported. Review a drawing or explanation together before deciding what comes next.</p>
  <div class="row">${p.extra.paths.map((r,i)=>r.saved||r.done?btn('path:'+i,esc(pathways[i].subject)+' · '+pathCount(r)+'/5','soft'):'').join('')}</div>
- <div class="actions">${btn('portfolio','Learning portfolio · '+p.extra.work.length,'go')+btn('library','Library','soft')+btn('group','Teach a group','soft')+btn('starting','Choose levels','soft')}</div></section>`;
+ <div class="actions">${btn('portfolio','Learning portfolio · '+p.extra.work.length,'go')+btn('library','Library','soft')+btn('group','Teach a group','soft')+btn('starting','Choose levels','soft')}</div>${coverage(p)}</section>`;
 }
 function libraryPage(){
  const p=who(),state=p.extra,last=state.last,paths=state.paths;
@@ -2016,6 +2055,7 @@ function pathPage(){
  <div class="overlay"><h3>Try it</h3><p class="sub">${esc(z.task)}</p></div>
  <details><summary>Give me a hint</summary><p>${esc(z.hint)}</p></details>
  <details><summary>Check your thinking</summary><p>${esc(z.check)}</p></details>
+ ${l===4?investigation(pathIndex):''}
  <div class="line actions">${btn('complete',done?icon('check')+' Finished · Undo':'Mark as finished',done?'soft':'go')+
  (l<4?btn('step:'+(l+1),'Next step '+icon('arrow'),done?'go':'soft'):btn('mix','Try another subject','soft'))}</div>
  <p class="small">Mark your own progress. These activities are separate from the pilot questions.</p>
@@ -2094,10 +2134,17 @@ function expandAction(cmd,v,z){
    const item=x.paths[v];item.saved=!item.saved;commit();
    const b=main.querySelector('[data-action="favorite:'+v+'"]');b.setAttribute('aria-pressed',String(item.saved));b.innerHTML=icon('star')+(item.saved?'Saved':'Save');b.setAttribute('aria-label',(item.saved?'Saved ':'Save ')+pathways[v].subject);
    if(page==='library')filterPaths();break;}
- case 'mix':case 'path':case 'openpath':
-   pathIndex=cmd==='mix'?(Math.max(x.last,0)+1+Math.floor(Math.random()*(pathways.length-1)))%pathways.length:v;
-   if(cmd==='openpath')x.paths[v].step=z;
-   x.last=pathIndex;commit();go('path');break;
+ case 'skill':index=v;setLevel(z);break;
+ case 'different':case 'mix':case 'path':case 'openpath':case 'extend':{
+   const random=cmd==='mix'||cmd==='different',skip=cmd==='different'?v:x.last;
+   const choices=x.paths.map((_,j)=>j).filter(j=>j!==skip);
+   pathIndex=random?choices[Math.floor(Math.random()*choices.length)]:v;
+   const state=x.paths[pathIndex];
+   state.step=cmd==='openpath'||cmd==='extend'?z:random?nextStep(p,pathIndex):entryStep(p,pathIndex);
+   x.last=pathIndex;commit();go('path');
+   if(cmd==='extend'){$('investigation').focus();$('investigation').scrollIntoView({block:'center'})}
+   break;
+ }
  case 'step':r.step=v;commit();go('path');break;
  case 'complete':r.done^=1<<r.step;commit();render(false);main.querySelector('[data-action=complete]').focus();break;
  case 'readstep':speakStep();break;

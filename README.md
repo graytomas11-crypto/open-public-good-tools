@@ -8,7 +8,9 @@ Seven free browser tools for teaching and community work. Make a worksheet, shar
 
 [Start EdTech](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Home-learning.html) · [Download the family ZIP](edtech/Home-learning-pilot.zip) · [English guide](edtech/Family-guide.pdf) · [Guía en español](edtech/Guia-familiar.pdf) · [Sources and extensions](edtech/reading.md)
 
-Unzip all three files together and open Home-learning.html in a browser. The app is in English. Both printable guides include a paper route. Choose levels for each of three adaptive units, try hands-on models and return a week later for a fresh question. The separate library offers 60 open projects across 12 subjects and a simulated quantum experiment. These are starting points for children through adults. They do not establish grade completion.
+Unzip all three files together and open Home-learning.html in a browser. The app is in English. Both printable guides include a paper route. Choose levels for each of three adaptive units, try hands-on models and return a week later for a fresh question. The separate library offers 60 activities across 12 subjects, 12 follow-up investigations and a simulated quantum experiment. These are starting points for children through adults. They do not establish grade completion.
+
+Open **Family → All 15 skills** to find untried challenges. **Today** offers optional ideas based on saved topics and the level you chose. You can pick a different subject or starting point at any time.
 
 Progress starts in memory. Save on this browser only if you want to, or export a backup. Anyone with the browser profile or a backup can read learner aliases, work, notes and progress. Keep backups private. Clearing the browser does not erase downloaded files. The optional adult feedback file includes only selected reflection responses. Nothing is submitted automatically. Use a fresh browser profile for group demonstrations.
 
