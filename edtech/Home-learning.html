@@ -17,7 +17,7 @@
 <style>*{box-sizing:border-box}
 :root{font:100%/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ink:#143c35;--green:#175844;--mint:#e1efdf;--paper:#fcfbf5;--edge:#ccd6cb;--muted:#465e56;--amber:#ffe099;--peach:#fff0d4;--violet:#ede8f8;color-scheme:light;color:var(--ink);background:var(--paper)}
 html.large{font-size:121%}body{margin:0;overflow-wrap:anywhere}svg{display:block;flex:none}a{color:var(--green);text-underline-offset:.2em}button,select,input{font:inherit;color:inherit;max-width:100%;min-width:0;line-height:1.35}input[type=range],input[type=checkbox]{accent-color:var(--green);cursor:pointer}
-button,.btn,select{cursor:pointer;border:1px solid #82998d;background:white;min-height:44px;border-radius:12px;font-size:.965rem;font-weight:660;padding:.66rem 1rem;transition:background .16s}
+button,.btn,select{cursor:pointer;border:1px solid #82998d;background:white;min-height:44px;border-radius:12px;font-size:.965rem;font-weight:660;padding:.66rem 1rem;transition:none}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;vertical-align:middle}button:hover,.btn:hover,summary:hover{background:#e6f1e3}button:disabled{cursor:default;opacity:1}
 :focus-visible{outline:3px solid #8a339c;outline-offset:4px}main:focus,h1:focus,h2:focus{outline:0}
 .skip,.sr{clip-path:inset(50%);overflow:hidden;white-space:nowrap;position:absolute;height:1px;width:1px}.skip:focus{clip-path:none;width:auto;height:auto;background:white;padding:1rem;z-index:10}
@@ -2070,7 +2070,7 @@ function journal(){
  const x=who().extra;
  return `<section class="panel stack" style="margin-bottom:1.35rem"><div class="rowsplit"><h2>My portfolio</h2>${btn('write:0',icon('plus')+' Add a note','go')}</div>
  <p>Keep a reflection or a short piece of writing here. Keep drawings on paper. Anyone sharing this browser profile can see your work.</p>
- ${x.work.length?x.work.map((a,j)=>`<div class="entry"><strong>${esc(workSubjects()[a.subject])} · ${dateText(a.date)}</strong><p>${esc(a.text)}</p>${btn('editwork:'+j,'Edit note','flat','aria-label="Edit note '+(j+1)+'"')+btn('removework:'+j,'Remove note','flat','aria-label="Remove note '+(j+1)+'"')}</div>`).join('')+btn('printwork',icon('print')+' Print portfolio','soft'):'<p class="small">No writing saved yet. A partner can write down what you say.</p>'}</section>`;
+ ${x.work.length?x.work.map((a,j)=>`<div class="entry"><strong>${esc(workSubjects()[a.subject])} · ${dateText(a.date)}</strong><p>${esc(a.text)}</p>${btn('editwork:'+j,'Edit note','flat','aria-label="Edit note '+(j+1)+'"')+btn('removework:'+j,'Remove note','flat','aria-label="Remove note '+(j+1)+'"')}</div>`).join('')+btn('printwork',icon('print')+' Print private portfolio','soft'):'<p class="small">No writing saved yet. A partner can write down what you say.</p>'}</section>`;
 }
 let editing=-1;
 function noteEditor(id,j=-1){
@@ -2231,7 +2231,7 @@ function header(){
  $('top').innerHTML=`<div class="wrap head"><div class="brand"><span class="logo"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" d="M5 6h37l-6 8H0zm0 12h32l-6 8H0zm0 12h37l-6 8H0z"/></svg></span><span>EdTech</span></div>
  <nav aria-label="Main">${['Today','Explore','Library','Family'].map(n=>btn(n.toLowerCase(),n,'',nav===n.toLowerCase()?'aria-current="page"':'')).join('')}</nav>
  <div class="row">${btn('learners','<span class="avatar" aria-hidden="true">'+icon("leaf")+'</span>'+name(p)+icon('drop'),'identity','aria-label="Switch learner, '+name(p)+'" aria-haspopup="dialog"')+btn('save',icon('sliders'),'iconbtn','aria-label="Settings and backups" title="Settings and backups"')}</div></div>`;
- $('footbar').innerHTML=`<div class="rowsplit"><div>EdTech · Open Public Good Tools<br><span data-save></span></div><div class="row">${btn('guide','How to use EdTech','link')+btn('save','Save progress','link')+btn('print','Print progress '+icon('print'),'flat')}</div></div>`;
+ $('footbar').innerHTML=`<div class="rowsplit"><div>EdTech · Open Public Good Tools<br><span data-save></span></div><div class="row">${btn('guide','How to use EdTech','link')+btn('save','Save progress','link')+btn('print',(page==='library'?'Print reading list ':page==='path'?'Print reading ':'Print activity ')+icon('print'),'flat')}</div></div>`;
  updateStatus();
 }
 const head=(h,sub,other='')=>`<div class="welcome rowsplit"><div><h1>${h}</h1><p class="muted">${sub}</p></div>${other}</div>`;
@@ -2435,7 +2435,7 @@ function advice(i,u){
 }
 function familyView(){
  const p=who(),due=Home.schedule(p),counts=p.units.map(Home.summary),total=f=>counts.reduce((s,x)=>s+x[f],0);
- return head('Family dashboard','Viewing '+name(p)+' · '+(p.start?'Began '+dateText(p.start):'No work recorded yet'),btn('learners','Switch learner','soft')+btn('print',icon('print')+' Summary'))+
+ return head('Family dashboard','Viewing '+name(p)+' · '+(p.start?'Began '+dateText(p.start):'No work recorded yet'),btn('learners','Switch learner','soft')+btn('privateprint',icon('print')+' Print private summary'))+
  reviewBar()+`<div class="cards">
  <h2 class="sr">Activity totals</h2><section class="panel"><h3>Questions completed</h3><p class="number">${total('n')}</p><p class="small">${total('solo')} without clues · ${total('n')-total('solo')} with help</p></section>
  <section class="panel"><h3>Delayed reviews</h3><p class="number">${total('reviews')}</p><p class="small">${total('recall')} without clues · ${total('reviews')-total('recall')} with help</p></section>
@@ -2499,19 +2499,63 @@ function report(){
  modal('Adult feedback',`<p>Preview for ${name(who())}. The file omits profile names, dates, scores and work samples. Downloading sends nothing.</p><div class="quote small" id="reportbody">${esc(body)}</div>${btn('feedbackfile','Download feedback','go')}`);
 }
 
-function printSummary(){
+// A browser print always starts from public lesson text. The family and
+// portfolio buttons temporarily select their own pages for one print job.
+function printActivity(){
+ if(page==='lesson'&&session){sheet(index,false,false);return}
+ const box=$('printout');
+ if(page==='library'){
+  box.innerHTML=`<section><p class="mini">EdTech · Reading list</p><h1>Learning library</h1>
+   <p>Choose a question to explore. Open its title in Library and choose any starting point.</p>
+   <ol>${pathways.map(a=>'<li><b>'+esc(a.subject)+'</b> · '+esc(a.title)+'</li>').join('')}</ol>
+   <h2>My question</h2><div class="rule"></div><h2>Where could I look for evidence?</h2><div class="rule"></div></section>`;
+  return;
+ }
+ let title='Plan an investigation',intro='Choose a question from EdTech. Draw or describe what you expect to happen.',task='Try one change. Record what happened before and after. What stayed the same?',kind='Activity sheet';
+ if(page==='path'){
+  const a=pathways[pathIndex],step=a.steps[who().extra.paths[pathIndex].step];
+  kind='Reading activity · '+a.subject;title=step.name;intro=step.learn;task=step.task;
+ }else if(page==='projects'){
+  const u=units[index],project=u.projects[selectedProject];
+  title=project?project.title:u.title;intro=u.supplies;task=project?project.task:u.extension;
+ }else{
+  const prompts={
+   quantum:['Quantum Lab','Start a qubit at 0. Put two H gates in a row. What do you predict you will read at the end?','Compare Leave alone with Measure between the gates. What changes in the final chances of reading 0 or 1?'],
+
+  };
+  if(prompts[page])[title,intro,task]=prompts[page];
+ }
+ box.innerHTML=`<section><p class="mini">EdTech · ${esc(kind)}</p><h1>${esc(title)}</h1>
+  <p>${esc(intro)}</p><h2>Try it</h2><p>${esc(task)}</p>
+  <h2>My first idea</h2><div class="rule"></div><div class="rule"></div>
+  <h2>What I noticed</h2><p>Use words, numbers or a sketch.</p><div class="rule"></div><div class="rule"></div>
+  <h2>What supports or changes my idea?</h2><div class="rule"></div><div class="rule"></div></section>`;
+}
+function printSummary(privateRequest=false){
  if(page==='group'){
   $('printout').innerHTML='<section><h1>EdTech · Group activity</h1><p>'+esc(units[teamUnit].skill[teamLevel])+'</p><p>'+esc(units[teamUnit].teach[teamLevel])+'</p><p>'+esc(units[teamUnit].family)+'</p></section>';return;
  }
+ if(!privateRequest||page!=='family'){printActivity();return}
  const p=who();
  $('printout').innerHTML=`<section><p class="mini">EdTech · Family record</p><h1>${name(p)}’s progress</h1><p>First tries without task clues and completions with help are shown separately. Ask for a fresh explanation. Keep this page private.</p>
  ${p.units.map((u,i)=>`<h2>${units[i].title}</h2>${u.skills.map((r,k)=>r.n||k===u.level?`<p><strong>${esc(units[i].skill[k])}</strong> · ${r.solo} without clues, ${r.n-r.solo} with help. Review ${r.review?(r.review===1?'without clues':'with help')+' on '+dateText(r.reviewDay):r.first?'due '+dateText(r.first+7):'unscheduled'}.</p>`:'').join('')}<p>${esc(advice(i,u))}</p><p>Projects finished · ${[...u.projects.map(j=>esc(units[i].projects[j].title)),...(u.extension?['Investigation']:[])].join(', ')||'None yet'}</p>`).join('')}
  <h2>Weekly reflections</h2>${p.notes.map((row,k)=>'<p>Week '+(k+1)+' · '+(row?row.map((v,j)=>Home.prompts[j][v]).join(' · '):'No check-in yet')+'</p>').join('')}</section>`;
 }
 let specialPrint=false;
-window.addEventListener('beforeprint',()=>{if(!specialPrint)printSummary()});
-window.addEventListener('afterprint',()=>{specialPrint=false});
-function sheet(i,key){
+function clearPrint(){
+ specialPrint=false;
+ $('printout').replaceChildren();
+}
+window.addEventListener('beforeprint',()=>{
+ const selected=specialPrint;
+ specialPrint=false;
+ if(!selected){clearPrint();printSummary()}
+});
+window.addEventListener('afterprint',clearPrint);
+// Discard a pending selection too if the browser suppressed its print dialog.
+document.addEventListener('click',clearPrint,true);
+document.addEventListener('keydown',clearPrint,true);
+function sheet(i,key,openPrint=true){
  const u=units[i],l=page==='lesson'&&session?session.l:who().units[i].level;
  const seed=(i+l+3)%4;
  const questions=[u.question(l,0,seed),u.question(l,1,(seed+2)%4)];
@@ -2523,9 +2567,10 @@ function sheet(i,key){
  ${key?`<p><b>${'ABC'[order[j].indexOf(0)]}. ${esc(q.choices[0])}</b> · ${esc(q.why)}</p><p>Clue · ${esc(q.hint)}</p>`:
  `<ol type="A">${order[j].map(k=>'<li>'+esc(q.choices[k])+'</li>').join('')}</ol><div class="rule"></div>`}`).join('')}
  <h2>${esc(project.title)}</h2><p>${esc(project.task)}</p>${key?'<p>Look for · '+esc(project.look)+'</p><p>'+esc(u.family)+'</p>':'<div class="rule"></div>'}</section>`;
- specialPrint=true;window.print();
+ if(openPrint){specialPrint=true;window.print()}
 }
 function render(focus=true){
+ clearPrint();
  stopSpeech();header();session=null;answered=null;
  main.innerHTML=({today:home,explore,family:familyView,lesson,projects,reviews,reflection,portfolio,library:libraryPage,path:pathPage,quantum:quantumPage,group:groupPage})[page]();
  if(page==='quantum')quantumLab.mount($('quantumLab'));
@@ -2604,7 +2649,8 @@ function handle(act){
   case 'report':report();break;
   case 'feedbackfile':download($('reportbody').textContent,'family-feedback.txt','text/plain;charset=utf-8');dialog.close();break;
   case 'sheet':case 'key':sheet(v,cmd==='key');break;
-  case 'print':specialPrint=false;printSummary();window.print();break;
+  case 'privateprint':if(page==='family'){printSummary(true);specialPrint=true;window.print()}break;
+  case 'print':printSummary();window.print();break;
  }
 }
 document.addEventListener('input',e=>{if(e.target.id==='searchPaths')filterPaths()});
