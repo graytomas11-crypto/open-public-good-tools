@@ -21,6 +21,11 @@ class ValidatorTests(unittest.TestCase):
     def insert(self, snippet):
         return self.scan(self.source.replace("</body>", snippet + "</body>"))
 
+    def test_import_syntax(self):
+        self.assertEqual(self.insert("<script>const action = 'import', help = 'import a file';</script>"), "")
+        for attempt in ("import('remote.js')", "import './a.js'", "import { a } from './a.js'"):
+            self.assertIn("network dependency", self.insert(f'<script type="module">{attempt}</script>'))
+
     def test_original(self):
         self.assertEqual(self.scan(self.source), "")
 

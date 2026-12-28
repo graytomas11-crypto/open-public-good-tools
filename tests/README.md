@@ -37,3 +37,7 @@ Run `python3 tests/validate_suite.py --published` locally first. After GitHub Pa
 11. Print both guides and a long budget to check page breaks. Check the reading level and teaching examples with the intended audience.
 
 Automated tests cannot determine full WCAG conformance, educational suitability, readability for a specific person, translation quality, disclosure risk or compliance with a grant agreement.
+
+## Learning library checks
+
+The published validator also compares the library links to the ZIP names in `edtech/checksums.txt`, verifies the linked activity pages, and checks the PDF file headers and endings. The full live check downloads the repository archive and all 30 kits, comparing each ZIP against its SHA-256 digest and testing its contents. Use `--pages-only` for just the site files.

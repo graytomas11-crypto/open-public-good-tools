@@ -1,0 +1,2108 @@
+<!doctype html>
+<html lang="es" data-start="LOOM-01">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>El telar · EdTech</title>
+<meta name="robots" content="index, follow">
+<meta name="description" content="Crea una tela con instrucciones. Explora arte, máquinas y programación en un telar gratuito y bilingüe.">
+<meta property="og:title" content="El telar · EdTech">
+<meta property="og:description" content="Crea una tela con instrucciones. Explora arte, máquinas y programación en un telar gratuito y bilingüe.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/pattern-loom/El-telar.html">
+<meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/preview.png">
+<meta property="og:image:alt" content="EdTech · Open Public Good Tools">
+<!--
+MIT License
+
+Copyright (c) 2026 Open Public Good Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>*{box-sizing:border-box;min-width:0}
+html{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:100%;line-height:1.42;color:#101010;background:#fafafa;accent-color:#171717}
+body{margin:0;overflow-wrap:anywhere}
+:is(h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset){margin:0;padding:0}
+h1,h2,h3{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.4vw,3.25rem)}h2{font-size:1.5rem}h3{font-size:1.23rem}
+a{color:inherit;text-underline-offset:.18em}
+main,header,footer{width:min(100% - clamp(1.75rem,6vw,6rem),78rem);margin-inline:auto}
+main{padding:1.5rem 0 3rem}
+main:focus{outline:none}
+button,select,input,textarea{max-width:100%;font:inherit;color:inherit;text-align:start}
+button,.action{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;min-width:min(46px,100%);padding:.65rem 1rem;border-radius:.8rem;color:#111;background:#eaeaea;border:1px solid #dfdfdf;font-size:.97rem;font-weight:610;line-height:1.23;text-align:center;cursor:pointer;overflow-wrap:anywhere;text-decoration:none}
+button,summary{touch-action:manipulation}
+button svg{flex:0 0 auto}
+button.flat{background:transparent;border-color:transparent}
+button.go,button[aria-current=page],button[aria-pressed=true]{background:#151515;color:white;border-color:#151515}
+:where(button,.action):hover{box-shadow:inset 0 0 0 2px #777}
+button:disabled{background:#eee;color:#555;cursor:default;border-color:#dedede}
+summary{cursor:pointer;display:list-item;min-height:46px;padding:.75rem 0;font-weight:640}
+input[type=checkbox]{width:1.22rem;height:1.22rem;flex:none;cursor:pointer;margin:0}
+select,input[type=text],textarea{display:block;width:100%;max-width:100%;padding:.65rem .74rem;border-radius:.7rem;border:1px solid #777;background:white;min-height:48px;font-size:1rem}
+textarea{resize:vertical}
+code,.mono,.mini,.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.017em}
+code,.mono{font-size:.98em;overflow-wrap:anywhere;word-break:break-word}
+code{display:block;user-select:all;direction:ltr}
+.mini,.kicker{font-size:.78rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650;color:#404040}
+.small{font-size:.94rem;color:#404040}
+.sr,.skip:not(:focus){position:fixed;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:normal;inset:0 auto auto 0;pointer-events:none}
+.skip:focus{position:fixed;top:.6rem;left:1rem;background:white;padding:.9rem;z-index:20}
+:focus-visible{outline:3px solid #131313;outline-offset:3px;box-shadow:0 0 0 3px white}
+:where(h1,h2,h3,p)[tabindex]:focus{outline:none;box-shadow:none}
+[hidden],#printout{display:none!important}
+svg{max-width:100%;display:block}
+.row,.line,.stack{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+.line{justify-content:space-between}
+.stack{display:grid;align-content:start;align-items:start;gap:.88rem;grid-template-columns:minmax(0,1fr)}
+.card{background:#fff;border-radius:1.16rem;padding:clamp(1rem,2.1vw,1.65rem);border:1px solid #d9d9d9}
+.row>*,.line>*{max-width:100%}
+:is(header,footer) .brand{display:flex;align-items:center;gap:.68rem;white-space:nowrap;font-size:1.41rem;line-height:1.05;font-weight:740;letter-spacing:-.06em}
+.brand svg{width:2rem;height:2rem;flex:none}
+header{padding:.65rem 0;border-bottom:1px solid #dadada}
+header nav{display:flex;flex-wrap:wrap;gap:.25rem}
+header nav button{background:none;border:0;font-size:.94rem;padding:.65rem .88rem}
+footer{border-top:1px solid #d8d8d8;padding:1.5rem 0 3rem}
+footer p{max-width:65ch;color:#424242;font-size:.93rem}
+dialog{margin:auto;padding:0;border:0;border-radius:1.4rem;background:white;box-shadow:0 18px 100px #0003;color:#111;width:min(37rem,calc(100% - 2rem));max-width:95vw;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0 / .54)}
+dialog .inside{padding:clamp(1rem,2.4vw,1.66rem);gap:1.24rem}
+dialog .body{font-size:1.1rem}
+dialog .line h2{flex:1 1 12rem}
+html:has(dialog[open]){overflow:hidden}
+#say{left:0}
+@media (max-width:45rem){
+ main,header,footer{width:min(100% - 1.6rem,78rem)}
+ main{padding-top:1rem}
+ header nav{flex:1}
+ header nav button{flex:1 1 auto}
+ header .brand{font-size:1.24rem}
+}
+@media(prefers-reduced-motion:no-preference){button,.action{transition:box-shadow .15s}}
+@media(forced-colors:active){button,select,input,summary,a{border:1px solid ButtonText!important}button[aria-pressed=true],button[aria-current=page]{outline:2px solid Highlight;background:Highlight!important;color:HighlightText!important}}
+html{background:#f8f8f6}
+@media screen{body{container-type:inline-size}}
+header{padding:1rem 0}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem}
+footer .brand{font-size:1.3rem;white-space:normal}
+:is(header,footer) .brand{white-space:normal}
+button,header nav button{border-radius:1.2rem;font-weight:570}
+button.go{min-height:50px;padding-inline:1.23rem}
+button.lined{background:white;border-color:#bcbcb9}
+button.flat[aria-current],button.flat[aria-pressed=true],button.lined[aria-pressed=true]{background:#161616;color:white}
+button:disabled{background:#efefed;color:#575757;border-color:transparent;box-shadow:none;cursor:default}
+.brief{gap:.32rem}
+.compact{gap:.34rem}
+.tight{gap:.45rem}
+.tight button,.shelf button{padding-inline:.79rem}
+.intro{font-size:1.14rem;line-height:1.39;color:#363636}
+.heading{padding-top:1rem;max-width:50rem}
+.mast{margin-top:.7rem;gap:1rem}
+h1{font-size:clamp(2.14rem,4.24vw,3.73rem);letter-spacing:-.064em;line-height:1.05}
+#lead{max-width:66%}
+.badge{font-size:.88rem;border-radius:1.4rem;background:#242424;color:white;font-weight:600;padding:.19rem .73rem}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr);gap:.32rem;font-weight:590}
+.ctrl :is(input,select){font-weight:475}
+select{appearance:none;-webkit-appearance:none;overflow:hidden;text-overflow:ellipsis;min-height:3rem;padding-inline-end:2.14rem;background-image:linear-gradient(45deg,transparent 49%,currentColor 51%),linear-gradient(135deg,currentColor 49%,transparent 51%);background-position:calc(100% - 1.18rem) 50%,calc(100% - .8rem) 50%;background-repeat:no-repeat;background-size:.39rem .39rem}
+.choose{width:22.6rem}
+.mast .choose .mini{position:fixed;inset:0 auto auto 0;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}
+.choose select{border-color:#b2b2b2;font-weight:570}
+.layout{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(26rem,1fr);gap:clamp(1.05rem,2vw,1.76rem);align-items:start}
+#bench{gap:.8rem}
+.sticky{position:sticky;top:.8rem}
+.surface,.tinyCard,.swatch{background:#171717;color:#fff}
+.surface{padding:1.13rem 1.42rem 1.21rem;border-radius:1.58rem}
+.glass{background:transparent;border:1px solid #898989;color:white;padding:.55rem 1.02rem}
+.surface button[aria-pressed=true]{background:#f7f7f6;color:#111;border-color:#fff}
+.glass:focus-visible{outline-color:#fff;box-shadow:none}
+#world{position:relative;aspect-ratio:1.62;margin:.44rem 0 .54rem;touch-action:pan-y;cursor:crosshair}
+#world:active{cursor:grabbing}
+#solid,#two{position:absolute;inset:0;width:100%;height:100%;display:block}
+#two{display:grid;place-items:center}
+#two svg{height:100%;width:100%;display:block}
+.surface .stamp{min-height:2.34rem;font-size:.99rem;color:#eaeae8;font-variant-numeric:tabular-nums}
+.surface .stamp strong{font-weight:570}
+#howCloth{margin-top:.74rem}
+input[type=range]{margin:0;height:46px;width:100%;display:block;cursor:pointer}
+#clock{font-weight:460;font-variant-numeric:tabular-nums}
+#phase{min-height:2.75em}
+.fold{border-top:1px solid #c6c6c5}
+.fold summary{font-weight:630}
+.fold[open] summary{margin-bottom:.54rem}
+#vrPanel{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.8rem}
+#controls{gap:.91rem;padding:clamp(1.14rem,2vw,1.61rem)}
+.ask{font-weight:540;font-size:clamp(1.16rem,1.49vw,1.39rem);line-height:1.33;letter-spacing:-.021em}
+#editor{gap:.61rem;padding-top:.88rem;border-top:1px solid #d6d6d4}
+#position{gap:.3rem}
+.bits{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5px;justify-self:center;width:min(100%,calc(var(--cols) * 3.91rem))}
+button.bit{width:100%;height:clamp(46px,4.4vw,3.55rem);min-height:46px;border-radius:.63rem;font:570 1.08rem/1 ui-monospace,Menlo,monospace;padding:.31rem .1rem;background:#efefee;color:#262625;border-color:#d4d4d1;position:relative}
+button.bit[aria-pressed=true]{background:#1c1c1b;color:white;border-color:#111}
+button.bit.selected:after{position:absolute;inset:4px;border:1.5px solid currentColor;border-radius:.36rem;content:""}
+button.bit.chosen:before{position:absolute;bottom:17%;width:25%;height:3px;content:"";background:currentColor;border-radius:.2rem}
+button.bit:focus-visible{outline-offset:1px;z-index:2}
+.major button.go{flex:auto}
+#controls .shelf{border-top:1px solid #d9d9d8;padding-top:.75rem}
+#controls .line.tight{gap:.19rem}
+#controls .line.tight button{padding:.48rem .54rem}
+#feedback:empty,#pinned:empty{display:none}
+.note{background:#f1f1ee;border-radius:.9rem;padding:1rem}
+.note+.note{margin-top:.6rem}
+.note h2{font-size:1.27rem}
+.pair,.preview{display:grid;grid-template-columns:minmax(4.8rem,1fr) minmax(0,1.9fr);align-items:center;gap:1rem}
+.swatch{border-radius:.79rem;padding:.64rem;justify-self:stretch}
+.swatch svg{width:100%;height:7rem}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.details{border-top:1px solid #d3d3d0;padding-top:1.6rem;gap:1rem}
+.fields,.strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11.8rem,100%),1fr));gap:.78rem}
+.fields>.ctrl:last-child:nth-child(odd){grid-column:1/-1}
+.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.66rem}
+.numbers>.stack{background:#efefed;border-radius:1rem;padding:.95rem;font-variant-numeric:tabular-nums}
+.numbers strong{font-size:1.5rem;letter-spacing:-.045em}
+.strips .stack{padding:.95rem;background:#fff;border:1px solid #d6d6d6;border-radius:.83rem}
+.strips code{font-size:1.1rem}
+.sectionView svg{width:100%;height:9.5rem;display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(18rem,100%),1fr));gap:1.12rem}
+.tile{display:grid;text-align:left;justify-items:stretch;grid-template-columns:minmax(0,1fr);align-content:start;background:white;border:1px solid #d3d3d1;padding:.78rem;gap:.96rem}
+.tinyCard{display:block;padding:.98rem;border-radius:.92rem}
+.tinyCard svg{width:100%;height:10.5rem}
+.tile strong{font-size:1.4rem;line-height:1.14;letter-spacing:-.049em}
+.tile .small{font-weight:460}
+.tile .stack{gap:.55rem;padding:.28rem .5rem .8rem}
+@container (max-width:68rem){
+ header nav{order:3;flex:1 0 100%}
+ header nav button{flex:1}
+ .layout{grid-template-columns:minmax(0,1.3fr) minmax(22.6rem,1fr)}
+ #controls .shelf button{flex:auto}
+ #world{aspect-ratio:1.3}
+}
+@container (max-width:56rem){
+ .layout,.columns{grid-template-columns:minmax(0,1fr)}
+ .layout{--one:yes}
+ .mast{margin-top:0}
+ #lead,.choose,#slot{max-width:100%;width:100%}
+ #lead .ask{color:#353534;font-size:1.08rem;max-width:65ch}
+ #lead{gap:.63rem}
+ main{gap:1rem}
+ .surface{padding:1rem 1.22rem}
+ #bench{gap:.63rem}
+ #controls{gap:.88rem}
+ #world{aspect-ratio:1.72}
+}
+@container (min-width:36rem) and (max-width:56rem){
+ #bench{width:min(100%,41rem);margin:auto}
+}
+@container (max-width:36rem){
+ header{padding:.53rem 0}
+ header .line{gap:.41rem}
+ header .compact{gap:.15rem}
+ header .compact button,header nav button{font-size:.92rem;padding:.58rem .44rem}
+ header nav{display:flex;flex-wrap:wrap;gap:.18rem}
+ header nav button{flex:1 0 auto;font-size:.89rem;padding-inline:.39rem}
+ .surface{padding:.81rem .98rem}
+ #world{aspect-ratio:1.28}
+ .surface .stamp{font-size:.92rem}
+ .glass{padding:.55rem .68rem}
+ button.bit{height:3.02rem}
+ .tight{gap:.34rem}
+ .tight button{flex:auto;padding-inline:.62rem}
+ #controls{padding:1rem}
+ .shelf button{flex:auto}
+ .pair,.preview{gap:.65rem}
+}
+@container (max-width:23rem){header nav{display:grid;grid-template-columns:1fr 1fr}}
+@container (max-width:17rem){
+ .row,.line{gap:.34rem}
+ .card,.surface,.note,#controls{padding-inline:.55rem}
+ .pair,.preview,#vrPanel{grid-template-columns:minmax(0,1fr)}
+ .strips{gap:.37rem}
+ code{overflow-wrap:anywhere}
+}
+@media(forced-colors:active){
+ .surface,.tinyCard,.swatch{forced-color-adjust:none}
+ .surface button,select{forced-color-adjust:auto}
+ select{appearance:auto;-webkit-appearance:auto;background-image:none}
+ button.bit[aria-pressed=true]{outline:none;color:HighlightText;background:Highlight}
+ button.bit:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}
+}
+@page{margin:12.5mm}
+@media print{
+ html,body{font-family:Arial,sans-serif!important;font-size:10.6pt!important;line-height:1.24!important;background:white!important;color:#111!important;overflow:visible!important}
+ body>*:not(#printout),#sheet,dialog[open],dialog::backdrop{display:none!important}
+ #printout{display:block!important}
+ .leaf{display:block;page-break-after:always;break-after:page}
+ .leaf:last-child{page-break-after:auto;break-after:auto}
+ .stamp{color:#111;display:flex;justify-content:space-between;font-size:9.5pt;border-bottom:.35mm solid #222;padding-bottom:2.4mm}
+ .leaf h1{font-size:21pt;line-height:1.12;letter-spacing:-.048em;margin:3.5mm 0 2mm}
+ .leaf h2{font-size:13.3pt;line-height:1.15;letter-spacing:-.025em;margin:4.2mm 0 1.4mm}
+ .leaf p{margin:1.5mm 0 0}
+ .paperTask{font-size:11.8pt}
+ .leaf .sheets{display:flex;align-items:start;justify-content:space-evenly;gap:3mm;margin:2.1mm 0}
+ .sheets figure{flex:1;max-width:47%;display:grid;grid-template-columns:minmax(0,1fr)}
+ .sheets svg{width:100%;height:46mm}
+ .hand{height:46mm;display:grid;grid-template-columns:repeat(var(--w),1fr);grid-template-rows:repeat(var(--h),1fr);border-left:.2mm solid #222;border-top:.2mm solid #222;padding:0;margin:0 auto 0;aspect-ratio:var(--w)/var(--h);max-width:100%}
+ .leaf .roomy :is(.hand,svg){height:66mm}
+ .hand span{border-bottom:.2mm solid #222;border-right:.2mm solid #222}
+ .leaf figure{margin:1mm 0;text-align:center}
+ .leaf svg{max-width:90%;height:46mm;margin-inline:auto}
+ .leaf figcaption{margin-top:1.4mm;font-size:9.5pt}
+ .rule{height:7.45mm;border-bottom:.2mm solid #999}
+ .leaf .paperNote{font-size:9.6pt;border-top:.3mm solid #222;padding-top:2mm;margin-top:4.4mm}
+}</style>
+<style>.edRelease{border-top:1px solid #858585;color:#303030;background:#f6f6f4;margin:2rem auto 0;padding:1.5rem clamp(1rem,4vw,3rem);font:normal .96rem/1.65 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.edRelease nav{display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto .6rem;position:static}
+.edRelease nav a{color:#171717;text-decoration:underline;text-underline-offset:.23em;padding:.4rem}
+@media print{.edRelease{display:none!important}}</style></head>
+<body>
+<a id="skip" class="skip" href="#main">El telar</a>
+<header id="head"><h1>El telar · EdTech</h1></header>
+<main id="main" tabindex="-1"></main>
+<div id="say" class="sr" role="status"></div>
+<footer id="foot"></footer>
+<dialog id="sheet" aria-labelledby="dialogTitle"><h2 id="dialogTitle">EdTech</h2></dialog>
+<div id="printout"></div>
+<noscript>Enable JavaScript to operate the loom. Activa JavaScript para usar el telar.</noscript>
+<script>
+(function(){
+'use strict';
+const pages=["\u003c!doctype html>\n\u003chtml lang=\"en\" data-start=\"__ENTRY__\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta name=\"robots\" content=\"noindex,nofollow\">\n\u003cmeta name=\"description\" content=\"Make cloth from a grid of instructions. Explore art, machines and code with a free bilingual loom.\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'\">\n\u003ctitle>The pattern loom · EdTech\u003c/title>\n\u003c!--\nMIT License\n\nCopyright (c) 2026 Open Public Good Tools contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n-->\n\u003cstyle>*{box-sizing:border-box;min-width:0}\nhtml{font-family:-apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;font-size:100%;line-height:1.42;color:#101010;background:#fafafa;accent-color:#171717}\nbody{margin:0;overflow-wrap:anywhere}\n:is(h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset){margin:0;padding:0}\nh1,h2,h3{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}\nh1{font-size:clamp(2rem,4.4vw,3.25rem)}h2{font-size:1.5rem}h3{font-size:1.23rem}\na{color:inherit;text-underline-offset:.18em}\nmain,header,footer{width:min(100% - clamp(1.75rem,6vw,6rem),78rem);margin-inline:auto}\nmain{padding:1.5rem 0 3rem}\nmain:focus{outline:none}\nbutton,select,input,textarea{max-width:100%;font:inherit;color:inherit;text-align:start}\nbutton,.action{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;min-width:min(46px,100%);padding:.65rem 1rem;border-radius:.8rem;color:#111;background:#eaeaea;border:1px solid #dfdfdf;font-size:.97rem;font-weight:610;line-height:1.23;text-align:center;cursor:pointer;overflow-wrap:anywhere;text-decoration:none}\nbutton,summary{touch-action:manipulation}\nbutton svg{flex:0 0 auto}\nbutton.flat{background:transparent;border-color:transparent}\nbutton.go,button[aria-current=page],button[aria-pressed=true]{background:#151515;color:white;border-color:#151515}\n:where(button,.action):hover{box-shadow:inset 0 0 0 2px #777}\nbutton:disabled{background:#eee;color:#555;cursor:default;border-color:#dedede}\nsummary{cursor:pointer;display:list-item;min-height:46px;padding:.75rem 0;font-weight:640}\ninput[type=checkbox]{width:1.22rem;height:1.22rem;flex:none;cursor:pointer;margin:0}\nselect,input[type=text],textarea{display:block;width:100%;max-width:100%;padding:.65rem .74rem;border-radius:.7rem;border:1px solid #777;background:white;min-height:48px;font-size:1rem}\ntextarea{resize:vertical}\ncode,.mono,.mini,.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.017em}\ncode,.mono{font-size:.98em;overflow-wrap:anywhere;word-break:break-word}\ncode{display:block;user-select:all;direction:ltr}\n.mini,.kicker{font-size:.78rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650;color:#404040}\n.small{font-size:.94rem;color:#404040}\n.sr,.skip:not(:focus){position:fixed;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:normal;inset:0 auto auto 0;pointer-events:none}\n.skip:focus{position:fixed;top:.6rem;left:1rem;background:white;padding:.9rem;z-index:20}\n:focus-visible{outline:3px solid #131313;outline-offset:3px;box-shadow:0 0 0 3px white}\n:where(h1,h2,h3,p)[tabindex]:focus{outline:none;box-shadow:none}\n[hidden],#printout{display:none!important}\nsvg{max-width:100%;display:block}\n.row,.line,.stack{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}\n.line{justify-content:space-between}\n.stack{display:grid;align-content:start;align-items:start;gap:.88rem;grid-template-columns:minmax(0,1fr)}\n.card{background:#fff;border-radius:1.16rem;padding:clamp(1rem,2.1vw,1.65rem);border:1px solid #d9d9d9}\n.row>*,.line>*{max-width:100%}\n:is(header,footer) .brand{display:flex;align-items:center;gap:.68rem;white-space:nowrap;font-size:1.41rem;line-height:1.05;font-weight:740;letter-spacing:-.06em}\n.brand svg{width:2rem;height:2rem;flex:none}\nheader{padding:.65rem 0;border-bottom:1px solid #dadada}\nheader nav{display:flex;flex-wrap:wrap;gap:.25rem}\nheader nav button{background:none;border:0;font-size:.94rem;padding:.65rem .88rem}\nfooter{border-top:1px solid #d8d8d8;padding:1.5rem 0 3rem}\nfooter p{max-width:65ch;color:#424242;font-size:.93rem}\ndialog{margin:auto;padding:0;border:0;border-radius:1.4rem;background:white;box-shadow:0 18px 100px #0003;color:#111;width:min(37rem,calc(100% - 2rem));max-width:95vw;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}\ndialog::backdrop{background:rgb(0 0 0 / .54)}\ndialog .inside{padding:clamp(1rem,2.4vw,1.66rem);gap:1.24rem}\ndialog .body{font-size:1.1rem}\ndialog .line h2{flex:1 1 12rem}\nhtml:has(dialog[open]){overflow:hidden}\n#say{left:0}\n@media (max-width:45rem){\n main,header,footer{width:min(100% - 1.6rem,78rem)}\n main{padding-top:1rem}\n header nav{flex:1}\n header nav button{flex:1 1 auto}\n header .brand{font-size:1.24rem}\n}\n@media(prefers-reduced-motion:no-preference){button,.action{transition:box-shadow .15s}}\n@media(forced-colors:active){button,select,input,summary,a{border:1px solid ButtonText!important}button[aria-pressed=true],button[aria-current=page]{outline:2px solid Highlight;background:Highlight!important;color:HighlightText!important}}\nhtml{background:#f8f8f6}\n@media screen{body{container-type:inline-size}}\nheader{padding:1rem 0}\nmain{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem}\nfooter .brand{font-size:1.3rem;white-space:normal}\n:is(header,footer) .brand{white-space:normal}\nbutton,header nav button{border-radius:1.2rem;font-weight:570}\nbutton.go{min-height:50px;padding-inline:1.23rem}\nbutton.lined{background:white;border-color:#bcbcb9}\nbutton.flat[aria-current],button.flat[aria-pressed=true],button.lined[aria-pressed=true]{background:#161616;color:white}\nbutton:disabled{background:#efefed;color:#575757;border-color:transparent;box-shadow:none;cursor:default}\n.brief{gap:.32rem}\n.compact{gap:.34rem}\n.tight{gap:.45rem}\n.tight button,.shelf button{padding-inline:.79rem}\n.intro{font-size:1.14rem;line-height:1.39;color:#363636}\n.heading{padding-top:1rem;max-width:50rem}\n.mast{margin-top:.7rem;gap:1rem}\nh1{font-size:clamp(2.14rem,4.24vw,3.73rem);letter-spacing:-.064em;line-height:1.05}\n#lead{max-width:66%}\n.badge{font-size:.88rem;border-radius:1.4rem;background:#242424;color:white;font-weight:600;padding:.19rem .73rem}\n.ctrl{display:grid;grid-template-columns:minmax(0,1fr);gap:.32rem;font-weight:590}\n.ctrl :is(input,select){font-weight:475}\nselect{appearance:none;-webkit-appearance:none;overflow:hidden;text-overflow:ellipsis;min-height:3rem;padding-inline-end:2.14rem;background-image:linear-gradient(45deg,transparent 49%,currentColor 51%),linear-gradient(135deg,currentColor 49%,transparent 51%);background-position:calc(100% - 1.18rem) 50%,calc(100% - .8rem) 50%;background-repeat:no-repeat;background-size:.39rem .39rem}\n.choose{width:22.6rem}\n.mast .choose .mini{position:fixed;inset:0 auto auto 0;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}\n.choose select{border-color:#b2b2b2;font-weight:570}\n.layout{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(26rem,1fr);gap:clamp(1.05rem,2vw,1.76rem);align-items:start}\n#bench{gap:.8rem}\n.sticky{position:sticky;top:.8rem}\n.surface,.tinyCard,.swatch{background:#171717;color:#fff}\n.surface{padding:1.13rem 1.42rem 1.21rem;border-radius:1.58rem}\n.glass{background:transparent;border:1px solid #898989;color:white;padding:.55rem 1.02rem}\n.surface button[aria-pressed=true]{background:#f7f7f6;color:#111;border-color:#fff}\n.glass:focus-visible{outline-color:#fff;box-shadow:none}\n#world{position:relative;aspect-ratio:1.62;margin:.44rem 0 .54rem;touch-action:pan-y;cursor:crosshair}\n#world:active{cursor:grabbing}\n#solid,#two{position:absolute;inset:0;width:100%;height:100%;display:block}\n#two{display:grid;place-items:center}\n#two svg{height:100%;width:100%;display:block}\n.surface .stamp{min-height:2.34rem;font-size:.99rem;color:#eaeae8;font-variant-numeric:tabular-nums}\n.surface .stamp strong{font-weight:570}\n#howCloth{margin-top:.74rem}\ninput[type=range]{margin:0;height:46px;width:100%;display:block;cursor:pointer}\n#clock{font-weight:460;font-variant-numeric:tabular-nums}\n#phase{min-height:2.75em}\n.fold{border-top:1px solid #c6c6c5}\n.fold summary{font-weight:630}\n.fold[open] summary{margin-bottom:.54rem}\n#vrPanel{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.8rem}\n#controls{gap:.91rem;padding:clamp(1.14rem,2vw,1.61rem)}\n.ask{font-weight:540;font-size:clamp(1.16rem,1.49vw,1.39rem);line-height:1.33;letter-spacing:-.021em}\n#editor{gap:.61rem;padding-top:.88rem;border-top:1px solid #d6d6d4}\n#position{gap:.3rem}\n.bits{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5px;justify-self:center;width:min(100%,calc(var(--cols) * 3.91rem))}\nbutton.bit{width:100%;height:clamp(46px,4.4vw,3.55rem);min-height:46px;border-radius:.63rem;font:570 1.08rem/1 ui-monospace,Menlo,monospace;padding:.31rem .1rem;background:#efefee;color:#262625;border-color:#d4d4d1;position:relative}\nbutton.bit[aria-pressed=true]{background:#1c1c1b;color:white;border-color:#111}\nbutton.bit.selected:after{position:absolute;inset:4px;border:1.5px solid currentColor;border-radius:.36rem;content:\"\"}\nbutton.bit.chosen:before{position:absolute;bottom:17%;width:25%;height:3px;content:\"\";background:currentColor;border-radius:.2rem}\nbutton.bit:focus-visible{outline-offset:1px;z-index:2}\n.major button.go{flex:auto}\n#controls .shelf{border-top:1px solid #d9d9d8;padding-top:.75rem}\n#controls .line.tight{gap:.19rem}\n#controls .line.tight button{padding:.48rem .54rem}\n#feedback:empty,#pinned:empty{display:none}\n.note{background:#f1f1ee;border-radius:.9rem;padding:1rem}\n.note+.note{margin-top:.6rem}\n.note h2{font-size:1.27rem}\n.pair,.preview{display:grid;grid-template-columns:minmax(4.8rem,1fr) minmax(0,1.9fr);align-items:center;gap:1rem}\n.swatch{border-radius:.79rem;padding:.64rem;justify-self:stretch}\n.swatch svg{width:100%;height:7rem}\n.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}\n.details{border-top:1px solid #d3d3d0;padding-top:1.6rem;gap:1rem}\n.fields,.strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11.8rem,100%),1fr));gap:.78rem}\n.fields>.ctrl:last-child:nth-child(odd){grid-column:1/-1}\n.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.66rem}\n.numbers>.stack{background:#efefed;border-radius:1rem;padding:.95rem;font-variant-numeric:tabular-nums}\n.numbers strong{font-size:1.5rem;letter-spacing:-.045em}\n.strips .stack{padding:.95rem;background:#fff;border:1px solid #d6d6d6;border-radius:.83rem}\n.strips code{font-size:1.1rem}\n.sectionView svg{width:100%;height:9.5rem;display:block}\n.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(18rem,100%),1fr));gap:1.12rem}\n.tile{display:grid;text-align:left;justify-items:stretch;grid-template-columns:minmax(0,1fr);align-content:start;background:white;border:1px solid #d3d3d1;padding:.78rem;gap:.96rem}\n.tinyCard{display:block;padding:.98rem;border-radius:.92rem}\n.tinyCard svg{width:100%;height:10.5rem}\n.tile strong{font-size:1.4rem;line-height:1.14;letter-spacing:-.049em}\n.tile .small{font-weight:460}\n.tile .stack{gap:.55rem;padding:.28rem .5rem .8rem}\n@container (max-width:68rem){\n header nav{order:3;flex:1 0 100%}\n header nav button{flex:1}\n .layout{grid-template-columns:minmax(0,1.3fr) minmax(22.6rem,1fr)}\n #controls .shelf button{flex:auto}\n #world{aspect-ratio:1.3}\n}\n@container (max-width:56rem){\n .layout,.columns{grid-template-columns:minmax(0,1fr)}\n .layout{--one:yes}\n .mast{margin-top:0}\n #lead,.choose,#slot{max-width:100%;width:100%}\n #lead .ask{color:#353534;font-size:1.08rem;max-width:65ch}\n #lead{gap:.63rem}\n main{gap:1rem}\n .surface{padding:1rem 1.22rem}\n #bench{gap:.63rem}\n #controls{gap:.88rem}\n #world{aspect-ratio:1.72}\n}\n@container (min-width:36rem) and (max-width:56rem){\n #bench{width:min(100%,41rem);margin:auto}\n}\n@container (max-width:36rem){\n header{padding:.53rem 0}\n header .line{gap:.41rem}\n header .compact{gap:.15rem}\n header .compact button,header nav button{font-size:.92rem;padding:.58rem .44rem}\n header nav{display:flex;flex-wrap:wrap;gap:.18rem}\n header nav button{flex:1 0 auto;font-size:.89rem;padding-inline:.39rem}\n .surface{padding:.81rem .98rem}\n #world{aspect-ratio:1.28}\n .surface .stamp{font-size:.92rem}\n .glass{padding:.55rem .68rem}\n button.bit{height:3.02rem}\n .tight{gap:.34rem}\n .tight button{flex:auto;padding-inline:.62rem}\n #controls{padding:1rem}\n .shelf button{flex:auto}\n .pair,.preview{gap:.65rem}\n}\n@container (max-width:23rem){header nav{display:grid;grid-template-columns:1fr 1fr}}\n@container (max-width:17rem){\n .row,.line{gap:.34rem}\n .card,.surface,.note,#controls{padding-inline:.55rem}\n .pair,.preview,#vrPanel{grid-template-columns:minmax(0,1fr)}\n .strips{gap:.37rem}\n code{overflow-wrap:anywhere}\n}\n@media(forced-colors:active){\n .surface,.tinyCard,.swatch{forced-color-adjust:none}\n .surface button,select{forced-color-adjust:auto}\n select{appearance:auto;-webkit-appearance:auto;background-image:none}\n button.bit[aria-pressed=true]{outline:none;color:HighlightText;background:Highlight}\n button.bit:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}\n}\n@page{margin:12.5mm}\n@media print{\n html,body{font-family:Arial,sans-serif!important;font-size:10.6pt!important;line-height:1.24!important;background:white!important;color:#111!important;overflow:visible!important}\n body>*:not(#printout),#sheet,dialog[open],dialog::backdrop{display:none!important}\n #printout{display:block!important}\n .leaf{display:block;page-break-after:always;break-after:page}\n .leaf:last-child{page-break-after:auto;break-after:auto}\n .stamp{color:#111;display:flex;justify-content:space-between;font-size:9.5pt;border-bottom:.35mm solid #222;padding-bottom:2.4mm}\n .leaf h1{font-size:21pt;line-height:1.12;letter-spacing:-.048em;margin:3.5mm 0 2mm}\n .leaf h2{font-size:13.3pt;line-height:1.15;letter-spacing:-.025em;margin:4.2mm 0 1.4mm}\n .leaf p{margin:1.5mm 0 0}\n .paperTask{font-size:11.8pt}\n .leaf .sheets{display:flex;align-items:start;justify-content:space-evenly;gap:3mm;margin:2.1mm 0}\n .sheets figure{flex:1;max-width:47%;display:grid;grid-template-columns:minmax(0,1fr)}\n .sheets svg{width:100%;height:46mm}\n .hand{height:46mm;display:grid;grid-template-columns:repeat(var(--w),1fr);grid-template-rows:repeat(var(--h),1fr);border-left:.2mm solid #222;border-top:.2mm solid #222;padding:0;margin:0 auto 0;aspect-ratio:var(--w)/var(--h);max-width:100%}\n .leaf .roomy :is(.hand,svg){height:66mm}\n .hand span{border-bottom:.2mm solid #222;border-right:.2mm solid #222}\n .leaf figure{margin:1mm 0;text-align:center}\n .leaf svg{max-width:90%;height:46mm;margin-inline:auto}\n .leaf figcaption{margin-top:1.4mm;font-size:9.5pt}\n .rule{height:7.45mm;border-bottom:.2mm solid #999}\n .leaf .paperNote{font-size:9.6pt;border-top:.3mm solid #222;padding-top:2mm;margin-top:4.4mm}\n}\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003ca id=\"skip\" class=\"skip\" href=\"#main\">The pattern loom\u003c/a>\n\u003cheader id=\"head\">\u003c/header>\n\u003cmain id=\"main\" tabindex=\"-1\">\u003c/main>\n\u003cdiv id=\"say\" class=\"sr\" role=\"status\">\u003c/div>\n\u003cfooter id=\"foot\">\u003c/footer>\n\u003cdialog id=\"sheet\" aria-labelledby=\"dialogTitle\">\u003c/dialog>\n\u003cdiv id=\"printout\">\u003c/div>\n\u003cnoscript>Enable JavaScript to operate the loom. Activa JavaScript para usar el telar.\u003c/noscript>\n\u003cscript>\n__APP__\n\u003c/script>\n\u003c/body>\n\u003c/html>","\u003c!doctype html>\n\u003chtml lang=\"es\" data-start=\"__ENTRY__\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta name=\"robots\" content=\"noindex,nofollow\">\n\u003cmeta name=\"description\" content=\"Crea una tela con instrucciones. Explora arte, máquinas y programación en un telar gratuito y bilingüe.\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'\">\n\u003ctitle>El telar · EdTech\u003c/title>\n\u003c!--\nMIT License\n\nCopyright (c) 2026 Open Public Good Tools contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n-->\n\u003cstyle>*{box-sizing:border-box;min-width:0}\nhtml{font-family:-apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;font-size:100%;line-height:1.42;color:#101010;background:#fafafa;accent-color:#171717}\nbody{margin:0;overflow-wrap:anywhere}\n:is(h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset){margin:0;padding:0}\nh1,h2,h3{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}\nh1{font-size:clamp(2rem,4.4vw,3.25rem)}h2{font-size:1.5rem}h3{font-size:1.23rem}\na{color:inherit;text-underline-offset:.18em}\nmain,header,footer{width:min(100% - clamp(1.75rem,6vw,6rem),78rem);margin-inline:auto}\nmain{padding:1.5rem 0 3rem}\nmain:focus{outline:none}\nbutton,select,input,textarea{max-width:100%;font:inherit;color:inherit;text-align:start}\nbutton,.action{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;min-width:min(46px,100%);padding:.65rem 1rem;border-radius:.8rem;color:#111;background:#eaeaea;border:1px solid #dfdfdf;font-size:.97rem;font-weight:610;line-height:1.23;text-align:center;cursor:pointer;overflow-wrap:anywhere;text-decoration:none}\nbutton,summary{touch-action:manipulation}\nbutton svg{flex:0 0 auto}\nbutton.flat{background:transparent;border-color:transparent}\nbutton.go,button[aria-current=page],button[aria-pressed=true]{background:#151515;color:white;border-color:#151515}\n:where(button,.action):hover{box-shadow:inset 0 0 0 2px #777}\nbutton:disabled{background:#eee;color:#555;cursor:default;border-color:#dedede}\nsummary{cursor:pointer;display:list-item;min-height:46px;padding:.75rem 0;font-weight:640}\ninput[type=checkbox]{width:1.22rem;height:1.22rem;flex:none;cursor:pointer;margin:0}\nselect,input[type=text],textarea{display:block;width:100%;max-width:100%;padding:.65rem .74rem;border-radius:.7rem;border:1px solid #777;background:white;min-height:48px;font-size:1rem}\ntextarea{resize:vertical}\ncode,.mono,.mini,.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.017em}\ncode,.mono{font-size:.98em;overflow-wrap:anywhere;word-break:break-word}\ncode{display:block;user-select:all;direction:ltr}\n.mini,.kicker{font-size:.78rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650;color:#404040}\n.small{font-size:.94rem;color:#404040}\n.sr,.skip:not(:focus){position:fixed;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:normal;inset:0 auto auto 0;pointer-events:none}\n.skip:focus{position:fixed;top:.6rem;left:1rem;background:white;padding:.9rem;z-index:20}\n:focus-visible{outline:3px solid #131313;outline-offset:3px;box-shadow:0 0 0 3px white}\n:where(h1,h2,h3,p)[tabindex]:focus{outline:none;box-shadow:none}\n[hidden],#printout{display:none!important}\nsvg{max-width:100%;display:block}\n.row,.line,.stack{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}\n.line{justify-content:space-between}\n.stack{display:grid;align-content:start;align-items:start;gap:.88rem;grid-template-columns:minmax(0,1fr)}\n.card{background:#fff;border-radius:1.16rem;padding:clamp(1rem,2.1vw,1.65rem);border:1px solid #d9d9d9}\n.row>*,.line>*{max-width:100%}\n:is(header,footer) .brand{display:flex;align-items:center;gap:.68rem;white-space:nowrap;font-size:1.41rem;line-height:1.05;font-weight:740;letter-spacing:-.06em}\n.brand svg{width:2rem;height:2rem;flex:none}\nheader{padding:.65rem 0;border-bottom:1px solid #dadada}\nheader nav{display:flex;flex-wrap:wrap;gap:.25rem}\nheader nav button{background:none;border:0;font-size:.94rem;padding:.65rem .88rem}\nfooter{border-top:1px solid #d8d8d8;padding:1.5rem 0 3rem}\nfooter p{max-width:65ch;color:#424242;font-size:.93rem}\ndialog{margin:auto;padding:0;border:0;border-radius:1.4rem;background:white;box-shadow:0 18px 100px #0003;color:#111;width:min(37rem,calc(100% - 2rem));max-width:95vw;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}\ndialog::backdrop{background:rgb(0 0 0 / .54)}\ndialog .inside{padding:clamp(1rem,2.4vw,1.66rem);gap:1.24rem}\ndialog .body{font-size:1.1rem}\ndialog .line h2{flex:1 1 12rem}\nhtml:has(dialog[open]){overflow:hidden}\n#say{left:0}\n@media (max-width:45rem){\n main,header,footer{width:min(100% - 1.6rem,78rem)}\n main{padding-top:1rem}\n header nav{flex:1}\n header nav button{flex:1 1 auto}\n header .brand{font-size:1.24rem}\n}\n@media(prefers-reduced-motion:no-preference){button,.action{transition:box-shadow .15s}}\n@media(forced-colors:active){button,select,input,summary,a{border:1px solid ButtonText!important}button[aria-pressed=true],button[aria-current=page]{outline:2px solid Highlight;background:Highlight!important;color:HighlightText!important}}\nhtml{background:#f8f8f6}\n@media screen{body{container-type:inline-size}}\nheader{padding:1rem 0}\nmain{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem}\nfooter .brand{font-size:1.3rem;white-space:normal}\n:is(header,footer) .brand{white-space:normal}\nbutton,header nav button{border-radius:1.2rem;font-weight:570}\nbutton.go{min-height:50px;padding-inline:1.23rem}\nbutton.lined{background:white;border-color:#bcbcb9}\nbutton.flat[aria-current],button.flat[aria-pressed=true],button.lined[aria-pressed=true]{background:#161616;color:white}\nbutton:disabled{background:#efefed;color:#575757;border-color:transparent;box-shadow:none;cursor:default}\n.brief{gap:.32rem}\n.compact{gap:.34rem}\n.tight{gap:.45rem}\n.tight button,.shelf button{padding-inline:.79rem}\n.intro{font-size:1.14rem;line-height:1.39;color:#363636}\n.heading{padding-top:1rem;max-width:50rem}\n.mast{margin-top:.7rem;gap:1rem}\nh1{font-size:clamp(2.14rem,4.24vw,3.73rem);letter-spacing:-.064em;line-height:1.05}\n#lead{max-width:66%}\n.badge{font-size:.88rem;border-radius:1.4rem;background:#242424;color:white;font-weight:600;padding:.19rem .73rem}\n.ctrl{display:grid;grid-template-columns:minmax(0,1fr);gap:.32rem;font-weight:590}\n.ctrl :is(input,select){font-weight:475}\nselect{appearance:none;-webkit-appearance:none;overflow:hidden;text-overflow:ellipsis;min-height:3rem;padding-inline-end:2.14rem;background-image:linear-gradient(45deg,transparent 49%,currentColor 51%),linear-gradient(135deg,currentColor 49%,transparent 51%);background-position:calc(100% - 1.18rem) 50%,calc(100% - .8rem) 50%;background-repeat:no-repeat;background-size:.39rem .39rem}\n.choose{width:22.6rem}\n.mast .choose .mini{position:fixed;inset:0 auto auto 0;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}\n.choose select{border-color:#b2b2b2;font-weight:570}\n.layout{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(26rem,1fr);gap:clamp(1.05rem,2vw,1.76rem);align-items:start}\n#bench{gap:.8rem}\n.sticky{position:sticky;top:.8rem}\n.surface,.tinyCard,.swatch{background:#171717;color:#fff}\n.surface{padding:1.13rem 1.42rem 1.21rem;border-radius:1.58rem}\n.glass{background:transparent;border:1px solid #898989;color:white;padding:.55rem 1.02rem}\n.surface button[aria-pressed=true]{background:#f7f7f6;color:#111;border-color:#fff}\n.glass:focus-visible{outline-color:#fff;box-shadow:none}\n#world{position:relative;aspect-ratio:1.62;margin:.44rem 0 .54rem;touch-action:pan-y;cursor:crosshair}\n#world:active{cursor:grabbing}\n#solid,#two{position:absolute;inset:0;width:100%;height:100%;display:block}\n#two{display:grid;place-items:center}\n#two svg{height:100%;width:100%;display:block}\n.surface .stamp{min-height:2.34rem;font-size:.99rem;color:#eaeae8;font-variant-numeric:tabular-nums}\n.surface .stamp strong{font-weight:570}\n#howCloth{margin-top:.74rem}\ninput[type=range]{margin:0;height:46px;width:100%;display:block;cursor:pointer}\n#clock{font-weight:460;font-variant-numeric:tabular-nums}\n#phase{min-height:2.75em}\n.fold{border-top:1px solid #c6c6c5}\n.fold summary{font-weight:630}\n.fold[open] summary{margin-bottom:.54rem}\n#vrPanel{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.8rem}\n#controls{gap:.91rem;padding:clamp(1.14rem,2vw,1.61rem)}\n.ask{font-weight:540;font-size:clamp(1.16rem,1.49vw,1.39rem);line-height:1.33;letter-spacing:-.021em}\n#editor{gap:.61rem;padding-top:.88rem;border-top:1px solid #d6d6d4}\n#position{gap:.3rem}\n.bits{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5px;justify-self:center;width:min(100%,calc(var(--cols) * 3.91rem))}\nbutton.bit{width:100%;height:clamp(46px,4.4vw,3.55rem);min-height:46px;border-radius:.63rem;font:570 1.08rem/1 ui-monospace,Menlo,monospace;padding:.31rem .1rem;background:#efefee;color:#262625;border-color:#d4d4d1;position:relative}\nbutton.bit[aria-pressed=true]{background:#1c1c1b;color:white;border-color:#111}\nbutton.bit.selected:after{position:absolute;inset:4px;border:1.5px solid currentColor;border-radius:.36rem;content:\"\"}\nbutton.bit.chosen:before{position:absolute;bottom:17%;width:25%;height:3px;content:\"\";background:currentColor;border-radius:.2rem}\nbutton.bit:focus-visible{outline-offset:1px;z-index:2}\n.major button.go{flex:auto}\n#controls .shelf{border-top:1px solid #d9d9d8;padding-top:.75rem}\n#controls .line.tight{gap:.19rem}\n#controls .line.tight button{padding:.48rem .54rem}\n#feedback:empty,#pinned:empty{display:none}\n.note{background:#f1f1ee;border-radius:.9rem;padding:1rem}\n.note+.note{margin-top:.6rem}\n.note h2{font-size:1.27rem}\n.pair,.preview{display:grid;grid-template-columns:minmax(4.8rem,1fr) minmax(0,1.9fr);align-items:center;gap:1rem}\n.swatch{border-radius:.79rem;padding:.64rem;justify-self:stretch}\n.swatch svg{width:100%;height:7rem}\n.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}\n.details{border-top:1px solid #d3d3d0;padding-top:1.6rem;gap:1rem}\n.fields,.strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11.8rem,100%),1fr));gap:.78rem}\n.fields>.ctrl:last-child:nth-child(odd){grid-column:1/-1}\n.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.66rem}\n.numbers>.stack{background:#efefed;border-radius:1rem;padding:.95rem;font-variant-numeric:tabular-nums}\n.numbers strong{font-size:1.5rem;letter-spacing:-.045em}\n.strips .stack{padding:.95rem;background:#fff;border:1px solid #d6d6d6;border-radius:.83rem}\n.strips code{font-size:1.1rem}\n.sectionView svg{width:100%;height:9.5rem;display:block}\n.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(18rem,100%),1fr));gap:1.12rem}\n.tile{display:grid;text-align:left;justify-items:stretch;grid-template-columns:minmax(0,1fr);align-content:start;background:white;border:1px solid #d3d3d1;padding:.78rem;gap:.96rem}\n.tinyCard{display:block;padding:.98rem;border-radius:.92rem}\n.tinyCard svg{width:100%;height:10.5rem}\n.tile strong{font-size:1.4rem;line-height:1.14;letter-spacing:-.049em}\n.tile .small{font-weight:460}\n.tile .stack{gap:.55rem;padding:.28rem .5rem .8rem}\n@container (max-width:68rem){\n header nav{order:3;flex:1 0 100%}\n header nav button{flex:1}\n .layout{grid-template-columns:minmax(0,1.3fr) minmax(22.6rem,1fr)}\n #controls .shelf button{flex:auto}\n #world{aspect-ratio:1.3}\n}\n@container (max-width:56rem){\n .layout,.columns{grid-template-columns:minmax(0,1fr)}\n .layout{--one:yes}\n .mast{margin-top:0}\n #lead,.choose,#slot{max-width:100%;width:100%}\n #lead .ask{color:#353534;font-size:1.08rem;max-width:65ch}\n #lead{gap:.63rem}\n main{gap:1rem}\n .surface{padding:1rem 1.22rem}\n #bench{gap:.63rem}\n #controls{gap:.88rem}\n #world{aspect-ratio:1.72}\n}\n@container (min-width:36rem) and (max-width:56rem){\n #bench{width:min(100%,41rem);margin:auto}\n}\n@container (max-width:36rem){\n header{padding:.53rem 0}\n header .line{gap:.41rem}\n header .compact{gap:.15rem}\n header .compact button,header nav button{font-size:.92rem;padding:.58rem .44rem}\n header nav{display:flex;flex-wrap:wrap;gap:.18rem}\n header nav button{flex:1 0 auto;font-size:.89rem;padding-inline:.39rem}\n .surface{padding:.81rem .98rem}\n #world{aspect-ratio:1.28}\n .surface .stamp{font-size:.92rem}\n .glass{padding:.55rem .68rem}\n button.bit{height:3.02rem}\n .tight{gap:.34rem}\n .tight button{flex:auto;padding-inline:.62rem}\n #controls{padding:1rem}\n .shelf button{flex:auto}\n .pair,.preview{gap:.65rem}\n}\n@container (max-width:23rem){header nav{display:grid;grid-template-columns:1fr 1fr}}\n@container (max-width:17rem){\n .row,.line{gap:.34rem}\n .card,.surface,.note,#controls{padding-inline:.55rem}\n .pair,.preview,#vrPanel{grid-template-columns:minmax(0,1fr)}\n .strips{gap:.37rem}\n code{overflow-wrap:anywhere}\n}\n@media(forced-colors:active){\n .surface,.tinyCard,.swatch{forced-color-adjust:none}\n .surface button,select{forced-color-adjust:auto}\n select{appearance:auto;-webkit-appearance:auto;background-image:none}\n button.bit[aria-pressed=true]{outline:none;color:HighlightText;background:Highlight}\n button.bit:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}\n}\n@page{margin:12.5mm}\n@media print{\n html,body{font-family:Arial,sans-serif!important;font-size:10.6pt!important;line-height:1.24!important;background:white!important;color:#111!important;overflow:visible!important}\n body>*:not(#printout),#sheet,dialog[open],dialog::backdrop{display:none!important}\n #printout{display:block!important}\n .leaf{display:block;page-break-after:always;break-after:page}\n .leaf:last-child{page-break-after:auto;break-after:auto}\n .stamp{color:#111;display:flex;justify-content:space-between;font-size:9.5pt;border-bottom:.35mm solid #222;padding-bottom:2.4mm}\n .leaf h1{font-size:21pt;line-height:1.12;letter-spacing:-.048em;margin:3.5mm 0 2mm}\n .leaf h2{font-size:13.3pt;line-height:1.15;letter-spacing:-.025em;margin:4.2mm 0 1.4mm}\n .leaf p{margin:1.5mm 0 0}\n .paperTask{font-size:11.8pt}\n .leaf .sheets{display:flex;align-items:start;justify-content:space-evenly;gap:3mm;margin:2.1mm 0}\n .sheets figure{flex:1;max-width:47%;display:grid;grid-template-columns:minmax(0,1fr)}\n .sheets svg{width:100%;height:46mm}\n .hand{height:46mm;display:grid;grid-template-columns:repeat(var(--w),1fr);grid-template-rows:repeat(var(--h),1fr);border-left:.2mm solid #222;border-top:.2mm solid #222;padding:0;margin:0 auto 0;aspect-ratio:var(--w)/var(--h);max-width:100%}\n .leaf .roomy :is(.hand,svg){height:66mm}\n .hand span{border-bottom:.2mm solid #222;border-right:.2mm solid #222}\n .leaf figure{margin:1mm 0;text-align:center}\n .leaf svg{max-width:90%;height:46mm;margin-inline:auto}\n .leaf figcaption{margin-top:1.4mm;font-size:9.5pt}\n .rule{height:7.45mm;border-bottom:.2mm solid #999}\n .leaf .paperNote{font-size:9.6pt;border-top:.3mm solid #222;padding-top:2mm;margin-top:4.4mm}\n}\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003ca id=\"skip\" class=\"skip\" href=\"#main\">El telar\u003c/a>\n\u003cheader id=\"head\">\u003c/header>\n\u003cmain id=\"main\" tabindex=\"-1\">\u003c/main>\n\u003cdiv id=\"say\" class=\"sr\" role=\"status\">\u003c/div>\n\u003cfooter id=\"foot\">\u003c/footer>\n\u003cdialog id=\"sheet\" aria-labelledby=\"dialogTitle\">\u003c/dialog>\n\u003cdiv id=\"printout\">\u003c/div>\n\u003cnoscript>Enable JavaScript to operate the loom. Activa JavaScript para usar el telar.\u003c/noscript>\n\u003cscript>\n__APP__\n\u003c/script>\n\u003c/body>\n\u003c/html>"];
+
+const icon=()=>'<svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M6 2h26l-4 5H2zm-1 8h22l-4 5H1zm-1 8h24l-4 5H0z"/></svg>';
+const motorScene=(()=>{
+ const I=()=>[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+ const mul=(a,b)=>{const c=[];for(let j=0;j<4;j++)for(let i=0;i<4;i++){
+  const h=4*j;c.push(a[i]*b[h]+a[i+4]*b[h+1]+a[i+8]*b[h+2]+a[i+12]*b[h+3]);
+ }return c};
+ const chain=(...ms)=>ms.reduce(mul),T=(x,y,z)=>{const a=I();a[12]=x;a[13]=y;a[14]=z;return a};
+ const S=(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+ const rot=(j,k,t)=>{const a=I();a[5*j]=a[5*k]=Math.cos(t);a[j*4+k]=Math.sin(t);a[k*4+j]=-Math.sin(t);return a};
+ const X=t=>rot(1,2,t),Y=t=>rot(2,0,t),Z=t=>rot(0,1,t),PI=Math.PI;
+ const proj=(m,x,y,z)=>[0,1,2].map(j=>m[j]*x+m[4+j]*y+m[8+j]*z+m[12+j]);
+ const vertex=`attribute vec3 position,normal;
+ uniform mat4 mvp,model;
+ varying vec3 n,p,local;varying float side;
+ void main(){local=position;side=normal.y;n=normalize(mat3(model)*normal);p=(model*vec4(position,1.)).xyz;gl_Position=mvp*vec4(position,1.);}`;
+ const fragment=`precision mediump float;
+ varying vec3 n,p,local;varying float side;uniform vec3 tint;uniform float gloss;
+ void main(){
+ vec3 v=normalize(n);
+ if(gloss< -2.5){
+  float along=gloss< -3.5?local.x:local.z;
+  float across=gloss< -3.5?local.z:local.x;
+  float fiber=across*60.+1.4*sin(7.5*along+3.*across)+.35*sin(21.*along+60.*across);
+  float thread=.955+.055*cos(fiber)+.031*sin(14.*along+56.*across);
+  float grain=.962+.038*sin(67.*along-103.*across+cos(fiber));
+  vec3 L=normalize(vec3(-.43,.86,.39));
+  float front=abs(dot(v,L));
+  float roundness=pow(abs(v.y),.48);
+  float shade=.27+.44*front+.31*roundness+.23*pow(abs(dot(v,normalize(vec3(-.23,.95,.2)))),13.);
+  float spec=.036*pow(abs(dot(v,normalize(vec3(.41,.89,.08)))),11.);
+  float cover=.71+.29*smoothstep(-.158,.07,sign(side)*local.y);
+  gl_FragColor=vec4((tint*shade*grain*thread+vec3(spec))*cover,1.);
+  return;
+ }
+ if(gloss<0.){gl_FragColor=vec4(tint*(gloss<-.1&&gloss>-.9?.75+.25*abs(v.z):1.),1.);return;}
+ float a=max(0.,dot(v,normalize(vec3(-.55,.8,.66))));
+ float b=max(0.,dot(v,normalize(vec3(.72,.26,.27))));
+ float rim=pow(1.-abs(v.z),3.);
+ float hi=pow(max(0.,dot(v,normalize(vec3(-.35,.48,1.)))),22.)+pow(max(0.,dot(v,normalize(vec3(.54,.4,.8)))),42.);
+ vec3 c=tint*(.26+.6*a+.33*b+.32*rim)+vec3(gloss*(.73*hi+.17*rim+.13*smoothstep(.88,.99,abs(sin(v.x*5.+v.y*3.+v.z)))));
+ gl_FragColor=vec4(c,1.);
+ }`;
+ // Cylinder along Y, tapered or hollow, with optional cutaway through the front.
+ function cylinder(inner=0,arc=2*PI,top=1,N=48){
+  const mesh=[],h=arc/2,open=arc<2*PI;
+  const point=(a,y,r)=>[Math.sin(a)*r,y,-Math.cos(a)*r];
+  const norm=(a,side)=>[side*Math.sin(a),side===1?1-top:0,-side*Math.cos(a)];
+  function quad(a,b,c,d,n,k=n){mesh.push(...a,...n,...b,...k,...c,...k,...a,...n,...c,...k,...d,...n)}
+  for(let j=0;j<N;j++){
+   let a=-h+j*arc/N,b=-h+(j+1)*arc/N;
+   quad(point(a,-.5,1),point(b,-.5,1),point(b,.5,top),point(a,.5,top),norm(a,1),norm(b,1));
+   if(inner)quad(point(a,-.5,inner),point(b,-.5,inner),point(b,.5,inner),point(a,.5,inner),norm(a,-1),norm(b,-1));
+   for(const k of [-1,1]){
+    const r=k>0?top:1;
+    quad(point(a,k/2,inner),point(b,k/2,inner),point(b,k/2,r),point(a,k/2,r),[0,k,0]);
+   }
+  }
+  if(open)for(const k of [-1,1])quad(point(k*h,-.5,inner),point(k*h,.5,inner),point(k*h,.5,1),point(k*h,-.5,1),[k*Math.cos(h),0,Math.sin(h)]);
+  return mesh;
+ }
+ function cube(){
+  const v=[];
+  for(let i=0;i<3;i++)for(let k of [-1,1])for(let j of [0,1,2,0,2,3]){
+   const p=[0,0,0],n=[0,0,0];n[i]=k;p[i]=k*.5;p[(i+1)%3]=j===1||j===2?.5:-.5;p[(i+2)%3]=j>=2?.5:-.5;v.push(...p,...n)
+  }return v;
+ }
+ function make(canvas,lesson,wheels=false){
+  const gl=canvas.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:false});
+  if(!gl)return null;
+  const prog=gl.createProgram();
+  for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+   const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
+   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+   gl.attachShader(prog,sh);gl.deleteShader(sh)
+  }
+  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('Shader link failed');
+  gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+  const u={};for(let k of ['mvp','model','tint','gloss'])u[k]=gl.getUniformLocation(prog,k);
+  const attr=['position','normal'].map(x=>gl.getAttribLocation(prog,x));
+  const mesh={};
+  for(const [key,data] of Object.entries({tube:cylinder(),ring:cylinder(.78),block:cube(),shell:cylinder(.84,PI*1.04),rim:cylinder(.78,PI*1.04),taper:cylinder(0,PI*2,.24),hex:cylinder(0,PI*2,1,6),gas:cylinder(.98,PI*.91,1,20),...(wheels?{tire:cylinder(.927,PI*2,1,96),lip:cylinder(.966,PI*2,1,96),shaft:cylinder(0,PI*2,1,10)}:{})})){
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);mesh[key]=[buf,data.length/6]
+  }
+  const c=(n)=>[n,n,n];
+  let mv,focus=-1;
+  function draw(shape,m,tone,id=-1,shine=.7){
+   const [buffer,size]=mesh[shape];
+   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+   attr.forEach((a,j)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,12*j)});
+   const tint=id>=0&&id===focus?[1,.81,.44]:typeof tone==='number'?c(tone):tone;
+   gl.uniform3fv(u.tint,tint);gl.uniform1f(u.gloss,shine);gl.uniformMatrix4fv(u.mvp,false,mul(mv,m));gl.uniformMatrix4fv(u.model,false,m);gl.drawArrays(gl.TRIANGLES,0,size)
+  }
+  function network(key,vertices,m,tone,finish){
+   if(!vertices.length)return;
+   if(!mesh[key])mesh[key]=[gl.createBuffer(),0,null];
+   const entry=mesh[key];
+   if(entry[2]!==vertices){
+    gl.bindBuffer(gl.ARRAY_BUFFER,entry[0]);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.DYNAMIC_DRAW);
+    entry[1]=vertices.length/6;entry[2]=vertices
+   }
+   draw(key,m,tone,-1,finish)
+  }
+  const tube=(x,y,z,r,h,col,id,shape='tube',shine)=>draw(shape,mul(T(x,y,z),S(r,h,r)),col,id,shine);
+  const axle=(x,y,z,r,h,col,id,shape='tube')=>draw(shape,chain(T(x,y,z),X(PI/2),S(r,h,r)),col,id);
+  const box=(x,y,z,w,h,d,col,id)=>draw('block',mul(T(x,y,z),S(w,h,d)),col,id);
+  function engine(s,option,view){
+   mv=view;focus=option.part;return lesson(s,option,{draw,network,box,tube,axle,T,X,Y,Z,S,chain})
+  }
+  function frame(s,o){
+   const d=Math.min(devicePixelRatio||1,2),width=Math.max(1,Math.round(canvas.clientWidth*d)),height=Math.max(1,Math.round(canvas.clientHeight*d));
+   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,width,height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   const scale=o.zoom/(o.fit|| (o.explode?3.86:3.34))*Math.min(1,width/height*1.17);
+   const m=chain(S(scale*height/width,scale,-.16),X(o.tilt),Y(o.yaw),T(0,o.center??(o.explode?-.82:-.42),0));
+   engine(s,o,m);return m
+  }
+  function dispose(){for(const item of Object.values(mesh))gl.deleteBuffer(item[0]);gl.deleteProgram(prog)}
+  return {frame,gl,engine,dispose};
+ }
+ return {make,T,X,Y,Z,S,chain,proj};
+})();
+// The optional headset uses WebXR select events from a pointing input.
+// The active model supplies the hit test.
+const BlockXR=(()=>{
+ 'use strict';
+ const M=motorScene;
+ function place(pose,scale=.115){
+  const p=pose?.transform?.position,m=pose?.transform?.matrix;
+  if(!p||![p.x,p.y,p.z,scale].every(Number.isFinite)||scale<=0)return null;
+  const yaw=m&&Number.isFinite(m[8])&&Number.isFinite(m[10])?Math.atan2(m[8],m[10]):0;
+  const x=p.x-.78*Math.sin(yaw),y=p.y-.36,z=p.z-.78*Math.cos(yaw);
+  return {world:M.chain(M.T(x,y,z),M.Y(yaw),M.S(scale,scale,scale)),
+    inverse:M.chain(M.S(1/scale,1/scale,1/scale),M.Y(-yaw),M.T(-x,-y,-z))}
+ }
+ function attach({renderer,button,say,alive,state,act,update,pick=null,roomScale=.115,advance=null}){
+  const xr=navigator.xr;
+  let stop=null,closed=false,active=false;
+  const ready=()=>!closed&&alive()&&button.isConnected;
+  const close=()=>{
+   if(closed)return;closed=true;
+   button.onclick=null;button.hidden=true;if(stop)stop()
+  };
+  if(renderer&&window.isSecureContext&&xr&&window.XRWebGLLayer&&typeof xr.isSessionSupported==='function'){
+   xr.isSessionSupported('immersive-vr').then(ok=>{if(ok&&ready()){button.hidden=false;say('ready')}}).catch(()=>{});
+   button.onclick=async()=>{
+    if(!ready()||active||button.disabled)return;
+    active=true;button.disabled=true;
+    let session,ended=false,base=null,target=null,tracked=false;
+    const gl=renderer.gl;
+    const restore=()=>{
+     if(ended)return;
+     ended=true;active=false;stop=null;target=null;tracked=false;
+     if(!ready())return;
+     button.disabled=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);say('ready');update()
+    };
+    const end=()=>{if(session&&!ended)session.end().catch(restore)};
+    const fail=()=>{end();restore();if(ready())say('failed')};
+    try{
+     session=await xr.requestSession('immersive-vr',{optionalFeatures:['hand-tracking']});
+     if(!ready()){await session.end();active=false;return}
+     stop=end;session.addEventListener('end',restore,{once:true});
+     await gl.makeXRCompatible();
+     if(!ready()||ended)return;
+     const layer=new XRWebGLLayer(session,gl);
+     session.updateRenderState({baseLayer:layer});
+     const space=await session.requestReferenceSpace('local');
+     if(!ready()||ended)return;
+     const detect=(frame,source)=>{
+      if(!source?.targetRaySpace||!frame?.getPose)return null;
+      // A removed controller can lose its ray before the next inputSources event.
+      try{return pick(state(),frame.getPose(source.targetRaySpace,space),base)}catch{return null}
+     };
+     session.addEventListener('select',e=>{
+      if(!tracked||!ready()||ended||session.visibilityState==='hidden')return;
+      let hit;try{hit=detect(e.frame,e.inputSource)}catch{return}
+      if(hit)act(hit.id,hit.pos)
+     });
+     function frame(time,f){
+      if(!ready()||ended)return;
+      try{
+       session.requestAnimationFrame(frame);tracked=false;target=null;
+       const pose=f.getViewerPose(space);if(!pose||session.visibilityState==='hidden'){advance?.(null);return}
+       advance?.(time);
+       if(!base)base=place(pose,typeof roomScale==='function'?roomScale(state()):roomScale);
+       if(!base)return;tracked=true;
+       for(const input of session.inputSources){target=detect(f,input);if(target)break}
+       gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
+       gl.clearColor(.046,.046,.05,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+       const v={...state(),headset:true,aim:target?.id??-1,dot:target?.pos};
+       for(const eye of pose.views){
+        const r=layer.getViewport(eye);if(!r)continue;
+        gl.viewport(r.x,r.y,r.width,r.height);
+        renderer.engine(v,{part:-1},M.chain(eye.projectionMatrix,eye.transform.inverse.matrix,base.world))
+       }
+      }catch{fail()}
+     }
+     session.requestAnimationFrame(frame)
+    }catch{fail()}
+   }
+  }
+  return {close,active:()=>active}
+ }
+ return {attach,place}
+})();
+// One row is a pass of the transverse thread. At a 1 the lengthwise
+// thread is visible on top. At a 0 the transverse thread is on top.
+const Weave=(()=>{
+ 'use strict';
+ const range=(n,fn=i=>i)=>Array.from({length:n},(_,i)=>fn(i));
+ const size=n=>Number.isInteger(n)&&n>=2&&n<=8;
+ const inside=(n,i)=>Number.isInteger(i)&&i>=0&&i<n;
+ const valid=q=>Array.isArray(q)&&size(q.length)&&typeof q[0]==='string'&&size(q[0].length)&&
+  range(q.length).every(r=>typeof q[r]==='string'&&q[r].length===q[0].length&&/^[01]+$/.test(q[r]));
+ const pos=(q,r,c)=>valid(q)&&inside(q.length,r)&&inside(q[0].length,c);
+ const mod=(i,n)=>(i%n+n)%n;
+ const index=(q,r,c)=>+q[mod(r,q.length)][mod(c,q[0].length)];
+ const make=(w,h,g)=>!size(w)||!size(h)?null:range(h,r=>range(w,c=>g(r,c)?'1':'0').join(''));
+ const fresh=(n=4,h=n)=>make(n,h,(r,c)=>(r+c)%2===0);
+ const same=(a,b)=>valid(a)&&valid(b)&&a.length===b.length&&a.every((x,i)=>x===b[i]);
+ const count=s=>[...s].filter(x=>x==='1').length;
+ const not=s=>[...s].map(x=>x==='1'?'0':'1').join('');
+ const reverse=s=>[...s].reverse().join('');
+ const shift=(s,k=1)=>typeof s!=='string'||!s||!Number.isInteger(k)?null:[...s].map((_,i)=>s[mod(i-k,s.length)]).join('');
+ const column=(q,c)=>q.map(s=>s[c]).join('');
+ const swap=q=>valid(q)?range(q[0].length,c=>column(q,c)):null;
+ const flip=(q,r,c,val=null)=>{
+  if(!pos(q,r,c)||![0,1,null].includes(val))return null;
+  const m=q.slice(),s=m[r];
+  m[r]=s.slice(0,c)+(val===null?1-Number(s[c]):val)+s.slice(c+1);return m
+ };
+ const resize=(q,w,h)=>valid(q)?make(w,h,(r,c)=>index(q,r,c)):null;
+ const row=(q,r,s)=>valid(q)&&inside(q.length,r)&&typeof s==='string'&&s.length===q[0].length&&/^[01]+$/.test(s)?
+  q.map((x,i)=>r===i?s:x):null;
+ const flipRow=(q,r,name)=>{
+  if(!valid(q)||!inside(q.length,r))return null;
+  const x=q[r],above=q[mod(r-1,q.length)];
+  if(name==='up')return row(q,r,above);
+  if(name==='not')return row(q,r,not(x));
+  if(name==='mirror')return row(q,r,reverse(x));
+  if(name==='left'||name==='right')return row(q,r,shift(x,name==='left'?-1:1));
+  return null
+ };
+ const transform=(q,op)=>{
+  if(!valid(q))return null;
+  switch(op){
+   case 'inverse':return q.map(not);
+   case 'mirror':return q.map(reverse);
+   case 'vertical':return q.slice().reverse();
+   case 'transpose':return swap(q);
+   case 'right':return q.map(s=>shift(s,1));
+   case 'left':return q.map(s=>shift(s,-1));
+   case 'down':return q.map((_,r)=>q[mod(r-1,q.length)]);
+   case 'up':return q.map((_,r)=>q[(r+1)%q.length]);
+   default:return null
+  }
+ };
+ // A sequence of instructions is applied once per group of identical picks.
+ const commands=['repeat','right','left','mirror','inverse','right2','left2'];
+ function next(s,k){
+  return k==='repeat'?s:k==='right'?shift(s,1):k==='left'?shift(s,-1):k==='mirror'?reverse(s):
+   k==='inverse'?not(s):k==='right2'?shift(s,2):k==='left2'?shift(s,-2):null
+ }
+ function program(seed,h,ops,group=1){
+  if(typeof seed!=='string'||!size(seed.length)||!/^[01]+$/.test(seed)||!size(h)||
+    !Array.isArray(ops)||ops.length>4||!ops.length||!range(ops.length).every(i=>commands.includes(ops[i]))||
+    !Number.isInteger(group)||group<1||group>4)return null;
+  let s=seed,j=0;
+  return range(h,r=>{if(r&&r%group===0){s=next(s,ops[j%ops.length]);j++}return s})
+ }
+ const patterns=[
+  ['Plain weave','Tafetán',fresh(4)],
+  ['Basket weave','Esterilla',program('1100',4,['inverse'],2)],
+  ['Diagonal twill','Sarga diagonal',program('1100',4,['right'])],
+  ['Broken steps','Pasos alternos',program('101100',6,['right','left2','right'])],
+  ['Zigzag','Zigzag',program('11001100',8,['right','right','left','left'])],
+  ['Window','Ventana',['011110','100001','101101','101101','100001','011110']],
+  ['Open field','Campo abierto',['0000','0000','0000','0000']]
+ ];
+ function runs(word){
+  const n=word.length,changes=range(n).filter(i=>word[i]!==word[mod(i-1,n)]);
+  if(!changes.length)return [{start:0,len:n,bit:+word[0],loose:true,wrap:true}];
+  return changes.map((start,i)=>{
+   const len=mod(changes[(i+1)%changes.length]-start,n);
+   return {start,len,bit:+word[start],loose:false,wrap:start+len>n}
+  })
+ }
+ function profile(q,axis,i){
+  const line=axis==='warp'?column(q,i):q[i];
+  const spans=runs(line).map(x=>({...x,axis,i,top:axis==='warp'?x.bit===1:x.bit===0}));
+  return {i,axis,line,spans,loose:spans[0].loose,changes:spans[0].loose?0:spans.length,max:Math.max(...spans.map(x=>x.len))}
+ }
+ function period(a){
+  const n=a.length;
+  for(let k=1;k<=n;k++)if(n%k===0&&a.every((s,i)=>s===a[i%k]))return k;
+  return n
+ }
+ function inspect(q){
+  if(!valid(q))return null;
+  const h=q.length,w=q[0].length,warps=range(w,i=>profile(q,'warp',i)),wefts=range(h,i=>profile(q,'weft',i));
+  const threads=[...warps,...wefts],spans=threads.flatMap(k=>k.spans),loose=threads.filter(k=>k.loose);
+  const max=loose.length?null:Math.max(...spans.map(x=>x.len));
+  const worst=spans.filter(x=>max===null?x.loose:x.len===max);
+  const lifts=q.map(count),cols=warps.map(x=>count(x.line)),ones=lifts.reduce((a,b)=>a+b,0);
+  const toggles=threads.reduce((n,x)=>n+x.changes,0);
+  return {w,h,warps,wefts,threads,spans,worst,loose,max,ones,zeros:w*h-ones,lifts,cols,toggles,
+   warpGroups:new Set(warps.map(t=>t.line)).size,weftGroups:new Set(q).size,
+   unitW:period(warps.map(t=>t.line)),unitH:period(q),balanced:ones*2===w*h,
+   each:lifts.every(x=>2*x===w)&&cols.every(x=>2*x===h),shared:loose.length===0,
+   mirror:same(q,transform(q,'mirror')),vertical:same(q,transform(q,'vertical')),
+   diagonal:same(q,swap(q))}
+ }
+ function spanAt(q,axis,r,c){
+  if(!pos(q,r,c)||!['warp','weft'].includes(axis))return null;
+  const vertical=axis==='warp',i=vertical?c:r,k=vertical?r:c,p=profile(q,axis,i);
+  return p.spans.find(x=>mod(k-x.start,p.line.length)<x.len)
+ }
+ function cells(q,s){
+  const vertical=s.axis==='warp',n=vertical?q.length:q[0].length;
+  return range(s.len,j=>{
+   const k=(j+s.start)%n;return vertical?[k,s.i]:[s.i,k]
+  })
+ }
+ const distance=(a,b)=>{
+  if(!valid(a)||!valid(b)||a.length!==b.length||a[0].length!==b[0].length)return null;
+  return a.flatMap((s,r)=>range(s.length,c=>s[c]===b[r][c]?null:[r,c]).filter(Boolean))
+ };
+ function encode(q){
+  if(!valid(q))return '';
+  const w=q[0].length,h=q.length,n=w>4?2:1;
+  const bits=q.map(s=>parseInt(s,2).toString(16).padStart(n,'0')).join('').toUpperCase();
+  const check=[...(''+w+h+bits)].reduce((r,x)=>(r*17+parseInt(x,16))%97,41);
+  return 'WOV1-'+w+h+'-'+bits+'-'+String(check).padStart(2,'0')
+ }
+ function decode(value){
+  if(typeof value!=='string'||value.length>40)return null;
+  const s=value.trim().toUpperCase(),m=/^WOV1-([2-8])([2-8])-([0-9A-F]{2,16})-([0-9]{2})$/.exec(s);
+  if(!m)return null;
+  const w=+m[1],h=+m[2],n=w>4?2:1;
+  if(m[3].length!==h*n)return null;
+  const q=range(h,i=>parseInt(m[3].slice(n*i,n*i+n),16).toString(2).padStart(w,'0'));
+  return q.every(x=>x.length===w)&&encode(q)===s?q:null
+ }
+ return {range,size,inside,valid,pos,mod,index,make,fresh,same,count,not,reverse,shift,column,swap,flip,row,resize,flipRow,transform,commands,next,program,patterns,runs,profile,inspect,spanAt,cells,distance,encode,decode}
+})();
+// Enumerated 4 by 4 masks with a change of side in every thread.
+const WeaveCounts=[[[6,3,16,2,2,0,0,1,0,4,4],4,["0001","0001","0001","1110"]],[[5,3,16,3,3,0,0,1,0,4,4],8,["0001","0001","0010","1100"]],[[6,3,16,3,3,0,0,1,0,4,4],20,["0001","0001","0010","1101"]],[[6,3,16,3,3,0,0,0,0,4,4],348,["0001","0001","0010","1110"]],[[7,3,16,3,3,0,0,1,0,4,4],16,["0001","0001","0011","1110"]],[[5,3,18,3,3,0,0,0,0,4,4],64,["0001","0001","0100","1010"]],[[6,3,20,3,3,0,0,0,0,4,4],128,["0001","0001","0101","1010"]],[[7,3,18,3,3,0,0,0,0,4,4],128,["0001","0001","0101","1110"]],[[5,3,16,3,3,0,0,0,0,4,4],56,["0001","0001","0110","1000"]],[[6,3,18,4,3,0,0,0,0,4,4],64,["0001","0001","0110","1010"]],[[7,3,16,4,3,0,0,0,0,4,4],192,["0001","0001","0110","1011"]],[[6,3,16,4,3,0,0,0,0,4,4],32,["0001","0001","0110","1100"]],[[7,3,16,3,3,0,0,0,0,4,4],240,["0001","0001","0110","1110"]],[[7,3,18,4,3,0,0,0,0,4,4],224,["0001","0001","0111","1010"]],[[8,3,16,3,3,0,0,0,0,4,4],384,["0001","0001","0111","1110"]],[[6,3,16,2,2,0,0,0,0,4,4],12,["0001","0001","1110","0001"]],[[8,3,16,2,2,0,0,0,0,4,4],16,["0001","0001","1110","1110"]],[[6,3,18,3,4,0,0,0,0,4,4],64,["0001","0010","0011","1100"]],[[7,3,16,3,4,0,0,0,0,4,4],192,["0001","0010","0011","1101"]],[[7,3,18,3,4,0,0,0,0,4,4],224,["0001","0010","0011","1110"]],[[4,3,16,4,4,0,0,1,0,4,4],10,["0001","0010","0100","1000"]],[[5,3,16,4,4,0,0,1,0,4,4],16,["0001","0010","0100","1001"]],[[5,3,20,4,4,0,0,0,0,4,4],24,["0001","0010","0100","1010"]],[[6,3,18,4,4,0,0,0,0,4,4],640,["0001","0010","0100","1011"]],[[5,3,16,4,4,0,0,0,0,4,4],112,["0001","0010","0100","1100"]],[[6,3,16,4,4,0,0,0,0,4,4],360,["0001","0010","0100","1101"]],[[6,3,24,4,4,0,0,1,0,4,4],8,["0001","0010","0101","1010"]],[[7,3,20,4,4,0,0,1,0,4,4],40,["0001","0010","0101","1011"]],[[6,3,20,4,4,0,0,0,0,4,4],368,["0001","0010","0101","1100"]],[[7,3,18,4,4,0,0,0,0,4,4],1408,["0001","0010","0101","1101"]],[[7,3,22,4,4,0,0,0,0,4,4],256,["0001","0010","0101","1110"]],[[6,3,16,4,4,0,0,1,0,4,4],24,["0001","0010","0110","1001"]],[[7,3,16,4,4,0,0,0,0,4,4],792,["0001","0010","0110","1011"]],[[8,3,16,4,4,0,0,1,0,4,4],44,["0001","0010","0111","1011"]],[[8,3,16,4,4,0,0,0,0,4,4],932,["0001","0010","0111","1101"]],[[8,3,18,4,4,0,0,0,0,4,4],2176,["0001","0010","0111","1110"]],[[4,3,16,4,4,0,0,0,0,4,4],14,["0001","0010","1000","0100"]],[[5,3,18,4,4,0,0,0,0,4,4],128,["0001","0010","1000","0101"]],[[7,3,20,4,4,0,0,0,0,4,4],952,["0001","0010","1001","1110"]],[[8,3,20,3,4,0,0,0,0,4,4],256,["0001","0010","1101","1110"]],[[8,3,16,3,4,0,0,0,0,4,4],240,["0001","0010","1110","1101"]],[[6,3,16,3,4,0,0,0,0,4,4],32,["0001","0011","0010","1100"]],[[7,3,16,4,4,0,0,1,0,4,4],40,["0001","0011","0100","1101"]],[[8,3,20,4,4,0,0,1,0,4,4],64,["0001","0011","0101","1110"]],[[9,3,16,4,4,0,0,1,0,4,4],40,["0001","0011","0111","1110"]],[[9,3,16,4,4,0,0,0,0,4,4],792,["0001","0011","1011","1110"]],[[8,3,18,3,4,0,0,0,0,4,4],64,["0001","0011","1100","1110"]],[[8,3,20,4,4,0,0,0,0,4,4],1152,["0001","0011","1101","1010"]],[[9,3,18,3,4,0,0,0,0,4,4],224,["0001","0011","1101","1110"]],[[9,3,16,3,4,0,0,0,0,4,4],192,["0001","0011","1110","1101"]],[[9,3,16,3,3,0,0,0,0,4,4],240,["0001","0011","1110","1110"]],[[5,3,20,3,3,0,0,1,0,4,4],4,["0001","0100","0001","1010"]],[[6,3,20,4,4,0,0,1,0,4,4],16,["0001","0100","0011","1010"]],[[6,3,22,3,4,0,0,0,0,4,4],32,["0001","0100","0101","1010"]],[[7,3,20,3,4,0,0,0,0,4,4],128,["0001","0100","0101","1110"]],[[5,3,20,3,3,0,0,0,0,4,4],12,["0001","0100","1010","0100"]],[[7,3,20,3,3,0,0,1,0,4,4],4,["0001","0101","0001","1110"]],[[6,3,20,3,4,0,0,0,0,4,4],16,["0001","0101","0100","1010"]],[[7,3,22,3,3,0,0,0,0,4,4],128,["0001","0101","0101","1010"]],[[8,3,20,3,3,0,0,0,0,4,4],192,["0001","0101","0101","1110"]],[[9,3,18,4,4,0,0,0,0,4,4],1408,["0001","0101","0111","1110"]],[[7,3,24,3,3,0,0,0,0,4,4],32,["0001","0101","1010","0101"]],[[8,3,22,4,4,0,0,0,0,4,4],384,["0001","0101","1010","0111"]],[[8,3,22,3,4,0,0,0,0,4,4],96,["0001","0101","1010","1110"]],[[9,3,20,3,4,0,0,0,0,4,4],128,["0001","0101","1011","1110"]],[[9,3,18,3,3,0,0,0,0,4,4],128,["0001","0101","1110","1110"]],[[6,3,22,4,3,0,0,0,0,4,4],32,["0001","0110","0001","1010"]],[[6,3,20,4,3,0,0,0,0,4,4],16,["0001","0110","0001","1100"]],[[7,3,24,4,4,0,0,1,0,4,4],8,["0001","0110","0101","1010"]],[[8,3,16,4,3,0,0,0,0,4,4],240,["0001","0110","0110","1011"]],[[7,3,20,4,3,0,0,0,0,4,4],128,["0001","0110","1010","0110"]],[[8,3,20,4,3,0,0,0,0,4,4],256,["0001","0110","1011","0110"]],[[9,3,16,4,3,0,0,0,0,4,4],192,["0001","0110","1011","1011"]],[[9,3,20,4,4,0,0,0,0,4,4],952,["0001","0110","1011","1110"]],[[9,3,20,4,4,0,0,1,0,4,4],40,["0001","0111","0101","1110"]],[[9,3,18,4,3,0,0,0,0,4,4],224,["0001","0111","0111","1010"]],[[10,3,16,3,3,0,0,1,0,4,4],20,["0001","0111","0111","1110"]],[[9,3,20,4,3,0,0,0,0,4,4],128,["0001","0111","1010","0111"]],[[10,3,18,4,4,0,0,0,0,4,4],640,["0001","0111","1011","1110"]],[[10,3,16,3,3,0,0,0,0,4,4],348,["0001","0111","1110","0111"]],[[10,3,16,4,4,0,0,0,0,4,4],360,["0001","0111","1110","1011"]],[[6,3,24,4,4,0,0,0,0,4,4],24,["0001","1000","0101","1010"]],[[6,3,24,3,3,0,0,0,0,4,4],4,["0001","1010","0100","1010"]],[[7,3,22,3,4,0,0,0,0,4,4],32,["0001","1010","0100","1011"]],[[7,3,24,4,4,0,0,0,0,4,4],56,["0001","1010","0101","0110"]],[[7,3,28,3,3,0,0,0,0,4,4],12,["0001","1010","0101","1010"]],[[8,3,24,3,4,0,0,0,0,4,4],32,["0001","1010","0101","1011"]],[[8,3,26,3,4,0,0,0,0,4,4],32,["0001","1010","0101","1110"]],[[7,3,22,4,3,0,0,0,0,4,4],32,["0001","1010","0110","1010"]],[[8,3,24,4,3,0,0,0,0,4,4],32,["0001","1010","0111","1010"]],[[9,3,22,4,4,0,0,0,0,4,4],256,["0001","1010","0111","1110"]],[[9,3,22,3,4,0,0,0,0,4,4],32,["0001","1011","0101","1110"]],[[7,3,20,3,3,0,0,0,0,4,4],12,["0001","1110","0001","0101"]],[[8,3,24,2,2,0,0,0,0,4,2],8,["0001","1110","0001","1110"]],[[9,3,22,3,3,0,0,0,0,4,4],128,["0001","1110","0011","1110"]],[[9,3,24,3,3,0,0,0,0,4,4],32,["0001","1110","0101","1110"]],[[10,3,20,3,3,0,0,0,0,4,4],128,["0001","1110","0111","1110"]],[[9,3,20,3,3,0,0,0,0,4,4],12,["0001","1110","1010","1110"]],[[8,3,16,2,2,0,1,0,0,4,4],8,["0001","1110","1110","0001"]],[[10,3,16,2,2,0,0,0,0,4,4],12,["0001","1110","1110","1110"]],[[5,3,20,4,4,0,0,1,0,4,4],8,["0010","0001","1000","0101"]],[[6,3,24,3,3,0,0,1,0,4,4],4,["0010","0101","1000","0101"]],[[7,3,28,3,3,0,0,1,0,4,4],4,["0010","0101","1010","0101"]],[[8,3,18,4,3,0,0,0,0,4,4],64,["0011","0011","0101","1100"]],[[8,2,16,2,2,0,0,1,1,4,4],2,["0011","0011","1100","1100"]],[[9,3,16,3,3,0,0,1,0,4,4],16,["0011","0011","1100","1101"]],[[8,3,22,4,3,0,0,0,0,4,4],96,["0011","0101","0011","1100"]],[[8,3,26,4,3,0,0,0,0,4,4],32,["0011","0101","1010","0101"]],[[8,2,24,4,4,0,0,1,1,4,4],8,["0011","0101","1010","1100"]],[[9,3,24,4,4,0,0,1,0,4,4],8,["0011","0101","1010","1101"]],[[10,3,20,4,4,0,0,1,0,4,4],16,["0011","0101","1011","1110"]],[[8,2,20,4,4,0,0,0,1,4,4],32,["0011","0101","1100","1010"]],[[9,3,22,4,3,0,0,0,0,4,4],32,["0011","0101","1110","0101"]],[[10,3,20,4,4,0,0,0,0,4,4],368,["0011","0101","1110","1101"]],[[10,3,18,4,3,0,0,0,0,4,4],64,["0011","0101","1110","1110"]],[[8,2,16,4,4,0,0,1,1,4,4],4,["0011","0110","1100","1001"]],[[10,3,16,4,4,0,0,1,0,4,4],24,["0011","0110","1101","1011"]],[[10,3,16,4,3,0,0,0,0,4,4],32,["0011","0110","1101","1101"]],[[10,3,18,3,4,0,0,0,0,4,4],64,["0011","0111","1011","1100"]],[[10,3,16,3,4,0,0,0,0,4,4],32,["0011","0111","1100","1011"]],[[11,3,16,4,4,0,0,1,0,4,4],16,["0011","0111","1101","1110"]],[[8,2,16,4,4,0,0,0,1,4,4],4,["0011","1001","1100","0110"]],[[8,2,24,4,4,0,0,0,1,4,4],24,["0011","1010","0101","1100"]],[[9,3,24,4,4,0,0,0,0,4,4],56,["0011","1010","0101","1110"]],[[11,3,16,4,4,0,0,0,0,4,4],112,["0011","1011","1101","1110"]],[[8,2,24,2,2,0,0,0,1,4,2],2,["0011","1100","0011","1100"]],[[8,2,16,2,2,0,1,0,1,4,4],2,["0011","1100","1100","0011"]],[[10,3,20,4,3,0,0,0,0,4,4],16,["0011","1101","0110","1101"]],[[11,3,18,4,4,0,0,0,0,4,4],128,["0011","1101","0111","1110"]],[[10,3,22,4,3,0,0,0,0,4,4],32,["0011","1101","1010","1101"]],[[11,3,16,3,3,0,0,0,0,4,4],56,["0011","1101","1101","1110"]],[[11,3,18,3,3,0,0,0,0,4,4],64,["0011","1101","1110","1101"]],[[8,3,24,2,2,0,0,0,0,2,4],8,["0101","0101","0101","1010"]],[[8,2,24,2,2,0,0,0,1,2,4],2,["0101","0101","1010","1010"]],[[10,3,20,3,4,0,0,0,0,4,4],16,["0101","0111","1010","1101"]],[[10,3,22,3,4,0,0,0,0,4,4],32,["0101","0111","1101","1010"]],[[8,1,32,2,2,0,0,1,1,2,2],2,["0101","1010","0101","1010"]],[[9,3,28,3,3,0,0,1,0,4,4],4,["0101","1010","0101","1011"]],[[9,3,28,3,3,0,0,0,0,4,4],12,["0101","1010","0101","1110"]],[[10,3,24,4,4,0,0,1,0,4,4],8,["0101","1010","0111","1011"]],[[10,3,24,4,4,0,0,0,0,4,4],24,["0101","1010","0111","1110"]],[[8,2,24,2,2,0,1,0,1,2,4],2,["0101","1010","1010","0101"]],[[10,3,24,3,3,0,0,1,0,4,4],4,["0101","1011","0101","1110"]],[[11,3,20,4,4,0,0,1,0,4,4],8,["0101","1011","0111","1110"]],[[11,3,20,4,4,0,0,0,0,4,4],24,["0101","1011","1101","1110"]],[[11,3,20,3,3,0,0,0,0,4,4],12,["0101","1011","1110","1011"]],[[9,3,20,3,3,0,0,1,0,4,4],4,["0101","1101","0010","1101"]],[[8,3,16,2,2,1,0,0,0,4,4],8,["0110","0110","0110","1001"]],[[8,2,16,2,2,1,0,0,1,4,4],2,["0110","0110","1001","1001"]],[[8,2,24,2,2,1,0,0,1,4,2],2,["0110","1001","0110","1001"]],[[8,2,16,2,2,1,1,1,1,4,4],2,["0110","1001","1001","0110"]],[[12,3,16,4,4,0,0,1,0,4,4],10,["0111","1011","1101","1110"]],[[11,3,16,3,3,0,0,1,0,4,4],8,["0111","1100","1011","1011"]],[[11,3,20,3,3,0,0,1,0,4,4],4,["0111","1101","1010","1101"]],[[12,3,16,4,4,0,0,0,0,4,4],14,["0111","1101","1110","1011"]],[[10,3,16,2,2,0,0,1,0,4,4],4,["1000","0111","0111","0111"]],[[10,3,24,3,3,0,0,0,0,4,4],4,["1010","0111","1010","1101"]]];
+// LOOM names a fixed classroom question. WEFT names a solvable set of
+// constraints. The 4 by 4 count table is generated and checked at build time.
+const WeaveTasks=(()=>{
+ 'use strict';
+ const B=Weave,[plain,basket,twill,broken,zig,windowPane,blank]=B.patterns.map(x=>x[2]);
+ const pair=s=>s.split('|'),tasks=[];
+ const bands=['First crossings|Primeros cruces','Write a pattern|Programa un dibujo','Test the edges|Revisa los bordes','Design and prove|Diseña y demuestra'].map(pair);
+ const px=(q,j)=>q.map((s,i)=>i<j?s:'0'.repeat(s.length));
+ const invert=q=>B.transform(q,'inverse'),mir=q=>B.transform(q,'mirror');
+ function add(initial,solution,title,ask,clue,why,rule=null,pin=null,second=null){
+  const i=tasks.length;
+  const goal=rule?rule:(_,d)=>B.same(d,solution);
+  const m={i,stage:Math.floor(i/5),code:'LOOM-'+String(i+1).padStart(2,'0'),initial,solution,
+   title:pair(title),ask:pair(ask),clue:pair(clue),why:pair(why),goal,pin,second};
+  tasks.push(m);return m
+ }
+ add(B.flip(plain,2,2),plain,
+  'Mend one crossing|Repara un cruce',
+  'One thread missed its turn. Tap one square so every thread goes over, under, over, under.|Un hilo perdió su turno. Toca un cuadro para que cada hilo pase por encima y por debajo de forma alterna.',
+  'Find three neighbors in a row that look the same. Change the middle one.|Busca tres cuadros seguidos iguales. Cambia el del medio.',
+  'This is plain weave. Follow any thread. It changes sides at every crossing, even when the square repeats.|Es tafetán. Sigue cualquier hilo. Cambia de cara en cada cruce, incluso al repetir el cuadrado.',
+  (a,q)=>a.max===1&&B.distance(tasks[0].initial,q).length===1);
+ add(['1010','0000'],['1010','0101'],
+  'Copy the gaps|Copia los huecos',
+  'Keep the first row. Lift the threads in the second row that stayed down in the first.|Conserva la primera fila. En la segunda levanta los hilos que quedaron abajo en la primera.',
+  'The light lengthwise thread sits on top in columns 1 and 3 of the first row. Use the other two columns below.|El hilo claro queda arriba en las columnas 1 y 3 de la primera fila. Usa las otras dos columnas abajo.',
+  'Each column has a 1 and a 0. Read down a column to see one thread go up and down.|Cada columna tiene un 1 y un 0. Al leerla de arriba abajo ves subir y bajar un hilo.');
+ add(['1001','1001','0110','0110'],['1001','0110','1001','0110'],
+  'Read a card|Lee una tarjeta',
+  'Weave these four rows in order. A 1 lifts a lengthwise thread. Try 1001, 0110, 1001, 0110.|Teje estas cuatro filas en orden. Un 1 levanta el hilo longitudinal. Usa 1001, 0110, 1001, 0110.',
+  'Compare the middle two rows. The first and last already work.|Compara las dos filas centrales. La primera y la última ya sirven.',
+  'The same two instructions can alternate. The card tells the machine which lengthwise threads to lift for each pass.|Se alternan dos instrucciones. La tarjeta indica a la máquina qué hilos longitudinales levantar en cada pasada.');
+ add(px(basket,2),basket,
+  'Work in pairs|Trabaja en parejas',
+  'Start with two rows of 1100. Make the next two rows their opposite. Look for four square blocks.|Empieza con dos filas de 1100. Haz dos filas opuestas. Busca cuatro bloques cuadrados.',
+  'For each of the two missing rows lift columns 3 and 4.|En cada una de las dos filas que faltan levanta las columnas 3 y 4.',
+  'In this basket weave, pairs of threads follow the same route, then trade places with the next pair.|En esta esterilla dos hilos siguen la misma ruta y luego intercambian lugares con el par siguiente.');
+ add(basket,invert(basket),
+  'Trade the two faces|Intercambia las caras',
+  'Exchange the top thread at every crossing of the starting card. Keep the same row and column labels.|Cambia el hilo de arriba en cada cruce de la tarjeta inicial. Conserva las coordenadas.',
+  'Use Flip all bits. Turning the view alone does not edit the card.|Usa Invertir bits. Girar la vista por sí solo no cambia la tarjeta.',
+  'At a fixed crossing, switching 1 and 0 swaps which thread is on top. Looking from behind also reverses the apparent left and right.|En el mismo cruce, cambiar 1 por 0 o al revés intercambia el hilo de arriba. Al mirar desde atrás también cambian izquierda y derecha.');
+ add(px(twill,1),twill,
+  'Walk to the right|Avanza a la derecha',
+  'Keep 1100 on the first row. Move both lifts one place right on each new row. Wrap from the last column to the first.|Conserva 1100 en la primera fila. Desplaza las elevaciones una columna a la derecha por fila. Tras la última vuelve a la primera.',
+  'Under Program choose Right. Compare 1100 and 0110 before applying.|En Programa elige Derecha. Compara 1100 y 0110 antes de aplicar.',
+  'The pair steps right each time. The offset makes a diagonal, a 2 by 2 twill here.|El par avanza a la derecha. El desplazamiento forma una diagonal, aquí una sarga de 2 por 2.');
+ add(twill,mir(twill),
+  'Reverse the slope|Cambia la pendiente',
+  'Reflect the starting design left to right. The first row should be 0011. Keep the rows in order.|Refleja el diseño inicial de izquierda a derecha. La primera fila debe ser 0011. Mantén el orden de las filas.',
+  'Read each starting row backward. Try Mirror left to right.|Lee cada fila al revés. Prueba Reflejar de izquierda a derecha.',
+  'A reflection reverses the diagonal. Each row still has two lifts, even where they straddle the edge.|El reflejo invierte la diagonal. Cada fila sigue teniendo dos elevaciones aunque crucen el borde.');
+ const three=B.program('1110',4,['right']);
+ add(px(three,1),three,
+  'One gap travels|Un hueco que viaja',
+  'Start at 1110. Move the single gap one place right per row. How many lifts will the whole card need?|Empieza en 1110. Mueve el único hueco una casilla a la derecha por fila. ¿Cuántas elevaciones necesita toda la tarjeta?',
+  'The gap on the right returns at the left. Row two is 0111.|El hueco de la derecha vuelve a la izquierda. La segunda fila es 0111.',
+  'Four rows with three lifts give twelve. A lengthwise thread crosses above three rows and below one in this repeat.|Cuatro filas de tres elevaciones suman doce. Un hilo longitudinal pasa por encima de tres filas y por debajo de una.');
+ add(px(broken,1),broken,
+  'A three-line loop|Un ciclo de tres filas',
+  'Begin at 101100. Repeat Right, Left 2, Right between rows. Fill six rows and look for a repeat.|Empieza en 101100. Repite Derecha, Izquierda 2, Derecha entre filas. Completa seis filas y busca una repetición.',
+  'Use three commands after the seed. The fourth row should return to 101100.|Usa tres órdenes tras el inicio. La cuarta fila debe volver a 101100.',
+  'Three shifts add to zero. After a return to the starting row, the same three commands start again. The card repeats vertically every three rows.|Los tres desplazamientos suman cero. Al volver a la primera fila se repiten las órdenes. La tarjeta se repite cada tres filas.');
+ add(px(zig,1),zig,
+  'Write a zigzag|Programa un zigzag',
+  'Start at 11001100. Repeat Right, Right, Left, Left between rows. Weave eight rows.|Empieza en 11001100. Repite Derecha, Derecha, Izquierda, Izquierda entre filas. Teje ocho filas.',
+  'Use four commands. The direction changes after two steps.|Usa cuatro órdenes. La dirección cambia tras dos pasos.',
+  'The three distinct rows make a four-row cycle. An extra repeat shows why a count of different rows need not be the cycle length.|Tres filas distintas forman un ciclo de cuatro filas. Otra repetición muestra por qué el número de filas diferentes y el largo del ciclo pueden variar.');
+ add(['1111','0000','1010','1010'],plain,
+  'Catch the loose threads|Atrapa los hilos sueltos',
+  'Make every thread change sides somewhere. No row or column may contain only ones or only zeros.|Haz que todos los hilos cambien de cara en algún cruce. Ninguna fila o columna puede tener solo unos o solo ceros.',
+  'Start with the solid first and second rows. Check the columns after making changes.|Empieza con las dos primeras filas uniformes. Revisa las columnas al terminar.',
+  'Every thread now passes both above and below others. That is one structural check. It does not prove strength or that all the layers are connected.|Todos los hilos pasan por arriba y por abajo. Es una comprobación de estructura. No asegura la resistencia ni la unión de todas las capas.',a=>a.shared);
+ const edge=['1001','0110','0110','1001'];
+ add(['1011','0100','0110','1001'],edge,
+  'Cross the seam|Cruza el borde',
+  'Make every thread change sides. Keep the longest run on one side at two crossings or fewer, including across the edge.|Todos los hilos deben cambiar de cara. Limita las rachas en una cara a dos cruces, incluso al repetir la tarjeta.',
+  'Read the end of row one followed by its beginning. Check the second row too.|Lee el final de la primera fila y luego su inicio. Revisa también la segunda.',
+  'The edge is a join when the card repeats. A run can start at the end of one copy and continue at the beginning of another.|El borde es una unión al repetir. Una racha puede empezar al final de una copia y seguir al inicio de otra.',a=>a.shared&&a.max<=2);
+ add(three,basket,
+  'Half in every line|La mitad en cada línea',
+  'Give every row and every column exactly two lifts. Can different designs satisfy the same counts?|Pon dos elevaciones en cada fila y en cada columna. ¿Pueden varios dibujos cumplir los mismos recuentos?',
+  'Work on row totals, then move a 1 sideways in a row to repair a column.|Ajusta los totales de las filas. Luego mueve un 1 dentro de una fila para corregir una columna.',
+  'Rows and columns all have the same totals, but those totals do not tell us where the ones are. Compare two designs.|Las filas y columnas tienen totales iguales. Estos totales no indican dónde van los unos. Compara dos diseños.',a=>a.each);
+ const quarter=['0011','0101','1010','1100'];
+ add(plain,quarter,
+  'Fewer changes|Menos cambios',
+  'Use eight lifts and exactly 24 changes of side across all threads, edges included. Every thread must change sides.|Usa ocho elevaciones y exactamente 24 cambios de cara entre todos los hilos, incluidos los bordes. Cada hilo debe cambiar de cara.',
+  'An alternating line contributes four changes. A line with its two lifts together contributes two.|Una línea alterna aporta cuatro cambios. Si sus dos elevaciones están juntas aporta dos.',
+  'Follow all eight threads around the repeating card. Four lines with four changes and four with two give 24.|Sigue los ocho hilos a lo largo de la repetición. Cuatro líneas con cuatro cambios y cuatro con dos dan 24.',a=>a.shared&&a.ones===8&&a.toggles===24);
+ add(twill,edge,
+  'Two mirrors|Dos espejos',
+  'Make a card that reads the same from left and right, and from top and bottom. Each thread must change sides.|Crea una tarjeta igual de izquierda a derecha y de arriba abajo. Cada hilo debe cambiar de cara.',
+  'Start with 1001. Reflect it across the middle. Use the opposite values on both inner rows.|Empieza en 1001. Refléjala en el centro. Usa valores opuestos en las dos filas interiores.',
+  'The left and right pairs match, and the top and bottom pairs match. Try changing every bit at once. Does the second design work too?|Coinciden las parejas laterales y las verticales. Prueba a invertir todos los bits. ¿Funciona el segundo diseño?',a=>a.shared&&a.mirror&&a.vertical);
+ add(basket,twill,
+  'Split the controls|Separa los mandos',
+  'Use four different column instructions and four different rows. Keep two lifts in every line and 16 changes of side.|Usa cuatro instrucciones de columna distintas y cuatro filas distintas. Mantén dos elevaciones por línea y 16 cambios de cara.',
+  'The same pair of lifts can move one place right on every row. Can two columns still share their control?|El mismo par de elevaciones puede avanzar a la derecha en cada fila. ¿Podrían dos columnas compartir un mando?',
+  'No two columns follow exactly the same sequence. This simple machine needs four independently moving groups to follow the card.|No hay dos columnas con la misma secuencia. Esta máquina sencilla necesita cuatro grupos independientes.',a=>a.each&&a.warpGroups===4&&a.weftGroups===4&&a.toggles===16);
+ const short=['0101','0101','1010','1010'];
+ add(basket,short,
+  'Shrink the repeat|Reduce la repetición',
+  'Use the full four rows but only two columns in the smallest repeating unit. Make all threads change sides. Use exactly 24 changes.|Usa las cuatro filas pero solo dos columnas en el motivo mínimo. Todos los hilos deben cambiar de cara. Usa 24 cambios en total.',
+  'Try two copies of 0101 above two copies of its opposite. Count the columns before the pattern repeats.|Prueba dos filas de 0101 y dos de su opuesto. Cuenta las columnas hasta que el dibujo se repita.',
+  'A two-column unit tiles the width twice. There are only two different rows but returning to the same place in the cycle takes four rows.|Un motivo de dos columnas cubre el ancho dos veces. Solo hay dos filas distintas pero el ciclo necesita cuatro filas.',a=>a.shared&&a.unitW===2&&a.unitH===4&&a.toggles===24);
+ add(three,twill,
+  'Same totals, new controls|Iguales totales, mandos distintos',
+  'First give every line two lifts using only two distinct columns. Pin it. Keep two lifts per line and now use four distinct columns.|Primero usa dos elevaciones por línea con dos columnas distintas. Fija el diseño. Conserva los totales pero usa cuatro columnas distintas.',
+  'Basket weave can be your first card. A diagonal shift can make every column different.|Empieza con esterilla. Un desplazamiento diagonal puede hacer que todas las columnas sean distintas.',
+  'Equal totals can describe different control systems. The lift order within each column matters.|Los mismos totales admiten distintos sistemas de control. Importa el orden de elevación en cada columna.',
+  a=>a.each&&a.warpGroups===2,basket,a=>a.each&&a.warpGroups===4);
+ add(basket,quarter,
+  'Reduce the switching|Reduce los cambios',
+  'First reach 32 changes across the repeating card. Pin it. Now reach 24 with two lifts in every line and four distinct rows.|Consigue 32 cambios al repetir la tarjeta. Fíjala. Ahora logra 24 con dos elevaciones en cada línea y cuatro filas distintas.',
+  'The first design has to alternate at every step. In the second design try one row each of 0011, 0101, 1010 and 1100.|El primer diseño alterna en todos los pasos. En el segundo prueba una fila de cada tipo entre 0011, 0101, 1010 y 1100.',
+  'A 4 by 4 repeat has 16 decisions along rows and 16 along columns. The first design changes at all 32. The second changes less often while each line stays half raised.|La repetición tiene 16 pasos horizontales y 16 verticales. El primer diseño cambia en los 32. El segundo cambia menos y mantiene cada línea a la mitad.',
+  a=>a.toggles===32,plain,a=>a.each&&a.weftGroups===4&&a.toggles===24);
+ const art=a=>a.each&&a.warpGroups===4&&a.weftGroups===4&&a.toggles===24&&a.diagonal;
+ add(twill,['0101','1100','0011','1010'],
+  'Two gallery pieces|Dos piezas para la galería',
+  'Give every line two lifts. Use four different rows and columns, 24 changes and diagonal symmetry. Pin it. Make a second card with the same rules. A full bit flip does not count.|Usa dos elevaciones por línea, cuatro filas y columnas distintas, 24 cambios y simetría diagonal. Fija el diseño y crea otro con las mismas reglas. Invertir todos los bits no cuenta.',
+  'Try 0011, 0101, 1010, 1100. For another, start at 0101, then 1100. Read those rows as columns to finish the design.|Prueba 0011, 0101, 1010, 1100. Para otro empieza en 0101 y sigue con 1100. Lee esas filas como columnas para completar el diseño.',
+  'Every row agrees with its matching column. More than one arrangement can share symmetry, totals, changes and the number of controls. Explain how the two cards differ.|Cada fila concuerda con su columna. Varias distribuciones pueden compartir simetría, totales, cambios y cantidad de mandos. Explica cómo difieren.',
+  art,quarter,(a,q,p)=>art(a)&&!B.same(q,p)&&!B.same(q,invert(p)));
+ const test=(m,q,p=null)=>{
+  if(!m||!B.valid(q)||q.length!==m.initial.length||q[0].length!==m.initial[0].length)return 'invalid';
+  const a=B.inspect(q),ok=(x)=>!!x&&B.valid(x)&&x.length===q.length&&x[0].length===q[0].length&&m.goal(B.inspect(x),x);
+  if(!m.second)return ok(q)?'match':'again';
+  if(!ok(p))return ok(q)?'pin':'first';
+  if(B.same(q,p))return 'change';
+  return m.second(a,q,p)?'match':'again'
+ };
+ const pool=[[0,...B.range(9,i=>i+4)],[0,1,2,3],[0,...B.range(9,i=>16+2*i)],[0,2,3,4],[0,1,2,3,4,5]];
+ const defaultBrief=[8,2,0,0,0];
+ const names=['Lifts|Elevaciones','Longest run|Racha mayor','Changes|Cambios','Column groups|Grupos de columnas','Extra rule|Regla extra'].map(pair);
+ const extra=['Any|Libre','Left to right mirror|Espejo lateral','Top to bottom mirror|Espejo vertical','Main diagonal|Diagonal principal','Both mirrors|Ambos espejos','Half in every line|Mitad en cada línea'].map(pair);
+ const legal=d=>Array.isArray(d)&&d.length===5&&pool.every((a,i)=>a.includes(d[i]));
+ const properties=a=>[a.ones,a.max,a.toggles,a.warpGroups,a.weftGroups,+a.mirror,+a.vertical,+a.diagonal,+a.each,a.unitW,a.unitH];
+ function accepts(d,z){
+  return (!d[0]||d[0]===z[0])&&(!d[1]||d[1]===z[1])&&(!d[2]||d[2]===z[2])&&(!d[3]||d[3]===z[3])&&
+   (!d[4]||!![true,z[5],z[6],z[7],z[5]&&z[6],z[8]][d[4]])
+ }
+ function survey(d,table=WeaveCounts){
+  if(!legal(d))return null;
+  let count=0,first=null;
+  for(const [z,n,example] of table)if(accepts(d,z)){count+=n;if(!first)first=example}
+  return {count,first}
+ }
+ const encode=d=>{
+  if(!legal(d))return '';
+  const data=d.map((x,i)=>pool[i].indexOf(x));
+  const k=data.reduce((s,n)=>(s*13+n)%97,61);
+  return 'WEFT-'+data.join('')+'-'+String(k).padStart(2,'0')
+ };
+ function decode(s){
+  if(typeof s!=='string'||s.length>28)return null;s=s.trim().toUpperCase();
+  const m=/^WEFT-([0-9]{5})-[0-9]{2}$/.exec(s);if(!m)return null;
+  const d=[...m[1]].map((n,i)=>pool[i][+n]);
+  return encode(d)===s?d:null
+ }
+ function brief(d,table=WeaveCounts){
+  const ok=survey(d,table);if(!ok?.count)return null;
+  const targets=d.slice(),goal=a=>a.shared&&accepts(targets,properties(a));
+  const ask=[0,1].map(es=>{
+   const parts=targets.map((x,i)=>!x?'':i===4?extra[x][es]:names[i][es]+' = '+x).filter(Boolean);
+   return (es?'Haz que los ocho hilos cambien de cara.':'Make all eight threads change sides.')+(parts.length?' '+parts.join(' · '):'')
+  });
+  return {i:-1,stage:-1,code:encode(targets),title:pair('A designer’s brief|Un encargo de diseño'),ask,goal,targets,
+   clue:pair('Start with mixed rows. Follow a column through the join. Use the measurements to test one limit at a time.|Usa filas variadas. Sigue una columna por la unión. Usa las medidas para comprobar un límite a la vez.'),
+   why:['Exactly '+ok.count+' cards fit out of 65,536. A reflection or reversal counts separately when its grid differs.','De 65 536 tarjetas cumplen exactamente '+ok.count+'. Si un reflejo o inversión cambia la cuadrícula cuenta por separado.'],
+   initial:blank.slice(),solution:ok.first.slice(),total:ok.count}
+ }
+ function find(s){
+  if(typeof s!=='string'||s.length>31)return null;
+  const k=s.trim().toUpperCase(),job=tasks.find(m=>m.code===k);
+  return job||(/^WEFT-/.test(k)?brief(decode(k)):null)
+ }
+ return {tasks,bands,test,pool,defaultBrief,names,extra,legal,properties,accepts,survey,encode,decode,brief,find}
+})();
+// An idealized row cycle. z increases toward the viewer. A new pick enters
+// at z = 0.65, is pressed to the fell, then advances with the whole cloth.
+const WeaveMotion=(()=>{
+ 'use strict';
+ const B=Weave;
+ const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
+ const soft=t=>t*t*t*(10+t*(-15+6*t));
+ const blend=(from,to,x)=>from+(to-from)*soft(clamp(x));
+ const angle=t=>30*t*t*(1-t)*(1-t);
+ const per=32,level=.154,shed=.88,edge=-1.56,channel=.65;
+ const length=q=>q.length*per;
+ function state(q,tick){
+  if(!B.valid(q)||!Number.isFinite(tick)||tick<0||tick>length(q))return null;
+  const w=q[0].length,h=q.length,done=tick===h*per;
+  const row=Math.floor(tick/per),part=tick-row*per,direction=row%2?-1:1;
+  const step=done?'complete':part<6?'open':part<18?'pass':part<23?'beat':part<27?'close':'advance';
+  const aperture=done?0:part<6?soft(part/6):1-soft(clamp((part-23)/4));
+  const transit=soft(clamp((part-6)/12)),push=soft(clamp((part-18)/5)),take=soft(clamp((part-27)/5));
+  const travel=w/2+1.72,shuttle=direction*(transit*2-1)*travel;
+  const line=blend(channel,edge+1,(part-18)/5)-take;
+  const reed=part<23?blend(channel+.56,edge+1+.38,(part-18)/5):blend(edge+1+.38,channel+.56,(part-23)/6);
+  return {w,h,tick,row,part,done,step,direction,aperture,transit,push,take,travel,shuttle,line,reed,
+   old:edge-take,back:edge-h-.12,front:3.84,mask:done?'0'.repeat(w):q[row],last:done?h-1:row}
+ }
+ const stops=[0,6,12,18,23,27,32];
+ function advance(q,t,by){
+  const max=length(q);
+  if(!Number.isFinite(t)||t<0||t>max||![1,-1].includes(by))return null;
+  const u=Math.floor(t/per)*per,x=t-u;
+  if(by>0){const to=stops.find(k=>k>x+1e-6);return Math.min(max,u+(to??per))}
+  const to=stops.filter(k=>k<x-1e-6).at(-1);return Math.max(0,u+(to??-5))
+ }
+ const center=(i,n)=>i-(n-1)/2;
+ function cloth(q,warp,unit,index,split=0){
+  const r=warp?index:unit,c=warp?unit:index;
+  return (B.index(q,r,c)?1:-1)*(warp?1:-1)*(level+split)
+ }
+ function settled(q,k,z,s){
+  const idx=z-s.old+s.row-1;
+  if(idx<0)return s.row?blend(0,cloth(q,true,k,0),idx+1):0;
+  const i=Math.floor(idx);
+  if(i<s.row-1)return blend(cloth(q,true,k,i),cloth(q,true,k,i+1),idx-i);
+  return s.row?cloth(q,true,k,s.row-1):0
+ }
+ function warp(q,s,k,z){
+  const from=s.row?cloth(q,true,k,s.row-1):0;
+  if(z<=s.old)return settled(q,k,z,s);
+  if(s.done)return blend(from,0,z-s.old);
+  const sign=+s.mask[k]?1:-1;
+  const forming=soft(clamp((s.part-23)/4));
+  const open=sign*(shed*s.aperture+level*forming);
+  if(z<=s.old+1){
+   const at=blend(from,open,z-s.old);
+   return at
+  }
+  // Once the weft is seated, let the unwoven warp return to its feed height.
+  const base=s.old+1;
+  const moving=blend(sign*shed*s.aperture,0,(z-channel-.21)/(s.front-channel-.21));
+  return blend(open,moving,z-base)
+ }
+ function weft(q,i,x){
+  const w=q[0].length,u=clamp(x+(w-1)/2,0,w-1),a=Math.floor(u);
+  return blend(cloth(q,false,i,a),cloth(q,false,i,Math.min(a+1,w-1)),u-a)
+ }
+ function pick(q,s,i,x){
+  if(i<s.row)return [weft(q,i,x),s.old-(s.row-1-i)];
+  const amount=soft(clamp((s.part-23)/4));
+  return [weft(q,i,x)*amount,s.line]
+ }
+ function extents(s,i){
+  if(i<s.row)return [-s.w/2-.07,s.w/2+.07];
+  if(i!==s.row||s.done||s.part<=6)return null;
+  const edge=s.w/2+.07;
+  const k=clamp(s.shuttle,-edge,edge);
+  return s.direction===1?(k<=-edge?null:[-edge,k]):(k>=edge?null:[k,edge])
+ }
+ return {clamp,soft,blend,angle,per,level,shed,edge,channel,length,state,advance,stops,center,cloth,warp,weft,pick,extents}
+})();
+// A lofted, flattened yarn. Each sample has a position and an analytic
+// cross-section normal corrected for the local slope of the thread.
+const WeaveMesh=(()=>{
+ 'use strict';
+ const U=WeaveMotion,B=Weave,pt=U.center,PI=Math.PI;
+ const wide=.365,tall=.145;
+ const rim=(n)=>B.range(n,k=>[Math.cos(2*PI*k/n),Math.sin(2*PI*k/n)]);
+ const smooth=rim(24),fast=rim(10);
+ const put=(buffer,i,vertex)=>{buffer.set(vertex,i);return i+6};
+ function field(d,warp=true,quality=1){
+  const circle=quality===2?fast:smooth,n=circle.length;
+  const len=d.reduce((z,k)=>z+k.steps*n*6+2*n*3,0);
+  const values=new Float32Array(6*len);let index=0;
+  // Preserve normal directions for the two orthogonal thread families.
+  function add(a,b,c){index=put(values,index,a);index=put(values,index,b);index=put(values,index,c)}
+  for(const path of d){
+   const {from,to,steps,pitch,width=wide,height=tall,zAt}=path;
+   const make=(u,y,dx,dy,dz)=>warp?[pitch+dx,y+dy,u+dz]:[u+dz,y+dy,pitch+dx];
+   const place=(u,y,a,b)=>make(u,y,width*a,height*b,0);
+   let previous=null;
+   for(let j=0;j<=steps;j++){
+    const u=from+(to-from)*j/steps,y=zAt(u);
+    const slope=(zAt(u+.0004)-zAt(u-.0004))/.0008;
+    const ring=circle.map(([a,b])=>{
+     const v=place(u,y,a,b),x=a/width,t=b/height;
+     const normal=warp?[x,t,-t*slope]:[-t*slope,t,x],l=Math.hypot(...normal);
+     return [...v,...normal.map(r=>r/l)]
+    });
+    if(j===0||j===steps){
+     const end=warp?[0,0,j?1:-1]:[j?1:-1,0,0];
+     const mid=[...make(u,y,0,0,0),...end];
+     for(let k=0;k<n;k++)add(mid,[...ring[k].slice(0,3),...end],[...ring[(k+1)%n].slice(0,3),...end])
+    }
+    if(previous)for(let k=0;k<n;k++){
+     const m=(k+1)%n;add(previous[k],ring[k],previous[m]);add(ring[k],ring[m],previous[m])
+    }
+    previous=ring
+   }
+  }
+  if(index!==values.length)throw Error('Inconsistent mesh');
+  return values
+ }
+ function patch(v){
+  const {q}=v,w=q[0].length,h=q.length,rep=v.repeat?2:1;
+  return {w,h,cols:w*rep,rows:h*rep,rep}
+ }
+ function flatThread(q,warp,i,n,split){
+  return {
+   from:-n/2-.07,to:n/2+.07,pitch:pt(i,warp?q[0].length:q.length),steps:n*12+2,
+   zAt:x=>{
+    const j=x+(n-1)/2,k=Math.floor(j);
+    return U.blend(U.cloth(q,warp,i,k,split),U.cloth(q,warp,i,k+1,split),j-k)
+   }
+  }
+ }
+ function threads(v){
+  const {q}=v;
+  if(v.mode!=='loom'){
+   const {cols,rows}=patch(v),pull=v.split?.21:0;
+   const make=(warp,n,len)=>B.range(n,i=>({...flatThread(q,warp,i,len,pull),pitch:pt(i,n)}));
+   return [make(true,cols,rows),make(false,rows,cols)]
+  }
+  const s=U.state(q,v.t);
+  const warp=B.range(s.w,c=>({from:s.back,to:s.front,steps:Math.ceil((s.front-s.back)*7),pitch:pt(c,s.w),width:.316,height:.133,zAt:z=>U.warp(q,s,c,z)}));
+  const weft=B.range(s.last+1,i=>{
+   const range=U.extents(s,i);if(!range)return null;
+   const [from,to]=range;
+   return {from,to,steps:Math.max(4,Math.ceil((to-from)*8)),pitch:U.pick(q,s,i,0)[1],width:.316,height:.133,zAt:x=>U.pick(q,s,i,x)[0]}
+  }).filter(Boolean);
+  return [warp,weft]
+ }
+ function build(v){
+  const paths=threads(v),quality=v.mode==='loom'||v.repeat?2:1;
+  return paths.map((p,j)=>field(p,j===0,quality))
+ }
+ function key(v){
+  return v.q.join('/')+'|'+(v.mode==='loom'?'m'+v.t:'f'+Number(!!v.repeat)+Number(!!v.split))
+ }
+ return {wide,tall,patch,field,threads,build,key}
+})();
+const WeaveStage=(()=>{
+ 'use strict';
+ const U=WeaveMotion,B=Weave,F=WeaveMesh,M=motorScene;
+ const {T,S,X,Y,Z,chain,proj}=M,pi=Math.PI;
+ const defaultView=mode=>mode==='loom'?[-.13,1.02]:[-.16,1.18];
+ function rotate(v,yaw,tilt){
+  if(!Number.isFinite(yaw+tilt))return false;
+  v.yaw=U.clamp(yaw,-1.29,1.29);
+  v.tilt=U.clamp(tilt,.23,pi/2);return true
+ }
+ function bounds(v){
+  const loom=v.mode==='loom';
+  if(loom){
+   const {w,back,front}=U.state(v.q,v.t);
+   return [[-w/2-3.18,w/2+3.18],[-1.85,1.42],[back-.95,front+1.73]]
+  }
+  const f=F.patch(v),h=v.split?.60:.41;
+  return [[-f.cols/2-.15,f.cols/2+.15],[-h,h],[-f.rows/2-.15,f.rows/2+.15]]
+ }
+ function points(v){
+  return bounds(v).reduce((a,p)=>a.flatMap(v=>p.map(n=>[...v,n])),[[]])
+ }
+ const reflect=v=>v.back&&v.mode!=='loom'?pi:0;
+ function camera(v,w,h){
+  const ratio=w/Math.max(1,h),ori=chain(X(v.tilt),Y(v.yaw),Z(reflect(v)));
+  const corners=points(v).map(p=>proj(ori,...p));
+  const box=[0,1,2].map(i=>{const a=corners.map(p=>p[i]);return [Math.min(...a),Math.max(...a)]});
+  const mid=box.map(p=>(p[0]+p[1])/2);
+  const fit=.966/Math.max((box[0][1]-box[0][0])/(2*ratio),(box[1][1]-box[1][0])/2);
+  const matrix=chain(S(fit/ratio,fit,-.052),T(...mid.map(x=>-x)),ori);
+  const inverse=chain(Z(-reflect(v)),Y(-v.yaw),X(-v.tilt),T(...mid),S(ratio/fit,1/fit,-1/.052));
+  return {matrix,inverse,fit}
+ }
+ const screen=(m,w,h,p)=>{const [x,y]=proj(m,...p);return [(x+1)*w/2,(1-y)*h/2]};
+ const height=v=>(v.back?-1:1)*(v.split?.51:.301);
+ function cast(v,p,d){
+  if(p?.length!==3||d?.length!==3||![...p,...d].every(Number.isFinite)||Math.abs(d[1])<1e-7)return null;
+  const solve=y=>{
+   const a=(y-p[1])/d[1];if(a<0)return null;
+   return [p[0]+d[0]*a,y,p[2]+d[2]*a]
+  };
+  if(v.mode==='loom'){
+   const x=solve(.305);
+   if(!x||Math.abs(x[2]-4.96)>.51)return null;
+   const id=Math.abs(x[0]+1.25)<.54?-2:Math.abs(x[0])<.54?-4:Math.abs(x[0]-1.25)<.54?-3:null;
+   return id===null?null:{id,pos:x}
+  }
+  const hit=solve(height(v));if(!hit)return null;
+  const f=F.patch(v),c=Math.floor(hit[0]+f.cols/2),r=Math.floor(hit[2]+f.rows/2);
+  if(!B.inside(f.rows,r)||!B.inside(f.cols,c))return null;
+  return {id:(r%f.h)*f.w+c%f.w,pos:hit}
+ }
+ function pointer(v,w,h,x,y){
+  if(!(w>0&&h>0&&x>=0&&x<=w&&y>=0&&y<=h))return null;
+  const {inverse}=camera(v,w,h),k=x/w*2-1,j=1-y/h*2;
+  const p=proj(inverse,k,j,-1),q=proj(inverse,k,j,1);
+  return cast(v,p,q.map((u,i)=>u-p[i]))
+ }
+ function room(v){
+  const b=bounds(v),p=b.map(([a,c])=>(a+c)/2);
+  const world=chain(X(.74),Z(reflect(v)),T(...p.map(x=>-x)));
+  const inverse=chain(T(...p),Z(-reflect(v)),X(-.74));
+  const scale=.76/Math.max(...b.map(([a,c])=>c-a));
+  return {world,inverse,scale}
+ }
+ function xrPick(v,ray,base){
+  const a=ray?.transform?.matrix;
+  if(a?.length!==16||base?.inverse?.length!==16||![...a,...base.inverse].every(Number.isFinite))return null;
+  const m=chain(room(v).inverse,base.inverse);
+  const p=proj(m,a[12],a[13],a[14]),q=proj(m,a[12]-a[8],a[13]-a[9],a[14]-a[10]);
+  return cast(v,p,q.map((k,i)=>k-p[i]))
+ }
+ const cache=new WeakMap();
+ function scene(v,o,{draw,network}){
+  const base=v.headset?room(v).world:S(1,1,1);
+  const part=(kind,m,col,sh=.27)=>draw(kind,chain(base,m),col,-1,sh);
+  const box=(x,y,z,a,b,c,col,sh)=>part('block',chain(T(x,y,z),S(a,b,c)),col,sh);
+  const rod=(x,y,z,r,h,c,k='tube',g)=>part(k,chain(T(x,y,z),Z(-pi/2),S(r,h,r)),c,g);
+  const disk=(x,y,z,r,h,c,k='tube',g)=>part(k,chain(T(x,y,z),S(r,h,r)),c,g);
+  const slant=(x,y,z,a,b,c,theta,col)=>part('block',chain(T(x,y,z),Y(theta),S(a,b,c)),col,-1);
+  let saved=cache.get(network);
+  const key=F.key(v);
+  if(!saved||saved.key!==key){saved={key,data:F.build(v)};cache.set(network,saved)}
+  network('long',saved.data[0],base,.94,-3);
+  network('cross',saved.data[1],base,.41,-4);
+  if(v.mode!=='loom'){
+   const f=F.patch(v),sy=v.back?-1:1;
+   if(v.mark)for(let i=v.r;i<f.rows;i+=f.h)for(let j=v.c;j<f.cols;j+=f.w){
+    const x=U.center(j,f.cols),z=U.center(i,f.rows),y=height(v);
+    for(const a of [-1,1])for(const b of [-1,1]){
+     for(const [col,offset,d] of [[.025,.031,.071],[.986,.047,.033]]){
+      box(x+a*.45,y+sy*offset,z+b*.34,d,.018,.254,col,-1);
+      box(x+a*.34,y+sy*offset,z+b*.45,.254,.018,d,col,-1)
+     }
+    }
+   }
+  }else{
+   const s=U.state(v.q,v.t),edge=s.w/2,beam=edge+1.9;
+   const {back,front}=s,depth=front-back,mid=(front+back)/2;
+   const side=edge+2.62;
+   // A split bed and a pair of rollers keep the changing shed visible.
+   box(0,-1.63,mid,2*side+.32,.27,depth+1.15,.13);
+   box(0,-1.46,mid,2*side-.4,.078,depth+.68,.09);
+   for(const b of [-1,1]){
+    const x=side*b;
+    box(x,-.79,mid,.46,1.29,depth+1.12,.38);
+    box(x,-.12,mid,.52,.12,depth+1.16,.81);
+    box(x,-.047,mid,.27,.042,depth+1,.24);
+    box((edge+.74)*b,-.94,mid,.12,.24,depth+.28,.7);
+    for(const z of [back,front]){
+     box(x,.1,z,.63,1.41,.95,.385);box(x,.83,z,.67,.096,1,.765);
+     rod(x,-.33,z,.43,.86,.21);rod(x+b*.44,-.33,z,.28,.08,.89,'hex');
+     rod(x+b*.50,-.33,z,.14,.1,.08);
+     for(const a of [-1,1])disk(x,.906,z+.31*a,.078,.079,.26,'hex')
+    }
+    for(let n=0;n<=s.h;n++){
+     const z=U.edge-n+.48;
+     box(b*(side-.096),.005,z,.21,.043,.026,.982,-1)
+    }
+   }
+   for(const z of [back,front]){
+    rod(0,-.351,z,.19,side*2+.2,.73);
+    rod(0,-.351,z,.348,2*beam,.40);
+    for(const d of [-1,1]){
+     rod(d*(beam-.06),-.35,z,.493,.18,.77);
+     rod(d*(beam+.08),-.35,z,.377,.13,.275)
+    }
+    for(let i=0;i<s.w;i++){
+     const x=U.center(i,s.w);
+     rod(x,-.35,z,.359,.63,.87,'tube',.12);
+     for(let k=0;k<5;k++)rod(x-.25+.124*k,-.35,z,.369,.016,.46)
+    }
+   }
+   // The shuttle has a recess and a visible bobbin. It clears the open warp.
+   const x=s.shuttle,z=U.channel;
+   box(x,-.16,z,1.75,.087,.55,.52);
+   for(const k of [-1,1]){
+    box(x,0,z+k*.253,1.77,.27,.072,.8);
+    rod(x+k*.84,0,z,.28,.21,.61);
+    part('taper',chain(T(x+k*1.032,0,z),Z(-k*pi/2),S(.265,.28,.265)),.764);
+    rod(x+k*.59,.02,z,.221,.067,.29)
+   }
+   rod(x,.013,z,.082,1.47,.91);
+   rod(x,.013,z,.168,1.075,.328);
+   for(let j=0;j<10;j++)rod(x-.43+j*.095,.013,z,.181,.026,.51);
+   // Front selection mechanism, comb teeth, guide bushings and handles.
+   box(0,-1.276,s.reed,s.w+1.32,.14,.19,.74);
+   box(0,1.175,s.reed,s.w+1.32,.14,.19,.85);
+   for(let k=0;k<=s.w;k++)box(k-edge,0,s.reed,.042,2.38,.063,.64);
+   for(const k of [-1,1])box(k*(edge+.46),0,s.reed,.208,2.53,.2,.47);
+   for(let c=0;c<s.w;c++){
+    const x=U.center(c,s.w),z=1.77,y=U.warp(v.q,s,c,z);
+    disk(x,y-.59,z,.048,1.03,.57);
+    box(x,y-.176,z,.88,.075,.091,.78);
+    for(const b of [-1,1])box(x+b*.39,y,z,.056,.39,.072,.78);
+    box(x,y+.185,z,.88,.068,.084,.83)
+   }
+   for(const a of [-1,1])box(a*1.63,-.77,4.88,.15,1.57,.42,.38);
+   box(0,-1.52,front+.67,4.13,.19,1.42,.185);
+   box(0,.128,4.96,4,.215,.93,.16);
+   for(const [id,x] of [[-2,-1.25],[-4,0],[-3,1.25]]){
+    const active=v.headset&&v.aim===id,k=active?.12:.99;
+    box(x,.267,4.96,1.08,.107,.72,active?.93:.39);
+    if(id===-4&&v.rolling){
+     for(const b of [-1,1])box(b*.099,.332,4.96,.061,.026,.31,k,-1)
+    }else{
+     const f=id===-2?-1:1;
+     for(const b of [-1,1])slant(x,.33,4.96+b*.09,.26,.026,.051,b*f*.82,k);
+     if(id===-4)box(x-.086,.33,4.96,.048,.03,.35,k,-1)
+    }
+   }
+  }
+  if(v.headset&&v.dot)disk(...v.dot,.126,.059,.99,'ring',-1)
+ }
+ function paint(renderer,canvas,v){
+  const d=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*d)),h=Math.max(1,Math.round(canvas.clientHeight*d));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const g=renderer.gl;
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,w,h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+  renderer.engine(v,{part:-1},camera(v,w,h).matrix)
+ }
+ return {scene,paint,room,rotate,defaultView,bounds,points,camera,screen,height,cast,pointer,xrPick}
+})();
+const WeaveArt=(()=>{
+ 'use strict';
+ const B=Weave,U=WeaveMotion,F=WeaveMesh;
+ const grid=(n,f)=>B.range(n,f).join('');
+ const fmt=n=>Number(n.toFixed(3));
+ const rect=(x,y,w,h,color,r=0,extra='')=>`<rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" rx="${r}" fill="${color}" ${extra}/>`;
+ const label=(x,y,txt,col='#151515',sz=16)=>`<text x="${fmt(x)}" y="${fmt(y)}" fill="${col}" font-family="ui-monospace,Menlo,monospace" font-weight="600" font-size="${sz}" text-anchor="middle" dominant-baseline="central">${txt}</text>`;
+ const path=(d,c,w=2)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+ const svg=(w,h,text,standalone=false)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${standalone?'width="'+w+'" height="'+h+'"':'focusable="false" aria-hidden="true"'}>${text}</svg>`;
+ function gridCard(q,paper=false,nums=false){
+  const h=q.length,w=q[0].length,k=42,m=nums?26:3,W=2*m+w*k,H=2*m+h*k;
+  let body=rect(0,0,W,H,paper?'#fff':'#171717');
+  if(nums)body+=grid(h,r=>label(m/2,m+(r+.5)*k,r+1,'#151515',21))+grid(w,c=>label(m+(c+.5)*k,m/2,c+1,'#151515',21));
+  body+=grid(h,r=>grid(w,c=>{
+   const x=m+k*c,y=m+k*r,one=q[r][c]==='1';
+   if(paper)return rect(x,y,k,k,one?'#151515':'#fff',0,'stroke="#777" stroke-width="1.3"')+
+    label(x+k/2,y+k/2,Number(one),one?'#fff':'#141414',23);
+   return crossing(x,y,k,one)
+  }));
+  return svg(W,H,body)
+ }
+ function crossing(x,y,k,warp){
+  const long=rect(x+.085*k,y,k*.83,k+.12,'#ddd',k*.034)+rect(x+.15*k,y,k*.13,k+.12,'#fefefe');
+  const across=rect(x,y+.085*k,k+.12,.83*k,'#555',k*.034)+rect(x,y+.175*k,k+.12,.085*k,'#777');
+  return warp?across+long:long+across
+ }
+ function cloth(v,save=false){
+  const {w,h,cols,rows}=F.patch(v),k=save?95:58,margin=save?0:10;
+  const W=cols*k+2*margin,H=rows*k+2*margin;
+  const bg=rect(0,0,W,H,'#171717');
+  const marks=v.highlight?B.cells(v.q,v.highlight):[];
+  return svg(W,H,bg+grid(rows,r=>grid(cols,c=>{
+   const j=v.back?cols-1-c:c,x=margin+k*j,y=margin+k*r;
+   const selected=marks.length?marks.some(([i,j])=>i===r%h&&j===c%w):v.r===r%h&&v.c===c%w;
+   const tile=crossing(x,y,k,v.back?!B.index(v.q,r,c):!!B.index(v.q,r,c));
+   if(!v.mark||!selected||save)return tile;
+   return tile+rect(x+2,y+2,k-4,k-4,'none',4,'stroke="#050505" stroke-width="7"')+rect(x+2,y+2,k-4,k-4,'none',4,'stroke="white" stroke-width="3"')
+  })),save)
+ }
+ function machine(v){
+  const s=U.state(v.q,v.t),w=s.w,h=s.h,k=44,x0=352-k*w/2,top=24,base=top+h*k,gap=119;
+  const beam=(y)=>rect(x0-80,y,w*k+160,10,'#777',5)+rect(x0-80,y+1,w*k+160,2,'#ddd',1);
+  const rails=grid(2,i=>rect(x0-98+i*(k*w+180),top-5,16,base+gap-top+21,'#aaa',3));
+  const draw=rect(0,0,704,base+gap+38,'#171717')+rails+beam(top-14)+beam(base+gap+4);
+  const threads=grid(w,c=>rect(x0+k*c+6,top,k-12,base+gap-top,'#999'));
+  const picked=grid(s.row,r=>grid(w,c=>crossing(x0+c*k,top+k*r,k,+v.q[r][c])));
+  if(s.done)return svg(704,base+gap+38,draw+threads+picked);
+  const row=top+s.row*k;
+  const start=x0+k*w/2,sh=start+k*s.shuttle;
+  const y=base+gap/2-(base+gap/2-row-k/2)*s.push;
+  const needle=rect(Math.min(sh,start-k*s.travel*s.direction),y-11,Math.abs(sh-(start-k*s.travel*s.direction)),22,'#606060',3)+rect(sh-33,y-17,66,34,'#aaa',17)+rect(sh-20,y-10,40,20,'#272727',9);
+  const lifted=grid(w,c=>+v.q[s.row][c]&&s.aperture>0?rect(x0+c*k+6,row,k-12,base+gap-row,'#f2f2f2'):'');
+  const bits=grid(w,c=>label(x0+k*(c+.5),base+gap+25,s.mask[c],'white',17));
+  const last=s.part>=26?grid(w,c=>crossing(x0+c*k,row,k,+v.q[s.row][c])):'';
+  return svg(704,base+gap+38,draw+threads+picked+needle+lifted+last+bits)
+ }
+ function line(q,axis,i,mark=null){
+  const bits=axis==='warp'?B.column(q,i):q[i],w=bits.length,k=64;
+  const y=x=>62+(axis==='warp'?1:-1)*(x?-23:23);
+  const at=t=>{
+   const n=Math.floor(t);
+   return U.blend(y(+bits[B.mod(n,w)]),y(+bits[B.mod(n+1,w)]),t-n)
+  };
+  const curve='M'+B.range(24*w+1,i=>fmt(32+k*i/24)+' '+fmt(at(i/24-.5))).join('L');
+  const above=grid(w,j=>`<circle cx="${64+j*k}" cy="62" r="15" fill="#bbb" stroke="#555" stroke-width="1.7"/>`+
+   label(64+j*k,113,j+1,'#222')+label(64+j*k,11,+bits[j],'#222'));
+  const light=mark?grid(mark.len,j=>rect(34+B.mod(mark.start+j,w)*k,21,k-4,82,'#ededeb',4)):'';
+  return svg(k*w+64,130,light+above+path(curve,'#151515',9))
+ }
+ return {gridCard,cloth,machine,line}
+})();
+const WeaveSession=(()=>{
+ 'use strict';
+ const B=Weave,T=WeaveTasks,U=WeaveMotion;
+ const first='LOOM-01',free='BUILD';
+ function create(code){
+  const m=T.find(code),q=m?.initial||(code===free?B.patterns[2][2]:B.decode(code));
+  if(!q)return null;
+  const [yaw,tilt]=WeaveStage.defaultView('cloth');
+  return {code,m,start:q.slice(),q:q.slice(),r:m?.i===0?2:0,c:m?.i===0?2:0,pin:null,
+   stack:[],later:[],notice:'',status:'',clue:false,ever:false,help:false,miss:false,
+   t:0,mode:'cloth',yaw,tilt,back:false,repeat:false,split:false,mark:true,rolling:false,
+   moves:['right'],source:0,group:1,highlight:null,frame:0,focus:'cell',slide:0}
+ }
+ function open(s,id){
+  if(typeof id!=='string')return false;
+  const k=id.trim().toUpperCase();
+  if(!s.data.has(k)){
+   const next=create(k);if(!next)return false;
+   s.data.set(k,next)
+  }
+  s.key=k;
+  if(k!==free&&!k.startsWith('LOOM-')){
+   s.extra=[k,...s.extra.filter(x=>x!==k)];
+   while(s.extra.length>16)s.data.delete(s.extra.pop())
+  }
+  return true
+ }
+ const at=s=>s.data.get(s.key);
+ function book(id){
+  const s={key:'',data:new Map(),extra:[],story:[],offer:true};
+  if(!open(s,id))open(s,first);return s
+ }
+ function clear(v){
+  v.status='';v.clue=false;v.notice='';v.highlight=null
+ }
+ function pick(v,r,c){
+  if(!B.pos(v.q,r,c))return false;
+  v.r=r;v.c=c;v.highlight=null;return true
+ }
+ const snap=v=>({q:v.q.slice(),r:v.r,c:v.c,pin:v.pin?.slice()||null,t:v.t});
+ const equal=(u,v)=>B.same(u.q,v.q)&&(u.pin===null&&v.pin===null||B.same(u.pin,v.pin));
+ function clamp(v){
+  v.r=U.clamp(v.r,0,v.q.length-1);v.c=U.clamp(v.c,0,v.q[0].length-1);
+  v.t=U.clamp(v.t,0,U.length(v.q));v.source=U.clamp(v.source,0,v.q.length-1)
+ }
+ function record(v,prev){
+  if(equal(v,prev))return false;
+  v.stack.push(prev);if(v.stack.length>36)v.stack.shift();v.later=[];
+  clear(v);clamp(v);return true
+ }
+ function edit(v,q,r=v.r,c=v.c){
+  if(!B.valid(q)||v.m&&(q.length!==v.start.length||q[0].length!==v.start[0].length))return false;
+  const snap1=snap(v);v.q=q.slice();if(B.pos(q,r,c))pick(v,r,c);
+  if(!record(v,snap1))return false;
+  // Rewind only when a previously woven row would change.
+  if(q[0].length!==snap1.q[0].length||q.length!==snap1.q.length)v.t=0;
+  else{
+   const changed=q.findIndex((x,i)=>x!==snap1.q[i]);
+   if(changed>=0&&v.t>changed*U.per){v.t=changed*U.per;v.notice='rewound'}
+  }
+  return true
+ }
+ function flip(v,r,c){return edit(v,B.flip(v.q,r,c),r,c)}
+ function hold(v){
+  const was=snap(v);v.pin=v.q.slice();const ok=record(v,was);
+  v.notice='pinned';return ok
+ }
+ function forget(v){
+  const was=snap(v);v.pin=null;return record(v,was)
+ }
+ function swap(v){
+  if(!v.pin)return false;
+  const was=snap(v);[v.q,v.pin]=[v.pin,v.q];v.t=0;return record(v,was)
+ }
+ function history(v,undo=true){
+  const [from,to]=undo?[v.stack,v.later]:[v.later,v.stack];
+  if(!from.length)return false;
+  to.push(snap(v));Object.assign(v,from.pop());clear(v);clamp(v);return true
+ }
+ function reset(v){
+  const old=snap(v);v.q=v.start.slice();v.r=v.c=v.m?.i===0?2:0;v.pin=null;v.t=0;
+  v.moves=['right'];v.group=1;v.source=0;clear(v);
+  return record(v,old)
+ }
+ function check(s){
+  const v=at(s),m=v.m;if(!m)return false;
+  const status=T.test(m,v.q,v.pin);v.status=status;v.notice='';
+  if(status==='pin')return status;
+  if(status!=='match'){v.miss=true;return status}
+  if(!v.ever&&m.i>=0)s.story.push({i:m.i,needed:v.help||v.miss});
+  v.ever=true;return status
+ }
+ function suggest(s){
+  if(!s.offer||s.story.length<2)return null;
+  const v=at(s),a=s.story.at(-2),b=s.story.at(-1);
+  if(v.m?.i!==b.i||v.status!=='match'||a.needed!==b.needed||T.tasks[a.i].stage!==v.m.stage)return null;
+  const target=v.m.stage+(b.needed?-1:1);
+  const job=T.tasks.find(m=>m.stage===target&&!s.story.some(p=>p.i===m.i));
+  return job?{job,more:!b.needed}:null
+ }
+ function copy(s){
+  const q=at(s).q.slice();if(!open(s,free))return false;
+  const v=at(s),old=snap(v);v.q=q;v.t=0;v.pin=null;v.r=0;v.c=0;v.source=0;
+  record(v,old);clear(v);return true
+ }
+ function preview(v){return B.program(v.q[v.source],v.q.length,v.moves,v.group)}
+ function instruction(v,i,cmd){
+  if(!Number.isInteger(i)||i<0||i>=4||i>v.moves.length||!B.commands.includes(cmd))return false;
+  v.moves[i]=cmd;return true
+ }
+ function shorten(v){
+  if(v.moves.length<=1)return false;v.moves.pop();return true
+ }
+ function mark(v,span){
+  if(!span)return;
+  const p=B.cells(v.q,span);pick(v,...p[0]);v.highlight=span;v.mark=true
+ }
+ return {first,free,book,at,open,snap,equal,edit,flip,pick,hold,forget,swap,history,reset,preview,instruction,shorten,check,suggest,copy,mark}
+})();
+const bytes=document.currentScript.textContent.trim();
+const $=id=>document.getElementById(id);
+const B=Weave,J=WeaveTasks,F=WeaveMesh,U=WeaveMotion,A=WeaveArt,R=WeaveStage,S=WeaveSession;
+const book=S.book(document.documentElement.dataset.start||S.first),now=()=>S.at(book);
+let es=document.documentElement.lang==='es',typeSize=100,area='lab',draft=J.defaultBrief.slice(),typed='',band=-1;
+let lastStudy=now().m?book.key:S.first,scene=null;
+const T=(en,spanish)=>es?spanish:en,tr=p=>p[+es],lang=()=>T('en','es');
+const title=()=>T('The pattern loom','El telar');
+const aim=v=>v.m?tr(v.m.title):T('Design a fabric','Diseña una tela');
+const clueFor=v=>v.m?tr(v.m.ask):T('Change a crossing, repeat a pattern or write a short program. Watch the loom weave your card.','Cambia un cruce, repite un motivo o escribe un programa. Mira cómo se teje tu tarjeta.');
+const codeOf=v=>v.m?.code||T('Open design','Diseño libre');
+const nameOf=axis=>axis==='warp'?T('Warp','Urdimbre'):T('Weft','Trama');
+const labelOf=(r,c)=>T('Row ','Fila ')+(r+1)+' · '+T('Column ','Columna ')+(c+1);
+const lifted=bit=>+bit?T('Warp over','Urdimbre encima'):T('Weft over','Trama encima');
+const describe=(q,r,c)=>labelOf(r,c)+' · '+q[r][c]+' · '+lifted(q[r][c]);
+const safeNum=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,T(',',' '));
+const sizeOf=q=>q[0].length+' × '+q.length;
+const names=()=>['Repeat|Repetir','Right|Derecha','Left|Izquierda','Mirror|Reflejar','Flip bits|Invertir bits','Right 2|Derecha 2','Left 2|Izquierda 2'].map((s,i)=>[B.commands[i],tr(s.split('|'))]);
+const plain=(s)=>s.split('|')[+es];
+const series=n=>B.range(n,k=>[k,k+1]);
+const displayState=s=>({open:T('Open the shed','Abrir la calada'),pass:T('Pass the shuttle','Pasar la lanzadera'),beat:T('Press the new row','Juntar la nueva fila'),close:T('Close the shed','Cerrar la calada'),advance:T('Advance the cloth','Avanzar la tela'),complete:T('Card woven','Tarjeta tejida')})[s.step];
+const escapeHTML=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const shiftIcon=(turn=0)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" transform="rotate(${turn} 12 12)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const b=(id,t,cls='soft',attrs='')=>`<button type="button" class="${cls}" data-do="${id}" ${attrs}>${t}</button>`;
+const as=(id,pressed=null)=>'id="'+id+'"'+(pressed===null?'':' aria-pressed="'+pressed+'"');
+const disabled=v=>v?' disabled':'';
+const aria=z=>' aria-label="'+escapeHTML(z)+'"';
+const select=(id,label,options,x,rest='')=>`<label class="ctrl"><span>${label}</span><select id="${id}" ${rest}>${options.map(([n,s])=>`<option value="${n}"${n===x?' selected':''}>${s}</option>`).join('')}</select></label>`;
+const focus=(id,here=false)=>{
+ let el=$(id)||$('sheet').querySelector('[data-do="'+id+'"]')||document.querySelector('[data-do="'+id+'"]')||$('top');
+ if(!el||el.disabled||el.closest('[hidden]'))el=$('top');
+ el.focus({preventScroll:true});
+ if(!here){const r=el.getBoundingClientRect();if(r.top<4||r.bottom>innerHeight-4)el.scrollIntoView({block:'center'})}
+};
+let liveToken=0;
+function say(s){
+ const n=++liveToken;$('say').textContent='';requestAnimationFrame(()=>{if(liveToken===n)$('say').textContent=s})
+}
+function closeBox(){
+ if($('sheet').open)$('sheet').close();
+ $('sheet').replaceChildren()
+}
+function showBox(title,html,focusId='dialogTitle'){
+ const box=$('sheet');
+ scene?.pause();
+ box.innerHTML=`<div class="inside stack"><div class="line"><h2 id="dialogTitle" tabindex="-1">${title}</h2>${b('dismiss',T('Close','Cerrar'),'flat')}</div>${html}</div>`;
+ if(!box.open)box.showModal();
+ box.scrollTop=0;focus(focusId,true)
+}
+function chrome(){
+ const root=document.documentElement;
+ root.lang=lang();root.style.fontSize=typeSize+'%';
+ document.title=title()+' · EdTech';$('skip').textContent=T('Skip to the activity','Saltar a la actividad');
+ const key=area==='lab'&&!now().m?'free':area;
+ const links=[['lab',T('Learn','Aprender')],['free',T('Design','Diseñar')],['list',T('Challenges','Retos')],['teach',T('Teach','Enseñar')]];
+ $('head').innerHTML=`<div class="line"><span class="brand">${icon()}EdTech</span>
+ <nav aria-label="${title()}">${links.map(([k,label])=>b('nav:'+k,label,'flat',as('menu'+k)+(key===k?' aria-current="page"':''))).join('')}</nav>
+ <div class="row compact">${b('lang',T('Español','English'),'flat',as('language')+' lang="'+T('es','en')+'"')}
+ ${b('size','Aa '+typeSize+'%','flat',as('size')+aria('Aa '+typeSize+'% · '+T('Text size','Tamaño de texto')))}
+ ${b('help',T('Help','Ayuda'),'lined')}</div></div>`;
+ $('foot').innerHTML=`<div class="line"><div class="stack brief"><span class="brand">${icon()}EdTech · ${title()}</span>
+ <p>${T('Everything stays in this tab. To keep a design, save the card before closing or reloading. No account required.','Todo queda en esta pestaña. Guarda la tarjeta antes de cerrar o recargar si quieres conservar el diseño. Sin cuenta.')}</p></div>
+ <div class="row">${b('share',T('Save or share','Guardar o compartir'))}${b('about',T('Inside the loom','Cómo funciona'),'flat')}</div></div>`
+}
+function chooser(v){
+ if(!v.m)return b('nav:list',T('Start a challenge','Empezar un reto'),'lined');
+ return `<label class="ctrl choose"><span class="mini">${T('Choose a challenge','Elegir reto')}</span><select id="lesson">
+ ${v.m.i<0?'<option selected value="'+v.m.code+'">'+tr(v.m.title)+'</option>':''}
+ ${J.bands.map((x,i)=>`<optgroup label="${tr(x)}">${J.tasks.filter(m=>m.stage===i).map(m=>`<option value="${m.code}"${v.m===m?' selected':''}>${m.code.slice(-2)} · ${tr(m.title)}</option>`).join('')}</optgroup>`).join('')}</select></label>`
+}
+function board(v){
+ return `<section id="bench" class="stack" aria-label="${T('Working model','Modelo interactivo')}">
+ <div class="surface">
+ <div class="line"><div class="row compact" role="group" aria-label="${T('Scene','Escena')}">
+ ${b('mode:cloth',T('Cloth','Tela'),'glass',as('cloth',v.mode!=='loom'))}
+ ${b('mode:loom',T('Loom','Telar'),'glass',as('loom',v.mode==='loom'))}</div>
+ ${b('drawing',T('Drawing','Dibujo'),'glass',as('drawing',false))}</div>
+ <div id="world"><canvas id="solid" aria-hidden="true" width="740" height="510"></canvas><div id="two" hidden></div></div>
+ <div class="line stamp"><strong id="where"></strong><span id="face"></span></div></div>
+ <section id="swatch"><div class="row tight">
+ ${b('turnOver',T('Other side','Otra cara'),'lined',as('flipped',v.back))}
+ ${b('repeat',T('Show repeat','Ver repetición'),'lined',as('tile',v.repeat))}
+ ${b('deep',T('Deepen bends','Marcar curvas'),'lined',as('deep',v.split))}
+ ${b('mark',T('Marker','Señal'),'flat',as('mark',v.mark))}</div>
+ <p class="small" id="howCloth"></p></section>
+ <section id="progress" class="stack brief" hidden>
+ <div class="row tight">
+ ${b('play',T('Weave','Tejer'),'go',as('play',false))}${b('step:-1',shiftIcon(180),'lined',as('prev')+aria(T('Previous step','Paso anterior')))}
+ ${b('step:1',shiftIcon(),'lined',as('nextStep')+aria(T('Next step','Paso siguiente')))}
+ ${b('rewind',T('Start over','Al inicio'),'flat')}
+ ${b('finish',T('Finish','Terminar'),'flat')}</div>
+ <label class="ctrl"><span class="line"><strong>${T('Machine steps','Pasos del telar')}</strong><span id="clock"></span></span>
+ <input id="time" type="range" min="0" max="${U.length(v.q)}" value="0" step="1"></label>
+ <p id="phase" class="small"></p></section>
+ <details class="fold" id="viewOptions"><summary>${T('View controls','Controles de vista')}</summary>
+ <div class="stack brief">
+ <div id="turns" class="row compact">
+ ${['Left|Izquierda','Right|Derecha','Higher|Más arriba','Lower|Más abajo','Top|Desde arriba','Reset view|Restablecer'].map((x,i)=>b('turn:'+i,plain(x))).join('')}</div>
+ <p>${T('Drag the 3D model to turn it. You can also use the buttons. The arrow buttons on the loom step through one pass. Motion pauses when the tab is hidden.','Arrastra el modelo 3D o usa los botones para girarlo. Las flechas del telar avanzan paso a paso. El movimiento se detiene al ocultar la pestaña.')}</p></div></details>
+ <div id="vrPanel" class="stack brief" hidden>${b('headset','VR','lined','id="vr" hidden')}<p class="small" id="vrNote"></p></div>
+ </section>`
+}
+function workbench(){
+ const v=now();
+ return `<div class="line mast"><div class="stack brief" id="lead">
+ <div class="row"><span class="kicker">${title()} / ${codeOf(v)}</span><span id="badge" class="badge"${v.ever?'':' hidden'}>${T('Solved','Resuelto')}</span></div>
+ <h1 id="top" tabindex="-1">${aim(v)}</h1></div><div class="row" id="slot">${chooser(v)}</div></div>
+ <div class="layout">${board(v)}
+ <section class="card stack" id="controls" aria-label="${T('Pattern card','Tarjeta de tejido')}">
+ <div class="line" id="askHead"><span class="mini">${v.m?T('Your question','Tu pregunta'):T('Make a pattern','Crea un motivo')}</span>
+ ${b('directions',T('In steps','En pasos'),'lined')}</div>
+ <p class="ask" id="task">${clueFor(v)}</p>
+ <div id="editor" class="stack"></div>
+ <div class="row major">${v.m?b('check',T('Check my idea','Comprobar mi idea')+shiftIcon(),'go',as('check'))+b('hint',T('A clue','Una pista'),'flat'):b('export',T('Keep this design','Guardar diseño')+shiftIcon(),'go')+b('mode:loom',T('See it work','Ver en acción'),'flat')}</div>
+ <div id="feedback"></div>
+ <div class="row compact shelf">${b('pin',T('Pin a card','Fijar tarjeta'),'lined',as('pin'))}${b('undo',T('Undo','Deshacer'),'flat',as('undo'))}${b('redo',T('Redo','Rehacer'),'flat',as('redo'))}${b('reset',T('Reset','Reiniciar'),'flat')}</div>
+ <div id="pinned"></div>
+ <div class="line tight">${b('jump:metrics',T('Measurements','Medidas'),'flat',as('toData'))}
+ ${b('jump:recipe',T('Program','Programa'),'flat') }${b('share',T('Share','Compartir'),'flat',as('share'))}</div>
+ </section></div>
+ <section class="details stack"><div class="line"><h2 id="tools" tabindex="-1">${T('Change the pattern','Cambia el dibujo')}</h2>
+ <div class="row compact">${v.m?b('freeCopy',T('Edit a copy','Editar una copia'),'lined'):''}
+ ${b('up',T('Back to cloth','Volver a la tela')+shiftIcon(-90),'flat')}</div></div>
+ <div class="columns">
+ <section class="stack card"><h3 tabindex="-1" id="toolTitle">${T('Edit a row or the whole card','Cambia una fila o toda la tarjeta')}</h3><div id="editTools" class="stack"></div></section>
+ <section class="stack card"><h3 tabindex="-1" id="recipe">${T('Program the loom','Programa el telar')}</h3>
+ <p>${T('Choose a starting row. After each group, apply the next command. Cycle through the commands until the card is full.','Elige una fila inicial. Tras cada grupo aplica la orden siguiente. Repite las órdenes hasta llenar la tarjeta.')}</p>
+ <div id="builder" class="stack"></div></section>
+ </div></section>
+ <section class="details stack" id="readings"><div class="line"><h2 id="metrics" tabindex="-1">${T('Read the fabric','Lee la tela')}</h2>
+ ${b('about',T('How it works','Cómo funciona'),'lined')}</div>
+ <div id="data" class="stack"></div>
+ <div class="line"><div class="row">${b('up',T('Back to cloth','Volver a la tela')+shiftIcon(-90),'lined')}
+ ${b('csv',T('Save grid','Guardar cuadrícula'),'flat')}</div>
+ <div class="row compact">${b('print',T('Print question','Imprimir pregunta'),'lined') }${b('nav:teach',T('Teacher notes','Guía docente'),'flat')}</div></div></section>`
+}
+function listPage(){
+ const rows=J.tasks.filter(m=>band===-1||m.stage===band);
+ return `<section class="stack heading"><span class="kicker">${title()} / ${book.story.length} ${T('of 20 solved','de 20 resueltos')}</span>
+ <h1 id="top" tabindex="-1">${T('Pick a challenge','Elige un reto')}</h1>
+ <p class="intro">${T('Begin with one crossing or go straight to a design puzzle. Nothing is timed.','Empieza con un cruce o pasa a un problema de diseño. Tú decides el ritmo.')}</p></section>
+ <div class="line"><div class="row compact">${[T('All','Todos'),...J.bands.map(tr)].map((n,i)=>b('band:'+(i-1),n,'soft',as('band'+i,band===i-1))).join('')}</div>
+ ${b('offers',T('Suggestions','Sugerencias')+' · '+(book.offer?T('On','Sí'):T('Off','No')),'lined',as('offers',book.offer))}</div>
+ <div class="tiles">${rows.map(m=>{
+  const v=book.data.get(m.code);
+  return `<button type="button" data-do="open:${m.code}" class="tile"><span class="tinyCard">${A.gridCard(m.initial)}</span>
+   <span class="stack brief"><span class="mini">${m.code} · ${v?.ever?T('Solved','Resuelto'):v?T('Started','En curso'):T('Ready','Listo')}</span>
+   <strong>${tr(m.title)}</strong><span class="small">${tr(m.ask)}</span></span></button>`
+ }).join('')}</div>
+ <div class="line"><p class="small">${T('After two different successes in a group, hints and retries may lead to a suggested next step. You choose whether to take it.','Al resolver dos retos distintos del mismo grupo puedes recibir una sugerencia según las pistas y los intentos. Tú decides si la pruebas.')}</p>
+ ${b('nav:teach',T('Use a code','Abrir un código'),'lined')}</div>`
+}
+const bigHeading=(word,n)=>`<span class="stack brief"><span class="small">${word}</span><strong>${n}</strong></span>`;
+const runLabel=a=>a.max===null?T('Unbroken','Sin cambio'):String(a.max);
+function visibleCols(v){
+ const el=$('editor'),unit=Math.max(46,parseFloat(getComputedStyle(document.documentElement).fontSize)*1.725);
+ return Math.min(v.q[0].length,Math.max(1,Math.floor((el.clientWidth+5)/(unit+5))))
+}
+function editor(v){
+ const q=v.q,w=q[0].length,h=q.length,size=visibleCols(v),part=Math.floor(v.c/size),first=part*size,last=Math.min(w,first+size);
+ const marked=v.highlight?B.cells(q,v.highlight):[];
+ v.frame=size;
+ const hash=B.encode(q)+'/'+[v.r,v.c,size,part,+es,marked.map(x=>x.join('-')).join('/')].join('-');
+ if($('editor').dataset.key===hash)return;
+ const focused=$('editor').contains(document.activeElement)&&document.activeElement?.hasAttribute('data-cell');
+ $('editor').dataset.key=hash;
+ const dots=B.range(h,r=>B.range(last-first,j=>{
+  const c=first+j,cell=r*w+c,active=c===v.c&&r===v.r,one=q[r][c]==='1';
+  const selected=marked.some(([i,j])=>r===i&&c===j);
+  return b('dot:'+cell,q[r][c],'bit'+(active?' selected':'')+(selected?' chosen':''),
+   as('dot'+cell,one)+aria(describe(q,r,c))+' data-cell="'+cell+'" tabindex="'+(active?'0':'-1')+'"')
+ }).join('')).join('');
+ const pager=size>=w?'':`<div class="line compact">${b('page:-1',shiftIcon(180),'lined',disabled(first===0)+aria(T('Earlier columns','Columnas anteriores')))}
+ <span class="small">${first+1}–${last} / ${w}</span>
+ ${b('page:1',shiftIcon(),'lined',disabled(last===w)+aria(T('Later columns','Columnas siguientes')))}</div>`;
+ $('editor').innerHTML=`<div class="line" id="position"><span class="mini">${T('Lift card','Tarjeta')} · ${sizeOf(q)}</span>
+ <span class="small">${labelOf(v.r,v.c)}</span></div>
+ ${pager}
+ <div id="field" class="bits" style="--cols:${last-first}" role="group" aria-label="${T('Lifts. Arrow keys move. Space toggles.','Elevaciones. Usa las flechas para moverte y espacio para cambiar.')}">${dots}</div>
+ <p class="small key">${T('1 lifts the light thread. 0 lets the dark one cross on top. Tap a square to switch.','1 levanta el hilo claro. Con 0 el oscuro pasa por encima. Toca un cuadro para cambiarlo.')}</p>`;
+ if(focused)focus('dot'+(v.r*w+v.c),true)
+}
+function learn(v){
+ const m=v.m,code=v.status,o=S.suggest(book),win=code==='match';
+ $('badge').hidden=!v.ever;
+ let title='',extra='';
+ if(win){title=T('Your card works','Tu tarjeta funciona');extra=tr(m.why)}
+ else if(code==='pin'){title=T('First design ready','Primer diseño listo');extra=T('Pin the card before making your second design.','Fija la tarjeta antes de crear el segundo diseño.')}
+ else if(code==='first'){title=T('Try the first design','Prueba el primer diseño');extra=T('Check the first condition on its own, then pin a working card.','Revisa la primera condición por separado y fija una tarjeta que la cumpla.')}
+ else if(code==='change'){title=T('Try a different card','Prueba otra tarjeta');extra=T('Keep your pin. Look at what the next design needs.','Mantén la tarjeta fijada. Mira qué necesita el siguiente diseño.')}
+ else if(code){
+  title=T('Take another look','Mira otra vez');
+  const a=B.inspect(v.q),k=a.loose[0];
+  if(m.i>=0&&m.i<=9){
+   const changed=B.distance(m.solution,v.q);
+   extra=labelOf(...changed[0])+'. '+T('Read this crossing again. Which thread belongs on top?','Revisa ese cruce. ¿Qué hilo debe quedar arriba?')
+  }else if(k)extra=(k.axis==='warp'?T('Column ','Columna '):T('Row ','Fila '))+(k.i+1)+T(' never changes sides. Try a different crossing there.',' nunca cambia de cara. Prueba otro cruce allí.');
+  else if(m.targets){
+   const detail=J.properties(a);
+   const idx=m.targets.findIndex((x,i)=>x&&!J.accepts(m.targets.map((n,j)=>j===i?n:0),detail));
+   extra=tr(J.names[idx])+' · '+(idx===4?tr(J.extra[m.targets[4]]):detail[idx]+' → '+m.targets[idx])
+  }else extra=T('Compare the rules with Measurements. Try changing one crossing, then look again.','Compara las reglas con Medidas. Cambia un cruce y vuelve a mirar.')
+ }
+ const next=m&&m.i>=0?J.tasks[m.i+1]:null;
+ $('feedback').innerHTML=(v.clue&&m?`<p class="note" id="clue" tabindex="-1">${tr(m.clue)}</p>`:'')+
+ (title?`<div class="note stack"><h2 id="answer" tabindex="-1">${title}</h2>
+ <p>${extra}</p>
+ ${win&&o?`<div class="stack brief"><p>${o.more?T('Both first tries worked without help. Try a new group?','Los dos primeros intentos funcionaron sin ayuda. ¿Otro grupo?'):T('Two cards used a clue or retry. Want a shorter step?','En dos tarjetas usaste una pista u otro intento. ¿Un paso más corto?')}</p>
+ ${b('open:'+o.job.code,tr(o.job.title),'lined',as('suggest'))}</div>`:''}
+ ${win?`<div class="row compact">${next?b('open:'+next.code,T('Next','Siguiente')+shiftIcon(),'go',as('next')):''}${b('nav:list',T('Challenges','Retos'),'lined')}</div>`:''}</div>`:'')
+}
+function pinned(v){
+ if(!v.pin)return '';
+ const a=B.inspect(v.pin),n=B.distance(v.pin,v.q)?.length;
+ return `<div class="stack note"><div class="pair"><div class="swatch">${A.gridCard(v.pin)}</div>
+ <div class="stack brief"><strong>${T('Pinned card','Tarjeta fijada')} · ${sizeOf(v.pin)}</strong>
+ <span>${a.ones} ${T('lifts','elevaciones')} · ${a.toggles} ${T('changes','cambios')}</span>
+ <span>${n==null?T('Different sizes','Tamaños distintos'):T('Different squares','Cuadros distintos')+' · '+n}</span></div></div>
+ <div class="row tight">${b('swap',T('Swap','Intercambiar'),'lined',disabled(B.same(v.pin,v.q)))}${b('forget',T('Unpin','Soltar'),'flat')}</div></div>`
+}
+function makeTools(v){
+ const q=v.q,h=q.length,w=q[0].length;
+ const pair=(key,ops)=>ops.map(([k,n])=>b(key+':'+k,plain(n),'lined',key==='transform'&&k==='transpose'?disabled(!!v.m&&w!==h):'')).join('');
+ const rows=[['up','Copy row above|Copiar la de arriba'],['left','Left|Izquierda'],['right','Right|Derecha'],['mirror','Mirror|Reflejar'],['not','Flip row|Invertir fila']];
+ const all=[['inverse','Flip all bits|Invertir bits'],['mirror','Mirror left to right|Reflejar de izquierda a derecha'],['vertical','Mirror top to bottom|Reflejar de arriba abajo'],['transpose','Swap axes|Cambiar ejes'],['down','Shift down|Bajar una fila']];
+ const sizes=B.range(7,i=>[i+2,i+2]);
+ $('editTools').innerHTML=`${select('editRow',T('Choose a row','Elige una fila'),series(h).map(([j,n])=>[j,n+' · '+q[j]]),v.r)}
+ <div class="row tight">${pair('row',rows)}</div>
+ <p class="small">${T('Rows wrap. The row above row 1 is the last row.','Las filas se repiten. La que precede a la primera es la última.')}</p>
+ <h3>${T('Whole card','Toda la tarjeta')}</h3>
+ <div class="row tight">${pair('transform',all)}</div>
+ ${v.m?'':`<div class="fields">${select('width',T('Columns','Columnas'),sizes,w)}${select('height',T('Rows','Filas'),sizes,h)}</div>
+ <p class="small">${T('Larger cards tile the original. Smaller ones crop the edges. Undo recovers the previous size.','Ampliar repite el original. Reducir recorta los bordes. Deshacer recupera el tamaño anterior.')}</p>
+ <h3>${T('Try a starting design','Prueba un diseño inicial')}</h3><div class="row tight">${B.patterns.map(([en,sp],i)=>b('style:'+i,T(en,sp))).join('')}</div>`}`
+}
+function programView(v){
+ const q=S.preview(v),namesList=names();
+ $('builder').innerHTML=`<div class="fields">
+ ${select('seed',T('Start with row','Comenzar por la fila'),v.q.map((x,i)=>[i,(i+1)+' · '+x]),v.source)}
+ ${select('group',T('Rows per group','Filas por grupo'),[1,2,3,4].map(n=>[n,n]),v.group)}</div>
+ <div class="fields">${v.moves.map((cmd,k)=>select('cmd'+k,T('Command ','Orden ')+(k+1),namesList,cmd)).join('')}</div>
+ <div class="row tight">${b('more',T('Add command','Añadir orden'),'lined',as('more')+disabled(v.moves.length>=4))}
+ ${b('less',T('Remove last','Quitar última'),'flat',as('less')+disabled(v.moves.length===1))}</div>
+ <div class="preview"><div class="swatch">${A.gridCard(q)}</div>
+ <div class="stack brief"><span class="mini">${T('Preview','Vista previa')}</span>
+ <code id="rows">${q.join(' ')}</code></div></div>
+ <div class="row">${b('apply',T('Use this card','Usar tarjeta'),'go',as('apply')+disabled(B.same(q,v.q)))}
+ ${b('up',T('Back to cloth','Volver a la tela'),'flat')}</div>`
+}
+const statNames=()=>['Lifts|Elevaciones','Longest run|Racha mayor','Changes|Cambios','Column groups|Grupos de columnas','Different rows|Filas distintas','Smallest repeat|Motivo mínimo'].map(plain);
+function facts(q){const a=B.inspect(q);return [a.ones,runLabel(a),a.toggles,a.warpGroups,a.weftGroups,a.unitW+' × '+a.unitH]}
+function side(q,r,c,axis){
+ const vertical=axis==='warp',i=vertical?c:r,span=B.spanAt(q,axis,r,c);
+ const term=span.loose?T('No change anywhere in the repeat.','No cambia en la repetición.'):
+  T('Run of ','Racha de ')+span.len+' · '+(span.top?T('top','arriba'):T('underneath','abajo'))+(span.wrap?T(' · across the edge',' · cruza el borde'):'');
+ const value=vertical?B.column(q,c):q[r];
+ return `<article class="card stack"><div class="line"><h3>${nameOf(axis)} · ${i+1}</h3><code>${value}</code></div>
+ <div class="sectionView">${A.line(q,axis,i,span)}</div><p>${term}</p>
+ ${b('highlight:'+axis,T('Show on the card','Ver en la tarjeta'),'lined')}</article>`
+}
+function measurements(v){
+ const a=B.inspect(v.q),p=v.pin?facts(v.pin):null;
+ const worst=a.worst[0],x=worst.axis==='warp'?T('Column ','Columna '):T('Row ','Fila ');
+ const state=(name,ok)=>plain(name)+' · '+(ok?T('Yes','Sí'):T('No','No'));
+ $('data').innerHTML=`<div class="numbers">${facts(v.q).map((txt,i)=>bigHeading(statNames()[i],p?p[i]+' → '+txt:txt)).join('')}</div>
+ ${p?`<p class="small">${T('Pinned → current. The counts describe one card.','Fijada → actual. Los recuentos son de una tarjeta.')}</p>`:''}
+ <div class="line"><p>${a.shared?T('Every thread changes sides.','Todos los hilos cambian de cara.'):T('Threads that never change sides','Hilos que nunca cambian de cara')+' · '+a.loose.length} ${T('Follow ','Busca ')+x.toLowerCase()+(worst.i+1)}.</p>
+ ${b('worst',a.shared?T('Show longest run','Ver racha mayor'):T('Show loose thread','Ver hilo suelto'),'lined')}</div>
+ <div class="columns">${side(v.q,v.r,v.c,'warp')}${side(v.q,v.r,v.c,'weft')}</div>
+ <p class="small">${T('Side views follow the selected column from top to bottom and the selected row from left to right. Numbers above are card instructions. The shaded part is the run at your crossing.','Las vistas laterales siguen la columna hacia abajo y la fila hacia la derecha. Los números superiores son las instrucciones. La zona sombreada marca la racha en tu cruce.')}</p>
+ <details class="fold" id="totals"><summary>${T('Read the counts and symmetries','Leer recuentos y simetrías')}</summary>
+ <div class="stack"><p>${T('Lifts by row','Elevaciones por fila')} · ${a.lifts.join(' / ')}</p>
+ <p>${T('Lifts by column','Elevaciones por columna')} · ${a.cols.join(' / ')}</p>
+ <p>${[state('Half in every line|Mitad en cada línea',a.each),state('Left to right mirror|Espejo lateral',a.mirror),state('Top to bottom mirror|Espejo vertical',a.vertical),state('Main diagonal|Diagonal principal',a.diagonal)].join(' &nbsp; / &nbsp; ')}</p>
+ <div class="strips">${a.threads.map(t=>`<div class="stack brief"><strong>${nameOf(t.axis)} ${t.i+1}</strong><code>${t.line}</code>
+ <span>${T('Changes','Cambios')} · ${t.changes}</span>
+ <span>${T('Run','Racha')} · ${t.loose?T('Unbroken','Sin cambio'):t.max}</span></div>`).join('')}</div></div></details>`
+}
+function sync(v,parts=true){
+ if(!$('controls')||v!==now())return;
+ const open=$('totals')?.open;
+ if(parts){makeTools(v);programView(v)}
+ editor(v);learn(v);measurements(v);
+ if(open)$('totals').open=true;
+ $('undo').disabled=!v.stack.length;$('redo').disabled=!v.later.length;
+ $('pinned').innerHTML=pinned(v);
+ scene?.update()
+}
+function explain(v,slide=0){
+ const lines=[clueFor(v),T('Read across the first row. A 1 raises a light thread. A 0 leaves a dark thread on top.','Lee la primera fila. Un 1 levanta el hilo claro. Un 0 deja el oscuro por encima.'),
+ T('Tap a square or move with arrow keys and press Space. Look at the new crossing.','Toca un cuadro o muévete con las flechas y pulsa espacio. Mira el cruce nuevo.'),
+ T('Choose Loom. Use the right arrow to see the light threads rise. Step again to see the dark thread pass through.','Elige Telar. Con la flecha derecha se levantan los hilos claros. Pulsa de nuevo para ver pasar el oscuro.'),
+ T('Measurements counts runs and changes. Program writes new rows from a starting row.','Medidas cuenta las rachas y los cambios. Programa escribe filas nuevas a partir de otra.'),
+ v.m?.second?T('Pin your first working card before editing it. Check again after the next changes.','Fija la primera tarjeta que cumpla antes de editarla. Vuelve a comprobar tras los cambios.'):v.m?T('Check your idea. A clue can help you try something different.','Comprueba tu idea. Una pista te puede sugerir otra posibilidad.'):T('Pin your card. Change one square and look for a difference in the counts.','Fija la tarjeta. Cambia un cuadro y mira qué recuentos varían.')];
+ const k=U.clamp(slide,0,lines.length-1);v.slide=k;
+ showBox(T('In steps','En pasos'),`<div class="stack">
+ <span class="mini">${k+1} / ${lines.length}</span>
+ <p id="instruction" class="ask" tabindex="-1">${lines[k]}</p>
+ <div class="row">${b('slide:-1',T('Previous','Anterior'),'lined',disabled(!k))}
+ ${k===lines.length-1?b('dismiss',T('Try it','Probar'),'go'):b('slide:1',T('Next','Siguiente')+shiftIcon(),'go')}</div></div>`,'instruction')
+}
+function help(){
+ showBox(title(),`<div class="stack">
+ <p class="ask">${T('Choose which thread goes on top. The cloth changes as you edit.','Decide qué hilo pasa por encima. La tela cambia al editar la tarjeta.')}</p>
+ <p>${T('Tap a square or a crossing on the cloth. With a keyboard, Tab to the card. Use the arrows to move and Space to switch a crossing. A dark square marked 1 means lift the light warp thread.','Toca un cuadro o un cruce de la tela. Usa Tab para ir a la tarjeta, flechas para moverte y espacio para cambiar un cruce. Un cuadro oscuro marcado con 1 levanta el hilo claro de urdimbre.')}</p>
+ <p>${T('Learn returns to the last challenge. Design gives you a free card with up to eight rows and columns. Teach makes a challenge or opens a code.','Aprender vuelve al último reto. Diseñar permite crear tarjetas de hasta ocho filas y columnas. Enseñar crea un reto o abre un código.')}</p>
+ <p>${T('Select Loom to follow the thread as it moves. Use step buttons for still views. Changing a finished row rewinds the machine so you can weave it again.','Elige Telar para seguir el hilo. Usa las flechas para ver cada paso detenido. Al editar una fila terminada el telar retrocede para volver a tejerla.')}</p>
+ <p>${T('Pin keeps one card for comparison in this tab. Undo includes edits and pin changes. A saved pattern may show an answer. Send the blank question if someone needs a fresh start.','Fijar conserva una tarjeta para comparar en esta pestaña. Puedes deshacer cambios y recuperar tarjetas fijadas. Un diseño guardado puede mostrar la respuesta. Comparte la pregunta en blanco para empezar desde cero.')}</p>
+ <div class="row">${b('about',T('How it works','Cómo funciona'),'go') }${b('nav:list',T('Challenges','Retos'),'lined')}</div></div>`)
+}
+function about(){
+ showBox(T('Inside the loom','Cómo funciona'),`<div class="stack">
+ <h3>${T('Two sets of threads','Dos grupos de hilos')}</h3>
+ <p>${T('Warp threads run along columns. The crosswise weft enters one row at a time. On this card a 1 raises the warp, so it passes above the weft. A 0 does the opposite.','Los hilos de urdimbre siguen las columnas. La trama cruza una fila cada vez. En la tarjeta el 1 levanta la urdimbre sobre la trama. El 0 hace lo contrario.')}</p>
+ <p>${T('The opening between raised and lowered threads is the shed. A shuttle carries the weft across. A comb called a reed presses it into place. The cloth advances.','La abertura entre hilos altos y bajos se llama calada. Una lanzadera lleva la trama. Un peine la junta con las filas anteriores. La tela avanza.')}</p>
+ <h3>${T('Count through a join','Cuenta al repetir')}</h3>
+ <p>${T('Follow one thread above or below the others. A run stays on one side. An unbroken line never changes sides. A long stretch on the surface is called a float. The last square joins the first when the card repeats.','Sigue un hilo por encima o por debajo. Una racha sigue por una cara. Una línea uniforme no cambia de cara. El tramo largo visible en una cara queda flotante. Al repetir se unen el último y el primer cuadro.')}</p>
+ <p>${T('Compare neighbors across each row and down each column, including the join. Count a change for each unequal pair. Columns with identical instructions can share a lift control in this model.','Compara cada par de vecinos en filas y columnas, incluida la unión. Cada par diferente suma un cambio. En este modelo las columnas con instrucciones idénticas comparten un mando.')}</p>
+ <h3>${T('Reading the signs','Interpreta las señales')}</h3>
+ <p>${T('Other side turns the cloth around its long axis. The label still describes the card as written. Flip all bits actually exchanges the two instructions. Swap axes exchanges rows and columns. A diagonal match means each row equals its corresponding column.','Otra cara gira la tela alrededor de su eje longitudinal. La etiqueta sigue describiendo la tarjeta escrita. Invertir bits intercambia las órdenes. Cambiar ejes intercambia filas y columnas. En simetría diagonal cada fila coincide con su columna.')}</p>
+ <p>${T('The smallest repeat counts columns first, then rows. Two rows can differ while a cycle still takes four rows. Divide a card into identical rectangles to look for its smallest repeating unit.','El motivo mínimo cuenta columnas y luego filas. Puede haber dos filas distintas y un ciclo de cuatro. Divide la tarjeta en rectángulos idénticos para encontrar el motivo mínimo.')}</p>
+ <h3>${T('Limits','Límites')}</h3>
+ <p>${T('The display magnifies bends and gaps. It models ordering and basic motions. A card can contain disconnected layers even when every thread changes sides. It cannot predict strength, tension or the behavior of real yarn.','La vista amplía curvas y espacios. Modela el orden y los movimientos básicos. Puede haber capas separadas aunque cada hilo cambie de cara. No predice resistencia, tensión ni el comportamiento del hilo real.')}</p>
+ <p class="small">${T('The teaching notes in the ZIP include references and the rules for counting designs.','El ZIP incluye referencias y las reglas para contar diseños.')}</p></div>`)
+}
+function teaching(){
+ const m=J.brief(draft),v=now();
+ const any=T('Any','Libre');
+ const fields=J.pool.map((a,i)=>select('goal'+i,tr(J.names[i]),a.map(x=>{
+  const n=draft.slice();n[i]=x;
+  const label=i===4?tr(J.extra[x]):x||any;
+  return [x,label+'  ·  '+safeNum(J.survey(n).count)]
+ }),draft[i])).join('');
+ return `<section class="stack heading"><span class="kicker">${title()} / ${T('For partners and teachers','Para parejas y docentes')}</span>
+ <h1 id="top" tabindex="-1">${T('Set a design challenge','Propón un diseño')}</h1>
+ <p class="intro">${T('Choose rules for a 4 × 4 card. Ask two learners to solve the same brief in different ways.','Elige reglas para una tarjeta de 4 × 4. Pide dos soluciones diferentes al mismo encargo.')}</p></section>
+ <div class="columns"><section class="stack card">
+ <h2>${T('What has to be true?','¿Qué debe cumplirse?')}</h2>
+ <p>${T('All eight threads must change sides. The last number in each option tells you how many cards would fit with that choice and your other rules.','Los ocho hilos deben cambiar de cara. El último número de cada opción indica cuántas tarjetas cumplirían esa opción y las demás reglas.')}</p>
+ <div class="fields">${fields}</div>
+ <div class="note stack" id="briefResult"><h3 id="matchCount">${safeNum(m?.total||0)} ${T('matching cards','tarjetas posibles')}</h3>
+ ${m?`<p id="briefQuestion">${tr(m.ask)}</p><code id="briefCode">${m.code}</code>
+ <div class="row">${b('open:'+m.code,T('Try it','Probar'),'go',as('tryBrief'))}${b('give:'+m.code,T('Save blank question','Guardar pregunta en blanco'),'lined',as('saveBrief'))}</div>`:
+ `<p>${T('No card meets all five settings. Change a rule to an option with a positive count, or start over. You could ask why these choices conflict.','Ninguna tarjeta cumple todo. Elige una opción con recuento positivo o empieza de nuevo. También puedes preguntar por qué son incompatibles.')}</p>`}</div>
+ <div class="row">${b('any',T('Clear rules','Borrar reglas'),'lined') }${b('about',T('Count the runs','Contar las rachas'),'flat')}</div>
+ <p class="small">${T('The count covers all 65,536 grids. A rotated or reflected design counts again whenever it differs. The total says nothing about strength.','Se revisan las 65 536 cuadrículas. Si al girar o reflejar cambia la tarjeta, se cuenta otra vez. El total no mide la resistencia.')}</p></section>
+ <div class="stack"><section class="stack card"><h2>${T('Open a code','Abrir un código')}</h2>
+ <label class="ctrl"><span>${T('Question or design','Pregunta o diseño')}</span>
+ <input id="ticket" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="44" value="${escapeHTML(typed)}" placeholder="LOOM-04" aria-describedby="issue"></label>
+ <p id="issue" class="small" role="status">${T('LOOM and WEFT open questions. WOV1 opens a design.','LOOM y WEFT abren preguntas. WOV1 abre un diseño.')}</p>
+ <div class="row">${b('preview',T('Preview','Revisar'),'go') }${b('clear',T('Clear code','Borrar código'),'flat')}</div></section>
+ <section class="card stack"><span class="mini">${T('Current activity','Actividad actual')} · ${codeOf(v)}</span>
+ <h2>${aim(v)}</h2><p>${clueFor(v)}</p>
+ <div class="row">${b('nav:return',T('Go back','Volver'),'lined') }${b('print',T('Blank sheet','Hoja en blanco'),'lined') }${b('guide',T('Teacher key','Clave docente'),'flat')}</div>
+ <p class="small">${T('Ordinary print shows the active starter. In Design it always uses a standard example. Open a new question before printing its sheet.','La impresión normal muestra el inicio de la actividad. En Diseñar siempre usa un ejemplo estándar. Abre la pregunta antes de imprimir su hoja.')}</p></section></div></div>
+ <section class="card stack"><h2>${T('Try a disagreement','Dos ideas diferentes')}</h2>
+ <p>${T('One person says eight lifts always give the same number of side changes. Ask for an example and a counterexample. Compare a plain weave and a basket weave. Does rotating a card create a new solution?','Alguien dice que ocho elevaciones siempre dan el mismo número de cambios de cara. Pide un ejemplo y un contraejemplo. Compara tafetán y esterilla. ¿Al girar la tarjeta se obtiene otra solución?')}</p>
+ <div class="row">${b('open:LOOM-14',T('Test a count','Revisar el total'),'lined') }${b('open:LOOM-20',T('Set the gallery puzzle','Probar el reto de galería'),'flat')}</div></section>`
+}
+function share(v){
+ const code=B.encode(v.q),id=v.m?.code;
+ showBox(T('Question or design?','¿Pregunta o diseño?'),`${id?`<section class="stack brief"><h3>${T('Original question','Pregunta original')}</h3>
+ <p>${T('Begin with a fresh starter. This leaves out your edits, pin and results.','Comienza con la tarjeta de partida. No incluye tus cambios, tarjeta fijada ni resultados.')}</p><code>${id}</code>
+ ${b('give:'+id,T('Save blank question','Guardar pregunta en blanco'),'go',as('blank'))}</section>`:''}
+ <section class="stack"><h3>${T('Your pattern','Tu dibujo')}</h3>
+ <p>${T('These files can reveal your solution. Only the current grid is included. They leave out your pin, history and results. No files are sent.','Estos archivos pueden revelar la solución. Solo contienen la cuadrícula actual. Se omiten la tarjeta fijada, el historial y los resultados. No se envían archivos.')}</p>
+ <label class="ctrl"><span class="mini">${T('Design code','Código del diseño')}</span><input id="code" type="text" class="mono" readonly value="${code}"></label>
+ <div class="row compact">${b('sel',T('Select code','Seleccionar código'),'flat') }${b('give:'+code,T('Save design','Guardar diseño'),'lined',as('save'))}</div>
+ <div class="row compact">${b('svg',T('Artwork · SVG','Dibujo · SVG'),'lined') }${b('csv',T('Grid · CSV','Cuadrícula · CSV'),'lined')}</div>
+ <p class="small">${T('Open the saved HTML in a browser. The artwork shows the front, repeated twice in each direction. The grid contains one card, starting at the top left.','Abre el HTML en un navegador. El dibujo muestra el frente repetido dos veces en cada dirección. La cuadrícula contiene una tarjeta desde la esquina superior izquierda.')}</p>
+ </section>`)
+}
+function previewCode(){
+ const el=$('ticket'),code=el.value.trim().toUpperCase(),m=J.find(code),q=B.decode(code);
+ if(!m&&!q){
+  $('issue').textContent=T('Unknown code. Check the letters, numbers and dashes. Nothing changed.','Código desconocido. Revisa letras, números y guiones. Nada ha cambiado.');el.setAttribute('aria-invalid','true');el.focus();return
+ }
+ showBox(m?tr(m.title):T('Open this pattern?','¿Abrir este diseño?'),`<code>${code}</code>
+ ${m?'<p class="ask">'+tr(m.ask)+'</p>':'<div class="swatch">'+A.gridCard(q)+'</div><p>'+sizeOf(q)+'</p>'}
+ <p>${book.data.has(code)?T('Resume your work in this tab. You can reset the card from the model.','Continúa el trabajo en esta pestaña. Puedes reiniciar desde el modelo.'):T('This opens a separate card.','Se abrirá una tarjeta independiente.')}</p>
+ <div class="row">${b('dismiss',T('Cancel','Cancelar'),'lined') }${b('open:'+code,T('Open','Abrir'),'go',as('confirm'))}</div>`)
+}
+let keys=false,restoreFocus=null;
+function paperCard(q,label,blank=false){
+ const a=B.inspect(q);
+ const art=blank?`<div class="hand" style="--w:${q[0].length};--h:${q.length}">${'<span></span>'.repeat(q[0].length*q.length)}</div>`:A.gridCard(q,true,true);
+ return `<figure>${art}<figcaption><b>${label}</b> · ${sizeOf(q)}</figcaption>
+ ${blank?'':`<p>${a.ones} ${T('lifts','elevaciones')} · ${a.toggles} ${T('changes','cambios')}</p>`}</figure>`
+}
+function page(v,teacher=false){
+ const m=v.m,q=m?m.initial:B.patterns[2][2];
+ const code=m?.code||B.encode(q);
+ const head=`<div class="stamp"><b>EdTech · ${title()} · ${teacher?T('Teacher key','Clave docente'):T('Pattern sheet','Ficha de tejido')}</b><span>${code}</span></div>
+ <h1>${aim(v)}</h1><p class="paperTask">${m?tr(m.ask):T('Create a new card with the same number of lifts. What changes?','Crea una tarjeta diferente con las mismas elevaciones. ¿Qué cambia?')}</p>`;
+ const goal=m?.solution||B.fresh(4),rule=n=>'<div class="rule"></div>'.repeat(n);
+ const cards=paperCard(q,T('Starter','Inicio'))+
+  (m?.second?paperCard(teacher?m.pin:q,T('Pin first','Fija primero'),!teacher):'')+
+  paperCard(teacher?goal:q,teacher?T('Example','Ejemplo'):T('Your card','Tu tarjeta'),!teacher);
+ const key=`<h2>${T('What to look for','En qué fijarte')}</h2>
+ <p>${m?tr(m.why):T('Both patterns have eight lifts. The plain weave changes sides 32 times, the diagonal starting card 16.','Ambos dibujos tienen ocho elevaciones. El tafetán cambia de cara 32 veces y la sarga inicial 16.')}</p>
+ <h2>${T('If someone is stuck','Si se necesita ayuda')}</h2>
+ <p>${m?tr(m.clue):T('Try one light thread on top, then one dark. Reverse the order on the next line.','Prueba uno claro por encima y uno oscuro. Invierte el orden en la fila siguiente.')}</p>
+ <h2>${T('Confirm the example','Comprueba el ejemplo')}</h2>
+ <p>${facts(goal).map((x,i)=>statNames()[i]+' '+x).join(' · ')}</p>
+ <h2>${T('Go further','Para profundizar')}</h2>
+ <p>${T('Ask what happens at the edge of a repeat. Would reversing every bit preserve the rules? A learner can point, demonstrate or draw.','Pregunta qué pasa al unir dos copias. ¿Se conservan las reglas al invertir todos los bits? Se puede señalar, demostrar o dibujar.')}</p>`;
+ const prompt=`<h2>${T('1 · Predict','1 · Predice')}</h2><p>${T('Which crossing would you change first? Mark it and draw one thread’s path.','¿Qué cruce cambiarías primero? Márcalo y dibuja el camino de un hilo.')}</p>${rule(2)}
+ <h2>${T('2 · Try the card','2 · Prueba la tarjeta')}</h2>
+ <p>${T('Fill each space above with 1 or 0. Count the lifts. Follow one thread into the next repeat.','Escribe 1 o 0 en cada cuadro. Cuenta las elevaciones. Sigue un hilo hasta la próxima repetición.')}</p>${rule(2)}
+ <h2>${T('3 · Show why','3 · Explica')}</h2>
+ <p>${T('Use a row, a column or a count to support your idea. Can a partner repeat your test?','Usa una fila, columna o medida para justificar tu idea. ¿Puede otra persona repetir la prueba?')}</p>${rule(2)}`;
+ return `<article class="leaf">${head}
+ <div class="sheets${q.length>=6?' roomy':''}">${cards}</div>
+ <p class="small">${T('1 lifts the light warp. 0 leaves the dark weft on top. Count changes through the edge of the repeat.','1 levanta la urdimbre clara. 0 deja arriba la trama oscura. Cuenta cambios al unir dos copias.')}</p>
+ ${teacher?key:prompt}
+ <p class="paperNote">${T('Open the code in Teach. Show your thinking with words, a sketch or the working model.','Abre el código en Enseñar. Explica con palabras, un dibujo o el modelo.')}</p></article>`
+}
+function preparePrint(){
+ if($('sheet').open){restoreFocus=document.activeElement;$('sheet').close()}
+ scene?.pause();
+ if(!$('printout').childElementCount)$('printout').innerHTML=page(now(),keys)
+}
+function endPrint(){
+ $('printout').replaceChildren();keys=false;
+ const last=restoreFocus;restoreFocus=null;
+ if(last?.isConnected&&$('sheet').contains(last)&&!$('sheet').open){$('sheet').showModal();last.focus({preventScroll:true})}
+}
+function printPage(key){
+ keys=key;
+ try{preparePrint();window.print()}finally{endPrint()}
+}
+function mount(v){
+ const panel=$('world'),canvas=$('solid'),still=$('two'),btn=$('vr');
+ let drag=null,gl=null,xr=null,frame=0,since=null,closed=false,restore=false;
+ const current=()=>!closed&&v===now()&&canvas.isConnected;
+ const removals=[];
+ function on(x,type,fn,opt=false){
+  x.addEventListener(type,fn,opt);removals.push(()=>x.removeEventListener(type,fn,opt))
+ }
+ const machine=()=>v.mode==='loom';
+ const drawing=()=>!gl||v.flat;
+ function paint(){
+  if(!current()||xr?.active())return;
+  if(drawing())still.innerHTML=machine()?A.machine(v):A.cloth(v);
+  else R.paint(gl,canvas,v)
+ }
+ function clock(){
+  if(!current())return;
+  $('play').setAttribute('aria-pressed',String(!!v.rolling));
+  if(machine()){
+   const s=U.state(v.q,v.t),label=displayState(s);
+   $('where').textContent=label;
+   $('face').textContent=s.done?sizeOf(v.q):T('Row ','Fila ')+(s.row+1)+' / '+s.h+' · '+s.mask;
+   $('play').textContent=v.rolling?T('Pause','Pausa'):s.done?T('Weave again','Tejer otra vez'):s.tick?T('Continue','Continuar'):T('Weave','Tejer');
+   $('time').max=U.length(v.q);$('time').value=Math.round(v.t);
+   $('time').setAttribute('aria-valuetext',label+' · '+$('face').textContent);
+   $('clock').textContent=Math.round(v.t)+' / '+U.length(v.q);
+   $('prev').disabled=v.t<=0;$('nextStep').disabled=s.done;
+   $('phase').textContent=({open:T('The card separates the warp into high and low threads.','La tarjeta separa la urdimbre en hilos altos y bajos.'),
+    pass:s.direction===1?T('The shuttle carries a new weft from left to right.','La lanzadera lleva la trama de izquierda a derecha.'):T('The shuttle returns from right to left with the next row.','La lanzadera vuelve de derecha a izquierda con la fila siguiente.'),
+    beat:T('The reed moves the new row next to the preceding one.','El peine empuja la nueva fila junto a la anterior.'),
+    close:T('The warp settles above or below the new weft.','La urdimbre se posa por encima o por debajo de la nueva trama.'),
+    advance:T('The cloth moves one row. The reed returns.','La tela avanza una fila. El peine vuelve.'),
+    complete:T('Every row is in place. Select Cloth to inspect a crossing.','Todas las filas están colocadas. Elige Tela para examinar un cruce.')})[s.step]
+  }else{
+   $('where').textContent=labelOf(v.r,v.c);
+   $('face').textContent=(v.back?T('Back','Revés'):T('Front','Frente'))+' · '+lifted(+v.q[v.r][v.c]^Number(v.back));
+   $('howCloth').textContent=(v.back?T('You are looking from behind. Left and right are reversed. ','Miras desde atrás. Izquierda y derecha están invertidas. '):'')+
+    (v.repeat?T('Two copies across and two down. Edit any copy. ','Dos copias por lado. Cambia cualquiera. '):'')+
+    T('Tap a crossing to change which thread goes on top.','Toca un cruce para cambiar qué hilo queda encima.')
+  }
+ }
+ function pause(){
+  if(frame)cancelAnimationFrame(frame);since=null;frame=0;v.rolling=false;
+  if(current()){clock();paint()}
+ }
+ function update(){clock();paint()}
+ function progress(t){
+  if(!current()||!v.rolling)return;
+  if(t==null||!Number.isFinite(t)){pause();return}
+  if(since==null)since=t;
+  const dt=Math.min(120,Math.max(0,t-since));since=t;
+  v.t=Math.min(U.length(v.q),v.t+dt/85);
+  if(v.t>=U.length(v.q)){pause();say(displayState(U.state(v.q,v.t)));return}
+  update()
+ }
+ function run(t){
+  if(!current()||!frame||document.hidden||xr?.active()){pause();return}
+  progress(t);
+  if(v.rolling)frame=requestAnimationFrame(run)
+ }
+ function play(){
+  if(!machine())return;
+  if(v.rolling){pause();return}
+  if(v.t>=U.length(v.q))v.t=0;
+  v.rolling=true;clock();
+  if(!xr?.active())frame=requestAnimationFrame(run)
+ }
+ function scrub(val,announce=true){
+  if(!machine()||!Number.isFinite(val))return;
+  pause();v.t=U.clamp(val,0,U.length(v.q));update();if(announce)say($('where').textContent+' · '+$('face').textContent)
+ }
+ function step(by){scrub(U.advance(v.q,v.t,by))}
+ function act(id){
+  if(id===-2||id===-3){step(id===-2?-1:1);return}
+  if(id===-4){play();return}
+  if(machine()||id<0)return;
+  const r=Math.floor(id/v.q[0].length),c=id%v.q[0].length;
+  if(S.flip(v,r,c)){sync(v);say(describe(v.q,r,c))}
+ }
+ function stopVR(){
+  xr?.close();xr=null;
+  $('vrPanel').hidden=true;btn.disabled=false;btn.hidden=true
+ }
+ function tell(key){
+  if(!current())return;
+  if(v.rolling)pause();$('vrPanel').hidden=false;
+  $('vrNote').textContent=key==='failed'?T('VR did not start. The screen controls are still available.','No se inició la RV. Puedes seguir con los controles en pantalla.'):
+   machine()?T('In VR select the middle button to weave or pause. Step with the arrows.','En RV selecciona el centro para tejer o pausar. Usa las flechas para avanzar.'):
+   T('In VR point to a crossing and select it to change the card.','En RV apunta a un cruce y selecciónalo para cambiar la tarjeta.')
+ }
+ function show(){
+  if(!current())return;
+  const flat=drawing();
+  canvas.hidden=flat;still.hidden=!flat;
+  $('drawing').hidden=!gl;$('drawing').textContent=flat?T('See 3D','Ver 3D'):T('Drawing','Dibujo');
+  $('drawing').setAttribute('aria-pressed',String(!!flat));
+  $('turns').hidden=flat;$('deep').hidden=flat;
+  $('cloth').setAttribute('aria-pressed',String(!machine()));$('loom').setAttribute('aria-pressed',String(machine()));
+  $('swatch').hidden=machine();$('progress').hidden=!machine();
+  for(const [id,key] of [['flipped','back'],['tile','repeat'],['mark','mark'],['deep','split']])$(id).setAttribute('aria-pressed',String(!!v[key]));
+  if(flat)stopVR();
+  else if(!xr)xr=BlockXR.attach({renderer:gl,button:btn,alive:current,say:tell,state:()=>v,act,update,pick:R.xrPick,roomScale:x=>R.room(x).scale,advance:progress});
+  else if(!btn.hidden)tell('ready');
+  update()
+ }
+ function mode(k){
+  pause();if(v.mode===k)return;
+  stopVR();v.mode=k;
+  [v.yaw,v.tilt]=R.defaultView(k);show();
+  say(machine()?$('where').textContent:$('face').textContent)
+ }
+ function toggle(key){
+  pause();if(key==='repeat'&&xr?.active())stopVR();v[key]=!v[key];show()
+ }
+ function turn(n){
+  const at=n===5?R.defaultView(v.mode):n===4?[0,Math.PI/2]:[v.yaw+(n===0?-.18:n===1?.18:0),v.tilt+(n===2?.16:n===3?-.16:0)];
+  R.rotate(v,...at);paint()
+ }
+ function hit(e){
+  const g=panel.getBoundingClientRect();
+  if(!drawing())return R.pointer(v,g.width,g.height,e.clientX-g.left,e.clientY-g.top);
+  if(machine())return null;
+  const map=still.querySelector('svg')?.getScreenCTM();if(!map||!map.a||!map.d)return null;
+  const x=(e.clientX-map.e)/map.a,z=(e.clientY-map.f)/map.d;
+  const {w,h,cols,rows}=F.patch(v),r=Math.floor((z-10)/58),k=Math.floor((x-10)/58);
+  if(!B.inside(rows,r)||!B.inside(cols,k))return null;
+  return {id:r%h*w+(v.back?cols-1-k:k)%w}
+ }
+ function down(e){
+  if(drag||xr?.active()||!current()||!e.isPrimary||e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,pos:hit(e),tilt:v.tilt,yaw:v.yaw,turned:false};
+  try{panel.setPointerCapture(e.pointerId)}catch{}
+ }
+ function move(e){
+  const s=drag;if(!s||s.id!==e.pointerId)return;
+  const x=(e.clientX-s.x),y=(e.clientY-s.y);
+  if(!s.turned&&Math.hypot(x,y)<7)return;
+  s.turned=true;
+  if(!drawing()){R.rotate(v,s.yaw+3*x/panel.clientWidth,s.tilt+1.62*y/panel.clientHeight);paint()}
+ }
+ function release(e){
+  const s=drag;if(!s||s.id!==e.pointerId)return;
+  drag=null;
+  if(e.type!=='pointerup'){if(s.turned){R.rotate(v,s.yaw,s.tilt);paint()}return}
+  if(!s.turned&&s.pos&&Math.hypot(e.clientX-s.x,e.clientY-s.y)<7)act(s.pos.id)
+ }
+ function fit(){
+  if(!current())return;
+  const small=getComputedStyle($('bench').parentElement).getPropertyValue('--one').trim()==='yes';
+  const parent=small?$('lead'):$('controls');
+  if($('task').parentElement!==parent){
+   if(small){$('lead').append($('task'));$('controls').append($('slot'))}
+   else{$('askHead').after($('task'));$('lead').after($('slot'))}
+  }
+  if(visibleCols(v)!==v.frame)editor(v);
+  $('bench').classList.toggle('sticky',!small&&$('bench').offsetHeight<=innerHeight-30)
+ }
+ const size=new ResizeObserver(()=>{fit();paint()});
+ function init(){try{gl=motorScene.make(canvas,R.scene)}catch{gl=null}}
+ on(panel,'pointerdown',down);on(panel,'pointermove',move);
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])on(panel,name,release);
+ on(window,'resize',fit);on(document,'visibilitychange',()=>{if(document.hidden)pause()});
+ on(canvas,'webglcontextlost',e=>{e.preventDefault();pause();stopVR();gl=null;restore=true;show()});
+ on(canvas,'webglcontextrestored',()=>{if(current()&&restore){restore=false;init();show()}});
+ on(btn,'click',pause);
+ size.observe($('bench'));size.observe($('editor'));size.observe(panel);
+ init();show();fit();
+ function close(){
+  if(closed)return;
+  pause();closed=true;size.disconnect();removals.forEach(off=>off());
+  stopVR();gl?.dispose();gl=null
+ }
+ return {update,paint,pause,play,scrub,step,act,show,mode,toggle,turn,fit,close}
+}
+function download(name,data,type='text/html;charset=utf-8'){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));
+ a.href=url;a.download=name;a.hidden=true;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),36000)
+}
+function give(code){
+ if(!B.decode(code)&&!J.find(code))return;
+ const html=pages[+es].replace('__ENTRY__',code).replace('__APP__',()=>bytes)+'\n';
+ download(T('Loom-','Telar-')+code+'.html',html)
+}
+function render(place='top',hold=false){
+ const keep=hold?Array.from(document.querySelectorAll('details[open]')).map(x=>x.id):[];
+ closeBox();scene?.close();scene=null;chrome();
+ $('main').innerHTML=area==='lab'?workbench():area==='list'?listPage():teaching();
+ if(area==='lab'){scene=mount(now());sync(now())}
+ for(const id of keep)if(id&&$(id))$(id).open=true;
+ if(!hold)window.scrollTo(0,0);
+ if(place)focus(place,hold)
+}
+function choose(code){
+ if(!S.open(book,code))return;
+ if(now().m)lastStudy=book.key;
+ area='lab';render()
+}
+function go(key){
+ if(key==='free'||key==='lab')return choose(key==='free'?S.free:lastStudy);
+ if(key==='return'){area='lab';return render()}
+ if(key==='teach'||key==='list'){area=key;render()}
+}
+function restoreFocusTo(id){
+ if(id&&$(id)&&!$(id).disabled){focus(id,true);return}
+ if(id){
+  const alt=document.querySelector('button[data-do="'+id+'"]');
+  if(alt&&!alt.disabled)alt.focus({preventScroll:true})
+ }
+}
+function here(v){return 'dot'+(v.r*v.q[0].length+v.c)}
+function change(q,focusAt=null){
+ const v=now();scene.pause();
+ if(S.edit(v,q)){
+  sync(v);say(v.notice==='rewound'?T('Card changed. The machine returned to the edited row.','Tarjeta modificada. La máquina volvió a la fila editada.'):describe(v.q,v.r,v.c))
+ }else say(T('Same card','Misma tarjeta'));
+ restoreFocusTo(focusAt)
+}
+function moveTo(v,r,c,active=true){
+ if(!S.pick(v,r,c))return;
+ sync(v);
+ if(active)focus(here(v))
+}
+function command(key){
+ const v=now(),[cmd,arg]=key.split(':'),n=Number(arg),w=v.q[0].length;
+ switch(cmd){
+  case 'open':return choose(arg);
+  case 'nav':return go(arg);
+  case 'lang':es=!es;return render('language',true);
+  case 'size':typeSize=typeSize===150?100:typeSize+25;return render('size',true);
+  case 'dismiss':return closeBox();
+  case 'help':return help();
+  case 'about':return about();
+  case 'directions':return explain(v);
+  case 'slide':return explain(v,v.slide+n);
+  case 'share':case 'export':return share(v);
+  case 'give':return give(arg);
+  case 'sel':$('code').select();return;
+  case 'svg':return download(T('Pattern','Dibujo')+'.svg',A.cloth({q:v.q,repeat:true},true)+'\n','image/svg+xml;charset=utf-8');
+  case 'csv':return download(T('Lift-card','Tarjeta')+'.csv',v.q.map(x=>[...x].join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8');
+  case 'band':band=n;return render('band'+(n+1),true);
+  case 'offers':book.offer=!book.offer;return render('offers',true);
+  case 'clear':typed='';return render('ticket',true);
+  case 'any':draft=J.pool.map(()=>0);return render('goal0',true);
+  case 'preview':return previewCode();
+  case 'print':return printPage(false);
+  case 'guide':return showBox(T('Print an answer?','¿Imprimir una solución?'),`<p>${T('The teaching page contains an example design. Keep it separate from the blank learner sheet.','La hoja docente incluye un ejemplo. Guárdala aparte de la ficha en blanco.')}</p><div class="row">${b('dismiss',T('Cancel','Cancelar'),'lined') }${b('key',T('Print key','Imprimir clave'),'go')}</div>`);
+  case 'key':closeBox();return printPage(true);
+  case 'mode':return scene.mode(arg);
+  case 'play':return scene.play();
+  case 'step':scene.step(n);if($(n<0?'prev':'nextStep').disabled)focus('time',true);return;
+  case 'rewind':return scene.scrub(0);
+  case 'finish':return scene.scrub(U.length(v.q));
+  case 'drawing':return scene.toggle('flat');
+  case 'turnOver':return scene.toggle('back');
+  case 'repeat':case 'mark':return scene.toggle(cmd);
+  case 'deep':return scene.toggle('split');
+  case 'turn':return scene.turn(n);
+  case 'dot':{
+   const r=Math.floor(n/w),c=n%w;scene.pause();
+   if(S.flip(v,r,c)){sync(v);focus(here(v),true);say(describe(v.q,r,c))}return
+  }
+  case 'page':return moveTo(v,v.r,U.clamp(v.c+n*v.frame,0,w-1));
+  case 'pin':scene.pause();S.hold(v);sync(v);say(T('Card pinned','Tarjeta fijada'));return;
+  case 'swap':case 'forget':
+   scene.pause();S[cmd](v);sync(v);return focus('pin');
+  case 'undo':case 'redo':
+   scene.pause();S.history(v,cmd==='undo');sync(v);
+   if($(cmd).disabled)focus(cmd==='undo'?'redo':'undo',true);
+   say(T('Card updated','Tarjeta actualizada'));return;
+  case 'reset':scene.pause();S.reset(v);sync(v);say(T('Starting card restored','Tarjeta inicial restaurada'));return;
+  case 'check':scene.pause();S.check(book);learn(v);return focus('answer');
+  case 'hint':scene.pause();v.help=v.clue=true;learn(v);return focus('clue');
+  case 'freeCopy':S.copy(book);return choose(S.free);
+  case 'up':window.scrollTo(0,0);return focus('top',true);
+  case 'jump':$(arg).scrollIntoView({block:'start'});return focus(arg,true);
+  case 'row':return change(B.flipRow(v.q,v.r,arg),key);
+  case 'transform':return change(B.transform(v.q,arg),key);
+  case 'style':if(!v.m)change(B.patterns[n][2],key);return;
+  case 'more':S.instruction(v,v.moves.length,'right');programView(v);return focus('cmd'+(v.moves.length-1));
+  case 'less':S.shorten(v);programView(v);return focus('cmd'+(v.moves.length-1));
+  case 'apply':{const q=S.preview(v);v.source=0;change(q);focus(here(v));return}
+  case 'worst':case 'highlight':{
+   const span=cmd==='worst'?B.inspect(v.q).worst[0]:B.spanAt(v.q,arg,v.r,v.c);
+   S.mark(v,span);scene.mode('cloth');sync(v);return focus(here(v))
+  }
+ }
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-do]');
+ if(!btn||btn.disabled||btn.closest('[hidden]')||$('sheet').open&&!$('sheet').contains(btn)||btn.id==='vr')return;
+ command(btn.dataset.do)
+});
+document.addEventListener('input',e=>{
+ const x=e.target;
+ if(x.id==='ticket'){typed=x.value;x.removeAttribute('aria-invalid')}
+ if(x.id==='time')scene.scrub(+x.value,false)
+});
+document.addEventListener('change',e=>{
+ const x=e.target,k=x.id,n=+x.value,v=now();
+ if(k==='lesson')return choose(x.value);
+ if(k.startsWith('goal')){
+  draft[+k.slice(4)]=n;render(k,true);say($('matchCount').textContent);return
+ }
+ if(k==='editRow'){moveTo(v,n,v.c,false);restoreFocusTo(k);return}
+ if(k==='width'||k==='height'){
+  if(!v.m)change(B.resize(v.q,k==='width'?n:v.q[0].length,k==='height'?n:v.q.length),k);return
+ }
+ if(k==='seed')v.source=n;
+ else if(k==='group')v.group=n;
+ else if(k.startsWith('cmd'))S.instruction(v,+k.slice(3),x.value);
+ else return;
+ programView(v);restoreFocusTo(k);say($('rows').textContent)
+});
+document.addEventListener('keydown',e=>{
+ if($('sheet').open)return;
+ if(e.key==='Enter'&&e.target.id==='ticket'){e.preventDefault();previewCode()}
+ if(e.key==='Escape')scene?.pause();
+ if(!e.target.hasAttribute('data-cell')||e.metaKey||e.shiftKey||e.altKey)return;
+ const v=now(),r=v.r,c=v.c,w=v.q[0].length,h=v.q.length;
+ const next={ArrowLeft:[r,c-1],ArrowRight:[r,c+1],ArrowUp:[r-1,c],ArrowDown:[r+1,c],
+  Home:[e.ctrlKey?0:r,0],End:[e.ctrlKey?h-1:r,w-1]}[e.key];
+ if(next){e.preventDefault();moveTo(v,B.mod(next[0],h),B.mod(next[1],w))}
+});
+$('sheet').addEventListener('cancel',e=>{e.preventDefault();closeBox()});
+window.addEventListener('pagehide',()=>scene?.pause());
+window.addEventListener('beforeprint',preparePrint);window.addEventListener('afterprint',endPrint);
+render('');
+})();
+</script>
+<footer class="edRelease" lang="en"><nav aria-label="EdTech library"><a href="../../Learn.html">Learning library · <span lang="es">Biblioteca</span></a> &nbsp; <a href="https://github.com/graytomas11-crypto/open-public-good-tools">GitHub</a></nav>
+<strong>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</strong><br>Save this page with Ctrl+S or Cmd+S. For print materials, get the ZIP from the library.
+<br><span lang="es">Guarda esta página con Ctrl+S o Cmd+S. El ZIP incluye material para imprimir.</span></footer>
+</body>
+</html>

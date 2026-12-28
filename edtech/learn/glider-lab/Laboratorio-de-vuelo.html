@@ -1,0 +1,2042 @@
+<!doctype html>
+<html lang="es" data-task="AIR-01">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Laboratorio de vuelo · EdTech</title>
+<meta name="robots" content="index, follow">
+<meta name="description" content="Diseña un planeador, compara vuelos con viento y comparte un reto de aterrizaje. Veinticuatro actividades sin conexión en español e inglés.">
+<meta property="og:title" content="Laboratorio de vuelo · EdTech">
+<meta property="og:description" content="Diseña un planeador, compara vuelos con viento y comparte un reto de aterrizaje. Veinticuatro actividades sin conexión en español e inglés.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/glider-lab/Laboratorio-de-vuelo.html">
+<meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/preview.png">
+<meta property="og:image:alt" content="EdTech · Open Public Good Tools">
+<!--
+MIT License
+
+Copyright (c) 2026 Open Public Good Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>*{box-sizing:border-box;min-width:0}
+html{--paper:#f8f8f8;--ink:#141414;--line:#cfcfca;--mid:#474747;--faint:#eeeeee;--max:1280px;--edge:clamp(16px,4.1vw,68px);--radius:20px;background:var(--paper);color:var(--ink);font:100%/1.46 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-block:20px}
+body,p,h1,h2,h3,ul,ol,figure,dl,dd,fieldset{margin:0}
+body{overflow-wrap:anywhere;letter-spacing:-.011em;font-size:1.04rem}
+[hidden],#paper{display:none!important}
+body:has(#box[open]){overflow:hidden}
+a,button,select,input,textarea,summary{color:inherit;font:inherit;letter-spacing:inherit;accent-color:var(--ink)}
+a,summary,button,select,input[type=range]{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+button,summary{min-height:44px;min-width:44px;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:100px;font-weight:640;font-size:.947rem;letter-spacing:-.015em;line-height:1.21;border:1px solid transparent;padding:10px 17px;word-break:normal;overflow-wrap:anywhere;background:none;flex-shrink:0;max-width:100%;transition:background-color .13s,border-color .13s}
+button svg{flex:none}
+button:disabled{cursor:default;background:#f5f5f3;color:#656565;border-color:#dddcd7}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #121212;outline-offset:3px;box-shadow:0 0 0 3px white}
+button:active:not(:disabled){translate:0 1px}
+.black,.toggle[aria-pressed=true]{background:var(--ink);color:white}
+.soft,.toggle{background:var(--faint)}
+.flat{padding-inline:13px}
+.outline,.circle,.answer{background:transparent;border:1px solid #aaaaa6}
+.circle{padding:8px;min-width:44px;border-radius:99px;font-size:1rem}
+.black,.outline{font-weight:650}
+.widebutton{width:100%;min-height:52px;justify-content:space-between;border-radius:13px;padding-inline:20px}
+@media(hover:hover){
+ .soft:hover:not(:disabled),.toggle:hover:not(:disabled):not([aria-pressed=true]),.flat:hover:not(:disabled),.outline:hover:not(:disabled),.circle:hover{background:#dededb}
+ .black:hover:not(:disabled){background:#363636}
+ .answer:hover{color:white;background:var(--ink)}
+}
+input,select,textarea{width:100%;display:block;border:1px solid #999995;background:#fff;color:#111;border-radius:12px;min-height:48px;min-width:44px;font-size:max(16px,1rem);padding:11px 13px}
+select{padding-right:29px;white-space:normal;text-overflow:ellipsis}
+textarea,code,.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.008em}
+textarea{resize:vertical;line-height:1.4}
+.field{display:grid;gap:6px;align-content:start}
+.field span{font-weight:640;font-size:.91rem}
+hr{border:none;border-top:1px solid var(--line);width:100%}
+summary{padding:12px 0;font-weight:650}
+details{border-block:1px solid var(--line)}
+details[open]{padding-bottom:18px}
+small,.small{font-size:.906rem;line-height:1.44;color:var(--mid);font-weight:470}
+h1,h2,h3,.brand{line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2.28rem,4.1vw + .57rem,4.22rem);font-weight:705;letter-spacing:-.051em}
+h2{font-size:clamp(1.48rem,1.03vw + 1.06rem,2.14rem);font-weight:700}
+h3{font-size:1.24rem;letter-spacing:-.032em}
+h1:focus,h2:focus,main:focus{outline:none}
+ul,ol{padding-left:1.35em}
+li+li{margin-top:.45em}
+.line,.row,.tools,.bar,nav,.headline,.eyebrow{display:flex;align-items:center;flex-wrap:wrap}
+.line,.headline,.bar{justify-content:space-between}
+.line,.row{gap:9px}
+.stack{display:grid;gap:19px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));align-items:start;gap:13px}
+.kicker,.mini,.eyebrow,.chip{font:620 .785rem/1.39 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.055em;text-transform:uppercase}
+.eyebrow{gap:8px 15px;margin-bottom:11px;color:var(--mid)}
+.eyebrow span+span{padding-left:14px;border-left:1px solid #acaca8}
+.card{border:1px solid #dcdcdc;border-radius:var(--radius);padding:clamp(20px,2.42vw,40px);background:white}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip:focus{display:block;padding:16px;background:#fff;font-weight:600}
+#mast{border-bottom:1px solid var(--line)}
+#mast .bar{padding-block:14px;gap:8px}
+.bar,main{width:calc(100% - 2*var(--edge));max-width:var(--max);margin-inline:auto}
+.brand{display:flex;gap:10px;align-items:center;font-size:1.29rem;font-weight:740;letter-spacing:-.045em}
+nav,.tools{gap:4px}
+nav button{padding-inline:16px}
+main{padding:clamp(24px,3vw,52px) 0 clamp(34px,5vw,88px)}
+.headline{gap:16px 32px;margin-bottom:clamp(22px,2.25vw,36px);align-items:end}
+.headline>div:first-child{flex:1 1 22rem}
+#foot{border-top:1px solid var(--line)}
+#foot .bar{gap:12px;padding-block:22px 32px}
+#foot .bar>span{color:var(--mid);font-size:.91rem}
+#box{margin:auto;border:0;border-radius:var(--radius);background:white;max-height:calc(100dvh - 30px);width:min(640px,100% - 28px);max-width:calc(100% - 28px);padding:0;color:inherit;overflow-y:auto}
+#box.wide{width:min(1090px,100% - 28px)}
+#box::backdrop{background:#080808a8}
+.dialogBody{padding:0 clamp(16px,3vw,35px) clamp(16px,3vw,35px)}
+.dialogBar{align-items:start;position:relative;flex-wrap:nowrap;gap:14px;background:white;border-bottom:1px solid var(--line);padding-top:23px;padding-bottom:16px}
+.dialogBar h2{margin-top:5px}
+[role=status]:empty{display:none}
+@media(max-width:1010px),(max-width:62rem){
+ #mast .bar{display:grid;grid-template-columns:1fr auto}
+ #mast nav{grid-row:2;grid-column:1/-1;justify-content:center}
+}
+@media(max-width:620px){
+ html{--edge:15px;--radius:16px}
+ #mast .bar{display:flex;justify-content:space-between;padding-block:12px}
+ #mast nav{order:3;width:100%;justify-content:space-between;gap:2px}
+ #mast nav button{padding-inline:10px;flex:1 1 auto;font-size:.9rem}
+ #mast .tools{gap:3px}
+ #mast .tools .flat{padding-inline:7px;font-size:.87rem}
+ #mast .brand svg{width:24px}
+ .brand{gap:6px;font-size:1.12rem}
+ .line,.row{gap:7px}
+ .eyebrow{gap:5px 9px}
+ .eyebrow span+span{padding-left:9px}
+ .card{padding:18px}
+}
+@media(max-width:410px){
+ #mast .bar{gap:2px}
+ #mast .tools{display:contents}
+ #mast .tools .flat{padding-inline:4px}
+ #mast .tools .circle{border-color:transparent}
+ #mast nav button{padding-inline:6px}
+ #mast .brand svg{display:none}
+ .headline{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+select{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 48%,currentColor 49% 65%,transparent 66%),linear-gradient(-45deg,transparent 48%,currentColor 49% 65%,transparent 66%);background-size:9px 9px;background-position:right 22px center,right 14px center;background-repeat:no-repeat}
+button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+@media(forced-colors:active){select{appearance:auto;background-image:none}}
+html{--max:1320px;--edge:clamp(18px,5.5vw,100px);--radius:22px;--light:#ececeb}
+#mast{background:#fff}
+main{padding:clamp(24px,2.8vw,52px) 0 40px}
+#bench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr);align-items:start;gap:clamp(20px,2vw,34px)}
+#display{gap:16px;position:sticky;top:12px}
+#machine{background:#151515;color:white;display:grid;border-radius:var(--radius);overflow:hidden;position:relative;border:1px solid #1a1a1a;isolation:isolate}
+#machine.shade{background:radial-gradient(ellipse at 48% 45%,#434343 0%,#222 45%,#101010 82%)}
+#machine.shade:before{content:"";position:absolute;inset:33px 0 82px;pointer-events:none;background-image:radial-gradient(#ffffff32 .69px,transparent .92px);background-position:center center;background-size:21px 21px;z-index:-1;mask-image:radial-gradient(ellipse,black,transparent 75%)}
+#machine .line{padding:14px 18px;gap:8px}
+#machine .kicker{padding-inline:7px;color:#dedede}
+#machine .row{gap:4px}
+#machine .tabs{gap:1px}
+#machine button{min-height:44px;min-width:44px;font-size:.91rem;padding:8px 14px;border-radius:100px;color:white;background:none}
+#machine button.circle{border:1px solid #747474;padding:7px}
+#machine button:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px black}
+#machine button.lens[aria-pressed=true],#machine button:hover{background:#fff;color:#101010}
+#world{position:relative;width:100%;height:clamp(270px,25vw,399px);background:transparent;overflow:hidden}
+#world.interactive{touch-action:none;cursor:grab}
+#world.interactive:active{cursor:grabbing}
+#world:focus-visible{outline:2px solid white;outline-offset:-5px;border-radius:10px}
+#model,#flat,#flat svg{width:100%;height:100%;position:absolute;inset:0;display:block}
+#machine.flying #world{mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)}
+#machine.flying #world:focus-visible{mask-image:none}
+#world #flat svg{max-width:100%;padding:0 2%}
+#meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:19px 23px 23px;background:#121212;border-top:1px solid #4b4b4b}
+#meters small{display:block;color:#d4d4d4;font-size:.88rem;font-weight:490}
+#meters strong{display:block;line-height:1.17;font-size:clamp(1.25rem,1.57vw,1.7rem);font-weight:555;letter-spacing:-.042em;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+#display #machine #camera{padding-block:10px 16px}
+#camera .plotNote{font-size:.92rem;line-height:1.46;color:#e2e2e2;min-height:44px;display:flex;align-items:center}
+#timebar{display:grid;gap:2px}
+#pace button.black{padding:14px 24px;font-size:1.01rem;min-width:min(132px,100%)}
+#timebar .timeline,.adjust{display:grid;grid-template-columns:auto minmax(54px,1fr) auto;align-items:center;gap:13px}
+input[type=range]{padding:0;min-width:44px;min-height:44px;margin:0;border:none;accent-color:#161616;background:none}
+#timebar .scale{font-size:.875rem}
+#headset{display:grid;gap:9px;align-items:center;grid-template-columns:auto 1fr}
+#headset button{background:var(--light)}
+.workcard{gap:17px;padding:clamp(20px,2vw,32px)}
+.workcard .goal{line-height:1.2;font-size:1.33rem;font-weight:695}
+.lineGoal{font-size:1.31rem;line-height:1.275;font-weight:640;letter-spacing:-.034em}
+.tiny{gap:7px}.compact{gap:11px}.smallgap{gap:15px}
+.weather{display:flex;gap:7px 14px;flex-wrap:wrap;font-size:.91rem;font-weight:545;color:#494949}
+hr{margin:0}
+.slide label{font-size:.99rem;font-weight:650}
+.slide strong{font-size:1.13rem;font-weight:670;letter-spacing:-.03em;text-align:right}
+.slide{display:grid;gap:6px}
+.adjust button{border:1px solid #b2b2b2}
+.adjust input[type=range]{width:100%}
+.knobs{gap:15px}
+.group{gap:4px}
+.group button{font-size:.92rem;flex:1 1 auto;padding-inline:12px}
+.allButtons{gap:3px}
+.allButtons .row{gap:1px}
+.allButtons button{padding-inline:9px}
+button.plain{border-color:transparent}
+button.plain:disabled{background:transparent;border-color:transparent;color:#6b6b6b}
+#prediction:empty,#finding:empty{display:none}
+#finding:focus-visible{outline:2px solid #161616;border-radius:9px;outline-offset:3px}
+#finding{scroll-margin-top:25px}
+.result{border-top:1px solid var(--line);padding-top:18px;gap:14px}
+.result h3,.record h3{line-height:1.24}
+.criteria{list-style:none;display:grid;gap:10px;padding:0}
+.criteria li{margin:0;border-left:3px solid #161616;padding-left:12px}
+.score{display:grid;gap:9px}
+.score .line strong{font-size:.96rem}
+.answerText,.suggest{background:#f4f4f4;border-radius:16px;padding:15px}
+.ask{font-weight:620}
+#more{margin-top:clamp(27px,4vw,65px)}
+.extra{display:grid;gap:21px;border-top:1px solid #cfcfca;padding-top:23px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile,.mission{color:#111;background:white;border:1px solid #d3d3d3;border-radius:17px;align-items:start;text-align:left;justify-content:start;display:grid}
+.tile{padding:22px;gap:21px;font-size:1.08rem;align-content:start}
+.tile small{display:block;margin-top:8px}
+.tile:hover,.mission:hover{background:#f0f0f0;border-color:#777}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:14px}
+.mission{align-content:start;gap:9px;padding:22px}
+.mission[aria-current=true]{border:2px solid black}
+.mission strong{font-size:1.23rem;line-height:1.13;letter-spacing:-.035em}
+.record{border:1px solid #d6d6d6;border-radius:15px;padding:17px}
+.readings{display:grid;gap:0}
+.readings>div{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #ccc;gap:6px 16px;padding:9px 0}
+.readings dd{font-weight:625;font-variant-numeric:tabular-nums}
+.readings>div:last-child{border-bottom:0}
+.sketch{background:#151515;border-radius:13px}
+.sketch svg,.forces svg{display:block;width:100%;height:auto}
+.forces{background:#f5f5f5;border-radius:15px}
+.forces svg{max-height:245px}
+.equation{font-size:1.12rem;font-weight:610;background:#f5f5f5;padding:15px;line-height:1.62}
+.duo,.printTable{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.94rem}
+.duo td,.duo th{text-align:right;border-block:1px solid #d2d2d2;padding:11px 4px}
+.duo th:first-child{text-align:left}
+.bars{display:grid;gap:6px}
+.chartChoice{border-radius:10px;display:grid;grid-template-columns:minmax(75px,22%) 1fr minmax(90px,26%);width:100%;padding:11px 14px;border:2px solid transparent;text-align:left}
+.chartChoice>span:last-child{text-align:right}
+.chartChoice:hover{background:var(--light)}
+.chartChoice[aria-current=true]{border-color:currentColor}
+.scaleRow{background:var(--light);height:15px;border-radius:3px;position:relative}
+.scaleRow span{position:absolute;top:0;height:100%;background:var(--ink);border-radius:3px}
+#source,#outCode{font-family:ui-monospace,Menlo,monospace}
+#machine #camera .tools{max-width:100%}
+#strip .tabs,#timebar .row,.slide .line strong,#mast .tools{max-width:100%}
+@media(max-width:1000px),(max-width:63rem){
+ html{--edge:clamp(15px,3vw,35px)}
+ #bench{grid-template-columns:minmax(0,1fr) minmax(318px,.86fr)}
+ #meters,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #display{position:static}
+ #world{height:clamp(240px,28vw,350px)}
+ #machine button.lens{padding-inline:10px}
+}
+@media(max-width:784px),(max-width:52rem){
+ #bench{grid-template-columns:minmax(0,1fr)}
+ main{max-width:690px}
+ #world{height:clamp(180px,47vw,345px)}
+ #meters{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .allButtons>.row{max-width:100%}
+ #timebar .scale{display:none}
+}
+@media(max-width:600px),(max-width:36rem){
+ html{--edge:15px;--radius:17px}
+ main{padding:22px 0 26px}
+ h1{font-size:clamp(1.85rem,7.5vw,2.6rem)}
+ #intro .eyebrow{font-size:.7rem;gap:6px 10px}
+ .headline{gap:11px;margin-bottom:16px}
+ .headline .row{gap:5px}
+ .headline button{padding:8px 13px;font-size:.91rem}
+ #machine .line{padding:7px 9px 1px;gap:5px}
+ #machine .tabs{gap:2px}
+ #machine button.lens{font-size:.865rem;padding-inline:9px}
+ #machine button.circle{border:0}
+ #machine .kicker{display:none}
+ #machine #camera button.quiet{display:none}
+ #machine #camera .tools>svg{display:none}
+ #display #machine #camera{padding:0 9px 5px;gap:3px}
+ #camera .tools{gap:1px}
+ #meters{padding:14px 15px 16px;gap:8px}
+ #meters small{font-size:.8rem}
+ #meters strong{font-size:1.12rem}
+ #display{gap:10px}
+ #pace,#pace .row{gap:5px}
+ #pace button,#pace button.black{min-width:44px;padding:9px 12px;font-size:.944rem}
+ #pace button.circle{padding:9px 5px}
+ .workcard{gap:13px}
+ .tile{padding:18px}
+ #more .extra{gap:13px}
+ #timebar .timeline{gap:10px}
+ .chartChoice{grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:.92rem}
+ .scaleRow{grid-column:1/-1;order:3}
+ #headset{grid-template-columns:1fr}
+}
+@media(max-width:422px),(max-width:27rem){
+ #meters{grid-template-columns:1fr 1fr}
+ #meters>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px}
+ #meters strong{font-size:1rem}#meters small{font-size:.77rem}
+ #machine button.lens{padding:7px;font-size:.843rem}
+ #world{height:clamp(162px,43vw,207px)}
+ .tiles{grid-template-columns:1fr}
+ .tile{grid-template-columns:auto 1fr;gap:15px}
+ #pace .row{flex:1 1 auto}
+ #pace button.black,#pace button.soft{flex:1 1 auto}
+ #pace button{font-size:.85rem}
+}
+@media(max-width:345px){
+ #machine .tabs{gap:0}
+ #machine button.lens{padding-inline:6px}
+}
+@media(max-height:700px){#display{position:static}}
+@media(forced-colors:active){
+ #machine{border:2px solid CanvasText}
+ #machine button.lens[aria-pressed=true]{border:2px solid currentColor}
+ .scaleRow span{border:3px solid CanvasText}
+ #machine .line .lens,.tile,.mission{border:1px solid currentColor}
+}
+
+.onPhone{display:none}
+#display,#work,#finding{scroll-margin-top:15px}
+@media(max-width:784px),(max-width:52rem){
+ .onPhone{display:flex;max-width:100%}
+ .askPhone{font-size:1.07rem;font-weight:590;display:block;margin-top:7px;line-height:1.24}
+ .switchRow button{font-size:.9rem;padding-inline:12px}
+}
+
+#machine button.switchWing{border:1px solid #999}
+#grips{position:absolute;inset:0;pointer-events:none;color:white}
+#grips span{position:absolute;width:30px;height:30px;border-radius:50%;background:#1c1c1cba;border:2px solid white;transform:translate(-50%,-50%);box-shadow:0 0 0 6px #fafafa22}
+#grips span:before,#grips span:after{position:absolute;content:"";top:9px;width:6px;height:6px;border-left:2px solid white;border-top:2px solid white;transform:rotate(-45deg);left:5px}
+#grips span:after{left:auto;right:5px;transform:rotate(135deg)}
+#grips b{position:absolute;right:11px;top:8px;background:#101010;color:white;border-radius:20px;font-size:.9rem;padding:3px 10px}
+#world:has(#grips:not([hidden])){cursor:ew-resize}
+.sizeTip{font-size:.91rem;max-width:100%}
+
+.windInvite{background:#e9e9e9;border-radius:17px;padding:24px;gap:18px}
+.windInvite h3{margin-bottom:6px}
+.windBoard{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,50px);align-items:start}
+#windReport:empty{display:none}#windReport{background:#f5f5f5;padding:17px;border-radius:14px}
+@media(max-width:790px),(max-width:52rem){.windBoard{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ @page{margin:12mm}
+ html,body{--edge:0!important;background:white!important;color:black!important;font:11.5pt/1.26 -apple-system,BlinkMacSystemFont,Arial,sans-serif!important;letter-spacing:0}
+ html body #paper{display:block!important}
+ body>div:not(#paper),dialog,dialog[open],dialog::backdrop,body::after,body::before{display:none!important}
+ body:has(#box[open]){overflow:visible}
+ #paper header,#paper footer{font-size:9.3pt;font-weight:650}
+ #paper header{border-bottom:.45mm solid black;padding-bottom:2mm}
+ #paper footer{border-top:.25mm solid black;padding-top:2mm;margin-top:3mm}
+ #paper h1{font-size:19pt;line-height:1.1;margin:3mm 0}
+ #paper p{margin:2.5mm 0}
+ #paper .spaces{height:12mm;border-bottom:.16mm solid #777}
+ #paper .plot{height:34mm;border:.24mm solid #555}
+ #paper table{font-size:10pt;width:100%;border-collapse:collapse;text-align:left;margin:4mm 0;table-layout:fixed}
+ #paper th,#paper td{border:.22mm solid #666;padding:1.5mm;height:8mm;overflow-wrap:anywhere}
+ #paper th:first-child{width:21mm}
+ #paper .testLine{display:grid;grid-template-columns:43mm 1fr;align-items:center;font-size:10pt;gap:2mm}
+ #paper svg{width:100%;display:block;height:auto}
+}</style>
+<style>.edRelease{border-top:1px solid #858585;color:#303030;background:#f6f6f4;margin:2rem auto 0;padding:1.5rem clamp(1rem,4vw,3rem);font:normal .96rem/1.65 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.edRelease nav{display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto .6rem;position:static}
+.edRelease nav a{color:#171717;text-decoration:underline;text-underline-offset:.23em;padding:.4rem}
+@media print{.edRelease{display:none!important}}</style></head>
+<body>
+<div id="page">
+<a id="skip" class="skip" href="#main">Laboratorio de vuelo</a>
+<header id="mast"><h1>Laboratorio de vuelo · EdTech</h1></header>
+<main id="main" tabindex="-1">
+<div id="intro"></div>
+<div id="bench">
+<section id="display" class="stack" aria-labelledby="vizName">
+<h2 class="sr" id="vizName"></h2>
+<div id="machine">
+<div id="strip" class="line"></div>
+<div id="world" tabindex="0" role="img">
+<canvas id="model" aria-hidden="true"></canvas>
+<div id="flat" aria-hidden="true" hidden></div><div id="grips" hidden aria-hidden="true"><span></span><span></span><b></b></div>
+</div>
+<div id="camera" class="line"></div>
+<div id="meters"></div>
+</div>
+<div id="timebar"></div>
+<div id="headset" hidden><button id="xr" type="button" hidden></button><span id="xrMsg" class="small"></span></div>
+</section>
+<div id="work"></div>
+</div>
+<div id="more"></div>
+</main>
+<footer id="foot"></footer>
+</div>
+<dialog id="box" aria-labelledby="dialogTitle"><h2 id="dialogTitle">EdTech</h2></dialog>
+<div id="speak" role="status" class="sr"></div>
+<div id="paper"></div>
+<noscript>Enable JavaScript to try a flight. / Activa JavaScript para probar un vuelo.</noscript>
+<script>(function(){
+'use strict';
+const pages=["\u003c!doctype html>\n\u003chtml lang=\"en\" data-task=\"__TASK__\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta name=\"robots\" content=\"noindex,nofollow\">\n\u003cmeta name=\"referrer\" content=\"no-referrer\">\n\u003cmeta name=\"description\" content=\"Build a glider, compare flights in wind and share a landing challenge. Twenty-four offline design activities in English and Spanish.\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'\">\n\u003ctitle>Glider lab · EdTech\u003c/title>\n\u003c!--\nMIT License\n\nCopyright (c) 2026 Open Public Good Tools contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n-->\n\u003cstyle>*{box-sizing:border-box;min-width:0}\nhtml{--paper:#f8f8f8;--ink:#141414;--line:#cfcfca;--mid:#474747;--faint:#eeeeee;--max:1280px;--edge:clamp(16px,4.1vw,68px);--radius:20px;background:var(--paper);color:var(--ink);font:100%/1.46 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-block:20px}\nbody,p,h1,h2,h3,ul,ol,figure,dl,dd,fieldset{margin:0}\nbody{overflow-wrap:anywhere;letter-spacing:-.011em;font-size:1.04rem}\n[hidden],#paper{display:none!important}\nbody:has(#box[open]){overflow:hidden}\na,button,select,input,textarea,summary{color:inherit;font:inherit;letter-spacing:inherit;accent-color:var(--ink)}\na,summary,button,select,input[type=range]{cursor:pointer}\n:focus-visible{outline:3px solid currentColor;outline-offset:3px}\nbutton,summary{min-height:44px;min-width:44px;touch-action:manipulation}\nbutton{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:100px;font-weight:640;font-size:.947rem;letter-spacing:-.015em;line-height:1.21;border:1px solid transparent;padding:10px 17px;word-break:normal;overflow-wrap:anywhere;background:none;flex-shrink:0;max-width:100%;transition:background-color .13s,border-color .13s}\nbutton svg{flex:none}\nbutton:disabled{cursor:default;background:#f5f5f3;color:#656565;border-color:#dddcd7}\nbutton:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #121212;outline-offset:3px;box-shadow:0 0 0 3px white}\nbutton:active:not(:disabled){translate:0 1px}\n.black,.toggle[aria-pressed=true]{background:var(--ink);color:white}\n.soft,.toggle{background:var(--faint)}\n.flat{padding-inline:13px}\n.outline,.circle,.answer{background:transparent;border:1px solid #aaaaa6}\n.circle{padding:8px;min-width:44px;border-radius:99px;font-size:1rem}\n.black,.outline{font-weight:650}\n.widebutton{width:100%;min-height:52px;justify-content:space-between;border-radius:13px;padding-inline:20px}\n@media(hover:hover){\n .soft:hover:not(:disabled),.toggle:hover:not(:disabled):not([aria-pressed=true]),.flat:hover:not(:disabled),.outline:hover:not(:disabled),.circle:hover{background:#dededb}\n .black:hover:not(:disabled){background:#363636}\n .answer:hover{color:white;background:var(--ink)}\n}\ninput,select,textarea{width:100%;display:block;border:1px solid #999995;background:#fff;color:#111;border-radius:12px;min-height:48px;min-width:44px;font-size:max(16px,1rem);padding:11px 13px}\nselect{padding-right:29px;white-space:normal;text-overflow:ellipsis}\ntextarea,code,.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.008em}\ntextarea{resize:vertical;line-height:1.4}\n.field{display:grid;gap:6px;align-content:start}\n.field span{font-weight:640;font-size:.91rem}\nhr{border:none;border-top:1px solid var(--line);width:100%}\nsummary{padding:12px 0;font-weight:650}\ndetails{border-block:1px solid var(--line)}\ndetails[open]{padding-bottom:18px}\nsmall,.small{font-size:.906rem;line-height:1.44;color:var(--mid);font-weight:470}\nh1,h2,h3,.brand{line-height:1.06;letter-spacing:-.04em;text-wrap:balance}\nh1{font-size:clamp(2.28rem,4.1vw + .57rem,4.22rem);font-weight:705;letter-spacing:-.051em}\nh2{font-size:clamp(1.48rem,1.03vw + 1.06rem,2.14rem);font-weight:700}\nh3{font-size:1.24rem;letter-spacing:-.032em}\nh1:focus,h2:focus,main:focus{outline:none}\nul,ol{padding-left:1.35em}\nli+li{margin-top:.45em}\n.line,.row,.tools,.bar,nav,.headline,.eyebrow{display:flex;align-items:center;flex-wrap:wrap}\n.line,.headline,.bar{justify-content:space-between}\n.line,.row{gap:9px}\n.stack{display:grid;gap:19px;align-content:start;grid-template-columns:minmax(0,1fr)}\n.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));align-items:start;gap:13px}\n.kicker,.mini,.eyebrow,.chip{font:620 .785rem/1.39 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.055em;text-transform:uppercase}\n.eyebrow{gap:8px 15px;margin-bottom:11px;color:var(--mid)}\n.eyebrow span+span{padding-left:14px;border-left:1px solid #acaca8}\n.card{border:1px solid #dcdcdc;border-radius:var(--radius);padding:clamp(20px,2.42vw,40px);background:white}\n.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}\n.skip:focus{display:block;padding:16px;background:#fff;font-weight:600}\n#mast{border-bottom:1px solid var(--line)}\n#mast .bar{padding-block:14px;gap:8px}\n.bar,main{width:calc(100% - 2*var(--edge));max-width:var(--max);margin-inline:auto}\n.brand{display:flex;gap:10px;align-items:center;font-size:1.29rem;font-weight:740;letter-spacing:-.045em}\nnav,.tools{gap:4px}\nnav button{padding-inline:16px}\nmain{padding:clamp(24px,3vw,52px) 0 clamp(34px,5vw,88px)}\n.headline{gap:16px 32px;margin-bottom:clamp(22px,2.25vw,36px);align-items:end}\n.headline>div:first-child{flex:1 1 22rem}\n#foot{border-top:1px solid var(--line)}\n#foot .bar{gap:12px;padding-block:22px 32px}\n#foot .bar>span{color:var(--mid);font-size:.91rem}\n#box{margin:auto;border:0;border-radius:var(--radius);background:white;max-height:calc(100dvh - 30px);width:min(640px,100% - 28px);max-width:calc(100% - 28px);padding:0;color:inherit;overflow-y:auto}\n#box.wide{width:min(1090px,100% - 28px)}\n#box::backdrop{background:#080808a8}\n.dialogBody{padding:0 clamp(16px,3vw,35px) clamp(16px,3vw,35px)}\n.dialogBar{align-items:start;position:relative;flex-wrap:nowrap;gap:14px;background:white;border-bottom:1px solid var(--line);padding-top:23px;padding-bottom:16px}\n.dialogBar h2{margin-top:5px}\n[role=status]:empty{display:none}\n@media(max-width:1010px),(max-width:62rem){\n #mast .bar{display:grid;grid-template-columns:1fr auto}\n #mast nav{grid-row:2;grid-column:1/-1;justify-content:center}\n}\n@media(max-width:620px){\n html{--edge:15px;--radius:16px}\n #mast .bar{display:flex;justify-content:space-between;padding-block:12px}\n #mast nav{order:3;width:100%;justify-content:space-between;gap:2px}\n #mast nav button{padding-inline:10px;flex:1 1 auto;font-size:.9rem}\n #mast .tools{gap:3px}\n #mast .tools .flat{padding-inline:7px;font-size:.87rem}\n #mast .brand svg{width:24px}\n .brand{gap:6px;font-size:1.12rem}\n .line,.row{gap:7px}\n .eyebrow{gap:5px 9px}\n .eyebrow span+span{padding-left:9px}\n .card{padding:18px}\n}\n@media(max-width:410px){\n #mast .bar{gap:2px}\n #mast .tools{display:contents}\n #mast .tools .flat{padding-inline:4px}\n #mast .tools .circle{border-color:transparent}\n #mast nav button{padding-inline:6px}\n #mast .brand svg{display:none}\n .headline{gap:12px}\n}\n@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}\nselect{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 48%,currentColor 49% 65%,transparent 66%),linear-gradient(-45deg,transparent 48%,currentColor 49% 65%,transparent 66%);background-size:9px 9px;background-position:right 22px center,right 14px center;background-repeat:no-repeat}\nbutton:disabled{opacity:1;-webkit-text-fill-color:currentColor}\n@media(forced-colors:active){select{appearance:auto;background-image:none}}\nhtml{--max:1320px;--edge:clamp(18px,5.5vw,100px);--radius:22px;--light:#ececeb}\n#mast{background:#fff}\nmain{padding:clamp(24px,2.8vw,52px) 0 40px}\n#bench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr);align-items:start;gap:clamp(20px,2vw,34px)}\n#display{gap:16px;position:sticky;top:12px}\n#machine{background:#151515;color:white;display:grid;border-radius:var(--radius);overflow:hidden;position:relative;border:1px solid #1a1a1a;isolation:isolate}\n#machine.shade{background:radial-gradient(ellipse at 48% 45%,#434343 0%,#222 45%,#101010 82%)}\n#machine.shade:before{content:\"\";position:absolute;inset:33px 0 82px;pointer-events:none;background-image:radial-gradient(#ffffff32 .69px,transparent .92px);background-position:center center;background-size:21px 21px;z-index:-1;mask-image:radial-gradient(ellipse,black,transparent 75%)}\n#machine .line{padding:14px 18px;gap:8px}\n#machine .kicker{padding-inline:7px;color:#dedede}\n#machine .row{gap:4px}\n#machine .tabs{gap:1px}\n#machine button{min-height:44px;min-width:44px;font-size:.91rem;padding:8px 14px;border-radius:100px;color:white;background:none}\n#machine button.circle{border:1px solid #747474;padding:7px}\n#machine button:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px black}\n#machine button.lens[aria-pressed=true],#machine button:hover{background:#fff;color:#101010}\n#world{position:relative;width:100%;height:clamp(270px,25vw,399px);background:transparent;overflow:hidden}\n#world.interactive{touch-action:none;cursor:grab}\n#world.interactive:active{cursor:grabbing}\n#world:focus-visible{outline:2px solid white;outline-offset:-5px;border-radius:10px}\n#model,#flat,#flat svg{width:100%;height:100%;position:absolute;inset:0;display:block}\n#machine.flying #world{mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)}\n#machine.flying #world:focus-visible{mask-image:none}\n#world #flat svg{max-width:100%;padding:0 2%}\n#meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:19px 23px 23px;background:#121212;border-top:1px solid #4b4b4b}\n#meters small{display:block;color:#d4d4d4;font-size:.88rem;font-weight:490}\n#meters strong{display:block;line-height:1.17;font-size:clamp(1.25rem,1.57vw,1.7rem);font-weight:555;letter-spacing:-.042em;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}\n#display #machine #camera{padding-block:10px 16px}\n#camera .plotNote{font-size:.92rem;line-height:1.46;color:#e2e2e2;min-height:44px;display:flex;align-items:center}\n#timebar{display:grid;gap:2px}\n#pace button.black{padding:14px 24px;font-size:1.01rem;min-width:min(132px,100%)}\n#timebar .timeline,.adjust{display:grid;grid-template-columns:auto minmax(54px,1fr) auto;align-items:center;gap:13px}\ninput[type=range]{padding:0;min-width:44px;min-height:44px;margin:0;border:none;accent-color:#161616;background:none}\n#timebar .scale{font-size:.875rem}\n#headset{display:grid;gap:9px;align-items:center;grid-template-columns:auto 1fr}\n#headset button{background:var(--light)}\n.workcard{gap:17px;padding:clamp(20px,2vw,32px)}\n.workcard .goal{line-height:1.2;font-size:1.33rem;font-weight:695}\n.lineGoal{font-size:1.31rem;line-height:1.275;font-weight:640;letter-spacing:-.034em}\n.tiny{gap:7px}.compact{gap:11px}.smallgap{gap:15px}\n.weather{display:flex;gap:7px 14px;flex-wrap:wrap;font-size:.91rem;font-weight:545;color:#494949}\nhr{margin:0}\n.slide label{font-size:.99rem;font-weight:650}\n.slide strong{font-size:1.13rem;font-weight:670;letter-spacing:-.03em;text-align:right}\n.slide{display:grid;gap:6px}\n.adjust button{border:1px solid #b2b2b2}\n.adjust input[type=range]{width:100%}\n.knobs{gap:15px}\n.group{gap:4px}\n.group button{font-size:.92rem;flex:1 1 auto;padding-inline:12px}\n.allButtons{gap:3px}\n.allButtons .row{gap:1px}\n.allButtons button{padding-inline:9px}\nbutton.plain{border-color:transparent}\nbutton.plain:disabled{background:transparent;border-color:transparent;color:#6b6b6b}\n#prediction:empty,#finding:empty{display:none}\n#finding:focus-visible{outline:2px solid #161616;border-radius:9px;outline-offset:3px}\n#finding{scroll-margin-top:25px}\n.result{border-top:1px solid var(--line);padding-top:18px;gap:14px}\n.result h3,.record h3{line-height:1.24}\n.criteria{list-style:none;display:grid;gap:10px;padding:0}\n.criteria li{margin:0;border-left:3px solid #161616;padding-left:12px}\n.score{display:grid;gap:9px}\n.score .line strong{font-size:.96rem}\n.answerText,.suggest{background:#f4f4f4;border-radius:16px;padding:15px}\n.ask{font-weight:620}\n#more{margin-top:clamp(27px,4vw,65px)}\n.extra{display:grid;gap:21px;border-top:1px solid #cfcfca;padding-top:23px}\n.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}\n.tile,.mission{color:#111;background:white;border:1px solid #d3d3d3;border-radius:17px;align-items:start;text-align:left;justify-content:start;display:grid}\n.tile{padding:22px;gap:21px;font-size:1.08rem;align-content:start}\n.tile small{display:block;margin-top:8px}\n.tile:hover,.mission:hover{background:#f0f0f0;border-color:#777}\n.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:14px}\n.mission{align-content:start;gap:9px;padding:22px}\n.mission[aria-current=true]{border:2px solid black}\n.mission strong{font-size:1.23rem;line-height:1.13;letter-spacing:-.035em}\n.record{border:1px solid #d6d6d6;border-radius:15px;padding:17px}\n.readings{display:grid;gap:0}\n.readings>div{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #ccc;gap:6px 16px;padding:9px 0}\n.readings dd{font-weight:625;font-variant-numeric:tabular-nums}\n.readings>div:last-child{border-bottom:0}\n.sketch{background:#151515;border-radius:13px}\n.sketch svg,.forces svg{display:block;width:100%;height:auto}\n.forces{background:#f5f5f5;border-radius:15px}\n.forces svg{max-height:245px}\n.equation{font-size:1.12rem;font-weight:610;background:#f5f5f5;padding:15px;line-height:1.62}\n.duo,.printTable{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.94rem}\n.duo td,.duo th{text-align:right;border-block:1px solid #d2d2d2;padding:11px 4px}\n.duo th:first-child{text-align:left}\n.bars{display:grid;gap:6px}\n.chartChoice{border-radius:10px;display:grid;grid-template-columns:minmax(75px,22%) 1fr minmax(90px,26%);width:100%;padding:11px 14px;border:2px solid transparent;text-align:left}\n.chartChoice>span:last-child{text-align:right}\n.chartChoice:hover{background:var(--light)}\n.chartChoice[aria-current=true]{border-color:currentColor}\n.scaleRow{background:var(--light);height:15px;border-radius:3px;position:relative}\n.scaleRow span{position:absolute;top:0;height:100%;background:var(--ink);border-radius:3px}\n#source,#outCode{font-family:ui-monospace,Menlo,monospace}\n#machine #camera .tools{max-width:100%}\n#strip .tabs,#timebar .row,.slide .line strong,#mast .tools{max-width:100%}\n@media(max-width:1000px),(max-width:63rem){\n html{--edge:clamp(15px,3vw,35px)}\n #bench{grid-template-columns:minmax(0,1fr) minmax(318px,.86fr)}\n #meters,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}\n #display{position:static}\n #world{height:clamp(240px,28vw,350px)}\n #machine button.lens{padding-inline:10px}\n}\n@media(max-width:784px),(max-width:52rem){\n #bench{grid-template-columns:minmax(0,1fr)}\n main{max-width:690px}\n #world{height:clamp(180px,47vw,345px)}\n #meters{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}\n .allButtons>.row{max-width:100%}\n #timebar .scale{display:none}\n}\n@media(max-width:600px),(max-width:36rem){\n html{--edge:15px;--radius:17px}\n main{padding:22px 0 26px}\n h1{font-size:clamp(1.85rem,7.5vw,2.6rem)}\n #intro .eyebrow{font-size:.7rem;gap:6px 10px}\n .headline{gap:11px;margin-bottom:16px}\n .headline .row{gap:5px}\n .headline button{padding:8px 13px;font-size:.91rem}\n #machine .line{padding:7px 9px 1px;gap:5px}\n #machine .tabs{gap:2px}\n #machine button.lens{font-size:.865rem;padding-inline:9px}\n #machine button.circle{border:0}\n #machine .kicker{display:none}\n #machine #camera button.quiet{display:none}\n #machine #camera .tools>svg{display:none}\n #display #machine #camera{padding:0 9px 5px;gap:3px}\n #camera .tools{gap:1px}\n #meters{padding:14px 15px 16px;gap:8px}\n #meters small{font-size:.8rem}\n #meters strong{font-size:1.12rem}\n #display{gap:10px}\n #pace,#pace .row{gap:5px}\n #pace button,#pace button.black{min-width:44px;padding:9px 12px;font-size:.944rem}\n #pace button.circle{padding:9px 5px}\n .workcard{gap:13px}\n .tile{padding:18px}\n #more .extra{gap:13px}\n #timebar .timeline{gap:10px}\n .chartChoice{grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:.92rem}\n .scaleRow{grid-column:1/-1;order:3}\n #headset{grid-template-columns:1fr}\n}\n@media(max-width:422px),(max-width:27rem){\n #meters{grid-template-columns:1fr 1fr}\n #meters>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px}\n #meters strong{font-size:1rem}#meters small{font-size:.77rem}\n #machine button.lens{padding:7px;font-size:.843rem}\n #world{height:clamp(162px,43vw,207px)}\n .tiles{grid-template-columns:1fr}\n .tile{grid-template-columns:auto 1fr;gap:15px}\n #pace .row{flex:1 1 auto}\n #pace button.black,#pace button.soft{flex:1 1 auto}\n #pace button{font-size:.85rem}\n}\n@media(max-width:345px){\n #machine .tabs{gap:0}\n #machine button.lens{padding-inline:6px}\n}\n@media(max-height:700px){#display{position:static}}\n@media(forced-colors:active){\n #machine{border:2px solid CanvasText}\n #machine button.lens[aria-pressed=true]{border:2px solid currentColor}\n .scaleRow span{border:3px solid CanvasText}\n #machine .line .lens,.tile,.mission{border:1px solid currentColor}\n}\n\n.onPhone{display:none}\n#display,#work,#finding{scroll-margin-top:15px}\n@media(max-width:784px),(max-width:52rem){\n .onPhone{display:flex;max-width:100%}\n .askPhone{font-size:1.07rem;font-weight:590;display:block;margin-top:7px;line-height:1.24}\n .switchRow button{font-size:.9rem;padding-inline:12px}\n}\n\n#machine button.switchWing{border:1px solid #999}\n#grips{position:absolute;inset:0;pointer-events:none;color:white}\n#grips span{position:absolute;width:30px;height:30px;border-radius:50%;background:#1c1c1cba;border:2px solid white;transform:translate(-50%,-50%);box-shadow:0 0 0 6px #fafafa22}\n#grips span:before,#grips span:after{position:absolute;content:\"\";top:9px;width:6px;height:6px;border-left:2px solid white;border-top:2px solid white;transform:rotate(-45deg);left:5px}\n#grips span:after{left:auto;right:5px;transform:rotate(135deg)}\n#grips b{position:absolute;right:11px;top:8px;background:#101010;color:white;border-radius:20px;font-size:.9rem;padding:3px 10px}\n#world:has(#grips:not([hidden])){cursor:ew-resize}\n.sizeTip{font-size:.91rem;max-width:100%}\n\n.windInvite{background:#e9e9e9;border-radius:17px;padding:24px;gap:18px}\n.windInvite h3{margin-bottom:6px}\n.windBoard{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,50px);align-items:start}\n#windReport:empty{display:none}#windReport{background:#f5f5f5;padding:17px;border-radius:14px}\n@media(max-width:790px),(max-width:52rem){.windBoard{grid-template-columns:minmax(0,1fr)}}\n@media print{\n @page{margin:12mm}\n html,body{--edge:0!important;background:white!important;color:black!important;font:11.5pt/1.26 -apple-system,BlinkMacSystemFont,Arial,sans-serif!important;letter-spacing:0}\n html body #paper{display:block!important}\n body>div:not(#paper),dialog,dialog[open],dialog::backdrop,body::after,body::before{display:none!important}\n body:has(#box[open]){overflow:visible}\n #paper header,#paper footer{font-size:9.3pt;font-weight:650}\n #paper header{border-bottom:.45mm solid black;padding-bottom:2mm}\n #paper footer{border-top:.25mm solid black;padding-top:2mm;margin-top:3mm}\n #paper h1{font-size:19pt;line-height:1.1;margin:3mm 0}\n #paper p{margin:2.5mm 0}\n #paper .spaces{height:12mm;border-bottom:.16mm solid #777}\n #paper .plot{height:34mm;border:.24mm solid #555}\n #paper table{font-size:10pt;width:100%;border-collapse:collapse;text-align:left;margin:4mm 0;table-layout:fixed}\n #paper th,#paper td{border:.22mm solid #666;padding:1.5mm;height:8mm;overflow-wrap:anywhere}\n #paper th:first-child{width:21mm}\n #paper .testLine{display:grid;grid-template-columns:43mm 1fr;align-items:center;font-size:10pt;gap:2mm}\n #paper svg{width:100%;display:block;height:auto}\n}\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv id=\"page\">\n\u003ca id=\"skip\" class=\"skip\" href=\"#main\">Glider lab\u003c/a>\n\u003cheader id=\"mast\">\u003c/header>\n\u003cmain id=\"main\" tabindex=\"-1\">\n\u003cdiv id=\"intro\">\u003c/div>\n\u003cdiv id=\"bench\">\n\u003csection id=\"display\" class=\"stack\" aria-labelledby=\"vizName\">\n\u003ch2 class=\"sr\" id=\"vizName\">\u003c/h2>\n\u003cdiv id=\"machine\">\n\u003cdiv id=\"strip\" class=\"line\">\u003c/div>\n\u003cdiv id=\"world\" tabindex=\"0\" role=\"img\">\n\u003ccanvas id=\"model\" aria-hidden=\"true\">\u003c/canvas>\n\u003cdiv id=\"flat\" aria-hidden=\"true\" hidden>\u003c/div>\u003cdiv id=\"grips\" hidden aria-hidden=\"true\">\u003cspan>\u003c/span>\u003cspan>\u003c/span>\u003cb>\u003c/b>\u003c/div>\n\u003c/div>\n\u003cdiv id=\"camera\" class=\"line\">\u003c/div>\n\u003cdiv id=\"meters\">\u003c/div>\n\u003c/div>\n\u003cdiv id=\"timebar\">\u003c/div>\n\u003cdiv id=\"headset\" hidden>\u003cbutton id=\"xr\" type=\"button\" hidden>\u003c/button>\u003cspan id=\"xrMsg\" class=\"small\">\u003c/span>\u003c/div>\n\u003c/section>\n\u003cdiv id=\"work\">\u003c/div>\n\u003c/div>\n\u003cdiv id=\"more\">\u003c/div>\n\u003c/main>\n\u003cfooter id=\"foot\">\u003c/footer>\n\u003c/div>\n\u003cdialog id=\"box\" aria-labelledby=\"dialogTitle\">\u003c/dialog>\n\u003cdiv id=\"speak\" role=\"status\" class=\"sr\">\u003c/div>\n\u003cdiv id=\"paper\">\u003c/div>\n\u003cnoscript>Enable JavaScript to try a flight. / Activa JavaScript para probar un vuelo.\u003c/noscript>\n\u003cscript>__APP__\u003c/script>\n\u003c/body>\n\u003c/html>","\u003c!doctype html>\n\u003chtml lang=\"es\" data-task=\"__TASK__\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta name=\"robots\" content=\"noindex,nofollow\">\n\u003cmeta name=\"referrer\" content=\"no-referrer\">\n\u003cmeta name=\"description\" content=\"Diseña un planeador, compara vuelos con viento y comparte un reto de aterrizaje. Veinticuatro actividades sin conexión en español e inglés.\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'\">\n\u003ctitle>Laboratorio de vuelo · EdTech\u003c/title>\n\u003c!--\nMIT License\n\nCopyright (c) 2026 Open Public Good Tools contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n-->\n\u003cstyle>*{box-sizing:border-box;min-width:0}\nhtml{--paper:#f8f8f8;--ink:#141414;--line:#cfcfca;--mid:#474747;--faint:#eeeeee;--max:1280px;--edge:clamp(16px,4.1vw,68px);--radius:20px;background:var(--paper);color:var(--ink);font:100%/1.46 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-block:20px}\nbody,p,h1,h2,h3,ul,ol,figure,dl,dd,fieldset{margin:0}\nbody{overflow-wrap:anywhere;letter-spacing:-.011em;font-size:1.04rem}\n[hidden],#paper{display:none!important}\nbody:has(#box[open]){overflow:hidden}\na,button,select,input,textarea,summary{color:inherit;font:inherit;letter-spacing:inherit;accent-color:var(--ink)}\na,summary,button,select,input[type=range]{cursor:pointer}\n:focus-visible{outline:3px solid currentColor;outline-offset:3px}\nbutton,summary{min-height:44px;min-width:44px;touch-action:manipulation}\nbutton{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:100px;font-weight:640;font-size:.947rem;letter-spacing:-.015em;line-height:1.21;border:1px solid transparent;padding:10px 17px;word-break:normal;overflow-wrap:anywhere;background:none;flex-shrink:0;max-width:100%;transition:background-color .13s,border-color .13s}\nbutton svg{flex:none}\nbutton:disabled{cursor:default;background:#f5f5f3;color:#656565;border-color:#dddcd7}\nbutton:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #121212;outline-offset:3px;box-shadow:0 0 0 3px white}\nbutton:active:not(:disabled){translate:0 1px}\n.black,.toggle[aria-pressed=true]{background:var(--ink);color:white}\n.soft,.toggle{background:var(--faint)}\n.flat{padding-inline:13px}\n.outline,.circle,.answer{background:transparent;border:1px solid #aaaaa6}\n.circle{padding:8px;min-width:44px;border-radius:99px;font-size:1rem}\n.black,.outline{font-weight:650}\n.widebutton{width:100%;min-height:52px;justify-content:space-between;border-radius:13px;padding-inline:20px}\n@media(hover:hover){\n .soft:hover:not(:disabled),.toggle:hover:not(:disabled):not([aria-pressed=true]),.flat:hover:not(:disabled),.outline:hover:not(:disabled),.circle:hover{background:#dededb}\n .black:hover:not(:disabled){background:#363636}\n .answer:hover{color:white;background:var(--ink)}\n}\ninput,select,textarea{width:100%;display:block;border:1px solid #999995;background:#fff;color:#111;border-radius:12px;min-height:48px;min-width:44px;font-size:max(16px,1rem);padding:11px 13px}\nselect{padding-right:29px;white-space:normal;text-overflow:ellipsis}\ntextarea,code,.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.008em}\ntextarea{resize:vertical;line-height:1.4}\n.field{display:grid;gap:6px;align-content:start}\n.field span{font-weight:640;font-size:.91rem}\nhr{border:none;border-top:1px solid var(--line);width:100%}\nsummary{padding:12px 0;font-weight:650}\ndetails{border-block:1px solid var(--line)}\ndetails[open]{padding-bottom:18px}\nsmall,.small{font-size:.906rem;line-height:1.44;color:var(--mid);font-weight:470}\nh1,h2,h3,.brand{line-height:1.06;letter-spacing:-.04em;text-wrap:balance}\nh1{font-size:clamp(2.28rem,4.1vw + .57rem,4.22rem);font-weight:705;letter-spacing:-.051em}\nh2{font-size:clamp(1.48rem,1.03vw + 1.06rem,2.14rem);font-weight:700}\nh3{font-size:1.24rem;letter-spacing:-.032em}\nh1:focus,h2:focus,main:focus{outline:none}\nul,ol{padding-left:1.35em}\nli+li{margin-top:.45em}\n.line,.row,.tools,.bar,nav,.headline,.eyebrow{display:flex;align-items:center;flex-wrap:wrap}\n.line,.headline,.bar{justify-content:space-between}\n.line,.row{gap:9px}\n.stack{display:grid;gap:19px;align-content:start;grid-template-columns:minmax(0,1fr)}\n.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));align-items:start;gap:13px}\n.kicker,.mini,.eyebrow,.chip{font:620 .785rem/1.39 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.055em;text-transform:uppercase}\n.eyebrow{gap:8px 15px;margin-bottom:11px;color:var(--mid)}\n.eyebrow span+span{padding-left:14px;border-left:1px solid #acaca8}\n.card{border:1px solid #dcdcdc;border-radius:var(--radius);padding:clamp(20px,2.42vw,40px);background:white}\n.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}\n.skip:focus{display:block;padding:16px;background:#fff;font-weight:600}\n#mast{border-bottom:1px solid var(--line)}\n#mast .bar{padding-block:14px;gap:8px}\n.bar,main{width:calc(100% - 2*var(--edge));max-width:var(--max);margin-inline:auto}\n.brand{display:flex;gap:10px;align-items:center;font-size:1.29rem;font-weight:740;letter-spacing:-.045em}\nnav,.tools{gap:4px}\nnav button{padding-inline:16px}\nmain{padding:clamp(24px,3vw,52px) 0 clamp(34px,5vw,88px)}\n.headline{gap:16px 32px;margin-bottom:clamp(22px,2.25vw,36px);align-items:end}\n.headline>div:first-child{flex:1 1 22rem}\n#foot{border-top:1px solid var(--line)}\n#foot .bar{gap:12px;padding-block:22px 32px}\n#foot .bar>span{color:var(--mid);font-size:.91rem}\n#box{margin:auto;border:0;border-radius:var(--radius);background:white;max-height:calc(100dvh - 30px);width:min(640px,100% - 28px);max-width:calc(100% - 28px);padding:0;color:inherit;overflow-y:auto}\n#box.wide{width:min(1090px,100% - 28px)}\n#box::backdrop{background:#080808a8}\n.dialogBody{padding:0 clamp(16px,3vw,35px) clamp(16px,3vw,35px)}\n.dialogBar{align-items:start;position:relative;flex-wrap:nowrap;gap:14px;background:white;border-bottom:1px solid var(--line);padding-top:23px;padding-bottom:16px}\n.dialogBar h2{margin-top:5px}\n[role=status]:empty{display:none}\n@media(max-width:1010px),(max-width:62rem){\n #mast .bar{display:grid;grid-template-columns:1fr auto}\n #mast nav{grid-row:2;grid-column:1/-1;justify-content:center}\n}\n@media(max-width:620px){\n html{--edge:15px;--radius:16px}\n #mast .bar{display:flex;justify-content:space-between;padding-block:12px}\n #mast nav{order:3;width:100%;justify-content:space-between;gap:2px}\n #mast nav button{padding-inline:10px;flex:1 1 auto;font-size:.9rem}\n #mast .tools{gap:3px}\n #mast .tools .flat{padding-inline:7px;font-size:.87rem}\n #mast .brand svg{width:24px}\n .brand{gap:6px;font-size:1.12rem}\n .line,.row{gap:7px}\n .eyebrow{gap:5px 9px}\n .eyebrow span+span{padding-left:9px}\n .card{padding:18px}\n}\n@media(max-width:410px){\n #mast .bar{gap:2px}\n #mast .tools{display:contents}\n #mast .tools .flat{padding-inline:4px}\n #mast .tools .circle{border-color:transparent}\n #mast nav button{padding-inline:6px}\n #mast .brand svg{display:none}\n .headline{gap:12px}\n}\n@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}\nselect{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 48%,currentColor 49% 65%,transparent 66%),linear-gradient(-45deg,transparent 48%,currentColor 49% 65%,transparent 66%);background-size:9px 9px;background-position:right 22px center,right 14px center;background-repeat:no-repeat}\nbutton:disabled{opacity:1;-webkit-text-fill-color:currentColor}\n@media(forced-colors:active){select{appearance:auto;background-image:none}}\nhtml{--max:1320px;--edge:clamp(18px,5.5vw,100px);--radius:22px;--light:#ececeb}\n#mast{background:#fff}\nmain{padding:clamp(24px,2.8vw,52px) 0 40px}\n#bench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr);align-items:start;gap:clamp(20px,2vw,34px)}\n#display{gap:16px;position:sticky;top:12px}\n#machine{background:#151515;color:white;display:grid;border-radius:var(--radius);overflow:hidden;position:relative;border:1px solid #1a1a1a;isolation:isolate}\n#machine.shade{background:radial-gradient(ellipse at 48% 45%,#434343 0%,#222 45%,#101010 82%)}\n#machine.shade:before{content:\"\";position:absolute;inset:33px 0 82px;pointer-events:none;background-image:radial-gradient(#ffffff32 .69px,transparent .92px);background-position:center center;background-size:21px 21px;z-index:-1;mask-image:radial-gradient(ellipse,black,transparent 75%)}\n#machine .line{padding:14px 18px;gap:8px}\n#machine .kicker{padding-inline:7px;color:#dedede}\n#machine .row{gap:4px}\n#machine .tabs{gap:1px}\n#machine button{min-height:44px;min-width:44px;font-size:.91rem;padding:8px 14px;border-radius:100px;color:white;background:none}\n#machine button.circle{border:1px solid #747474;padding:7px}\n#machine button:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px black}\n#machine button.lens[aria-pressed=true],#machine button:hover{background:#fff;color:#101010}\n#world{position:relative;width:100%;height:clamp(270px,25vw,399px);background:transparent;overflow:hidden}\n#world.interactive{touch-action:none;cursor:grab}\n#world.interactive:active{cursor:grabbing}\n#world:focus-visible{outline:2px solid white;outline-offset:-5px;border-radius:10px}\n#model,#flat,#flat svg{width:100%;height:100%;position:absolute;inset:0;display:block}\n#machine.flying #world{mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)}\n#machine.flying #world:focus-visible{mask-image:none}\n#world #flat svg{max-width:100%;padding:0 2%}\n#meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:19px 23px 23px;background:#121212;border-top:1px solid #4b4b4b}\n#meters small{display:block;color:#d4d4d4;font-size:.88rem;font-weight:490}\n#meters strong{display:block;line-height:1.17;font-size:clamp(1.25rem,1.57vw,1.7rem);font-weight:555;letter-spacing:-.042em;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}\n#display #machine #camera{padding-block:10px 16px}\n#camera .plotNote{font-size:.92rem;line-height:1.46;color:#e2e2e2;min-height:44px;display:flex;align-items:center}\n#timebar{display:grid;gap:2px}\n#pace button.black{padding:14px 24px;font-size:1.01rem;min-width:min(132px,100%)}\n#timebar .timeline,.adjust{display:grid;grid-template-columns:auto minmax(54px,1fr) auto;align-items:center;gap:13px}\ninput[type=range]{padding:0;min-width:44px;min-height:44px;margin:0;border:none;accent-color:#161616;background:none}\n#timebar .scale{font-size:.875rem}\n#headset{display:grid;gap:9px;align-items:center;grid-template-columns:auto 1fr}\n#headset button{background:var(--light)}\n.workcard{gap:17px;padding:clamp(20px,2vw,32px)}\n.workcard .goal{line-height:1.2;font-size:1.33rem;font-weight:695}\n.lineGoal{font-size:1.31rem;line-height:1.275;font-weight:640;letter-spacing:-.034em}\n.tiny{gap:7px}.compact{gap:11px}.smallgap{gap:15px}\n.weather{display:flex;gap:7px 14px;flex-wrap:wrap;font-size:.91rem;font-weight:545;color:#494949}\nhr{margin:0}\n.slide label{font-size:.99rem;font-weight:650}\n.slide strong{font-size:1.13rem;font-weight:670;letter-spacing:-.03em;text-align:right}\n.slide{display:grid;gap:6px}\n.adjust button{border:1px solid #b2b2b2}\n.adjust input[type=range]{width:100%}\n.knobs{gap:15px}\n.group{gap:4px}\n.group button{font-size:.92rem;flex:1 1 auto;padding-inline:12px}\n.allButtons{gap:3px}\n.allButtons .row{gap:1px}\n.allButtons button{padding-inline:9px}\nbutton.plain{border-color:transparent}\nbutton.plain:disabled{background:transparent;border-color:transparent;color:#6b6b6b}\n#prediction:empty,#finding:empty{display:none}\n#finding:focus-visible{outline:2px solid #161616;border-radius:9px;outline-offset:3px}\n#finding{scroll-margin-top:25px}\n.result{border-top:1px solid var(--line);padding-top:18px;gap:14px}\n.result h3,.record h3{line-height:1.24}\n.criteria{list-style:none;display:grid;gap:10px;padding:0}\n.criteria li{margin:0;border-left:3px solid #161616;padding-left:12px}\n.score{display:grid;gap:9px}\n.score .line strong{font-size:.96rem}\n.answerText,.suggest{background:#f4f4f4;border-radius:16px;padding:15px}\n.ask{font-weight:620}\n#more{margin-top:clamp(27px,4vw,65px)}\n.extra{display:grid;gap:21px;border-top:1px solid #cfcfca;padding-top:23px}\n.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}\n.tile,.mission{color:#111;background:white;border:1px solid #d3d3d3;border-radius:17px;align-items:start;text-align:left;justify-content:start;display:grid}\n.tile{padding:22px;gap:21px;font-size:1.08rem;align-content:start}\n.tile small{display:block;margin-top:8px}\n.tile:hover,.mission:hover{background:#f0f0f0;border-color:#777}\n.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:14px}\n.mission{align-content:start;gap:9px;padding:22px}\n.mission[aria-current=true]{border:2px solid black}\n.mission strong{font-size:1.23rem;line-height:1.13;letter-spacing:-.035em}\n.record{border:1px solid #d6d6d6;border-radius:15px;padding:17px}\n.readings{display:grid;gap:0}\n.readings>div{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #ccc;gap:6px 16px;padding:9px 0}\n.readings dd{font-weight:625;font-variant-numeric:tabular-nums}\n.readings>div:last-child{border-bottom:0}\n.sketch{background:#151515;border-radius:13px}\n.sketch svg,.forces svg{display:block;width:100%;height:auto}\n.forces{background:#f5f5f5;border-radius:15px}\n.forces svg{max-height:245px}\n.equation{font-size:1.12rem;font-weight:610;background:#f5f5f5;padding:15px;line-height:1.62}\n.duo,.printTable{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.94rem}\n.duo td,.duo th{text-align:right;border-block:1px solid #d2d2d2;padding:11px 4px}\n.duo th:first-child{text-align:left}\n.bars{display:grid;gap:6px}\n.chartChoice{border-radius:10px;display:grid;grid-template-columns:minmax(75px,22%) 1fr minmax(90px,26%);width:100%;padding:11px 14px;border:2px solid transparent;text-align:left}\n.chartChoice>span:last-child{text-align:right}\n.chartChoice:hover{background:var(--light)}\n.chartChoice[aria-current=true]{border-color:currentColor}\n.scaleRow{background:var(--light);height:15px;border-radius:3px;position:relative}\n.scaleRow span{position:absolute;top:0;height:100%;background:var(--ink);border-radius:3px}\n#source,#outCode{font-family:ui-monospace,Menlo,monospace}\n#machine #camera .tools{max-width:100%}\n#strip .tabs,#timebar .row,.slide .line strong,#mast .tools{max-width:100%}\n@media(max-width:1000px),(max-width:63rem){\n html{--edge:clamp(15px,3vw,35px)}\n #bench{grid-template-columns:minmax(0,1fr) minmax(318px,.86fr)}\n #meters,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}\n #display{position:static}\n #world{height:clamp(240px,28vw,350px)}\n #machine button.lens{padding-inline:10px}\n}\n@media(max-width:784px),(max-width:52rem){\n #bench{grid-template-columns:minmax(0,1fr)}\n main{max-width:690px}\n #world{height:clamp(180px,47vw,345px)}\n #meters{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}\n .allButtons>.row{max-width:100%}\n #timebar .scale{display:none}\n}\n@media(max-width:600px),(max-width:36rem){\n html{--edge:15px;--radius:17px}\n main{padding:22px 0 26px}\n h1{font-size:clamp(1.85rem,7.5vw,2.6rem)}\n #intro .eyebrow{font-size:.7rem;gap:6px 10px}\n .headline{gap:11px;margin-bottom:16px}\n .headline .row{gap:5px}\n .headline button{padding:8px 13px;font-size:.91rem}\n #machine .line{padding:7px 9px 1px;gap:5px}\n #machine .tabs{gap:2px}\n #machine button.lens{font-size:.865rem;padding-inline:9px}\n #machine button.circle{border:0}\n #machine .kicker{display:none}\n #machine #camera button.quiet{display:none}\n #machine #camera .tools>svg{display:none}\n #display #machine #camera{padding:0 9px 5px;gap:3px}\n #camera .tools{gap:1px}\n #meters{padding:14px 15px 16px;gap:8px}\n #meters small{font-size:.8rem}\n #meters strong{font-size:1.12rem}\n #display{gap:10px}\n #pace,#pace .row{gap:5px}\n #pace button,#pace button.black{min-width:44px;padding:9px 12px;font-size:.944rem}\n #pace button.circle{padding:9px 5px}\n .workcard{gap:13px}\n .tile{padding:18px}\n #more .extra{gap:13px}\n #timebar .timeline{gap:10px}\n .chartChoice{grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:.92rem}\n .scaleRow{grid-column:1/-1;order:3}\n #headset{grid-template-columns:1fr}\n}\n@media(max-width:422px),(max-width:27rem){\n #meters{grid-template-columns:1fr 1fr}\n #meters>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px}\n #meters strong{font-size:1rem}#meters small{font-size:.77rem}\n #machine button.lens{padding:7px;font-size:.843rem}\n #world{height:clamp(162px,43vw,207px)}\n .tiles{grid-template-columns:1fr}\n .tile{grid-template-columns:auto 1fr;gap:15px}\n #pace .row{flex:1 1 auto}\n #pace button.black,#pace button.soft{flex:1 1 auto}\n #pace button{font-size:.85rem}\n}\n@media(max-width:345px){\n #machine .tabs{gap:0}\n #machine button.lens{padding-inline:6px}\n}\n@media(max-height:700px){#display{position:static}}\n@media(forced-colors:active){\n #machine{border:2px solid CanvasText}\n #machine button.lens[aria-pressed=true]{border:2px solid currentColor}\n .scaleRow span{border:3px solid CanvasText}\n #machine .line .lens,.tile,.mission{border:1px solid currentColor}\n}\n\n.onPhone{display:none}\n#display,#work,#finding{scroll-margin-top:15px}\n@media(max-width:784px),(max-width:52rem){\n .onPhone{display:flex;max-width:100%}\n .askPhone{font-size:1.07rem;font-weight:590;display:block;margin-top:7px;line-height:1.24}\n .switchRow button{font-size:.9rem;padding-inline:12px}\n}\n\n#machine button.switchWing{border:1px solid #999}\n#grips{position:absolute;inset:0;pointer-events:none;color:white}\n#grips span{position:absolute;width:30px;height:30px;border-radius:50%;background:#1c1c1cba;border:2px solid white;transform:translate(-50%,-50%);box-shadow:0 0 0 6px #fafafa22}\n#grips span:before,#grips span:after{position:absolute;content:\"\";top:9px;width:6px;height:6px;border-left:2px solid white;border-top:2px solid white;transform:rotate(-45deg);left:5px}\n#grips span:after{left:auto;right:5px;transform:rotate(135deg)}\n#grips b{position:absolute;right:11px;top:8px;background:#101010;color:white;border-radius:20px;font-size:.9rem;padding:3px 10px}\n#world:has(#grips:not([hidden])){cursor:ew-resize}\n.sizeTip{font-size:.91rem;max-width:100%}\n\n.windInvite{background:#e9e9e9;border-radius:17px;padding:24px;gap:18px}\n.windInvite h3{margin-bottom:6px}\n.windBoard{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,50px);align-items:start}\n#windReport:empty{display:none}#windReport{background:#f5f5f5;padding:17px;border-radius:14px}\n@media(max-width:790px),(max-width:52rem){.windBoard{grid-template-columns:minmax(0,1fr)}}\n@media print{\n @page{margin:12mm}\n html,body{--edge:0!important;background:white!important;color:black!important;font:11.5pt/1.26 -apple-system,BlinkMacSystemFont,Arial,sans-serif!important;letter-spacing:0}\n html body #paper{display:block!important}\n body>div:not(#paper),dialog,dialog[open],dialog::backdrop,body::after,body::before{display:none!important}\n body:has(#box[open]){overflow:visible}\n #paper header,#paper footer{font-size:9.3pt;font-weight:650}\n #paper header{border-bottom:.45mm solid black;padding-bottom:2mm}\n #paper footer{border-top:.25mm solid black;padding-top:2mm;margin-top:3mm}\n #paper h1{font-size:19pt;line-height:1.1;margin:3mm 0}\n #paper p{margin:2.5mm 0}\n #paper .spaces{height:12mm;border-bottom:.16mm solid #777}\n #paper .plot{height:34mm;border:.24mm solid #555}\n #paper table{font-size:10pt;width:100%;border-collapse:collapse;text-align:left;margin:4mm 0;table-layout:fixed}\n #paper th,#paper td{border:.22mm solid #666;padding:1.5mm;height:8mm;overflow-wrap:anywhere}\n #paper th:first-child{width:21mm}\n #paper .testLine{display:grid;grid-template-columns:43mm 1fr;align-items:center;font-size:10pt;gap:2mm}\n #paper svg{width:100%;display:block;height:auto}\n}\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv id=\"page\">\n\u003ca id=\"skip\" class=\"skip\" href=\"#main\">Laboratorio de vuelo\u003c/a>\n\u003cheader id=\"mast\">\u003c/header>\n\u003cmain id=\"main\" tabindex=\"-1\">\n\u003cdiv id=\"intro\">\u003c/div>\n\u003cdiv id=\"bench\">\n\u003csection id=\"display\" class=\"stack\" aria-labelledby=\"vizName\">\n\u003ch2 class=\"sr\" id=\"vizName\">\u003c/h2>\n\u003cdiv id=\"machine\">\n\u003cdiv id=\"strip\" class=\"line\">\u003c/div>\n\u003cdiv id=\"world\" tabindex=\"0\" role=\"img\">\n\u003ccanvas id=\"model\" aria-hidden=\"true\">\u003c/canvas>\n\u003cdiv id=\"flat\" aria-hidden=\"true\" hidden>\u003c/div>\u003cdiv id=\"grips\" hidden aria-hidden=\"true\">\u003cspan>\u003c/span>\u003cspan>\u003c/span>\u003cb>\u003c/b>\u003c/div>\n\u003c/div>\n\u003cdiv id=\"camera\" class=\"line\">\u003c/div>\n\u003cdiv id=\"meters\">\u003c/div>\n\u003c/div>\n\u003cdiv id=\"timebar\">\u003c/div>\n\u003cdiv id=\"headset\" hidden>\u003cbutton id=\"xr\" type=\"button\" hidden>\u003c/button>\u003cspan id=\"xrMsg\" class=\"small\">\u003c/span>\u003c/div>\n\u003c/section>\n\u003cdiv id=\"work\">\u003c/div>\n\u003c/div>\n\u003cdiv id=\"more\">\u003c/div>\n\u003c/main>\n\u003cfooter id=\"foot\">\u003c/footer>\n\u003c/div>\n\u003cdialog id=\"box\" aria-labelledby=\"dialogTitle\">\u003c/dialog>\n\u003cdiv id=\"speak\" role=\"status\" class=\"sr\">\u003c/div>\n\u003cdiv id=\"paper\">\u003c/div>\n\u003cnoscript>Enable JavaScript to try a flight. / Activa JavaScript para probar un vuelo.\u003c/noscript>\n\u003cscript>__APP__\u003c/script>\n\u003c/body>\n\u003c/html>"];
+// Steady, wings-level straight glide. All classroom inputs are integers.
+// Ground axes x forward, z right. Positive aim turns toward +z.
+const Glide=(()=>{
+ 'use strict';
+ const keys=['span','chord','mass','trim','height','wind','cross','aim'];
+ const spec={span:[45,105,10],chord:[9,17,2],mass:[55,130,15],trim:[30,110,10],
+             height:[2,14,1],wind:[-15,15,5],cross:[-10,10,5],aim:[-30,30,5]};
+ const choices=k=>{const [lo,hi,h]=spec[k];return Array.from({length:1+(hi-lo)/h},(_,i)=>lo+h*i)};
+ const options=Object.fromEntries(keys.map(k=>[k,choices(k)]));
+ const start=()=>({span:65,chord:13,mass:85,trim:60,height:4,wind:0,cross:0,aim:0});
+ const valid=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&
+  keys.every(k=>Object.hasOwn(v,k)&&options[k].includes(v[k]));
+ function round(x,d=1){const h=10**d;return Math.sign(x)*Math.round((Math.abs(x)+1e-10)*h)/h||0}
+ const rho=1.225,g=9.81,zero=.036,eff=.8;
+ function model(v){
+  if(!valid(v))throw new RangeError('Invalid model setting');
+  const b=v.span/100,c=v.chord/100,S=b*c,AR=b*b/S,W=g*v.mass/1000,CL=v.trim/100;
+  const factor=1/(Math.PI*eff*AR),induced=factor*CL*CL,CD=zero+induced,ratio=CL/CD;
+  const angle=Math.atan2(CD,CL),L=W*Math.cos(angle),D=W*Math.sin(angle);
+  const speed=Math.sqrt(2*L/(rho*S*CL)),level=speed*Math.cos(angle),sink=speed*Math.sin(angle);
+  const yaw=Math.PI*v.aim/180,gx=level*Math.cos(yaw)+v.wind/10,gz=level*Math.sin(yaw)+v.cross/10;
+  const time=v.height/sink,x=gx*time,z=gz*time,track=Math.atan2(gz,gx),travel=Math.hypot(x,z);
+  return {v:{...v},b,c,S,AR,W,CL,factor,induced,CD,ratio,angle,L,D,speed,level,sink,yaw,gx,gz,time,x,z,track,travel}
+ }
+ const at=(m,t)=>{
+  const f=Number.isFinite(t)?Math.max(0,Math.min(1,t)):0;
+  return {x:f*m.x,y:(1-f)*m.v.height,z:f*m.z,t:f*m.time,f}
+ };
+ const windless=m=>m.v.height*m.ratio;
+ function vars(a,b){return keys.filter(k=>a[k]!==b[k])}
+ const id=keys.map(k=>options[k].length);
+ function crc(seq){
+  return String(seq.split('').reduce((n,c)=>(n*29+parseInt(c,16))%991,503)).padStart(3,'0')
+ }
+ function code(v){
+  if(!valid(v))return '';
+  const seq=keys.map(k=>options[k].indexOf(v[k]).toString(16)).join('').toUpperCase();
+  return 'GLIDE1-'+seq.slice(0,4)+'-'+seq.slice(4)+'-'+crc(seq)
+ }
+ function read(s){
+  if(typeof s!=='string'||s.length>48)return null;
+  const m=/^GLIDE1-([0-9A-C]{4})-([0-9A-C]{4})-(\d{3})$/.exec(s.trim().toUpperCase());
+  if(!m||crc(m[1]+m[2])!==m[3])return null;
+  const arr=Array.from(m[1]+m[2],c=>parseInt(c,16));
+  return arr.every((j,i)=>j<id[i])?Object.fromEntries(keys.map((k,i)=>[k,options[k][arr[i]]])):null
+ }
+ function change(v,k,dir){
+  const a=options[k],i=a.indexOf(v[k])+dir;
+  return i>=0&&i<a.length?{...v,[k]:a[i]}:{...v}
+ }
+ const sweep=(v,k)=>options[k].map(value=>model({...v,[k]:value}));
+ const launch=(m,ms,rate=1)=>Math.min(1,Math.max(0,ms*.001*rate/m.time));
+ const closest=(m,x,z)=>Math.hypot(m.x-x,m.z-z);
+ const series=(m,n=10)=>Array.from({length:n+1},(_,i)=>at(m,i/n));
+ return {keys,spec,options,start,valid,model,at,round,windless,vars,code,read,change,sweep,launch,closest,series,rho,g,zero,eff}
+})();
+const FlightTasks=(()=>{
+ 'use strict';
+ const G=Glide,words=s=>s.split('|'),briefs=[];
+ // Metrics and task boundaries use exactly the values shown at landing.
+ const metrics=m=>({x:G.round(m.x),z:G.round(m.z),time:G.round(m.time,2),ratio:G.round(m.ratio,2),speed:G.round(m.speed,2),side:G.round(Math.abs(m.z)),size:G.round(m.v.span*m.v.chord,0)});
+ function entry(title,changes,seed,limits,tip,why,ask,pair=null){
+  const id=briefs.length,level=Math.floor(id/6);
+  const b={id,level,code:'AIR-'+String(id+1).padStart(2,'0'),title:words(title),keys:changes.split(' '),base:{...G.start(),...seed},limits,
+   tip:words(tip),why:words(why),ask:words(ask),pair};
+  briefs.push(b);return b
+ }
+ const min=(k,x)=>[k,x,null],max=(k,x)=>[k,null,x],band=(k,x,y=x)=>[k,x,y];
+ const rows=(b,v)=>{
+  const ms=[G.model(v)];if(b.pair)ms.push(G.model({...v,...b.pair}));
+  return ms.map((m,i)=>{
+   const y=metrics(m);
+   const rules=b.target?[max('miss',b.target.r)]:b.limits;
+   if(b.target)y.miss=G.round(G.closest(m,b.target.x,b.target.z));
+   const checks=rules.map(([k,lo,hi])=>{
+    const n=y[k],at=lo!==null&&n<lo?-1:hi!==null&&n>hi?1:0;
+    return {k,n,lo,hi,at,pass:!at}
+   });
+   return {m,y,i,checks,pass:checks.every(x=>x.pass)}
+  })
+ };
+ function grade(b,v){
+  if(!b||!G.valid(v)||G.vars(b.base,v).some(k=>!b.keys.includes(k)))return null;
+  const list=rows(b,v);
+  return {list,pass:list.every(x=>x.pass)}
+ }
+ function enumerate(b,fn){
+  const visit=(i,v)=>{if(i===b.keys.length)return fn(v);const k=b.keys[i];for(const n of G.options[k])if(visit(i+1,{...v,[k]:n})===true)return true};
+  visit(0,{...b.base})
+ }
+ function find(b){
+  let out=null;enumerate(b,v=>{if(grade(b,v).pass){out=v;return true}});
+  return out
+ }
+ const course=(n)=>Number.isInteger(n)&&n>=0&&n<briefs.length?briefs[n]:null;
+ // Suggestions are voluntary and based only on the current session.
+ function next(b,passed,done){
+  if(!b||!Number.isInteger(b.id)||!course(b.id))return 0;
+  const k=b.id,lo=b.level*6;
+  if(!passed)return k>lo?k-1:k?Math.max(0,k-6):0;
+  for(let n=1;n<=briefs.length;n++){const x=(k+n)%briefs.length;if(x!==k&&!done.includes(x))return x}
+  return -1
+ }
+ entry('Across the meadow|Cruza la pradera','span',{},[min('x',41)],
+  'Stretch both wingtips. Watch what happens as the wing gets longer from tip to tip.|Aleja las puntas del ala. Mira qué ocurre al aumentar la distancia entre ellas.',
+  'At fixed chord a longer span increases aspect ratio. With the same lift setting, less induced drag means a shallower glide.|Con la misma cuerda, una envergadura mayor aumenta el alargamiento. Con el mismo ajuste de sustentación, baja la resistencia inducida y el descenso es más suave.',
+  'Which is the shortest span that still works?|¿Cuál es la menor envergadura que funciona?');
+ entry('A higher start|Empieza más arriba','height',{},[band('x',54,58)],
+  'Each extra meter of height buys about nine meters forward in this setup.|Con este ajuste, cada metro adicional de altura permite avanzar unos nueve metros.',
+  'In calm air with the nose straight ahead, forward distance is height times the lift-to-drag ratio.|Sin viento y con el morro al frente, el avance es la altura por la relación entre sustentación y resistencia.',
+  'What would double the forward distance without changing the wing?|¿Cómo duplicarías el avance sin cambiar el ala?');
+ entry('Slow the clock|Gana tiempo','mass',{},[min('time',8.5)],
+  'Compare the lightest model with the heaviest one. Keep the wing the same.|Compara el modelo más ligero con el más pesado. Mantén la misma ala.',
+  'A lighter model needs less lift at the same angle. It glides more slowly in this model, yet still reaches the same spot in calm air.|Con el mismo ángulo, un modelo ligero necesita menos sustentación. Aquí planea más despacio y llega al mismo sitio sin viento.',
+  'Why would a stopwatch help if two landings look the same?|¿Por qué ayuda un cronómetro si dos aterrizajes se ven iguales?');
+ entry('Through a narrow gate|Por una puerta estrecha','chord',{},[min('x',42),max('size',650)],
+  'Look at the wing from above. Move the trailing edge toward the leading edge.|Mira el ala desde arriba. Acerca el borde de salida al de ataque.',
+  'A shorter chord at the same span gives a smaller area and a larger aspect ratio. Here the model flies faster and the glide is shallower.|Con la misma envergadura, una cuerda menor reduce el área y aumenta el alargamiento. Aquí el modelo vuela más rápido y desciende con menos pendiente.',
+  'Does a larger wing area always mean a longer glide?|¿Una mayor área del ala siempre permite avanzar más?');
+ entry('A landing strip|Una pista de aterrizaje','span',{height:5},[band('x',48,51)],
+  'Try changing span by just one step. Overshooting counts too.|Prueba a cambiar la envergadura un solo paso. Pasarse también cuenta.',
+  'A target interval rewards control. The longest span can go beyond the far edge.|Una zona de llegada exige precisión. Con la envergadura máxima puedes pasar del borde final.',
+  'If a wider wing misses, which edge does it pass?|Si un ala más larga falla, ¿qué borde rebasa?');
+ entry('Level with the flag|A la altura de la bandera','aim',{},[band('z',5.5,7.5),min('x',36)],
+  'Aim a little to the right. Check both coordinates at landing.|Apunta un poco a la derecha. Comprueba las dos coordenadas al aterrizar.',
+  'A turn of the nose splits horizontal motion between forward and sideways travel. With no wind, the full horizontal distance stays the same.|Al orientar el morro se reparte el movimiento horizontal entre avance y desplazamiento lateral. Sin viento, la distancia horizontal total es la misma.',
+  'Where would you land if you aimed 10° left instead? Sketch both positions.|¿Dónde aterrizarías si apuntaras 10° a la izquierda? Dibuja ambas posiciones.');
+ entry('A push from behind|Un empujón por detrás','wind',{},[band('x',43,46)],
+  'Try a tailwind. Watch the clock as well as the distance.|Prueba con viento de cola. Mira el reloj y la distancia.',
+  'The air carries the glider while it descends. A uniform horizontal wind changes position over the ground without changing sink speed here.|El aire arrastra al planeador mientras desciende. Aquí un viento horizontal uniforme cambia la posición sobre el suelo sin alterar la velocidad de descenso.',
+  'How many extra meters can a 1 m/s tailwind add during this flight?|¿Cuántos metros extra aporta un viento de cola de 1 m/s en este vuelo?');
+ entry('Into the wind|Contra el viento','mass',{wind:-15},[min('x',27.5)],
+  'The headwind takes away 1.5 meters every second. Which glider spends less time in it?|El viento de frente resta 1,5 metros cada segundo. ¿Qué planeador pasa menos tiempo en él?',
+  'A heavier glider at the same lift setting flies faster. The headwind acts for fewer seconds. This advantage depends on the wind.|Con el mismo ajuste de sustentación, el más pesado vuela más rápido. El viento de frente actúa menos segundos. La ventaja depende del viento.',
+  'Would the same load help with a tailwind? Test your guess in free flight.|¿Ayudaría la misma carga con viento de cola? Compruébalo en vuelo libre.');
+ entry('Ride the breeze|Aprovecha la brisa','mass',{wind:15},[min('x',50)],
+  'Make the tailwind work for more seconds.|Deja que el viento de cola actúe más segundos.',
+  'The same change in mass now has the opposite effect on forward reach. Longer time aloft gives the tailwind more time to help.|El mismo cambio de masa ahora tiene el efecto contrario en el avance. Más tiempo en el aire permite aprovechar más el viento de cola.',
+  'Compare this flight with AIR-08. Which rule needs a condition?|Compara este vuelo con AIR-08. ¿Qué regla necesita una condición?');
+ entry('Stay on the line|Sigue la línea','aim',{cross:10},[max('side',1)],
+  'The air moves right. Aim into it. Watch the smaller sideways reading.|El aire se mueve a la derecha. Apunta en sentido contrario. Busca un desplazamiento lateral menor.',
+  'Aiming left adds leftward airspeed. The wind adds rightward speed. The allowed angles leave a small drift.|Al apuntar a la izquierda se suma velocidad hacia ese lado. El viento empuja a la derecha. Con los ángulos disponibles queda una pequeña desviación.',
+  'Why is the nose pointing away from where the glider goes?|¿Por qué el morro apunta en otra dirección que la trayectoria?');
+ entry('Reverse the drift|Invierte el desvío','aim',{cross:-5,height:6},[band('z',-1,0),min('x',55)],
+  'A light wind blows left. Try the smallest turn toward the right.|Un viento suave sopla a la izquierda. Prueba el giro más pequeño hacia la derecha.',
+  'A near cancellation leaves a small leftward drift. At a greater height the same mismatch has longer to act.|Una compensación casi exacta deja un pequeño desvío a la izquierda. Desde más altura la misma diferencia actúa durante más tiempo.',
+  'What would happen to the drift if the starting height doubled?|¿Qué pasaría con el desvío si se duplicara la altura inicial?');
+ entry('Beat two breezes|Dos brisas','span',{wind:10},[min('x',32)],
+  'The same glider must pass both tests. Check the shorter of the two flights.|El mismo planeador debe superar las dos pruebas. Comprueba el vuelo más corto.',
+  'With equal opposite winds the shorter flight sets the limit. More span helps here, even though the slower descent gives the headwind more time.|Con vientos opuestos de igual rapidez manda el vuelo más corto. Aquí ayuda una mayor envergadura, aunque el descenso lento deja actuar más al viento de frente.',
+  'Can you find the calm distance from the two wind results alone?|¿Puedes hallar el avance sin viento usando solo los dos resultados?',{wind:-10});
+ entry('The sweet spot|El punto justo','trim',{trim:40},[min('x',37.2)],
+  'Test the middle settings as well as the ends. At what point does the gain reverse?|Prueba los ajustes centrales y los extremos. ¿En qué punto se invierte la ganancia?',
+  'The lift coefficient grows in steps. The induced part of drag grows with its square. The best glide ratio here lies between the extremes.|El coeficiente de sustentación aumenta por pasos. La parte inducida de la resistencia aumenta con su cuadrado. Aquí la mejor relación de planeo queda entre los extremos.',
+  'Which pair of adjacent settings brackets the best continuous value? Use the equation in Model notes.|¿Qué dos ajustes consecutivos encierran el mejor valor continuo? Usa la ecuación de Notas del modelo.');
+ entry('Linger over the field|Más tiempo en el aire','trim',{},[min('time',8.7)],
+  'Lift setting changes both the descent angle and the speed. Search for the smallest sink rate.|El ajuste de sustentación altera el ángulo de descenso y la rapidez. Busca la menor velocidad de descenso.',
+  'The slowest descent does not have to give the farthest landing. Look at horizontal speed as well as time.|El descenso más lento no siempre permite llegar más lejos. Mira la rapidez horizontal además del tiempo.',
+  'Do the best settings for time and distance agree in this model?|¿Coinciden los mejores ajustes de tiempo y distancia en este modelo?');
+ entry('Find the headwind peak|El máximo con viento de frente','trim',{trim:90,wind:-15},[min('x',26.3)],
+  'At high lift settings the model stays longer in a wind that opposes it. Compare 0.50, 0.60 and 0.70.|Con ajustes altos el modelo permanece más tiempo en el viento contrario. Compara 0,50, 0,60 y 0,70.',
+  'The headwind subtracts a distance proportional to airtime. That shifts the best available setting below the one for calm air.|El viento de frente resta una distancia proporcional al tiempo de vuelo. Así, el mejor ajuste disponible es menor que sin viento.',
+  'How much forward distance separates the two best displayed results?|¿Cuánto avance separa los dos mejores resultados que se muestran?');
+ entry('Follow the tailwind|Sigue el viento de cola','trim',{wind:15},[min('x',49.2)],
+  'Greater time helps the tailwind, but an overly steep descent can erase that gain.|Más tiempo ayuda al viento de cola, pero una pendiente excesiva puede borrar esa ganancia.',
+  'Here the tailwind rewards a higher lift setting than calm air does. Going higher still trades away too much forward speed.|Aquí el viento de cola favorece un ajuste más alto que en calma. Al subirlo aún más se pierde demasiada velocidad de avance.',
+  'Why is the longest flight by time different from the longest by distance?|¿Por qué el vuelo más largo en tiempo difiere del más largo en distancia?');
+ entry('Same outline, two jobs|Una forma, dos tareas','mass trim',{},[band('x',35.7,35.9),max('time',5.8)],
+  'Find two lift settings that land in the strip. Which one gets there faster? Then change mass.|Busca dos ajustes de sustentación que lleguen a la franja. ¿Cuál llega antes? Después cambia la masa.',
+  'One setting either side of the best ratio can give a similar glide angle. Mass changes the speed without moving the calm-air landing here.|A ambos lados de la mejor relación hay ajustes con ángulos de planeo parecidos. Aquí la masa cambia la rapidez sin mover el aterrizaje en calma.',
+  'If all you knew was the landing, could you work out the lift setting?|Si solo conocieras el aterrizaje, ¿podrías deducir el ajuste de sustentación?');
+ entry('A small sheet of paper|Una hoja pequeña','span chord',{},[max('size',700),min('x',44)],
+  'Area is span times chord. Make one larger while shrinking the other.|El área es la envergadura por la cuerda. Aumenta una medida mientras reduces la otra.',
+  'Area and shape are different constraints. A long narrow wing can fit the area budget and reduce induced drag at the same lift setting.|El área y la forma son restricciones distintas. Un ala larga y estrecha puede respetar el límite de área y reducir la resistencia inducida con el mismo ajuste.',
+  'What design cost does this simple area limit leave out?|¿Qué coste del diseño queda fuera de este límite de área?');
+ entry('Two flags|Dos banderas','span mass',{wind:-15},[band('x',28,52)],
+  'One flight must travel farther and the other must stay short. Look for less time in the air.|Un vuelo debe llegar más lejos y el otro debe acortarse. Busca menos tiempo en el aire.',
+  'Opposite winds pull landing points apart by the wind speed difference times flight time. A fast model narrows this gap.|Los vientos opuestos separan los aterrizajes una distancia igual a la diferencia de velocidades del viento por el tiempo. Un modelo rápido reduce esa separación.',
+  'How would you recover airtime from the distance between the two flags?|¿Cómo deducirías el tiempo de vuelo midiendo la distancia entre las banderas?',{wind:15});
+ entry('Send a sample|Envía una muestra','mass aim',{height:6,wind:-10,cross:10},[min('x',45),max('side',.8)],
+  'Use a short airtime to limit the headwind penalty. Then check the side miss with a left turn.|Usa un vuelo corto para reducir el efecto del viento de frente. Luego comprueba el desvío lateral con un giro a la izquierda.',
+  'Changing mass changes airspeed. The angle that cancels the sideways wind therefore depends on the mass.|Cambiar la masa altera la velocidad respecto al aire. Por eso el ángulo que compensa el viento lateral depende de la masa.',
+  'Would the same angle still work after removing mass?|¿Funcionaría aún el mismo ángulo al quitar masa?');
+ entry('The long watch|Una observación larga','span chord trim',{},[min('time',10),min('x',49),max('size',850)],
+  'Start with a narrow chord. Try longer spans until the area limit bites. Then tune the lift setting.|Empieza con una cuerda corta. Aumenta la envergadura hasta llegar al límite de área. Luego ajusta la sustentación.',
+  'A long narrow wing can give a high ratio even at a lift setting that keeps the glider aloft. Both outcomes depend on our assumed drag curve.|Un ala larga y estrecha puede dar una relación alta incluso con un ajuste que prolonga el vuelo. Ambos resultados dependen de la curva de resistencia que suponemos.',
+  'Find another passing lift setting. What improved and what got worse?|Busca otro ajuste de sustentación válido. ¿Qué mejoró y qué empeoró?');
+ entry('A change in the forecast|Cambio de pronóstico','span mass aim',{wind:-10,cross:10},[band('x',32,50),max('side',.8)],
+  'The sideways wind stays the same. The forward wind reverses. Check one nose angle in both flights.|El viento lateral sigue igual. El longitudinal se invierte. Comprueba una orientación del morro en ambos vuelos.',
+  'The two winds along the course change forward travel only. A single sideways correction works for both under these assumptions.|Los dos vientos longitudinales solo cambian el avance. Con estos supuestos basta una corrección lateral para ambos.',
+  'Which weather change would break your shared solution?|¿Qué cambio de tiempo haría fallar la solución común?',{wind:10});
+ entry('Short runway, long wing|Pista corta, ala larga','span chord trim',{height:6},[band('x',69.5,72),min('time',16),max('size',1000)],
+  'Find a wing with a high ratio. Then look above its maximum-range setting for extra time.|Busca un ala con una relación alta. Después supera el ajuste de alcance máximo para ganar tiempo.',
+  'The narrow landing band excludes some efficient designs. A steeper glide at a slower speed can match a shorter runway and still meet the time goal.|La franja estrecha excluye algunos diseños eficientes. Una pendiente mayor con menor rapidez puede servir para una pista corta y cumplir el tiempo exigido.',
+  'Can a model that travels farther fail this test? Give a specific example.|¿Puede fallar un modelo que llegue más lejos? Da un ejemplo concreto.');
+ entry('One glider for two days|Un planeador para dos días','span chord mass trim',{wind:-15},[min('x',32),max('x',64),min('time',10),max('size',750)],
+  'Both days use the same setup. The headwind sets the near limit. The tailwind sets the far one. Their gap limits your time.|Los dos días usan el mismo diseño. El viento de frente fija el límite cercano y el de cola el lejano. La separación limita el tiempo.',
+  'The two landings must fit in 32 meters. The wind changes by 3 m/s, so at full precision the gap grows by 3 meters each second. The displayed limits allow rounding.|Ambos aterrizajes deben caber en 32 metros. El viento cambia en 3 m/s, así que la separación exacta aumenta 3 metros por segundo. Los límites de pantalla admiten redondeo.',
+  'Use just the width of the strip and the two winds to estimate the largest flight time possible. How close did you get?|Usa solo el ancho de la franja y los dos vientos para estimar el mayor tiempo posible. ¿Cuánto te acercaste?',{wind:15});
+ return {briefs,course,metrics,rows,grade,enumerate,find,next}
+})();
+const AirRecords=(()=>{
+ 'use strict';
+ const G=Glide,T=FlightTasks;
+ const fresh=()=>({logs:[],done:[],pin:null,next:1,coach:true});
+ const pair=()=>[fresh(),fresh(),fresh(),fresh()];
+ const ref=(b,v,pin)=>pin||b?.base||G.start();
+ function guess(k,a,b){
+  const diff=T.metrics(b)[k]-T.metrics(a)[k];
+  return {k,answer:Math.sign(diff),delta:G.round(diff,k==='time'?2:1)}
+ }
+ function create(v,b,against,pred){
+  if(!G.valid(v)||!G.valid(against))return null;
+  const m=G.model(v),check=b?T.grade(b,v):null;
+  if(b&&!check)return null;
+  const p=pred&&['time','x','z'].includes(pred.k)&&[-1,0,1].includes(pred.value)?{...guess(pred.k,G.model(against),m),value:pred.value}:null;
+  return {v:{...v},b,against:{...against},pred:p,m,check}
+ }
+ function add(profile,trial){
+  if(!trial||!G.valid(trial.v)||trial.num!==undefined)return false;
+  trial.num=profile.next++;profile.logs.unshift(trial);
+  profile.logs.splice(12);
+  if(trial.check?.pass&&trial.b.id>=0&&!profile.done.includes(trial.b.id))profile.done.push(trial.b.id);
+  return true
+ }
+ function prediction(p,trial){
+  if(!p.coach||!trial.b||trial.b.id<0)return null;
+  const x=T.next(trial.b,trial.check.pass,p.done);
+  return x<0?null:T.course(x)
+ }
+ return {fresh,pair,ref,guess,create,add,prediction}
+})();
+const AirCodes=(()=>{
+ 'use strict';
+ const G=Glide,T=FlightTasks,radii=[.5,1,2,4];
+ // An unsigned classroom code for reproducing a target. Never include the
+ // author's wing settings, identity, predictions, or log.
+ function mark(v,r=1){
+  if(!G.valid(v)||!radii.includes(r))return null;
+  const m=G.model(v);
+  return {height:v.height,wind:v.wind,cross:v.cross,x:G.round(m.x),z:G.round(m.z),r}
+ }
+ const seal=raw=>String(Array.from(raw).reduce((p,k)=>(p*43+k.charCodeAt(0))%983,611)).padStart(3,'0');
+ function valid(q){
+  if(!q||typeof q!=='object'||Object.keys(q).length!==6||!radii.includes(q.r))return false;
+  if(!['x','z'].every(k=>Number.isFinite(q[k])&&G.round(q[k])===q[k]))return false;
+  return q.x>0&&q.x<350&&Math.abs(q.z)<225&&['height','wind','cross'].every(k=>G.options[k].includes(q[k]))
+ }
+ function encode(q){
+  if(!valid(q))return '';
+  const head=['height','wind','cross'].map(k=>G.options[k].indexOf(q[k]).toString(16)).join('').toUpperCase();
+  const s=head+radii.indexOf(q.r)+'-'+Math.round(q.x*10)+'-'+Math.round(q.z*10+2500);
+  return 'LAND1-'+s+'-'+seal(s)
+ }
+ function decode(raw){
+  if(typeof raw!=='string'||raw.length>55)return null;
+  const code=raw.trim().toUpperCase(),p=/^LAND1-([0-9A-C])([0-6])([0-4])([0-3])-(\d{1,4})-(\d{1,4})-(\d{3})$/.exec(code);
+  if(!p)return null;
+  const q={height:G.options.height[parseInt(p[1],16)],wind:G.options.wind[+p[2]],cross:G.options.cross[+p[3]],r:radii[+p[4]],x:Number(p[5])/10,z:(Number(p[6])-2500)/10};
+  return valid(q)&&encode(q)===code?q:null
+ }
+ function target(q){
+  if(!valid(q))return null;
+  return {id:-1,level:4,code:encode(q),title:['Land in the circle','Aterriza en el círculo'],keys:['span','chord','mass','trim','aim'],
+    base:{...G.start(),height:q.height,wind:q.wind,cross:q.cross},target:{...q},pair:null,
+    tip:['First match the forward distance. Then use the nose angle to reduce the side error. Check the forward value again.',
+     'Primero ajusta el avance. Después orienta el morro para reducir el error lateral. Vuelve a comprobar el avance.'],
+    why:['Many different designs can land close to one point. The challenge carries just the target, starting height and wind.',
+     'Diseños muy distintos pueden llegar cerca de un punto. El reto solo lleva la meta, la altura inicial y el viento.'],
+    ask:['What could you learn about another design by comparing its time in the air?',
+     '¿Qué podrías averiguar de otro diseño al comparar el tiempo en el aire?']}
+ }
+ function preview(raw){
+  const v=G.read(raw);
+  if(v)return {kind:'setup',v};
+  const q=decode(raw),b=target(q);
+  if(!b||!T.find(b))return null;
+  return {kind:'target',b}
+ }
+ // Names and free text never enter this file. A row is a measured time,
+ // position, setting or computed value in the current, single test.
+ function csv(m){
+  const header=['time_s','forward_m','height_m','right_m','airspeed_m_s','sink_m_s','span_cm','chord_cm','mass_g','CL','CD','start_height_m','forward_wind_m_s','right_wind_m_s','heading_deg'];
+  const data=G.series(m,20).map(p=>[p.t,p.x,p.y,p.z,m.speed,m.sink,m.v.span,m.v.chord,m.v.mass,m.CL,m.CD,m.v.height,m.v.wind/10,m.v.cross/10,m.v.aim].map(x=>G.round(x,6)).join(','));
+  return [header.join(','),...data].join('\r\n')+'\r\n'
+ }
+ return {radii,mark,valid,encode,decode,target,preview,csv}
+})();
+const WindDesk=(()=>{
+ 'use strict';
+ const G=Glide;
+ // Four single directions, four paired cases, four crosswind questions
+ // in which the wind and the nose need not point the same way.
+ const cases=[
+  [10,0,0,4,65,85,60],[-15,0,0,6,75,70,60],[0,10,0,4,85,115,70],[0,-5,0,3,65,70,50],
+  [-5,10,0,5,95,85,70],[10,-10,0,5,75,85,50],[15,5,0,7,55,70,80],[-10,-5,0,6,65,130,60],
+  [10,-10,15,6,75,100,60],[-5,10,-10,7,85,115,80],[-15,5,-20,5,75,100,40],[5,-5,5,4,105,55,90]
+ ].map(([wind,cross,aim,height,span,mass,trim],id)=>({id,code:'WIND-'+String(id+1).padStart(2,'0'),v:{...G.start(),wind,cross,aim,height,span,mass,trim}}));
+ const sample=(v,wind,cross)=>G.model({...v,wind,cross});
+ const evidence=m=>[G.round(m.x),G.round(m.z)];
+ const clue=c=>({calm:sample(c.v,0,0),b:G.model(c.v)});
+ function inspect(c,wind,cross){
+  if(!G.options.wind.includes(wind)||!G.options.cross.includes(cross))return null;
+  const {calm,b}=clue(c),x=sample(c.v,wind,cross),a=evidence(b),y=evidence(x);
+  const diff=a.map((n,i)=>G.round(n-y[i]));
+  const h=evidence(calm);
+  return {calm,b,x,diff,goal:a,current:y,pass:diff.every(z=>z===0),offset:a.map((n,j)=>G.round(n-h[j]))}
+ }
+ function examples(c){
+  const all=[];for(const u of G.options.wind)for(const v of G.options.cross)if(inspect(c,u,v).pass)all.push([u,v]);return all
+ }
+ function offsets(m){
+  const calm=sample(m.v,0,0);
+  return [G.round(m.x-calm.x),G.round(m.z-calm.z)]
+ }
+ return {cases,evidence,sample,clue,inspect,examples,offsets}
+})();
+// Original geometry in meters. x to the nose, y up, z to the right.
+const Foil=(()=>{
+ 'use strict';
+ const pi=Math.PI,cos=Math.cos,sin=Math.sin;
+ function body(stations,N=30){
+  const mesh=[];
+  const point=([x,y,h,r],a)=>[x,y+h*cos(a),r*sin(a)];
+  function line(j,a){
+   const A=stations[Math.max(0,j-1)],B=stations[Math.min(stations.length-1,j+1)];
+   const d=B[0]-A[0],h=stations[j][2],r=stations[j][3];
+   const v=cos(a),w=sin(a),nx=-((B[1]-A[1]+v*(B[2]-A[2]))*v/h+w*w*(B[3]-A[3])/r)/d;
+   return [...point(stations[j],a),nx,v/h,w/r]
+  }
+  for(let j=0;j<stations.length-1;j++)for(let i=0;i<N;i++){
+   const a=i*2*pi/N,b=(i+1)*2*pi/N,A=line(j,a),B=line(j,b),C=line(j+1,b),D=line(j+1,a);
+   mesh.push(...A,...B,...C,...A,...C,...D)
+  }
+  return mesh
+ }
+ // Smooth upper and lower skins on a rectangular planform. All sections
+ // meet along the chord. Tiny end cap prevents an open trailing edge.
+ function wing(tip=false,flat=false){
+  const mesh=[],N=48;
+  const sample=(t,z)=>{
+   const u=(1-cos(t))/2,taper=tip?1-.47*(z+.5):1;
+   return [(.29-u)*taper-(tip?.32*(z+.5):0),(flat?0:.023*4*u*(1-u))+.062*sin(t)*(1-.73*u),z]
+  };
+  const vertex=(t,z)=>{
+   const eps=.0001,p=sample(t,z),a=sample(t-eps,z),b=sample(t+eps,z),c=sample(t,z+eps),d=sample(t,z-eps);
+   const X=b[0]-a[0],Y=b[1]-a[1],r=Math.hypot(X,Y);
+   return [...p,Y/r,-X/r,-(Y*(c[0]-d[0])-X*(c[1]-d[1]))/(2*eps*r)]
+  };
+  for(let i=0;i<N;i++){
+   const u=2*pi*i/N,t=2*pi*(i+1)/N;
+   const A=vertex(u,-.5),B=vertex(t,-.5),C=vertex(t,.5),D=vertex(u,.5);
+   mesh.push(...A,...B,...C,...A,...C,...D);
+   for(const z of [-.5,.5]){
+    const m=[...sample(0,z),0,0,2*z],e=[...sample(u,z),0,0,2*z],f=[...sample(t,z),0,0,2*z];
+    mesh.push(...m,...e,...f)
+   }
+  }
+  return mesh
+ }
+ const meshes=()=>({
+  hull:body([[-.404,.011,.0005,.0005],[-.392,.01,.004,.004],[-.32,.006,.006,.005],[-.19,.004,.007,.007],[-.103,-.002,.012,.012],[-.052,-.007,.019,.017],[.001,-.007,.024,.022],[.061,-.006,.0285,.026],[.107,-.006,.027,.024],[.142,-.006,.022,.022],[.174,-.007,.018,.017],[.2,-.008,.011,.010],[.208,-.008,.004,.004],[.209,-.008,.0002,.0002]]),
+  canopy:body([[.015,.008,.002,.001],[.05,.016,.008,.011],[.087,.019,.015,.021],[.122,.017,.014,.019],[.145,.013,.011,.015],[.166,.008,.006,.009],[.178,.004,.0004,.0004]]),
+  foil:wing(),tab:wing(true,true),tail:wing(false,true)
+ });
+ const inc=m=>(m.CL-.2)*.145;
+ function extent(m){
+  const w=m.b/2,front=.29*m.c,rear=-.71*m.c;
+  return [[-.408,0,0],[.216,0,0],[-.399,.12,0],[-.29,0,-.117],[-.29,0,.117],
+   [front,.02,w],[front,.02,-w],[rear,.02,w],[rear,.02,-w],[-.413,0,.117],[-.413,0,-.117],[.105,.05,0]];
+ }
+ function route(m){
+  const scale=5.35/Math.max(m.travel,m.v.height*1.3,9),x=m.x*scale,z=m.z*scale,y=m.v.height*scale;
+  const start=[-.5*x,0,-.5*z];
+  // Uniform scaling. The small model is enlarged separately to keep it visible.
+  const pos=f=>[start[0]+x*f,(1-f)*y,start[2]+z*f];
+  return {scale,x,z,y,start,pos,len:m.travel*scale}
+ }
+ function camera(M,s,o,width,height){
+  const {S,X,Y,Z,T,chain,proj}=M,ratio=width/height,m=s.m;
+  const yaw=o.yaw,tilt=o.tilt,r=chain(X(tilt),Y(yaw)),flight=s.view===1;
+  let b=1,depth=1.7,center=[0,0,0];
+  if(flight){
+   const q=route(m),a=q.pos(s.f);
+   if(o.ride){
+    center=a;b=Math.min(1.95,1.95*ratio)*o.zoom;depth=14;
+   }else{
+    const pts=[q.pos(0),q.pos(1),q.start,[q.x/2,q.y,q.z/2]].map(x=>proj(r,...x));
+    const dx=Math.max(...pts.map(p=>Math.abs(p[0]))),dy=Math.max(...pts.map(p=>Math.abs(p[1])));
+    b=Math.min(.87*ratio/(dx+.4),.86/(dy+.42))*o.zoom;depth=16;
+   }
+  }else{
+   const rr=chain(r,Y(-m.yaw),Z(inc(m)-m.angle)),pts=extent(o.size?{...m,b:1.05}:m).map(p=>proj(rr,...p));
+   const bounds=k=>{const n=pts.map(p=>p[k]);return [Math.min(...n),Math.max(...n)]};
+   const [l,h]=bounds(0),[d,t]=bounds(1);
+   const q=Math.min((o.size?1.59:1.71)*ratio/(h-l+.018),1.63/(t-d+.02),4.25*ratio,5.2);
+   const view=chain(S(q*o.zoom/ratio,q*o.zoom,-1/depth),T(-(l+h)/2,-(t+d)/2,0),r);
+   return view
+  }
+  return chain(S(b/ratio,b,-1/depth),r,T(...center.map(x=>-x)))
+ }
+ return {body,wing,meshes,inc,extent,route,camera}
+})();
+const GliderInk=(()=>{
+ 'use strict';
+ const G=Glide;
+ function svg(w,h,body){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" focusable="false" aria-hidden="true">${body}</svg>`}
+ function top(v,ink=false){
+  const b=v.span,d=v.chord,paper=ink?'#fff':'#f6f6f6',line=ink?'#111':'#232323',edge=ink?'#111':'#c1c1c1';
+  const rect=(x,y,w,h,c,s='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${s}" stroke-width=".15"/>`;
+  return `<g stroke-linejoin="round" stroke="${line}" stroke-width=".27">
+   <path d="M-40 0 Q-39 -.57 -20 -.8 C-8 -1,-5 -2.5,7 -2.6 Q21 -2.1 21 0 Q21 2.1 7 2.6 C-5 2.5,-8 1,-20 .8 Q-39 .57 -40 0Z" fill="${paper}"/>
+   ${rect(-39.6,-11.2,7.2,22.4,paper,line)}
+   ${rect(-39.6,-9.6,7.2,1.1,line)}${rect(-39.6,8.5,7.2,1.1,line)}
+   ${rect(-40,-.42,9,.84,line)}
+   ${rect(-d*.71,-b/2,d,b,paper,line)}
+   ${rect(-d*.71,-b*.054,d,b*.108,line)}
+   ${[-1,1].map(s=>`<g transform="scale(1 ${s})">${rect(-d*.71,.359*b,d,b*.046,line)}${rect(-d*.71,.424*b,d,b*.016,line)}${rect(-d*.71,.479*b,d,b*.021,line)}
+   ${[.145,.245,.282].map(y=>rect(-d*.59,b*y,.7*d,.095,line)).join('')}
+   <path d="M${-.6*d} ${b*.225}v${b*.235}" fill="none" stroke-width=".16"/></g>`).join('')}
+   <path d="M4 0 Q9 -3.9 16 -1.2 Q20 0 16 1.2 Q9 3.9 4 0Z" fill="${line}"/>
+   <path d="M8 -.8 L14 -.75" stroke="${edge}" stroke-width=".23"/>
+  </g>`;
+ }
+ function outline(v,print=false){
+  return svg(430,227,`<g transform="translate(216 114) scale(2.02) rotate(${v.aim})">${top(v,print)}</g>`)
+ }
+ function chart(m,f=1,mode='map',pinned=null,target=null,ink=false){
+  const map=mode==='map',x0=27,x1=573,ym=121,y1=219,y0=22;
+  const p=G.at(m,f),l=ink?'#191919':'#fff',muted=ink?'#666':'#a6a6a6',grid=ink?'#ccc':'#515151',back=ink?'#fff':'#141414';
+  const largest=Math.max(m.x,pinned?.x||0,target?target.x+target.r:0,1);
+  let spread=Math.max(Math.abs(m.z),Math.abs(pinned?.z||0),target?Math.abs(target.z)+target.r:0,2.5);
+  const r=map?Math.min((x1-x0)/largest,(ym-y0)/spread):(x1-x0)/largest;
+  const h=Math.max(1,m.v.height,pinned?.v.height||0),base=map?ym:y1;
+  const coord=(x,z)=>[x0+x*r,map?base+z*r:y1-z*(y1-y0)/h];
+  const plot=(x,z)=>coord(x,z).join(',');
+  let s='';
+  for(let i=0;i<=10;i++){
+   const x=x0+(x1-x0)*i/10,y=y0+(y1-y0)*i/10;
+   s+=`<path d="M${x} ${y0}V${y1}M${x0} ${y}H${x1}" stroke="${grid}" fill="none" stroke-width=".8"/>`
+  }
+  s+=`<path d="M${x0} ${y0}V${y1}M${x0} ${base}H${x1}" stroke="${muted}" stroke-width="2.3" fill="none"/>`;
+  if(map&&target){
+   const [x,y]=coord(target.x,target.z);
+   s+=`<circle cx="${x}" cy="${y}" r="${target.r*r}" stroke="${l}" stroke-width="1.8" stroke-dasharray="5 3" fill="none"/>
+   <path d="M${x-9} ${y}h18M${x} ${y-9}v18" stroke="${l}" stroke-width="1.5"/>`
+  }
+  if(pinned){
+   const [x,y]=coord(pinned.x,map?pinned.z:0);
+   s+=`<path d="M${plot(0,map?0:pinned.v.height)}L${x},${y}" stroke="${muted}" stroke-width="3.5" stroke-dasharray="9 6" fill="none"/><rect x="${x-6}" y="${y-6}" width="12" height="12" fill="${back}" stroke="${muted}" stroke-width="2.5"/>`
+  }
+  const [x,y]=coord(p.x,map?p.z:p.y);
+  s+=`<path d="M${plot(0,map?0:m.v.height)}L${x},${y}" stroke="${l}" stroke-width="3.5" fill="none"/>`;
+  if(map&&!ink&&f<1)s+=`<g transform="translate(${x} ${y}) scale(.36) rotate(${m.v.aim})">${top(m.v)}</g>`;
+  else s+=`<circle cx="${x}" cy="${y}" r="6" fill="${l}" stroke="${back}" stroke-width="1.8"/>`;
+  return svg(600,242,s)
+ }
+ return {top,outline,chart,svg}
+})();
+const motorScene=(()=>{
+ const I=()=>[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+ const mul=(a,b)=>{const c=[];for(let j=0;j<4;j++)for(let i=0;i<4;i++){
+  const h=4*j;c.push(a[i]*b[h]+a[i+4]*b[h+1]+a[i+8]*b[h+2]+a[i+12]*b[h+3]);
+ }return c};
+ const chain=(...ms)=>ms.reduce(mul),T=(x,y,z)=>{const a=I();a[12]=x;a[13]=y;a[14]=z;return a};
+ const S=(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+ const rot=(j,k,t)=>{const a=I();a[5*j]=a[5*k]=Math.cos(t);a[j*4+k]=Math.sin(t);a[k*4+j]=-Math.sin(t);return a};
+ const X=t=>rot(1,2,t),Y=t=>rot(2,0,t),Z=t=>rot(0,1,t),PI=Math.PI;
+ const proj=(m,x,y,z)=>[0,1,2].map(j=>m[j]*x+m[4+j]*y+m[8+j]*z+m[12+j]);
+ const vertex=`attribute vec3 position,normal;
+ uniform mat4 mvp,model;
+ varying vec3 n,p;
+ void main(){
+   vec3 i=model[0].xyz,j=model[1].xyz,k=model[2].xyz;
+   n=normalize(mat3(i/dot(i,i),j/dot(j,j),k/dot(k,k))*normal);
+   p=(model*vec4(position,1.)).xyz;gl_Position=mvp*vec4(position,1.);
+ }`;
+ const fragment=`precision mediump float;
+ varying vec3 n,p;uniform vec3 tint;uniform float gloss;
+ void main(){
+  if(gloss<0.){gl_FragColor=vec4(tint,1.);return;}
+  vec3 v=normalize(n);
+  vec3 sun=normalize(vec3(-.61,.82,.48));
+  float direct=max(0.,dot(v,sun)),fill=max(0.,dot(v,normalize(vec3(.72,.25,.3))));
+  float rim=pow(max(0.,1.-abs(v.y*.64+v.z*.75)),3.);
+  float highlight=pow(max(0.,dot(v,normalize(vec3(-.43,.91,.57)))),28.)+.4*pow(max(0.,dot(v,normalize(vec3(.46,.4,.95)))),12.);
+  float dust=.004*sin(1055.*p.x+sin(146.*p.z))+.003*cos(1212.*p.z+194.*p.x);
+  float band=smoothstep(.92,.99,abs(sin(6.2*v.x+2.*v.y+7.1*v.z)));
+  vec3 c=tint*(.31+.58*direct+.26*fill+.09*rim+dust)+vec3(gloss*(.51*highlight+.18*rim+.05*band));
+  gl_FragColor=vec4(c,1.);
+ }`;
+ // Cylinder along Y, tapered or hollow, with optional cutaway through the front.
+ function cylinder(inner=0,arc=2*PI,top=1,N=48){
+  const mesh=[],h=arc/2,open=arc<2*PI;
+  const point=(a,y,r)=>[Math.sin(a)*r,y,-Math.cos(a)*r];
+  const norm=(a,side)=>[side*Math.sin(a),side===1?1-top:0,-side*Math.cos(a)];
+  function quad(a,b,c,d,n,k=n){mesh.push(...a,...n,...b,...k,...c,...k,...a,...n,...c,...k,...d,...n)}
+  for(let j=0;j<N;j++){
+   let a=-h+j*arc/N,b=-h+(j+1)*arc/N;
+   quad(point(a,-.5,1),point(b,-.5,1),point(b,.5,top),point(a,.5,top),norm(a,1),norm(b,1));
+   if(inner)quad(point(a,-.5,inner),point(b,-.5,inner),point(b,.5,inner),point(a,.5,inner),norm(a,-1),norm(b,-1));
+   for(const k of [-1,1]){
+    const r=k>0?top:1;
+    quad(point(a,k/2,inner),point(b,k/2,inner),point(b,k/2,r),point(a,k/2,r),[0,k,0]);
+   }
+  }
+  if(open)for(const k of [-1,1])quad(point(k*h,-.5,inner),point(k*h,.5,inner),point(k*h,.5,1),point(k*h,-.5,1),[k*Math.cos(h),0,Math.sin(h)]);
+  return mesh;
+ }
+ function cube(){
+  const v=[];
+  for(let i=0;i<3;i++)for(let k of [-1,1])for(let j of [0,1,2,0,2,3]){
+   const p=[0,0,0],n=[0,0,0];n[i]=k;p[i]=k*.5;p[(i+1)%3]=j===1||j===2?.5:-.5;p[(i+2)%3]=j>=2?.5:-.5;v.push(...p,...n)
+  }return v;
+ }
+ function make(canvas,lesson){
+  const gl=canvas.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:false});
+  if(!gl)return null;
+  const prog=gl.createProgram();
+  for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+   const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
+   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+   gl.attachShader(prog,sh);gl.deleteShader(sh)
+  }
+  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('Shader link failed');
+  gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+  const u={};for(let k of ['mvp','model','tint','gloss'])u[k]=gl.getUniformLocation(prog,k);
+  const attr=['position','normal'].map(x=>gl.getAttribLocation(prog,x));
+  const mesh={};
+  for(const [key,data] of Object.entries({tube:cylinder(0,PI*2,1,24),ring:cylinder(.78,PI*2,1,28),thin:cylinder(.90,PI*2,1,34),block:cube(),taper:cylinder(0,PI*2,.18,18),hex:cylinder(0,PI*2,1,6),...Foil.meshes(),rod:cylinder(0,PI*2,1,10),post:cylinder(.6,PI*2,1,30)})){
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);mesh[key]=[buf,data.length/6]
+  }
+  const c=(n)=>[n,n,n];
+  let mv,focus=-1;
+  function draw(shape,m,tone,id=-1,shine=.7){
+   const [buffer,size]=mesh[shape];
+   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+   attr.forEach((a,j)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,12*j)});
+   const tint=id>=0&&id===focus?[1,1,1]:typeof tone==='number'?c(tone):tone;
+   gl.uniform3fv(u.tint,tint);gl.uniform1f(u.gloss,shine);gl.uniformMatrix4fv(u.mvp,false,mul(mv,m));gl.uniformMatrix4fv(u.model,false,m);gl.drawArrays(gl.TRIANGLES,0,size)
+  }
+  const tube=(x,y,z,r,h,col,id,shape='tube',shine)=>draw(shape,mul(T(x,y,z),S(r,h,r)),col,id,shine);
+  const axle=(x,y,z,r,h,col,id,shape='tube')=>draw(shape,chain(T(x,y,z),X(PI/2),S(r,h,r)),col,id);
+  const box=(x,y,z,w,h,d,col,id)=>draw('block',mul(T(x,y,z),S(w,h,d)),col,id);
+  function engine(s,option,view){
+   mv=view;focus=option.part;return lesson(s,option,{draw,box,tube,axle,T,X,Y,Z,S,chain})
+  }
+  function frame(s,o){
+   const d=Math.min(devicePixelRatio||1,2),width=Math.max(1,Math.round(canvas.clientWidth*d)),height=Math.max(1,Math.round(canvas.clientHeight*d));
+   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,width,height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   const m=matrix(s,o,width,height);
+   engine(s,o,m);return m
+  }
+  function dispose(){for(const item of Object.values(mesh))gl.deleteBuffer(item[0]);gl.deleteProgram(prog)}
+  return {frame,gl,engine,dispose};
+ }
+ function matrix(s,o,width,height){ return Foil.camera({S,X,Y,Z,T,chain,proj},s,o,width,height) }
+ function unproject(m,u,v){
+  const x=2*u-1-m[12],y=1-2*v-m[13],k=m[0]*m[9]-m[8]*m[1];
+  return Math.abs(k)<1e-8?null:[(m[9]*x-m[8]*y)/k,(m[0]*y-m[1]*x)/k]
+ }
+ return {make,T,X,Y,Z,S,chain,proj,matrix,unproject};
+})();
+const AirScene=(()=>{
+ 'use strict';
+ const M=motorScene,P=Math.PI;
+ const {T,X,Y,Z,S,chain,proj}=M;
+ function plane(m,root,draw,detail=true){
+  const add=(shape,tone,gl,...ms)=>draw(shape,chain(root,...ms),tone,-1,gl);
+  add('hull',.91,.56,S(1,1,1));add('canopy',.098,.95,S(1,1,1));
+  // Wing bands follow the same curved cross section as the primary foil.
+  const band=(z,w,t,c)=>add('foil',t,c,T(0,.009,z*m.b),S(m.c,m.c,m.b*w));
+  const panel=(start,end,t,s)=>band(s*(start+end)*.5,end-start,t,.28);
+  band(0,.105,.16,.32);
+  for(const s of [-1,1]){
+   if(detail){
+    panel(.0525,.068,.8,s);panel(.068,.074,.19,s);panel(.074,.313,.965,s);
+    panel(.313,.319,.54,s);panel(.319,.362,.94,s);
+    panel(.362,.405,.12,s);panel(.405,.423,.97,s);
+    panel(.423,.439,.15,s);panel(.439,.478,.98,s);
+    panel(.478,.5,.26,s);
+   }else{panel(.0525,.36,.96,s);panel(.36,.44,.15,s);panel(.44,.5,.94,s)}
+   const x=-.345;
+   add('tail',.86,.26,T(x,.013,s*.043),S(.072,.04,.086));
+   add('tail',.18,.34,T(x,.013,s*.092),S(.072,.04,.012));
+   add('tail',.92,.35,T(x,.013,s*.105),S(.072,.04,.014));
+   if(detail){
+    add('block',.52,.1,T(-.61*m.c,.009+m.c*.05,s*.327*m.b),S(.0011,.0006,m.b*.23));
+    for(const t of [.146,.236,.284]){
+     add('block',.67,.08,T(-.185*m.c,.009+m.c*.061,s*t*m.b),Z(.052),S(.61*m.c,.0013,.0011))
+    }
+   }
+  }
+  add('tab',.9,.38,T(-.337,.0605,0),X(-P/2),S(.087,.06,.097));
+  add('block',.08,.45,T(-.07,-.001,0),S(.004,.028,.026));
+  for(const [x,y,r,w] of [[.176,-.007,.018,.008],[.191,-.008,.0146,.006],[-.285,.005,.0065,.01]])add('tube',.12,.25,T(x,y,0),Z(P/2),S(r,w,r));
+ }
+ const planeRoot=(m,base)=>chain(base,Y(-m.yaw),Z(Foil.inc(m)-m.angle));
+ function landscape(s,o,ctx){
+  const {draw}=ctx,m=s.m,q=Foil.route(m),[x,y,z]=q.pos(s.f),pad=Y(-m.track);
+  const add=(shape,t,...ms)=>draw(shape,chain(pad,...ms),t,-1,-1);
+  const block=(x,y,z,w,h,d,c)=>add('block',c,T(x,y,z),S(w,h,d));
+  const x0=-q.len/2,x1=-x0;
+  block(0,-.046,0,16,.068,10,.116);
+  for(let i=-8;i<=8;i++){
+   block(i*.5,-.009,0,.004,.003,5.5,i%2?.193:.255);
+   block(0,-.008,i*.5,10,.002,.004,i%2?.193:.255)
+  }
+  // Distant uprights and parallel stripes create motion parallax.
+  for(const side of [-1,1]){
+   for(let i=0;i<18;i++){
+    const k=((i+2)*13+side*11)%19,where=side*(1.11+(k%6)*.18),size=.14+(i*7%9)*.024;
+    const px=i*.475-4.25;
+    add('taper',.215+k*.003,T(px,size/2,where),S(.095,size,.095));
+    if(k%3===0)add('taper',.265,T(px-.115,size*.38,where+side*.183),S(.072,size*.76,.072))
+   }
+   block(0,-.006,side*.385,9,.002,.008,.31)
+  }
+  for(let i=-10;i<11;i++)block(i*.387,-.004,0,.15,.001,.01,.375);
+  // Map of the ground track. The airborne dots and glider use real height.
+  for(let i=0;i<=20;i++){
+   const f=i/20,y=(1-f)*q.y;
+   add('block',i/20<=s.f?.91:.49,T(x0+q.len*f,y+.004,0),S(.025,.025,.025))
+  }
+  block(x0,q.y/2,0,.013,q.y,.013,.67);
+  add('thin',.62,T(x0,.001,0),S(.18,.003,.18));
+  add('ring',.8,T(x1,.001,0),S(.22,.003,.22));
+  add('tube',.83,T(x1,.003,0),S(.064,.004,.064));
+  const at=x0+s.f*q.len;
+  add('tube',.025,T(at,.004,0),S(.075,.004,.29));
+  add('tube',.025,T(at,.004,0),S(.19,.004,.032));
+  const b=o.ride?.83:.74;
+  plane(m,planeRoot(m,chain(T(x,y+.038,z),S(b,b,b))),draw,!!o.ride);
+ }
+ const xrPads=[[-.235,-.148,.23],[0,-.148,.23],[.235,-.148,.23]];
+ function scene(s,o,ctx){
+  const m=s.m;
+  if(s.headset){
+   const {draw}=ctx;
+   draw('block',chain(T(0,-.181,0),S(1.32,.044,1.2)),.115,-1,-1);
+   for(const [j,p] of xrPads.entries()){
+    draw('tube',chain(T(...p),S(.077,.018,.077)),s.aim===j?.97:.44,-1,-1);
+    const box=(x,z,w,d)=>draw('block',chain(T(p[0]+x,p[1]+.012,p[2]+z),S(w,.006,d)),.05,-1,-1);
+    if(j!==1){box(0,0,.08,.009);if(j===2)box(0,0,.009,.08)}
+    else{box(-.018,0,.009,.075);box(0,0,.009,.047);box(.018,0,.009,.022)}
+   }
+   if(s.dot)draw('tube',chain(T(s.dot[0],-.13,s.dot[2]),S(.012,.005,.012)),.94,-1,-1);
+   const q=Foil.route(m),x=s.f-.5;
+   if(s.f>0){
+    const scale=.87/Math.max(1,q.len),z=(s.f-.5)*q.z*scale,h=(1-s.f)*q.y*scale;
+    plane(m,planeRoot(m,chain(T(x*q.x*scale,h-.081,z),S(.33,.33,.33))),draw,true);
+   }else plane(m,planeRoot(m,T(0,.03,0)),draw,true);
+  }else if(s.view===1)landscape(s,o,ctx);
+  else plane(m,planeRoot(m,T(0,0,0)),ctx.draw,true);
+ }
+ function pick(s,pose,base){
+  const m=pose?.transform?.matrix;
+  if(!base||!m||m.length!==16||!Array.from(m).every(Number.isFinite))return null;
+  const local=chain(base.inverse,m),p=proj(local,0,0,0),f=proj(local,0,0,-1),d=f[1]-p[1];
+  if(d>=-1e-7)return null;
+  const t=(-.139-p[1])/d;if(t<0||t>5)return null;
+  const hit=p.map((x,i)=>x+(f[i]-x)*t);
+  const id=xrPads.findIndex(a=>Math.hypot(a[0]-hit[0],a[2]-hit[2])<=.077);
+  return id<0?null:{id,pos:hit}
+ }
+ return {scene,plane,planeRoot,landscape,pick,xrPads}
+})();
+// The optional headset uses WebXR select events from a pointing input.
+// The active model supplies the hit test.
+const BlockXR=(()=>{
+ 'use strict';
+ const M=motorScene;
+ function place(pose,scale=.115){
+  const p=pose?.transform?.position,m=pose?.transform?.matrix;
+  if(!p||![p.x,p.y,p.z,scale].every(Number.isFinite)||scale<=0)return null;
+  const yaw=m&&Number.isFinite(m[8])&&Number.isFinite(m[10])?Math.atan2(m[8],m[10]):0;
+  const x=p.x-.78*Math.sin(yaw),y=p.y-.36,z=p.z-.78*Math.cos(yaw);
+  return {world:M.chain(M.T(x,y,z),M.Y(yaw),M.S(scale,scale,scale)),
+    inverse:M.chain(M.S(1/scale,1/scale,1/scale),M.Y(-yaw),M.T(-x,-y,-z))}
+ }
+ function attach({renderer,button,say,alive,state,act,update,pick=null,roomScale=.115,advance=null}){
+  const xr=navigator.xr;
+  let stop=null,closed=false,active=false;
+  const ready=()=>!closed&&alive()&&button.isConnected;
+  const close=()=>{
+   if(closed)return;closed=true;
+   button.onclick=null;button.hidden=true;if(stop)stop()
+  };
+  if(renderer&&window.isSecureContext&&xr&&window.XRWebGLLayer&&typeof xr.isSessionSupported==='function'){
+   xr.isSessionSupported('immersive-vr').then(ok=>{if(ok&&ready()){button.hidden=false;say('ready')}}).catch(()=>{});
+   button.onclick=async()=>{
+    if(!ready()||active||button.disabled)return;
+    active=true;button.disabled=true;
+    let session,ended=false,base=null,target=null,tracked=false;
+    const gl=renderer.gl;
+    const restore=()=>{
+     if(ended)return;
+     ended=true;active=false;stop=null;target=null;tracked=false;
+     if(!ready())return;
+     button.disabled=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);say('ready');update()
+    };
+    const end=()=>{if(session&&!ended)session.end().catch(restore)};
+    const fail=()=>{end();restore();if(ready())say('failed')};
+    try{
+     session=await xr.requestSession('immersive-vr',{optionalFeatures:['hand-tracking']});
+     if(!ready()){await session.end();active=false;return}
+     stop=end;session.addEventListener('end',restore,{once:true});
+     await gl.makeXRCompatible();
+     if(!ready()||ended)return;
+     const layer=new XRWebGLLayer(session,gl);
+     session.updateRenderState({baseLayer:layer});
+     const space=await session.requestReferenceSpace('local');
+     if(!ready()||ended)return;
+     const detect=(frame,source)=>{
+      if(!source?.targetRaySpace||!frame?.getPose)return null;
+      // A removed controller can lose its ray before the next inputSources event.
+      try{return pick(state(),frame.getPose(source.targetRaySpace,space),base)}catch{return null}
+     };
+     session.addEventListener('select',e=>{
+      if(!tracked||!ready()||ended||session.visibilityState==='hidden')return;
+      let hit;try{hit=detect(e.frame,e.inputSource)}catch{return}
+      if(hit)act(hit.id,hit.pos)
+     });
+     function frame(time,f){
+      if(!ready()||ended)return;
+      try{
+       session.requestAnimationFrame(frame);tracked=false;target=null;
+       const pose=f.getViewerPose(space);if(!pose||session.visibilityState==='hidden'){advance?.(null);return}
+       advance?.(time);
+       if(!base)base=place(pose,typeof roomScale==='function'?roomScale(state()):roomScale);
+       if(!base)return;tracked=true;
+       for(const input of session.inputSources){target=detect(f,input);if(target)break}
+       gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
+       gl.clearColor(.046,.046,.05,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+       const v={...state(),headset:true,aim:target?.id??-1,dot:target?.pos};
+       for(const eye of pose.views){
+        const r=layer.getViewport(eye);if(!r)continue;
+        gl.viewport(r.x,r.y,r.width,r.height);
+        renderer.engine(v,{part:-1},M.chain(eye.projectionMatrix,eye.transform.inverse.matrix,base.world))
+       }
+      }catch{fail()}
+     }
+     session.requestAnimationFrame(frame)
+    }catch{fail()}
+   }
+  }
+  return {close,active:()=>active}
+ }
+ return {attach,place}
+})();
+const $=id=>document.getElementById(id),G=Glide,T=FlightTasks,C=AirCodes,R=AirRecords,I=GliderInk;
+let es=document.documentElement.lang==='es',idx=0,scale=0,planeUI=null;
+const home=T.briefs.find(x=>x.code===document.documentElement.dataset.task)||T.briefs[0];
+const tab=()=>({record:R.fresh(),winds:[],b:home,v:{...home.base},group:0,s:0,trial:null,f:0,view:0,zoom:1,sgn:1,pred:null,hint:false,history:[],future:[],lastKey:'span',band:-1,rate:1,small:false});
+const tabs=[tab(),tab(),tab(),tab()];
+const now=()=>tabs[idx],data=()=>now().record;
+const t=(a,b)=>es?b:a,w=a=>a[+es];
+const fmt=(x,d=1)=>G.round(x,d).toFixed(d).replace('.',es?',':'.'),N=n=>String(n).padStart(2,'0');
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const icons={play:'M6 4l13 8-13 8z',pause:'M8 4v16M16 4v16',again:'M4 11a8 8 0 1 1 2 6M4 5v6h6',go:'M3 12h17m-7-7 7 7-7 7',next:'M5 5l12 7-12 7zM19 5v14',back:'M21 12H4m7 7-7-7 7-7',close:'M5 5l14 14M19 5L5 19',down:'M5 9l7 7 7-7',minus:'M5 12h14',plus:'M5 12h14M12 5v14',left:'M14 6l-6 6 6 6',right:'M10 6l6 6-6 6',up:'M6 14l6-6 6 6',loc:'M12 2v5M12 17v5M2 12h5M17 12h5M19 12a7 7 0 1 0-14 0 7 7 0 0 0 14 0Z',box:'M12 2L2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10',check:'M3 12l6 6L21 5',load:'M12 2v13m-5-5 5 5 5-5M4 17v4h16v-4',lab:'M8 2h8M10 2v7L3 20q0 2 2 2h14q2 0 2-2L14 9V2M7 15h10',stack:'M4 4h16v16H4zM8 8h8M8 12h8M8 16h4',eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0',undo:'M9 5L3 11l6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6M21 11H10q-7 0-7 8',help:'M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0M9 9a3 3 0 0 1 6 0c0 3-3 2-3 5M12 17v.2'};
+function icon(k,n=18){return `<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="${k==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${icons[k]}"/></svg>`}
+const bt=(key,html,cl='soft',extra='')=>`<button type="button" data-do="${key}" class="${cl}" ${extra}>${html}</button>`;
+const titleFor=title=>`aria-label="${esc(title)}" title="${esc(title)}"`;
+const ico=(key,ico,title,cl='circle',other='')=>bt(key,icon(ico),cl,titleFor(title)+' '+other);
+const toggle=(key,label,on,cl='toggle')=>bt(key,label,cl,'aria-pressed="'+!!on+'"');
+const disabled=bool=>bool?' disabled':'';
+const by=(key,child=document)=>child.querySelector('[data-do="'+key+'"]');
+const say=msg=>{$('speak').textContent=msg};
+const focus=(el,opts={preventScroll:true})=>{if(el?.isConnected&&!el.disabled)el.focus(opts)};
+let homeFocus=null,dialogWhy='';
+function hide(){
+ const dlg=$('box');if(!dlg.open)return;
+ dlg.close();dlg.innerHTML='';dialogWhy='';
+ focus(typeof homeFocus==='string'?by(homeFocus):homeFocus);homeFocus=null
+}
+function modal(id,title,body,wide=false){
+ pause();
+ const d=$('box');
+ if(!d.open)homeFocus=document.activeElement?.dataset?.do||document.activeElement;
+ dialogWhy=id;
+ d.innerHTML=`<div class="dialogBody stack"><div class="dialogBar line"><h2 id="dialogTitle" tabindex="-1">${title}</h2>${ico('close','close',t('Close','Cerrar'))}</div>${body}</div>`;
+ d.classList.toggle('wide',wide);
+ if(!d.open)d.showModal();
+ d.scrollTop=0;focus($('dialogTitle'))
+}
+function topOfPage(){window.scrollTo(0,0);focus($('top'))}
+function brand(){
+ const sym=`<svg viewBox="0 0 32 26" width="29" height="25" aria-hidden="true"><path d="M5 2h25l-2 5H3zm-1 8h25l-2 5H2zm-1 8h25l-2 5H1z" fill="currentColor"/></svg>`;
+ const s=now(),r=data();
+ $('mast').innerHTML=`<div class="bar"><div class="brand">${sym}EdTech</div><nav aria-label="${t('Glider lab','Laboratorio de vuelo')}">
+ ${bt('fly',t('Fly','Volar'),'black','aria-current="page"')+bt('missions',t('Challenges','Retos'),'flat')+bt('logs',t('Log','Registro')+(r.logs.length?' · '+r.logs.length:''),'flat')}</nav>
+ <div class="tools">${bt('profile',symbols[idx],'soft circle',titleFor(t('Change learner','Cambiar de aprendiz')+' · '+w(choices.shapes[idx])))+bt('lang',t('Español','English'),'flat','lang="'+t('es','en')+'"')+bt('resize','Aa','flat',titleFor(t('Text size','Tamaño del texto')))+ico('help','help',t('How to begin','Cómo empezar'),'flat circle plain')}</div></div>`;
+ $('skip').textContent=document.title=title()+' · EdTech';
+ $('vizName').textContent=t('Glider and readings','Planeador y lecturas');
+ $('foot').innerHTML=`<div class="bar"><span>${t('EdTech · Offline. Your log clears on reload.','EdTech · Sin conexión. El registro se borra al recargar.')}</span><div class="row">${bt('teacher',t('For adults','Para adultos'),'flat')+bt('codes',t('Open a code','Abrir un código'),'flat')+bt('privacy',t('Privacy','Privacidad'),'flat')}</div></div>`
+}
+function download(name,content,type='text/plain'){
+ const blob=new Blob([content],{type:type+';charset=utf-8'}),a=document.createElement('a');
+ const url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function confirmBox(label,words,key,accept){modal('confirm',label,`<p>${words}</p><div class="row">${bt(key,accept,'black')+bt('close',t('Cancel','Cancelar'))}</div>`)}
+const pairWords=str=>str.split('|'),series=a=>a.map(pairWords);
+const title=()=>t('Glider lab','Laboratorio de vuelo');
+const symbols=['●','▲','■','◆'];
+const choices={
+ shapes:series(['Circle|Círculo','Triangle|Triángulo','Square|Cuadrado','Diamond|Rombo']),
+ groups:series(['Wing|Ala','Launch|Salida','Wind|Viento']),
+ topics:series(['Make one change|Cambia una cosa','Read the wind|Interpreta el viento','Find a limit|Busca un límite','Design for a goal|Diseña para una meta']),
+ views:series(['Model|Modelo','Flight|Vuelo','Map|Mapa','Side|Perfil']),
+ labels:Object.fromEntries(Object.entries({
+ span:'Wingspan|Envergadura',chord:'Wing chord|Cuerda del ala',mass:'Total mass|Masa total',trim:'Lift setting|Sustentación',height:'Start height|Altura inicial',wind:'Along the course|Viento longitudinal',cross:'Across the course|Viento lateral',aim:'Nose angle|Ángulo del morro',
+ x:'Forward|Avance',z:'Sideways|Desvío',time:'Time|Tiempo',ratio:'Glide ratio|Relación de planeo',speed:'Airspeed|Rapidez en el aire',side:'Side error|Desvío absoluto',size:'Wing area|Área del ala',miss:'Target error|Error a la meta',sink:'Sink speed|Descenso por segundo',AR:'Aspect ratio|Alargamiento',angle:'Descent angle in air|Ángulo de descenso en el aire',CD:'Drag coefficient|Coeficiente de resistencia',L:'Lift|Sustentación',D:'Drag|Resistencia',W:'Weight|Peso',y:'Height|Altura',travel:'Ground distance|Distancia horizontal'
+ }).map(([k,v])=>[k,pairWords(v)])),
+ explain:Object.fromEntries(Object.entries({
+  span:'Measure from one wingtip to the other. A long, slim wing loses less to induced drag at the same lift setting.|Mide de punta a punta. Un ala larga y estrecha pierde menos por resistencia inducida con el mismo ajuste de sustentación.',
+  chord:'Measure the wing from its front edge to its back edge. Area equals span times chord here.|Mide el ala desde el borde delantero al trasero. Aquí el área es la envergadura por la cuerda.',
+  mass:'This includes the entire glider and its load. Changing wing shape leaves this number fixed in the model.|Incluye el planeador entero y su carga. En este modelo, cambiar la forma del ala deja fija la masa.',
+  trim:'This number is the lift coefficient, CL. The model adjusts its speed to balance forces. A higher setting also adds drag.|Este número es el coeficiente de sustentación, CL. El modelo ajusta su rapidez para equilibrar las fuerzas. Un valor mayor también aumenta la resistencia.',
+  height:'A flight starts already gliding at this height. The surface below it is level.|El vuelo empieza en planeo a esta altura. La superficie inferior es plana.',
+  wind:'A positive value carries the glider forward. A negative value pushes it back. The wind stays steady.|Un valor positivo lleva el planeador hacia delante. Uno negativo lo empuja hacia atrás. El viento es constante.',
+  cross:'Positive blows right. Negative blows left. The map shows the right side of the course at the bottom.|Un valor positivo sopla a la derecha y uno negativo a la izquierda. La parte baja del mapa representa la derecha del recorrido.',
+  aim:'Turn the nose right for positive angles or left for negative angles. The wind can move the glider off this heading.|Gira el morro a la derecha con ángulos positivos o a la izquierda con negativos. El viento puede desviar al planeador.'
+ }).map(([k,v])=>[k,pairWords(v)]))
+};
+const areaKeys=[['span','chord','mass','trim'],['height','aim'],['wind','cross']];
+const name=k=>w(choices.labels[k]);
+const openName=b=>b?w(b.title):t('Free flight','Vuelo libre');
+function value(k,n,dir=true){
+ const units={x:'m',z:'m',height:'m',y:'m',time:'s',angle:'°',aim:'°',span:'cm',chord:'cm',size:'cm²',mass:'g',side:'m',miss:'m',sink:'m/s',wind:'m/s',cross:'m/s',speed:'m/s',W:'N',D:'N',L:'N',travel:'m'};
+ const d=['span','chord','mass','aim','height','size'].includes(k)?0:['trim','time','ratio','AR','speed','sink'].includes(k)?2:['L','D','W'].includes(k)?3:k==='CD'?4:1;
+ const x=['cross','wind'].includes(k)?n/10:k==='trim'?n/100:n;
+ const unit=units[k],side=['aim','cross','z'].includes(k);
+ if(dir&&n===0&&(k==='cross'||k==='wind'))return t('Calm','Calma');
+ const s=dir&&(side||k==='wind')?Math.abs(x):x;
+ const val=fmt(s,d)+(unit?(unit==='°'?'':' ')+unit:'');
+ if(!dir||!n)return val;
+ if(k==='wind')return (n<0?t('Headwind','De frente'):t('Tailwind','De cola'))+' '+val;
+ if(side)return val+' '+(n>0?t('right','derecha'):t('left','izquierda'));
+ return val
+}
+const shortVal=(k,n)=>value(k,n,false);
+function bounds([k,L,H]){
+ const q=x=>value(k,x,k!=='z');
+ if(L!==null&&H!==null)return L===H?q(L):q(L)+' '+t('to','a')+' '+q(H);
+ return (L!==null?t('at least','mínimo'):t('at most','máximo'))+' '+q(L??H)
+}
+function goalText(b){
+ if(!b)return t('Try a design. Change one setting, then compare two flights.','Prueba un diseño. Cambia un ajuste y compara dos vuelos.');
+ if(b.target){const q=b.target;
+  return t('Finish within ','Termina a un máximo de ')+value('miss',q.r)+t(' of the flag. ',' de la bandera. ')+value('x',q.x)+t(' forward, ',' de avance, ')+value('z',q.z)+'.'
+ }
+ return b.limits.map(a=>name(a[0])+' '+bounds(a)).join(' · ')
+}
+function breeze(v){
+ if(v.wind===0&&v.cross===0)return t('Still air','Sin viento');
+ return [(v.wind?value('wind',v.wind):''),(v.cross?value('cross',v.cross):'')].filter(Boolean).join(' · ')
+}
+function ruleLine(k){return w(choices.explain[k])}
+function noteFor(b){
+ if(b?.pair)return t('Meet every limit in both winds. Keep the same glider.','Cumple los límites con ambos vientos. Usa el mismo planeador.');
+ if(b?.target)return t('Use the given height and wind. Pick any wing and direction.','Usa la altura y el viento dados. Elige el ala y la dirección.');
+ return b?.id===0?t('Make the wing longer or shorter. Find a span that crosses the meadow.','Alarga o acorta el ala. Busca una envergadura para cruzar la pradera.'):b?w(b.ask):t('Choose any setting below. Start a flight when you are ready.','Elige cualquier ajuste. Inicia el vuelo cuando quieras.')
+}
+let renderer=null,space=null,ctxLost=false,held=null,readyMsg='';
+let sizing=false,lineEnds=null;
+const sizeOK=()=>canUse()&&now().view===0&&(!now().b||now().b.keys.includes('span'));
+let bearing=-.59,tilt=.63,zoom=1,ride=false,firstFrame=0,raf=0,playing=false;
+const defaultCamera=()=>{sizing=false;lineEnds=null;bearing=-.59;tilt=.63;zoom=1;ride=false};
+const cam=()=>sizing&&sizeOK()?{yaw:Math.PI/2+frameState().m.yaw,tilt:1.16,zoom:1,ride:false,size:true}:{yaw:bearing,tilt,zoom,ride};
+const frameState=()=>{
+ const s=now(),v=s.s&&s.b?.pair?{...s.v,...s.b.pair}:s.v;
+ return {view:s.view,m:G.model(v),f:s.f}
+};
+const canUse=()=>!!(renderer&&!ctxLost&&!now().small);
+function readout(k,x){
+ const el=$('read-'+k),txt=shortVal(k,x);
+ if(el&&el.textContent!==txt)el.textContent=txt
+}
+function meters(){
+ $('meters').innerHTML=['x','y','z','time'].map(k=>`<div><small>${k==='z'?t('Right +','Derecha +'):name(k)}</small><strong id="read-${k}"></strong></div>`).join('')
+}
+function viewLabel(s){
+ if(!canUse()&&s.view===1)return t('Map','Mapa');
+ return w(choices.views[s.view])
+}
+function stageBar(){
+ const s=now(),active=canUse(),gl=s.view<2&&active;
+ const views=active?[0,1,2,3]:[0,2,3];
+ $('strip').innerHTML=`<div class="row tabs">${views.map(i=>toggle('view:'+i,w(choices.views[i]),active?s.view===i:s.view===i||s.view===1&&i===2,'lens')).join('')}</div><span class="kicker">${gl?'3D':'2D'}</span>`;
+ const shortcuts=()=>sizing&&sizeOK()?toggle('sizeWing',t('Done','Listo'),true,'lens'):ico('ccw','left',t('Rotate left','Girar a la izquierda'))+ico('cw','right',t('Rotate right','Girar a la derecha'))+ico('above','up',t('View from above','Ver desde arriba'))+ico('center','again',t('Reset view','Restablecer vista'));
+ $('camera').innerHTML=gl?`<div class="row tools">${shortcuts()}</div><div class="row tools">${sizing&&sizeOK()?`<span class="sizeTip">${t('Drag either tip','Arrastra una punta')}</span>`:s.view?toggle('ride',t('Follow','Seguir'),ride,'lens'):sizeOK()?bt('sizeWing',t('Resize wing','Ajustar ala'),'lens switchWing'):bt('dragInfo',t('Drag to turn','Arrastra para girar'),'quiet lens')+icon('box',17)}${sizing&&sizeOK()?compatWing():ico('zoomOut','minus',t('Zoom out','Alejar'))+ico('zoomIn','plus',t('Zoom in','Acercar'))}</div>`:
+ `<div class="plotNote">${s.view===0?t('Top view · nose to the right at 0°','Vista superior · morro a la derecha a 0°'):s.view===3?t('Height ↑ · forward → · height exaggerated','Altura ↑ · avance → · altura ampliada'):t('Forward → · right drift ↓ · equal scales','Avance → · desvío a la derecha ↓ · escala uniforme')}${data().pin&&s.view?' · '+t('Square = pinned','Cuadrado = fijado'):''}</div>`;
+ $('world').setAttribute('tabindex',gl?'0':'-1');$('world').classList.toggle('interactive',gl);
+ $('machine').classList.toggle('shade',gl&&!s.view);$('machine').classList.toggle('flying',gl&&s.view===1);
+ $('headset').hidden=!active||$('xr').hidden;
+ $('xr').textContent=t('Try headset view','Vista en visor');
+ $('xrMsg').textContent=xrMessage(readyMsg)
+}
+function drawStage(){
+ const state=frameState(),{m,f,view}=state,p=G.at(m,f),r=data(),gl=canUse()&&view<2;
+ $('model').hidden=!gl;$('flat').hidden=gl;
+ $('grips').hidden=true;
+ if(gl){
+  if(!space?.active()){
+   const matrix=renderer.frame(state,cam());
+   if(sizing&&sizeOK())markTips(matrix,m)
+  }
+ }else{
+  const mark=now().b?.target;
+  $('flat').innerHTML=view===0?I.outline(m.v):I.chart(m,f,view===3?'side':'map',r.pin?G.model(r.pin):null,mark);
+ }
+ const label=viewLabel(state)+' · '+value('span',m.v.span)+' · '+breeze(m.v)+' · '+(view===0?t('Wing chord ','Cuerda del ala ')+value('chord',m.v.chord):
+  [value('x',p.x)+' '+t('forward','de avance'),value('y',p.y)+' '+t('high','de altura'),value('z',p.z),value('time',p.t)].join(' · '));
+ if(!playing)$('world').setAttribute('aria-label',label+(sizing&&sizeOK()?t('. Drag a wingtip or use left and right arrows to set the span.','. Arrastra una punta o usa las flechas izquierda y derecha para ajustar la envergadura.'):gl?t('. Use arrows to rotate and + or − to zoom.','. Usa las flechas para girar y + o − para el zoom.'):''));
+ readout('x',p.x);readout('y',p.y);readout('z',p.z);readout('time',p.t);
+ if($('scrub')){
+  $('scrub').value=Math.round(f*1000);$('scrub').setAttribute('aria-valuetext',value('time',p.t)+' · '+Math.round(f*100)+'%')
+ }
+}
+function xrMessage(key){
+ if(key==='failed')return t('Headset unavailable. Use the screen controls.','Visor no disponible. Usa los controles de pantalla.');
+ if(key!=='ready')return '';
+ const k=now().b?.keys[0]||'span';
+ return t('Optional. On the tray, − and + change ','Opcional. En la bandeja, − y + cambian ')+name(k).toLowerCase()+t('. Select the center to step through a glide.','. Elige el centro para avanzar por el vuelo.')
+}
+function attach(){
+ space?.close();space=null;renderer?.dispose();renderer=null;ctxLost=false;
+ try{renderer=motorScene.make($('model'),AirScene.scene)}catch{renderer=null}
+ if(!renderer)return;
+ const current=renderer;
+ space=BlockXR.attach({renderer,button:$('xr'),alive:()=>renderer===current&&!ctxLost,
+  state:frameState,pick:AirScene.pick,roomScale:.82,
+  act:id=>{pause();if(id===1)step();else shift(now().b?.keys[0]||'span',id===2?1:-1)},
+  update:()=>{stageBar();drawStage()},
+  say:key=>{readyMsg=key;stageBar()}
+ });
+}
+function initStage(){
+ attach();const c=$('model'),pic=$('world');
+ c.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();ctxLost=true;space?.close();renderer=null;stageBar();drawStage();
+  say(t('Switched to a flat view.','Se ha activado la vista plana.'))
+ });
+ c.addEventListener('webglcontextrestored',()=>{attach();stageBar();drawStage()});
+ $('xr').addEventListener('click',()=>pause(),true);
+ new ResizeObserver(()=>{if(pic.isConnected&&!$('page').hidden&&$('meters').children.length)drawStage()}).observe(pic);
+ const movable=()=>canUse()&&now().view<=1;
+ pic.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||!movable())return;
+  held={id:e.pointerId,x:e.clientX,y:e.clientY,bearing,tilt};pic.setPointerCapture(e.pointerId);
+  if(sizing&&sizeOK()&&lineEnds){held.sizing=true;held.initial={...now().v};moveTip(e)}
+ });
+ pic.addEventListener('pointermove',e=>{
+  if(!held||held.id!==e.pointerId||!movable())return;
+  if(held.sizing){moveTip(e);return}
+  bearing=held.bearing+(e.clientX-held.x)*.0105;tilt=Math.max(-1.48,Math.min(1.57,held.tilt+(e.clientY-held.y)*.011));drawStage()
+ });
+ for(const ev of ['pointercancel','pointerup','lostpointercapture'])pic.addEventListener(ev,e=>{if(e.pointerId===held?.id){if(held.sizing)say(name('span')+' '+value('span',now().v.span));held=null}});
+ pic.addEventListener('keydown',e=>{
+  if(!movable()||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(sizing&&sizeOK()){
+   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','='].includes(e.key)){
+    e.preventDefault();shift('span',['ArrowRight','ArrowUp','+','='].includes(e.key)?1:-1)
+   }else if(['Escape','Home'].includes(e.key))setCamera('center');return
+  }
+  const k={ArrowLeft:'ccw',ArrowRight:'cw',ArrowUp:'higher',ArrowDown:'lower',Home:'center','+':'zoomIn','=':'zoomIn','-':'zoomOut'}[e.key];
+  if(k){e.preventDefault();setCamera(k)}
+ })
+}
+function setCamera(k){
+ switch(k){
+  case'sizeWing':
+   pause();sizing=!sizing;stageBar();drawStage();focus(sizing?$('world'):by('sizeWing'));return true;
+  case'ccw':bearing-=Math.PI/12;break;
+  case'cw':bearing+=Math.PI/12;break;
+  case'higher':tilt=Math.min(Math.PI/2,tilt+Math.PI/12);break;
+  case'lower':tilt=Math.max(-Math.PI/2,tilt-Math.PI/12);break;
+  case'above':tilt=Math.PI/2;bearing=0;break;
+  case'center':defaultCamera();break;
+  case'zoomIn':zoom=Math.min(2.6,zoom*1.16);break;
+  case'zoomOut':zoom=Math.max(.52,zoom/1.16);break;
+  case'ride':ride=!ride;break;
+  default:return false
+ }
+ if(k==='ride'||k==='center'){stageBar();focus(by(k))}
+ drawStage();return true
+}
+function switchLens(v,force=false){
+ const s=now();
+ if(s.view!==v){s.view=v;defaultCamera()}
+ stageBar();drawStage();if(!force)focus(by('view:'+v))
+}
+function playButton(){
+ const play=by('play');if(!play)return;
+ const mode=playing?'playing':now().f===1?'replay':now().trial?'continue':'launch';
+ if(by('readLanding'))by('readLanding').hidden=!readyTrial();
+ if(play.dataset.mode===mode)return;
+ play.dataset.mode=mode;play.innerHTML=playing?icon('pause')+t('Pause','Pausa'):now().f===1?icon('again')+t('Replay','Repetir'):now().trial?icon('play')+t('Continue','Continuar'):icon('play')+t('Launch','Lanzar');
+ const alt=by('land');if(alt)alt.disabled=now().f===1;
+ const stepButton=by('step');if(stepButton)stepButton.disabled=false
+}
+function timebar(){
+ const s=now();
+ $('timebar').innerHTML=`<div class="line" id="pace">
+ <div class="row">${bt('play','','black')+ico('step','next',t('Advance a quarter flight','Avanzar un cuarto de vuelo'))+bt('land',t('Show landing','Ver aterrizaje'),'soft')}</div>
+ <div class="row">${bt('speed',String(s.rate).replace('.',es?',':'.')+'×','outline',titleFor(t('Playback speed','Velocidad de reproducción')+' '+s.rate+'×'))}</div></div>
+ <label class="timeline"><span class="small">${t('Release','Salida')}</span><input id="scrub" min="0" max="1000" step="1" type="range" aria-label="${t('Flight position','Punto del vuelo')}"><span class="small">${t('Landing','Llegada')}</span></label>
+ <div class="onPhone line switchRow">${bt('adjustNow',icon('down')+t('Adjust design','Ajustar diseño'),'outline')+bt('readLanding',t('See result','Ver resultado'),'black','hidden')}</div><p class="small scale">${t('Model glides from the start. Aircraft enlarged in flight.','El planeador ya va en vuelo al inicio. Avión ampliado en la trayectoria.')}</p>`;
+ playButton()
+}
+function pause(){
+ cancelAnimationFrame(raf);raf=0;firstFrame=0;playing=false;playButton()
+}
+function startTrial(){
+ const s=now();
+ if(!s.trial){
+  s.trial=R.create(s.v,s.b,R.ref(s.b,s.v,data().pin),s.pred);
+  s.pred=null;
+  if($('prediction'))$('prediction').innerHTML=predText()
+ }
+ if(s.view===0)switchLens(canUse()?1:2,true)
+}
+function position(f){
+ const s=now();s.f=Math.max(0,Math.min(1,f));
+ if(s.f===1){
+  pause();
+  if(R.add(data(),s.trial)){brand();landing();more();say(resultMessage(s.trial))}
+ }
+ drawStage();playButton()
+}
+function tick(ts){
+ if(!playing)return;
+ if(!firstFrame)firstFrame=ts;
+ const dt=Math.max(0,Math.min(320,ts-firstFrame));firstFrame=ts;
+ const s=now();
+ position(s.f+G.launch(s.trial.m,dt,s.rate));
+ if(playing)raf=requestAnimationFrame(tick)
+}
+function startPlay(){
+ if(playing){pause();drawStage();return}
+ startTrial();if(now().f>=1)position(0);
+ playing=true;firstFrame=0;playButton();raf=requestAnimationFrame(tick)
+}
+function step(){
+ pause();startTrial();const f=now().f;position(f===1?0:(Math.floor(f*4+.00001)+1)/4)
+}
+function seek(f){pause();startTrial();position(f)}
+
+function compatWing(){
+ const n=now().v.span;
+ return ico('shrink','minus',t('Shorter wing','Ala más corta'),'circle',disabled(n<=45))+
+ ico('grow','plus',t('Longer wing','Ala más larga'),'circle',disabled(n>=105))
+}
+function markTips(matrix,m){
+ const {chain,proj,T}=motorScene,plane=AirScene.planeRoot(m,T(0,0,0)),combined=chain(matrix,plane);
+ const rect=$('world').getBoundingClientRect(),toScreen=z=>{
+  const p=proj(combined,-m.c*.17,.009,z);
+  return [(1+p[0])*.5*rect.width,(1-p[1])*.5*rect.height]
+ };
+ const a=toScreen(0),b=toScreen(.5);
+ lineEnds={a,delta:b.map((n,i)=>n-a[i])};
+ const wrap=$('grips');wrap.hidden=false;
+ for(const [j,z] of [-m.b/2,m.b/2].entries()){
+  const h=wrap.children[j],p=toScreen(z);h.style.left=p[0]+'px';h.style.top=p[1]+'px'
+ }
+ wrap.lastElementChild.textContent=value('span',m.v.span)
+}
+function moveTip(e){
+ if(!sizing||!sizeOK()||!held?.sizing||!lineEnds)return;
+ const {a,delta:[dx,dy]}=lineEnds,r=$('world').getBoundingClientRect(),x=e.clientX-r.left-a[0],y=e.clientY-r.top-a[1];
+ const n=Math.abs((dx*x+dy*y)/(dx*dx+dy*dy))*100;
+ const span=G.options.span.reduce((p,q)=>Math.abs(q-n)<Math.abs(p-n)?q:p);
+ if(span===now().v.span)return;
+ if(!held.changed){historyPush(now().history,held.initial);now().future=[];held.changed=true}
+ applyValues({...now().v,span},false)
+}
+function intro(){
+ const s=now(),b=s.b,code=b?.id>=0?b.code:b?t('Shared target','Meta compartida'):t('Design','Diseño');
+ $('intro').innerHTML=`<div class="headline"><div>
+ <div class="eyebrow"><span>${title()}</span><span>${code}</span>${b?.id>=0?'<span>'+N(b.id+1)+' / 24</span>':''}</div>
+ <h1 id="top" tabindex="-1">${openName(b)}</h1><p class="onPhone askPhone">${goalText(b)}</p></div>
+ <div class="row">${b?bt('free',t('Free flight','Vuelo libre'),'outline'):bt('missions',t('Choose a challenge','Elige un reto'),'outline')}
+ ${bt('make',icon('loc')+t('Make a target','Crear meta'),'soft')}</div></div>`
+}
+const windText=(b,v)=>[breeze(v),...(b?.pair?[breeze({...v,...b.pair})]:[])].map((u,i)=>(b?.pair?(i?'B · ':'A · '):'')+u).join(' / ');
+function controlHTML(k,v){
+ const [min,max,step]=G.spec[k],val=v[k];
+ return `<div class="slide" data-set="${k}"><div class="line"><label for="f-${k}">${name(k)}</label><strong id="out-${k}">${value(k,val)}</strong></div>
+ <div class="adjust">
+ ${ico('dec:'+k,'minus',t('Decrease ','Reducir ')+name(k).toLowerCase(),'circle',disabled(val===min))}
+ <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" aria-valuetext="${value(k,val)}" id="f-${k}" data-key="${k}">
+ ${ico('inc:'+k,'plus',t('Increase ','Aumentar ')+name(k).toLowerCase(),'circle',disabled(val===max))}
+ </div></div>`
+}
+function hintBody(){
+ const b=now().b,s=now();
+ return `<div class="stack tiny"><h3>${t('A clue','Una pista')}</h3><p>${w(b.tip)}</p>
+ ${s.trial?.num?`<details><summary>${t('One working design','Un diseño posible')}</summary>${settingsList(T.find(b),b.keys)}</details>`:''}</div>`
+}
+function predText(){
+ const s=now();
+ if(s.trial)return s.trial.pred?`<p class="small">${expectedText(s.trial.pred)}</p>`:'';
+ return bt('guess',s.pred?expectedText(s.pred):t('Predict a result','Hacer una predicción'),'outline')+
+   (s.pred?bt('noGuess',t('Clear','Borrar'),'flat'):'')
+}
+function buttonRow(){
+ return `<div class="row">${ico('undo','undo',t('Undo a change','Deshacer un cambio'),'plain circle',disabled(!now().history.length))+
+ ico('redo','redo',t('Redo a change','Rehacer un cambio'),'plain circle',disabled(!now().future.length))+
+ bt('reset',t('Reset','Reiniciar'),'flat')}</div>`
+}
+function selector(){
+ const s=now(),b=s.b,keys=b?.keys||areaKeys[s.group];
+ const info=b&&b.keys.length===1?ruleLine(b.keys[0]):null;
+ const tabs=b?'':`<div class="row group">${choices.groups.map((k,i)=>toggle('group:'+i,w(k),s.group===i)).join('')}</div>`;
+ return `${tabs}<div class="stack knobs">${keys.map(k=>controlHTML(k,s.v)).join('')}</div>
+ ${info?`<p class="small quietCopy">${info}</p>`:''}
+ <div class="line allButtons">${bt('tune',t('All settings','Ver ajustes'),'flat')+buttonRow()}</div>`
+}
+function renderWork(){
+ const s=now(),b=s.b;
+ $('work').innerHTML=`<section class="card stack workcard">
+ <div class="line"><h2 id="goal" class="goal" tabindex="-1">${b?t('Your goal','Tu meta'):t('Your design','Tu diseño')}</h2>
+ ${b?bt('hint',t('Hint','Pista'),'soft'):bt('help',t('How it works','Cómo funciona'),'soft')}</div>
+ <div class="stack tiny"><p class="lineGoal">${goalText(b)}</p><p>${noteFor(b)}</p></div>
+ <div class="weather"><span id="weather">${windText(b,s.v)}</span><span id="height">${name('height')} · ${value('height',s.v.height)}</span></div>
+ <hr>
+ <div class="stack smallgap" id="design">${selector()}</div>
+ <div class="line" id="prediction">${predText()}</div><div class="row onPhone">${bt('playBelow',icon('play')+t('Watch flight','Ver vuelo'),'black')+bt('jumpUp',icon('up')+t('View controls','Ver controles'),'outline')}</div>
+ <div id="finding" tabindex="-1"></div>
+ </section>`;
+ if(s.trial?.num)landing()
+}
+function updateWork(){
+ const s=now(),v=s.v;
+ for(const k of G.keys){
+  const a=$('f-'+k);if(!a)continue;
+  a.value=v[k];a.setAttribute('aria-valuetext',value(k,v[k]));
+  $('out-'+k).textContent=value(k,v[k]);
+  by('dec:'+k,$('work')).disabled=v[k]===G.spec[k][0];by('inc:'+k,$('work')).disabled=v[k]===G.spec[k][1]
+ }
+ $('weather').textContent=windText(s.b,v);$('height').textContent=name('height')+' · '+value('height',v.height);
+ by('undo',$('work')).disabled=!s.history.length;by('redo',$('work')).disabled=!s.future.length;
+ $('prediction').innerHTML=predText();
+ $('finding').innerHTML='';$('finding').removeAttribute('aria-label');
+}
+function historyPush(arr,v){arr.push({...v});if(arr.length>40)arr.shift()}
+function applyValues(v,remember=true){
+ const s=now(),keys=G.vars(s.v,v);
+ if(!G.valid(v)||s.b&&keys.some(k=>!s.b.keys.includes(k)))return;
+ pause();
+ if(remember&&keys.length){historyPush(s.history,s.v);s.future=[]}
+ if(keys.length===1)s.lastKey=keys[0];
+ s.v={...v};s.f=0;s.trial=null;s.pred=null;s.s=0;
+ if(s.view===1){s.view=0;defaultCamera()}
+ updateWork();stageBar();playButton();drawStage();more()
+}
+function shift(k,d){
+ const s=now(),after=G.change(s.v,k,d);
+ if(after[k]===s.v[k])return;
+ applyValues(after);
+ const b=by((d===1?'inc:':'dec:')+k,$('work'));
+ if(b?.disabled)focus($('f-'+k));
+ say(name(k)+' · '+value(k,s.v[k]))
+}
+function undo(redo=false){
+ const s=now(),prev=redo?s.future:s.history,other=redo?s.history:s.future;
+ if(!prev.length)return;
+ historyPush(other,s.v);applyValues(prev.pop(),false);
+ const b=by(redo?'redo':'undo');if(b.disabled)focus(by(redo?'undo':'redo'));
+ say(redo?t('Restored the change.','Cambio recuperado.'):t('Reversed the change.','Cambio deshecho.'))
+}
+function applyTask(b,v){
+ pause();hide();
+ const s=now();
+ Object.assign(s,{b,v:{...(v||b?.base||G.start())},group:0,f:0,s:0,view:0,trial:null,hint:false,history:[],future:[],lastKey:b?.keys[0]||'span',pred:null});
+ defaultCamera();renderAll();topOfPage()
+}
+function renderAll(){
+ document.documentElement.lang=t('en','es');
+ document.documentElement.style.fontSize=[100,125,150,200][scale]+'%';
+ brand();intro();meters();timebar();stageBar();renderWork();more();drawStage()
+}
+function more(){
+ const s=now();
+ $('more').innerHTML=`<section class="extra">
+ <div class="line"><h2>${t('Explore the flight','Explora el vuelo')}</h2>
+ <div class="row">${bt('flat',s.small?t('Try 3D','Probar 3D'):t('Use 2D','Usar 2D'),'flat')+bt('print',t('Paper','Papel'),'outline')}</div></div>
+ <div class="tiles">
+ ${[
+  ['sweep','lab',t('Change one thing','Cambia una cosa'),t('Compare every setting of one control.','Compara todos los valores de un control.')],
+  ['numbers','box',t('See the forces','Ver las fuerzas'),t('Trace lift, drag and weight.','Sigue la sustentación, la resistencia y el peso.')],
+  ['logCompare','stack',t('Compare flights','Compara vuelos'),t('Pin a flight and change a copy.','Fija un vuelo y modifica una copia.')],
+  ['share','go',t('Share a setup','Compartir diseño'),t('Pass along a glider and its weather.','Comparte un planeador y el viento.')]
+ ].map(([k,ic,h,desc])=>bt(k,`${icon(ic,21)}<span>${h}<small>${desc}</small></span>`,'tile')).join('')}
+ </div>
+ <div class="line windInvite"><div><h3>${phaseText()}</h3><p>${t('Compare two landings. Read the wind from the difference.','Compara dos aterrizajes. Calcula el viento a partir de la diferencia.')}</p></div>${bt('windMenu',t('12 wind puzzles','12 enigmas de viento')+icon('go'),'black')}</div>
+ <p class="small">${t('A simplified steady glide. No launch, turns, turbulence or stall. For classroom exploration only.','Planeo estable simplificado. Se omiten el lanzamiento, los giros, la turbulencia y la pérdida. Solo para aprender.')}</p>
+ </section>`
+}
+function settingsList(v,keys=G.keys){
+ return `<dl class="readings">${keys.map(k=>`<div><dt>${name(k)}</dt><dd>${value(k,v[k])}</dd></div>`).join('')}</dl>`
+}
+const namesForGuess=k=>k==='time'?series(['less time|menos tiempo','same time|mismo tiempo','more time|más tiempo']):k==='z'?series(['farther left|más a la izquierda','same side reading|igual desvío','farther right|más a la derecha']):series(['shorter|menos avance','same reach|igual avance','farther|más avance']);
+const expectedText=p=>t('My guess · ','Mi idea · ')+w(namesForGuess(p.k)[p.value+1]);
+function predict(k='x'){
+ const s=now(),ref=R.ref(s.b,s.v,data().pin),m=G.model(ref);
+ modal('guess',t('Make a prediction','Haz una predicción'),`<div class="row">${['x','time','z'].map(u=>toggle('question:'+u,name(u),u===k)).join('')}</div>
+ <div class="stack tiny"><h3>${data().pin?t('Pinned design','Diseño fijado'):t('Starting design','Diseño inicial')}</h3>
+ <p>${name(k)} · <strong>${value(k,T.metrics(m)[k])}</strong></p>
+ <p class="small">${difference(ref,s.v)}</p></div>
+ <p>${t('How will this flight compare at landing? We compare the displayed numbers.','¿Qué cambiará al aterrizar? Comparamos los números de pantalla.')+pairNote(s.b)}</p>
+ <div class="stack compact">${namesForGuess(k).map((text,i)=>bt('guessFor:'+k+':'+(i-1),w(text)+icon('go'),'outline widebutton')).join('')}</div>
+ <p class="small">${t('Your guess stays in the flight log for this turn. Changing a setting clears an untested guess.','Tu idea queda en el registro de este turno. Al cambiar un ajuste se borra una predicción sin probar.')}</p>`)
+}
+const pairNote=b=>b?.pair?t(' Guess for wind A.',' Predice el resultado con viento A.'):'';
+function difference(a,b){
+ return G.vars(a,b).map(k=>name(k)+' '+value(k,a[k])+' → '+value(k,b[k])).join(' · ')||t('Same setup in both flights.','Mismos ajustes en ambos vuelos.')
+}
+function guessResult(tr){
+ const p=tr.pred;if(!p)return '';
+ const ref=T.metrics(G.model(tr.against)),before=ref[p.k],after=T.metrics(tr.m)[p.k];
+ return `<div class="answerText stack tiny"><p class="kicker">${expectedText(p)}</p><p>${p.answer===p.value?t('That matches.','Coincide.'):t('A different result.','Resultado distinto.')} ${name(p.k)} · ${value(p.k,before)} → ${value(p.k,after)}. ${t('What clue would you use now?','¿Qué pista usarías ahora?')}</p></div>`
+}
+function resultMessage(tr){
+ const m=tr.m;
+ return (tr.b?(tr.check.pass?t('Goal reached.','Meta alcanzada.'):t('Try another change.','Prueba otro cambio.')):t('Landed.','En tierra.'))+' '+value('x',m.x)+t(' forward. ',' de avance. ')+name('time')+' '+value('time',m.time)
+}
+function failure(check){
+ const {n,at,k,lo,hi}=check,change=Math.abs(n-(lo!==null&&at===-1?lo:hi));
+ if(k==='z')return value(k,change,false)+(at<0?t(' farther right',' más a la derecha'):t(' farther left',' más a la izquierda'));
+ return value(k,change,false)+(at<0?t(' short',' por debajo'):t(' over',' de más'))
+}
+function scores(tr,withToggle=true){
+ if(!tr.check)return settingsList(T.metrics(tr.m),['x','z','time','speed','ratio']);
+ return tr.check.list.map(({m,y,i,checks})=>`<div class="score">
+ ${tr.b.pair?`<div class="line"><strong>${i?'B':'A'} · ${breeze(m.v)}</strong>${withToggle?toggle('weather:'+i,t('Show','Ver'),now().s===i):''}</div>`:''}
+ <ul class="criteria">${checks.map(c=>`<li><div><strong>${name(c.k)}</strong> · ${value(c.k,c.n)} </div>
+ <small>${c.pass?'✓ '+t('In range','En el intervalo'):failure(c)}</small></li>`).join('')}</ul></div>`).join('')
+}
+function landing(){
+ const s=now(),tr=s.trial,pass=tr.check?.pass,b=tr.b,next=R.prediction(data(),tr);
+ $('finding').innerHTML=`<div class="result stack"><div class="kicker">${t('Flight','Vuelo')} ${N(tr.num)}</div>
+ <h3>${resultMessage(tr)}</h3>${scores(tr)}${guessResult(tr)}
+ ${b?`<p>${pass?w(b.why):w(b.tip)}</p><p class="ask">${w(b.ask)}</p>`:''}
+ <div class="row">${bt('pin:'+tr.num,t('Pin flight','Fijar vuelo'),'outline')+bt('review:'+tr.num,t('Details','Detalles'),'soft')+bt('copy:'+tr.num,t('Change a copy','Cambiar copia'),'soft')}</div>
+ ${next?`<div class="suggest stack tiny"><small>${pass?t('Try next','Siguiente idea'):next===b?t('Take another turn','Otro intento'):t('A smaller step','Un paso previo')}</small>
+ ${bt('task:'+next.id,w(next.title)+icon('go'),'black widebutton')+bt('coachOff',t('Hide suggestions','Ocultar sugerencias'),'flat')}</div>`:''}</div>`;
+ $('finding').setAttribute('aria-label',resultMessage(tr));
+}
+const trialBy=id=>data().logs.find(x=>x.num===+id);
+const readyTrial=()=>now().trial?.num?now().trial:null;
+function records(){
+ const r=data(),list=r.logs;
+ modal('logs',t('Flight log','Registro de vuelos'),`<div class="line"><span>${symbols[idx]} · ${w(choices.shapes[idx])}</span><p>${r.done.length} / 24 ${t('challenges met','retos superados')}</p></div>
+ <p class="small">${t('The last 12 landed flights stay in this tab until reload. Pin one as your comparison. Download a data table to keep its numbers.','Los 12 últimos vuelos terminados quedan en esta pestaña hasta recargar. Fija uno para comparar. Descarga los datos para guardar los números.')}</p>
+ ${r.pin?pinCard():''}
+ <div class="stack compact">${list.map(x=>`<div class="record stack smallgap">
+ <h3>${N(x.num)} · ${openName(x.b)}</h3>
+ <p>${resultMessage(x)}</p>
+ <div class="row">${bt('review:'+x.num,t('Details','Detalles'),'soft')+bt('pin:'+x.num,t('Pin','Fijar'),'outline')+bt('copy:'+x.num,t('Try a copy','Probar copia'),'flat')}</div>
+ </div>`).join('')||`<p>${t('Finish one flight to see it here. Try Show landing if you want the result without animation.','Termina un vuelo para verlo aquí. Pulsa Ver aterrizaje para obtener el resultado sin animación.')}</p>${bt('close',t('Back to the glider','Volver al planeador'),'black')}`}</div>
+ <div class="row">${bt('profile',t('Choose a learner','Elegir aprendiz'),'soft')+bt('coach',r.coach?t('Hide suggestions','Ocultar sugerencias'):t('Show suggestions','Mostrar sugerencias'),'outline')}</div>`)
+}
+function viewResult(id){
+ const tr=trialBy(id);if(!tr)return;
+ modal('review',t('Flight ','Vuelo ')+N(tr.num),`<h3>${openName(tr.b)}</h3><p>${resultMessage(tr)}</p>
+ <div class="sketch">${I.chart(tr.m,1,'map',null,tr.b?.target)}</div>
+ <small>${t('Map · forward → · right ↓','Mapa · avance → · derecha ↓')}</small>
+ ${tr.b?`<p>${goalText(tr.b)}</p>${scores(tr,false)}<p>${w(tr.b.ask)}</p>`:''}
+ ${guessResult(tr)}
+ <h3>${t('Settings','Ajustes')}</h3>${settingsList(tr.v)}
+ <h3>${t('Readings','Lecturas')}</h3>${settingsList(T.metrics(tr.m),['x','z','time','speed','ratio','size'])}
+ <div class="row">${bt('copy:'+id,t('Try a copy','Probar copia'),'black')+bt('pin:'+id,t('Pin','Fijar'),'outline')+bt('csv:'+id,icon('load')+'CSV')+bt('printOne:'+id,t('Paper','Papel'))+bt('logs',t('Log','Registro'),'flat')}</div>`)
+}
+function pinCard(){
+ const r=data(),v=r.pin,m=G.model(v);
+ return `<div class="record stack smallgap"><p class="kicker">${t('Pinned flight','Vuelo fijado')}</p>
+ <p>${value('x',m.x)} · ${value('time',m.time)} · ${breeze(v)}</p>
+ <div class="row">${bt('logCompare',t('Compare','Comparar'),'black')+bt('copyPin',t('Try a copy','Probar copia'),'outline')+bt('unpin',t('Unpin','Soltar'),'flat')}</div></div>`
+}
+function pinFlight(id){const tr=trialBy(id);if(!tr)return;data().pin={...tr.v};if(!now().trial)now().pred=null;
+ drawStage();$('prediction').innerHTML=predText();modal('pinned',t('Flight pinned','Vuelo fijado'),pinCard()+`<p>${t('This design is now the reference for predictions. Look for a square in Map and Side views.','Este diseño será la referencia para predicciones. Busca un cuadrado en las vistas Mapa y Perfil.')}</p>`)
+}
+function compare(){
+ const pin=data().pin,s=now();
+ if(!pin){if(data().logs.length)return records();return modal('compare',t('Make a pair','Forma una pareja'),`<ol><li>${t('Choose Show landing or finish a flight.','Elige Ver aterrizaje o termina un vuelo.')}</li><li>${t('Pin it. Change one setting.','Fíjalo. Cambia un ajuste.')}</li><li>${t('Choose Compare flights again.','Vuelve a elegir Compara vuelos.')}</li></ol>${bt('close',t('Back to glider','Volver al planeador'),'black')}`)}
+ const A=G.model(pin),B=frameState().m,both=[T.metrics(A),T.metrics(B)];
+ modal('compare',t('Compare flights','Compara vuelos'),`<p>${t('A is pinned. B is the current setup.','A es el vuelo fijado. B es el diseño actual.')+' '+(readyTrial()?'':t('B is a forecast.','B es una previsión.'))}</p><p>${difference(A.v,B.v)}</p>
+ <div class="sketch">${I.chart(B,1,'map',A)}</div>
+ <small>${t('Map · square A · circle B · right ↓','Mapa · cuadrado A · círculo B · derecha ↓')}</small>
+ <div class="sketch">${I.chart(B,1,'side',A)}</div>
+ <small>${t('Profile · height exaggerated. Equal tracks overlap.','Perfil · altura ampliada. Las rutas iguales se superponen.')}</small>
+ <table class="duo"><thead><tr><th>${t('Reading','Lectura')}</th><th>A</th><th>B</th></tr></thead><tbody>
+ ${['x','z','time','speed','ratio','size'].map(k=>`<tr><th scope="row">${name(k)}</th>${both.map(o=>'<td>'+value(k,o[k])+'</td>').join('')}</tr>`).join('')}
+ </tbody></table>
+ <p>${t('Which difference is evidence for your idea? What would you need to hold fixed?','¿Qué diferencia apoya tu idea? ¿Qué tendrías que dejar fijo?')}</p>
+ <div class="row">${bt('copyPin',t('Try A again','Probar A de nuevo'),'black')+bt('unpin',t('Unpin','Soltar'),'outline')+bt('printPair',t('Print pair','Imprimir pareja'))}</div>`)
+}
+function settings(){
+ const s=now(),v=s.v;
+ modal('tune',t('All settings','Todos los ajustes'),`<p>${s.b?t('In this challenge, only the controls on the flight deck can change. Open Free flight to edit everything.','En este reto solo se cambian los controles del panel. Abre Vuelo libre para editar todo.'):t('Choose a group on the flight deck to change these settings.','Elige un grupo en el panel para cambiar estos ajustes.')}</p>
+ <div class="stack compact">${G.keys.map(k=>`<details><summary>${name(k)} · ${value(k,v[k])}</summary><p>${ruleLine(k)}</p></details>`).join('')}</div>
+ <div class="row">${bt('close',t('Go back','Volver'),'black')+bt('free',t('Free flight','Vuelo libre'),'outline')+bt('numbers',t('Forces','Fuerzas'))}</div>`)
+}
+function forces(){
+ const m=frameState().m,a=m.angle,h=137,lift=h*Math.cos(a),drag=h*Math.sin(a),q=[lift*Math.sin(a),-lift*Math.cos(a)],r=[-drag*Math.cos(a),-drag*Math.sin(a)];
+ const vec=(x,y,dx,dy)=>{
+  const theta=Math.atan2(dy,dx)*180/Math.PI,L=Math.hypot(dx,dy),w=Math.min(L*.42,9);
+  return `<g transform="translate(${x} ${y}) rotate(${theta})" stroke="currentColor" stroke-width="2.5"><path fill="none" d="M0 0h${L}"/><path d="M${L} 0l${-w} -${w*.46}v${w*.92}Z" fill="currentColor" stroke-width="1.4"/></g>`
+ };
+ const picture=I.svg(480,334,`<g transform="translate(242 164)">
+ <path d="M0 -${h}H${q[0]}V${q[1]}M0 0V-${h}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-dasharray="4 5"/>
+ <path d="M-208 0H208" stroke="currentColor" opacity=".5" stroke-dasharray="3 6" fill="none"/>
+ <g transform="rotate(${a*180/Math.PI})"><path d="M-214 0H214l-11 -4v8l11 -4" fill="none" stroke="currentColor" stroke-width="1.7"/></g>
+ ${vec(0,0,...q)+vec(0,0,...r)+vec(0,0,0,h)}
+ <circle r="3.6" fill="currentColor"/>
+ <g fill="currentColor" font-size="19" font-weight="600"><text x="${q[0]+9}" y="${q[1]+10}">L</text><text x="${r[0]-22}" y="${r[1]-12}">D</text><text x="11" y="136">W</text></g>
+ </g>`);
+ modal('numbers',t('What keeps the glide steady?','¿Qué mantiene estable el planeo?'),`<p>${t('Trace the sloping flight path to the right. The arrows show forces on the glider.','Sigue la trayectoria inclinada hacia la derecha. Las flechas muestran fuerzas sobre el planeador.')}</p>
+ <div class="forces">${picture}</div>
+ <dl class="readings">${['L','D','W'].map(k=>`<div><dt>${k} · ${name(k)}</dt><dd>${value(k,m[k])}</dd></div>`).join('')}</dl>
+ <p>${t('Weight points down. Lift points across the path, slightly forward. Drag points back along it. Add the lift and drag arrows tip to tail. Their sum balances weight.','El peso apunta hacia abajo. La sustentación es perpendicular a la trayectoria y apunta algo hacia delante. La resistencia apunta hacia atrás sobre la trayectoria. Une la punta de una flecha con el inicio de otra. La suma de la sustentación y la resistencia equilibra el peso.')}</p>
+ <p>${t('In still air, dropping 1 meter carries this glider about ','Sin viento, al bajar 1 metro este planeador recorre unos ')+value('x',m.ratio)+t(' horizontally. The wind can change where it lands.',' en horizontal. El viento puede cambiar dónde aterriza.')}</p>
+ <details><summary>${t('Show the math','Ver los cálculos')}</summary>
+ <div class="stack"><p>${t('S is rectangular wing area in square meters. AR is span divided by chord. In this model ρ = 1.225 kg/m³ and e = 0.8.','S es el área rectangular del ala en metros cuadrados. AR es la envergadura dividida por la cuerda. En este modelo ρ = 1,225 kg/m³ y e = 0,8.')}</p>
+ <p class="equation">C<sub>D</sub> = ${fmt(.036,3)} + C<sub>L</sub>² / (π · e · AR)<br>L / D = C<sub>L</sub> / C<sub>D</sub><br>tan γ = D / L<br>V = √(2L / (ρ S C<sub>L</sub>))</p>
+ ${settingsList({size:m.b*m.c*10000,AR:m.AR,trim:m.v.trim,CD:m.CD,angle:a*180/Math.PI,ratio:m.ratio,speed:m.speed,sink:m.sink},['size','AR','trim','CD','angle','ratio','speed','sink'])}
+ <p>${t('The angle γ is measured below the horizontal in the air. Side wind and nose angle change the map. Height divided by sink speed gives time. Try opening the profile and the map together in Compare flights.','El ángulo γ se mide bajo la horizontal respecto al aire. El viento lateral y la orientación cambian el mapa. El tiempo es la altura dividida por la rapidez de descenso. Compara el perfil y el mapa en Compara vuelos.')}</p>
+ </div></details>
+ <p class="small">${t('The lift setting is assumed. The wing drawing illustrates it. This model skips stalls, changes of speed, wing flex and wind shear.','El ajuste de sustentación es un supuesto del modelo. El dibujo del ala lo ilustra. Se omiten la pérdida, los cambios de rapidez, la flexión del ala y la cizalladura del viento.')}</p>
+ <div class="row">${bt('sweep',t('Test a change','Prueba un cambio'),'black')+bt('close',t('Return','Volver'))}</div>`)
+}
+function sweep(key=null,measure='x'){
+ const s=now(),allowed=s.b?.keys||G.keys,k=allowed.includes(key)?key:allowed.includes(s.lastKey)?s.lastKey:allowed[0];
+ const forecast=G.sweep(s.v,k),options=forecast.map(x=>T.metrics(x)[measure]),peak=Math.max(...options.map(Math.abs),.1),neg=Math.min(...options)<0;
+ modal('sweep',t('Change one thing','Cambia una cosa'),`<p>${t('Every row uses your current design with one control changed. These are forecasts. Pick a row to try it.','Cada fila conserva tu diseño con un solo cambio. Son previsiones. Elige una fila para probarla.')+(s.b?.pair?t(' Forecasts use wind A.',' Se usa el viento A.'): '')}</p>
+ <div class="two"><label class="field"><span>${t('Change','Cambiar')}</span><select id="axis">${allowed.map(x=>`<option value="${x}" ${x===k?'selected':''}>${name(x)}</option>`).join('')}</select></label>
+ <label class="field"><span>${t('Measure','Medir')}</span><select id="measure">${['x','z','time','speed','ratio','size'].map(x=>`<option value="${x}" ${measure===x?'selected':''}>${name(x)}</option>`).join('')}</select></label></div>
+ <div class="bars">${forecast.map((m,i)=>{
+  const q=m.v[k],n=options[i],bar=Math.abs(n)/peak*(neg?50:100),left=neg?(n>=0?50:50-bar):0;
+  return bt('pick:'+k+':'+q,`<span>${value(k,q)}</span><span class="scaleRow" aria-hidden="true"><span style="left:${left}%;width:${bar}%"></span></span><span>${value(measure,n)}</span>`,'chartChoice',q===s.v[k]?'aria-current="true"':'')
+ }).join('')}</div><p class="small">${t('The outlined row shows your current setting. What could you change without moving the landing point?','La fila con borde muestra el ajuste actual. ¿Qué podrías cambiar sin mover el punto de llegada?')}</p>`,true)
+}
+function missions(band=now().band){
+ now().band=band;
+ const r=data();
+ const active=T.briefs.filter(b=>band<0||band===b.level);
+ modal('missions',t('Choose a challenge','Elige un reto'),`<div class="line"><p>${r.done.length} / 24 · ${t('Try any challenge in any order.','Elige los retos en cualquier orden.')}</p>${bt('free',t('Free flight','Vuelo libre'),'black')}</div>
+ <div class="row">${toggle('band:-1',t('All','Todos'),band<0)+choices.topics.map((s,i)=>toggle('band:'+i,w(s),band===i)).join('')}</div>
+ <div class="row">${bt('windMenu',phaseText()+' · '+now().winds.length+'/12','outline')}</div>
+ <div class="shelf">${active.map(b=>bt('task:'+b.id,`<span class="mini">${b.code} ${r.done.includes(b.id)?' · ✓ '+t('Met','Logrado'):''}</span><strong>${w(b.title)}</strong>
+ <span class="small">${goalText(b)}</span><span class="small">${b.keys.map(name).join(' · ')}${b.pair?' · '+t('Two winds','Dos vientos'):''}</span>`,'mission',b===now().b?'aria-current="true"':'')).join('')}</div>`,true)
+}
+function profiles(){
+ modal('profile',t('Choose a learner','Elige un aprendiz'),`<p>${t('Four people can take turns. A shape holds the current setup, progress, guesses and last 12 flights in this tab. Everyone here can open any shape.','Cuatro personas pueden turnarse. Cada figura conserva los ajustes, avances, predicciones y 12 últimos vuelos en esta pestaña. Cualquiera puede abrir otra figura.')}</p>
+ <div class="two">${choices.shapes.map((v,i)=>toggle('who:'+i,symbols[i]+' '+w(v),idx===i)).join('')}</div>
+ <p class="small">${t('Closing or reloading clears every shape. Copy a setup code to save a design.','Al cerrar o recargar se borra el contenido de todas las figuras. Copia el código para guardar un diseño.')}</p>
+ <div class="row">${bt('share',t('Share a setup','Compartir diseño'),'black')+bt('clear',t('Clear this shape','Vaciar esta figura'),'outline')}</div>`)
+}
+function resize(){
+ modal('resize',t('Text size','Tamaño del texto'),`<div class="row">${[100,125,150,200].map((n,i)=>toggle('scale:'+i,n+'%',scale===i)).join('')}</div><p>${t('You can also zoom using your browser. Use a flat view to skip the 3D model.','También puedes usar el zoom del navegador. Elige una vista plana si prefieres omitir el modelo 3D.')}</p>
+ ${bt('flat',now().small?t('Try 3D','Probar 3D'):t('Use 2D','Usar 2D'),'outline')}`)
+}
+function help(){
+ modal('help',t('Your first flight','Tu primer vuelo'),`<div class="stack smallgap">
+ <h3>${t('Pick a wing','Elige un ala')}</h3>
+ <p>${t('Start with Across the meadow. Find Wingspan. Use + to stretch it a little. Can you cross 41 meters?','Empieza en Cruza la pradera. Busca Envergadura. Usa + para alargar un poco el ala. ¿Puedes cruzar 41 metros?')}</p>
+ <h3>${t('Test it','Pruébala')}</h3>
+ <p>${t('Choose Launch. To move one quarter at a time, use the step button. Show landing skips the animation. The clock shows model time at any playback speed.','Pulsa Lanzar. Para avanzar un cuarto cada vez, usa el botón de paso. Ver aterrizaje omite la animación. El reloj siempre muestra el tiempo del modelo.')}</p>
+ <h3>${t('Compare','Compara')}</h3>
+ <p>${t('Pin a landed flight. Change the span. Predict what will happen and try again. In the map the glider moves forward to the right of the page. Drifting to its right takes it down on the page.','Fija un vuelo terminado. Cambia la envergadura. Predice qué pasará y vuelve a probar. En el mapa se avanza hacia la derecha de la página. Desviarse a la derecha del recorrido lleva hacia abajo en la página.')}</p></div>
+ <details><summary>${t('Screen and keyboard controls','Pantalla y teclado')}</summary><p>${t('Use Tab and Enter. On a slider, use the arrow keys. Drag the 3D model to turn it or use arrows, + and − while focused on it. Home resets the view. In 2D, try Map or Side.','Usa Tab y Entrar. En los controles deslizantes, usa las flechas. Arrastra el modelo 3D para girarlo o usa las flechas, + y − con el foco en el modelo. Inicio restablece la vista. En 2D prueba Mapa o Perfil.')}</p></details>
+ <div class="row">${bt('close',t('Back to glider','Volver al planeador'),'black')+bt('missions',t('Challenges','Retos'),'outline')+bt('teacher',t('For adults','Para adultos'))}</div>`)
+}
+function teacher(){
+ modal('teacher',t('A shared investigation','Un experimento en pareja'),`<p>${t('One person makes a prediction. The other changes a control. Swap roles, then explain or draw what changed. Any learner can use a hint or pause.','Una persona hace una predicción. La otra mueve un control. Intercambien los papeles y expliquen o dibujen el cambio. Pueden pedir una pista o parar cuando quieran.')}</p>
+ <ol><li>${t('AIR-01. Point to both wingtips. Can a shorter span also meet the goal?','AIR-01. Señala ambas puntas. ¿Cumple la meta una envergadura menor?')}</li>
+ <li>${t('AIR-03. Hide the clock. How could you prove that mass changed?','AIR-03. Tapa el reloj. ¿Cómo demostrarías que cambió la masa?')}</li>
+ <li>${t('AIR-08 and AIR-09. Test a claim twice under opposite winds. When does the claim stop working?','AIR-08 y AIR-09. Prueba una afirmación con vientos opuestos. ¿Cuándo deja de cumplirse?')}</li>
+ <li>${t('AIR-24. Find a second successful design. Estimate the possible flight times from the landing strip width.','AIR-24. Busca otro diseño válido. Estima el tiempo de vuelo a partir del ancho de la pista.')}</li></ol>
+ <p>${t('In a paired test, both forecasts use the same design. Each limit is checked at the displayed precision. Run a flight to see its evidence and one example solution under Hint.','En una prueba doble se usa el mismo diseño en ambos casos. Los límites se comprueban con la precisión de pantalla. Termina un vuelo para ver los datos y un ejemplo en Pista.')}</p>
+ <p class="small">${t('Suggestions use only the challenge result and completed challenges in this tab. They can be hidden in Log. No grades, timers or ability labels.','Las sugerencias usan el resultado y los retos superados en esta pestaña. Puedes ocultarlas en Registro. No se asignan notas, plazos ni etiquetas de capacidad.')}</p>
+ <div class="row">${bt('print',t('Activity sheet','Ficha de actividad'),'black')+bt('codes',t('Open a code','Abrir un código'),'outline')+bt('numbers',t('Model','Modelo'))}</div>`)
+}
+function privacy(){
+ modal('privacy',t('Privacy and offline use','Privacidad y uso sin conexión'),`<p>${t('This file works offline. It keeps four logs in this tab only. Switching shapes is for taking turns. Anyone at the screen can see the work.','Este archivo funciona sin conexión. Guarda cuatro registros solo en esta pestaña. Las figuras sirven para turnarse. Quien use la pantalla puede ver el trabajo.')}</p>
+ <p>${t('Share a setup code to send just its eight settings. A target code contains only the weather, height, landing coordinates and tolerance. No code includes the log or guesses. Anyone can read these codes.','Un código de diseño incluye sus ocho ajustes. El código de meta contiene solo el viento, la altura, las coordenadas y el margen. Ninguno incluye el registro ni las predicciones. Cualquiera puede leer los códigos.')}</p>
+ <p>${t('Downloads and printouts can outlast this tab. Check print headers, file paths and shared folders. The default browser print is a blank flight sheet.','Las descargas e impresiones pueden conservarse. Revisa encabezados, rutas y carpetas compartidas. La impresión del navegador muestra una ficha en blanco de forma predeterminada.')}</p>
+ <small>© 2026 Open Public Good Tools · MIT</small>`)
+}
+let mystery=null;
+const W=WindDesk;
+const windHelp=()=>t('On this map, forward is → and right is ↓. The square shows the landing in calm air. The circle shows the observed landing. Both flights took the same time.','En el mapa, el avance va hacia → y la derecha hacia ↓. El cuadrado marca la llegada en calma y el círculo la llegada observada. Ambos vuelos duraron lo mismo.');
+const phaseText=()=>t('Find the hidden wind','Descubre el viento');
+function weatherInput(k){
+ const u=mystery[k],vals=G.options[k];
+ return `<div class="slide"><div class="line"><label for="wind-${k}">${name(k)}</label><strong id="val-${k}">${value(k,u)}</strong></div>
+ <div class="adjust">
+ ${ico('windLess:'+k,'minus',t('Decrease ','Reducir ')+name(k),'circle',disabled(u===vals[0]))}
+ <input type="range" id="wind-${k}" data-wind="${k}" value="${u}" min="${vals[0]}" max="${vals.at(-1)}" step="5" aria-valuetext="${value(k,u)}">
+ ${ico('windMore:'+k,'plus',t('Increase ','Aumentar ')+name(k),'circle',disabled(u===vals.at(-1)))}
+ </div></div>`
+}
+function mysteryMenu(){
+ const done=now().winds;
+ modal('windMenu',phaseText(),`<p>${t('Same glider, same starting point, two landings. Can you work out how the air moved? Choose a case.','Mismo planeador y mismo punto de partida, pero dos aterrizajes. ¿Puedes averiguar cómo se movió el aire? Elige un caso.')}</p>
+ ${[t('One direction','Una dirección'),t('Two directions','Dos direcciones'),t('A different heading','Otra orientación')].map((title,i)=>`<div class="stack compact"><h3>${title}</h3><div class="row">${W.cases.slice(i*4,i*4+4).map(c=>bt('mystery:'+c.id,c.code+(done.includes(c.id)?' ✓':''),done.includes(c.id)?'black':'outline')).join('')}</div></div>`).join('')}
+ <p class="small">${t('No timer. Use the map or read the table. Each case has one answer using these wind steps.','Sin límite de tiempo. Usa el mapa o lee la tabla. Cada caso tiene una solución con estos pasos de viento.')}</p>`,true)
+}
+function windReadings(m,label,tag){
+ return `<tr id="windRow-${tag}"><th scope="row">${label}</th><td>${value('x',m.x)}</td><td>${value('z',m.z)}</td></tr>`
+}
+function openWind(j){
+ const c=W.cases[j];if(!c)return;
+ mystery={c,wind:0,cross:0};
+ const {calm,b}=W.clue(c);
+ modal('mystery',c.code+' · '+phaseText(),`<div class="windBoard">
+ <div class="stack smallgap">
+ <p>${windHelp()}</p><div class="sketch">${I.chart(b,1,'map',calm)}</div>
+ <p class="small">${name('time')} · ${value('time',b.time)}　${name('aim')} · ${value('aim',c.v.aim)}</p>
+ <table class="duo"><thead><tr><th>${t('Flight','Vuelo')}</th><th>${name('x')}</th><th>${name('z')}</th></tr></thead>
+ <tbody>${windReadings(calm,t('□ Calm','□ Calma'),'air')+windReadings(b,t('○ Observed','○ Observado'),'field')+windReadings(calm,t('Your test','Tu prueba'),'mine')}</tbody></table>
+ </div>
+ <div class="stack smallgap">
+ <h3>${t('Recreate the landing','Reproduce la llegada')}</h3>
+ ${weatherInput('wind')+weatherInput('cross')}
+ <div class="row">${bt('checkWind',t('Test wind','Probar viento'),'black')+bt('windClue',t('Get a clue','Una pista'),'outline')}</div>
+ <div id="windReport" role="status" class="stack tiny"></div>
+ <div class="row">${bt('windMenu',t('Switch case','Cambiar caso'),'flat')+bt('close',t('Back to glider','Volver al planeador'),'flat')}</div>
+ </div></div>`,true);
+}
+function windEdit(k,u){
+ if(!mystery||!G.options[k].includes(u))return;
+ mystery[k]=u;
+ $('wind-'+k).value=u;$('wind-'+k).setAttribute('aria-valuetext',value(k,u));
+ $('val-'+k).textContent=value(k,u);
+ by('windLess:'+k,$('box')).disabled=G.options[k][0]===u;
+ by('windMore:'+k,$('box')).disabled=G.options[k].at(-1)===u;
+ const m=W.sample(mystery.c.v,mystery.wind,mystery.cross);
+ $('windRow-mine').cells[1].textContent=value('x',m.x);
+ $('windRow-mine').cells[2].textContent=value('z',m.z);
+ $('windReport').replaceChildren()
+}
+function checkWind(hint=false){
+ const {c,wind,cross}=mystery,{pass,offset,diff,b}=W.inspect(c,wind,cross);
+ const report=$('windReport');
+ const clue=`<p>${t('Subtract the calm landing from the observed one. Divide each difference by the time. Round to the nearest 0.5 m/s.','Resta la llegada en calma a la observada. Divide cada diferencia por el tiempo. Redondea al múltiplo de 0,5 m/s más cercano.')}</p>
+ <p class="small">${name('x')} · ${shortVal('x',offset[0])} ÷ ${value('time',b.time)}<br>${name('z')} · ${shortVal('z',offset[1])} ÷ ${value('time',b.time)}</p>
+ <p class="small">${t('Use positive for forward and right, negative for backward and left.','Usa valores positivos hacia delante y a la derecha, negativos hacia atrás y a la izquierda.')}</p>`;
+ if(hint){report.innerHTML=clue}
+ else if(pass){
+  if(!now().winds.includes(c.id))now().winds.push(c.id);
+  report.innerHTML=`<h3>${t('Both readings match.','Las dos lecturas coinciden.')}</h3>
+  <p>${breeze(b.v)} · ${t('Your test fits the observed wind.','Tu prueba reproduce el viento observado.')}</p>
+  <p>${t('What would double the drift without changing the wind?','¿Qué duplicaría el desvío sin cambiar el viento?')}</p>
+  <div class="row">${bt('windTry',t('Open in free flight','Abrir en vuelo libre'),'black')+bt('mystery:'+((c.id+1)%W.cases.length),t('Next case','Otro caso'),'outline')}</div>`
+ }else{
+  const errors=diff.map((n,i)=>!n?t('Matches','Coincide'):shortVal('x',Math.abs(n))+' '+(i===0?(n>0?t('farther forward','más adelante'):t('farther back','más atrás')):(n>0?t('farther right','más a la derecha'):t('farther left','más a la izquierda'))));
+  report.innerHTML=`<strong>${t('To reach the circle','Para llegar al círculo')}</strong><p>${name('x')} · ${errors[0]}<br>${name('z')} · ${errors[1]}</p>`
+ }
+ report.scrollIntoView({block:'nearest'})
+}
+let previewed=null;
+function offerCode(make=false,radius=1){
+ const m=frameState().m,v=m.v,q=make?C.mark(v,radius):null;
+ const code=make?C.encode(q):G.code(v);
+ modal('share',make?t('Make a target','Crear meta'):t('Share this setup','Compartir este diseño'),`<p>${make?
+ t('Your current landing becomes the target. Give the code to someone with Glider lab. It leaves out the wing, mass, lift setting and nose angle.','Tu punto de llegada será la meta. Dale el código a alguien que tenga Laboratorio de vuelo. Se omiten el ala, la masa, la sustentación y el ángulo del morro.'):
+ t('This code carries just the eight settings for the selected flight. Anyone with Glider lab can open it in Free flight.','El código lleva solo los ocho ajustes del vuelo seleccionado. Cualquiera con el laboratorio puede abrirlo en Vuelo libre.')}</p>
+ ${make?`<h3>${t('Landing circle','Círculo de llegada')}</h3>
+ <div class="sketch">${I.chart(m,1,'map',null,q)}</div>
+ <p>${goalText(C.target(q))}</p>
+ <div class="stack tiny"><strong>${t('Radius','Radio')}</strong>
+ <div class="row">${C.radii.map(r=>toggle('radius:'+r,value('x',r),r===radius)).join('')}</div></div>
+ <p class="small">${windText(null,v)} · ${value('height',v.height)} · ${t('Map · forward → · right ↓','Mapa · avance → · derecha ↓')}</p>`:settingsList(v)}
+ <label class="field"><span>${t('Copy this code','Copia este código')}</span><input type="text" id="outCode" readonly spellcheck="false" value="${code}"></label>
+ <p class="small">${t('Select and copy. No log, shape or predictions are included.','Selecciona y copia. Se omiten el registro, la figura y las predicciones.')}</p>
+ <div class="row">${bt('select',t('Select code','Seleccionar código'),'black')+bt('saveCode',icon('load')+t('Text file','Archivo de texto'),'outline')+bt('codes',t('Open a code','Abrir un código'),'soft')}</div>`)
+}
+function importBox(){
+ previewed=null;
+ modal('codes',t('Open a code','Abrir un código'),`<label class="field"><span>${t('Setup or target code','Código de diseño o de meta')}</span>
+ <input type="text" id="source" spellcheck="false" autocorrect="off" autocapitalize="characters" autocomplete="off" placeholder="GLIDE1-… / LAND1-…"></label>
+ <div class="row">${bt('preview',t('Preview','Vista previa'),'black')+bt('close',t('Cancel','Cancelar'),'outline')}</div><div id="incoming" role="status" class="stack"></div>`);focus($('source'))
+}
+function examine(){
+ const code=$('source').value,item=C.preview(code);
+ previewed=item?{code,item}:null;
+ const el=$('incoming');if(!item){
+  el.innerHTML=`<p>${t('Check the whole code. No reachable setup or target was found. Your flight has not changed.','Revisa el código completo. No se encontró un diseño o meta alcanzable. Se mantiene tu vuelo.')}</p>`;return
+ }
+ const setup=item.kind==='setup';
+ el.innerHTML=`<hr><h3>${setup?t('Free flight','Vuelo libre'):openName(item.b)}</h3>
+ ${setup?settingsList(item.v):'<p>'+goalText(item.b)+'</p>'+settingsList(item.b.base,['height','wind','cross'])}
+ <p class="small">${t('Opening replaces the setup on screen. Your completed flights stay in the log.','Al abrir se sustituye el diseño de la pantalla. Se conservan los vuelos del registro.')}</p>
+ <div class="row">${bt('take',setup?t('Open setup','Abrir diseño'):t('Try target','Probar meta'),'black')}</div>`;
+ by('take').scrollIntoView({block:'nearest'})
+}
+function take(){
+ if(!previewed||previewed.code!==$('source').value)return examine();
+ const a=previewed.item;previewed=null;applyTask(a.b||null,a.v)
+}
+function tableSave(id){
+ const tr=trialBy(id);
+ if(!tr)return;
+ download('AIR-'+N(tr.num)+'.csv',C.csv(tr.m),'text/csv');
+ say(t('Requested the flight data for wind A or a single forecast.','Se han solicitado los datos del viento A o del caso único.'))
+}
+function paperChoices(id=null){
+ const s=now(),tr=id?trialBy(id):readyTrial();
+ modal('print',t('Choose a sheet','Elige una ficha'),`<p>${t('The blank sheet has no settings. A challenge sheet adds its starting values. A flight sheet adds just the selected measurements. Preview the headers before printing.','La ficha en blanco no contiene ajustes. La del reto añade los valores iniciales. La de vuelo añade solo las medidas elegidas. Revisa los encabezados antes de imprimir.')}</p>
+ <div class="stack compact">${bt('paper:blank',t('Blank sheet','Ficha en blanco'),'black widebutton')+
+ (s.b?bt('paper:brief',t('Current challenge','Reto actual'),'outline widebutton'):'')+
+ (tr?bt('paper:flight:'+tr.num,t('Flight ','Vuelo ')+N(tr.num),'outline widebutton'):'')+
+ (data().pin?bt('paper:pair',t('Pinned and current setup','Diseño fijado y actual'),'outline widebutton'):'')}</div>`)
+}
+function sheet(d='blank',id=null){
+ const tr=d==='flight'?trialBy(id):null,b=d==='brief'?now().b:tr?.b;
+ const pair=d==='pair'&&data().pin,s=now();
+ const tests=pair?[G.model(data().pin),frameState().m]:tr?[tr.m,...(tr.check?.list[1]?[tr.check.list[1].m]:[])]:[];
+ const grid=v=>G.keys.map(k=>name(k)+' '+value(k,v[k])).join(' · ');
+ const q=[t('What will you change? What will you keep fixed?','¿Qué cambiarás? ¿Qué dejarás igual?'),t('Before the test, draw where the glider might land.','Antes de la prueba, dibuja dónde podría aterrizar.'),t('What do the numbers show?','¿Qué muestran los números?'),b?w(b.ask):t('What could you try next?','¿Qué podrías probar después?')];
+ const rows=(sfx)=>`<tr><th>${sfx}</th><td></td><td></td><td></td><td></td></tr>`;
+ return `<article><header>EdTech · ${title()}</header><h1>${b?openName(b):pair?t('Compare two designs','Compara dos diseños'):tr?t('Flight record','Registro de vuelo'):t('Try two flights','Prueba dos vuelos')}</h1>
+ ${b?`<p><b>${b.id>=0?b.code:t('Target','Meta')}</b> · ${goalText(b)}. ${b.pair?t('Both winds.','Ambos vientos.'):''}</p>`:''}
+ ${b&&!tr?`<p>${grid(b.base)}</p><p>${t('Change only','Cambia solo')} · ${b.keys.map(name).join(', ')}. ${b.pair?'B · '+breeze({...b.base,...b.pair}):''}</p>`:''}
+ ${tests.map((m,i)=>`<div class="testLine"><div>${I.outline(m.v,true)}</div><p><b>${i?'B':'A'} · ${G.code(m.v)}</b><br>${grid(m.v)}</p></div>`).join('')}
+ ${pair?`<p>${t('A is pinned. B is a forecast using the current settings.','A es el vuelo fijado. B es una previsión con los ajustes actuales.')}</p>`:''}
+ <p>${q[0]}</p><div class="spaces"></div>
+ <p>${q[1]}</p><div class="plot"></div>
+ <table><thead><tr><th>${t('Test','Prueba')}</th>${['x','z','time','speed'].map(k=>'<th>'+name(k)+'</th>').join('')}</tr></thead>
+ <tbody>${tests.map((m,i)=>`<tr><th>${i?'B':'A'}</th>${['x','z','time','speed'].map(k=>'<td>'+value(k,m[k])+'</td>').join('')}</tr>`).join('')||rows('A')+rows('B')}</tbody></table>
+ <p>${q[2]}</p><div class="spaces"></div>
+ <p>${q[3]}</p><div class="spaces"></div>
+ <footer>${t('Classroom model · Steady glide and level ground. Record the wind as well as the wing.','Modelo didáctico · Planeo estable sobre terreno plano. Registra tanto el viento como el ala.')}</footer></article>`
+}
+let printing=null;
+function clearPrint(){printing=null;$('paper').replaceChildren()}
+function startPrint(d,id){hide();pause();printing=[d,id];$('paper').innerHTML=sheet(d,id);try{window.print()}finally{clearPrint()}}
+window.addEventListener('beforeprint',()=>{pause();$('paper').innerHTML=printing?sheet(...printing):sheet()});
+window.addEventListener('afterprint',clearPrint);
+function handle(key){
+ const [k,a,z]=key.split(':'),s=now(),r=data();
+ if(setCamera(k))return;
+ switch(k){
+  case'close':hide();break;
+  case'fly':hide();topOfPage();break;
+  case'lang':es=!es;pause();renderAll();focus(by('lang'));break;
+  case'missions':missions();break;
+  case'windMenu':mysteryMenu();break;
+  case'mystery':openWind(+a);break;
+  case'windMore':case'windLess':
+   windEdit(a,mystery[a]+(k==='windMore'?5:-5));if(by(key,$('box')).disabled)focus($('wind-'+a));break;
+  case'windClue':case'checkWind':checkWind(k==='windClue');break;
+  case'windTry':applyTask(null,mystery.c.v);break;
+  case'band':missions(+a);focus(by(key,$('box')));break;
+  case'task':applyTask(T.course(+a));break;
+  case'free':applyTask(null,frameState().m.v);break;
+  case'profile':profiles();break;
+  case'who':hide();idx=+a;defaultCamera();renderAll();topOfPage();break;
+  case'clear':confirmBox(t('Clear this shape?','¿Vaciar esta figura?'),w(choices.shapes[idx])+' · '+t('This clears its settings, predictions, log and progress in this tab.','Se borran los ajustes, las predicciones, el registro y los avances de esta figura en la pestaña.'),'clearNow',t('Clear','Borrar'));break;
+  case'clearNow':hide();tabs[idx]=tab();defaultCamera();renderAll();topOfPage();break;
+  case'resize':resize();break;
+  case'scale':hide();scale=+a;renderAll();focus(by('resize'));break;
+  case'help':case'dragInfo':help();break;
+  case'teacher':teacher();break;
+  case'privacy':privacy();break;
+  case'view':switchLens(+a);break;
+  case'play':startPlay();break;
+  case'adjustNow':$('work').scrollIntoView({block:'start'});focus($('goal'));break;
+  case'readLanding':$('finding').scrollIntoView({block:'start'});focus($('finding'));break;
+  case'playBelow':case'jumpUp':
+   if(k==='playBelow'&&!playing)startPlay();
+   $('display').scrollIntoView({block:'start'});focus(by('play'));break;
+  case'land':seek(1);focus($('finding'),{preventScroll:false});break;
+  case'step':step();break;
+  case'speed':s.rate=({.5:1,1:2,2:4,4:.5})[s.rate];timebar();drawStage();focus(by('speed'));break;
+  case'group':s.group=+a;$('design').innerHTML=selector();focus(by(key));break;
+  case'flat':hide();defaultCamera();s.small=!s.small;stageBar();drawStage();more();focus(by('flat'));say(canUse()?t('3D available.','3D disponible.'):t('Using flat views.','Vistas planas activas.'));break;
+  case'grow':case'shrink':shift('span',k==='grow'?1:-1);focus(by(k)?.disabled?$('world'):by(k));break;
+  case'dec':case'inc':shift(a,k==='inc'?1:-1);break;
+  case'undo':case'redo':undo(k==='redo');break;
+  case'reset':applyValues(s.b?s.b.base:G.start());focus(by('reset'));break;
+  case'tune':settings();break;
+  case'hint':if(s.b)modal('hint',t('Try a small change','Prueba un cambio pequeño'),hintBody()+bt('close',t('Try again','Volver a probar'),'black'));break;
+  case'guess':predict();break;
+  case'question':predict(a);focus(by(key,$('box')));break;
+  case'guessFor':s.pred={k:a,value:+z};hide();$('prediction').innerHTML=predText();focus(by('guess'));break;
+  case'noGuess':s.pred=null;$('prediction').innerHTML=predText();focus(by('guess'));break;
+  case'weather':s.s=+a;landing();if(s.view===0)switchLens(2,true);drawStage();focus(by(key));break;
+  case'coach':r.coach=!r.coach;if(s.trial?.num)landing();records();focus(by('coach',$('box')));break;
+  case'coachOff':r.coach=false;landing();focus($('finding'));break;
+  case'logs':records();break;
+  case'pin':pinFlight(+a);break;
+  case'unpin':r.pin=null;if(!s.trial)s.pred=null;hide();renderAll();say(t('Reference removed.','Referencia eliminada.'));break;
+  case'copyPin':applyTask(null,r.pin);break;
+  case'copy':{const tr=trialBy(a);if(tr)applyTask(tr.b,tr.v);break}
+  case'review':viewResult(a);break;
+  case'csv':tableSave(a);break;
+  case'logCompare':compare();break;
+  case'numbers':forces();break;
+  case'sweep':sweep();break;
+  case'pick':{const v={...s.v,[a]:+z};hide();
+   if(!s.b){s.group=areaKeys.findIndex(keys=>keys.includes(a));$('design').innerHTML=selector()}
+   applyValues(v);focus($('f-'+a),{preventScroll:false});break}
+  case'make':offerCode(true);break;
+  case'radius':offerCode(true,+a);focus(by(key,$('box')),{preventScroll:false});break;
+  case'share':offerCode(false);break;
+  case'codes':importBox();break;
+  case'preview':examine();break;
+  case'take':take();break;
+  case'select':$('outCode').select();break;
+  case'saveCode':{const code=$('outCode').value;download(code+'.txt',code+'\n');break}
+  case'print':paperChoices();break;
+  case'printPair':paperChoices();break;
+  case'printOne':paperChoices(a);break;
+  case'paper':startPrint(a,z);break;
+ }
+}
+$('box').addEventListener('cancel',e=>{e.preventDefault();hide()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]');if(!b||b.disabled)return;
+ handle(b.dataset.do)
+});
+document.addEventListener('input',e=>{
+ const f=e.target,k=f.dataset.key;
+ if(f.dataset.wind){windEdit(f.dataset.wind,+f.value);return}
+ if(k){const p={...now().v,[k]:+f.value};applyValues(p)}
+ else if(f.id==='scrub')seek(+f.value/1000);
+ else if(f.id==='source'){previewed=null;$('incoming').replaceChildren()}
+});
+document.addEventListener('change',e=>{
+ const k=e.target.id;
+ if(k==='axis'||k==='measure'){sweep($('axis').value,$('measure').value);focus($(k),{preventScroll:false})}
+});
+document.addEventListener('keydown',e=>{if(e.target.id==='source'&&e.key==='Enter'){e.preventDefault();examine()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('pagehide',()=>{pause();clearPrint()});
+initStage();renderAll();
+})();</script>
+<footer class="edRelease" lang="en"><nav aria-label="EdTech library"><a href="../../Learn.html">Learning library · <span lang="es">Biblioteca</span></a> &nbsp; <a href="https://github.com/graytomas11-crypto/open-public-good-tools">GitHub</a></nav>
+<strong>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</strong><br>Save this page with Ctrl+S or Cmd+S. For print materials, get the ZIP from the library.
+<br><span lang="es">Guarda esta página con Ctrl+S o Cmd+S. El ZIP incluye material para imprimir.</span></footer>
+</body>
+</html>

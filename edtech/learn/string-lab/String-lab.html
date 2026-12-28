@@ -1,0 +1,1995 @@
+<!doctype html>
+<html lang="en" data-start="WAVE-01">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>String lab · EdTech</title>
+<meta name="robots" content="index, follow">
+<meta name="description" content="Pluck a string and explore waves, sensors and hidden harmonics. Free bilingual physics experiments offline.">
+<meta property="og:title" content="String lab · EdTech">
+<meta property="og:description" content="Pluck a string and explore waves, sensors and hidden harmonics. Free bilingual physics experiments offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/string-lab/String-lab.html">
+<meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/preview.png">
+<meta property="og:image:alt" content="EdTech · Open Public Good Tools">
+<!--
+MIT License
+
+Copyright (c) 2026 Open Public Good Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>*{box-sizing:border-box;min-width:0}
+html{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:100%;line-height:1.42;color:#101010;background:#fafafa;accent-color:#171717}
+body{margin:0;overflow-wrap:anywhere}
+:is(h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset){margin:0;padding:0}
+h1,h2,h3{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.4vw,3.25rem)}h2{font-size:1.5rem}h3{font-size:1.23rem}
+a{color:inherit;text-underline-offset:.18em}
+main,header,footer{width:min(100% - clamp(1.75rem,6vw,6rem),78rem);margin-inline:auto}
+main{padding:1.5rem 0 3rem}
+main:focus{outline:none}
+button,select,input,textarea{max-width:100%;font:inherit;color:inherit;text-align:start}
+button,.action{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;min-width:min(46px,100%);padding:.65rem 1rem;border-radius:.8rem;color:#111;background:#eaeaea;border:1px solid #dfdfdf;font-size:.97rem;font-weight:610;line-height:1.23;text-align:center;cursor:pointer;overflow-wrap:anywhere;text-decoration:none}
+button,summary{touch-action:manipulation}
+button svg{flex:0 0 auto}
+button.flat{background:transparent;border-color:transparent}
+button.go,button[aria-current=page],button[aria-pressed=true]{background:#151515;color:white;border-color:#151515}
+:where(button,.action):hover{box-shadow:inset 0 0 0 2px #777}
+button:disabled{background:#eee;color:#555;cursor:default;border-color:#dedede}
+summary{cursor:pointer;display:list-item;min-height:46px;padding:.75rem 0;font-weight:640}
+input[type=checkbox]{width:1.22rem;height:1.22rem;flex:none;cursor:pointer;margin:0}
+select,input[type=text],textarea{display:block;width:100%;max-width:100%;padding:.65rem .74rem;border-radius:.7rem;border:1px solid #777;background:white;min-height:48px;font-size:1rem}
+textarea{resize:vertical}
+code,.mono,.mini,.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.017em}
+code,.mono{font-size:.98em;overflow-wrap:anywhere;word-break:break-word}
+code{display:block;user-select:all;direction:ltr}
+.mini,.kicker{font-size:.78rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650;color:#404040}
+.small{font-size:.94rem;color:#404040}
+.sr,.skip:not(:focus){position:fixed;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:normal;inset:0 auto auto 0;pointer-events:none}
+.skip:focus{position:fixed;top:.6rem;left:1rem;background:white;padding:.9rem;z-index:20}
+:focus-visible{outline:3px solid #131313;outline-offset:3px;box-shadow:0 0 0 3px white}
+:where(h1,h2,h3,p)[tabindex]:focus{outline:none;box-shadow:none}
+[hidden],#printout{display:none!important}
+svg{max-width:100%;display:block}
+.row,.line,.stack{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+.line{justify-content:space-between}
+.stack{display:grid;align-content:start;align-items:start;gap:.88rem;grid-template-columns:minmax(0,1fr)}
+.card{background:#fff;border-radius:1.16rem;padding:clamp(1rem,2.1vw,1.65rem);border:1px solid #d9d9d9}
+.row>*,.line>*{max-width:100%}
+:is(header,footer) .brand{display:flex;align-items:center;gap:.68rem;white-space:nowrap;font-size:1.41rem;line-height:1.05;font-weight:740;letter-spacing:-.06em}
+.brand svg{width:2rem;height:2rem;flex:none}
+header{padding:.65rem 0;border-bottom:1px solid #dadada}
+header nav{display:flex;flex-wrap:wrap;gap:.25rem}
+header nav button{background:none;border:0;font-size:.94rem;padding:.65rem .88rem}
+footer{border-top:1px solid #d8d8d8;padding:1.5rem 0 3rem}
+footer p{max-width:65ch;color:#424242;font-size:.93rem}
+dialog{margin:auto;padding:0;border:0;border-radius:1.4rem;background:white;box-shadow:0 18px 100px #0003;color:#111;width:min(37rem,calc(100% - 2rem));max-width:95vw;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0 / .54)}
+dialog .inside{padding:clamp(1rem,2.4vw,1.66rem);gap:1.24rem}
+dialog .body{font-size:1.1rem}
+dialog .line h2{flex:1 1 12rem}
+html:has(dialog[open]){overflow:hidden}
+#say{left:0}
+@media (max-width:45rem){
+ main,header,footer{width:min(100% - 1.6rem,78rem)}
+ main{padding-top:1rem}
+ header nav{flex:1}
+ header nav button{flex:1 1 auto}
+ header .brand{font-size:1.24rem}
+}
+@media(prefers-reduced-motion:no-preference){button,.action{transition:box-shadow .15s}}
+@media(forced-colors:active){button,select,input,summary,a{border:1px solid ButtonText!important}button[aria-pressed=true],button[aria-current=page]{outline:2px solid Highlight;background:Highlight!important;color:HighlightText!important}}
+html{background:#f7f7f5}
+@media screen{body{container-type:inline-size}}
+#controls>#slot{width:100%}
+header{padding:1rem 0}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:1.65rem}
+.brand{white-space:normal}
+footer .brand{font-size:1.24rem;white-space:normal}
+button,header nav button{border-radius:1.2rem;font-weight:590}
+button.go{min-height:50px;padding-inline:1.22rem}
+button.lineBtn{background:white;border-color:#c8c8c6}
+button.flat[aria-current],button.lineBtn[aria-pressed=true]{color:#fff;background:#111}
+button:disabled{background:#eee;color:#525252;box-shadow:none;cursor:default;border-color:transparent}
+.brief{gap:.3rem}
+.compact{gap:.33rem}
+.body{font-size:1.13rem;line-height:1.36;color:#333}
+.heading{padding-top:1rem;max-width:48rem;gap:.96rem}
+.mast{margin-top:.82rem}
+h1{font-size:clamp(2.17rem,4.3vw,3.85rem);letter-spacing:-.063em;line-height:1.01}
+.mast .stack{max-width:68%}
+.pass{border-radius:1.4rem;font-size:.88rem;font-weight:580;background:#222;color:#fff;padding:.18rem .78rem}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr);gap:.34rem;font-weight:630}
+.ctrl :is(select,input){font-weight:490}
+select{overflow:hidden;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;min-height:3.05rem;padding-inline-end:2.18rem;background-image:linear-gradient(45deg,transparent 49%,currentColor 51%),linear-gradient(135deg,currentColor 49%,transparent 51%);background-position:calc(100% - 1.18rem) 50%,calc(100% - .8rem) 50%;background-repeat:no-repeat;background-size:.39rem .39rem}
+.lesson{width:22.3rem}
+.mast .lesson .mini{position:fixed;inset:0 auto auto 0;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}
+.lesson select{border-color:#b2b2b2;font-weight:550}
+.layout{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(21rem,1fr);align-items:start;gap:clamp(1rem,2vw,1.78rem)}
+#instrument{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.8rem}
+.studio{background:#171717;color:#fff;border-radius:1.65rem;padding:1rem clamp(.95rem,1.72vw,1.54rem) 1.54rem;overflow:hidden}
+.studio .mini,.studio .small{color:#e4e4e2}
+.toolrow{gap:.35rem;min-height:46px}
+button.glass{background:#2c2c2b;color:white;border-color:#747474;font-size:.92rem}
+button.glass:focus-visible{outline-color:white;box-shadow:none}
+#world{aspect-ratio:2.14;margin:.45rem 0 .65rem;position:relative;touch-action:pan-y;cursor:ew-resize}
+.handPanel{background:#ecece9;padding:1rem;border-radius:1rem}
+#world[data-drag=hand]{touch-action:none;cursor:crosshair}
+#world[data-drag=view]{cursor:grab}
+#world[data-drag=view]:active{cursor:grabbing}
+#solid,#two{position:absolute;inset:0;width:100%;height:100%;display:block}
+#two{display:grid;place-items:center}
+#two svg{display:block;width:100%;height:auto;max-height:100%}
+.footrow{font-size:.98rem;line-height:1.28;gap:.56rem;color:#f2f2f1;min-height:1.9rem}
+#probeLabel{font-variant-numeric:tabular-nums}
+.benchRead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;padding-top:1.28rem;margin-top:.83rem;border-top:1px solid #555}
+.benchRead .stack{gap:.32rem}
+.benchRead .stack+.stack{border-left:1px solid #555;padding-left:1.07rem}
+.benchRead span{font-size:.97rem;color:#d5d5d5}
+.benchRead strong{font-size:clamp(1.27rem,1.96vw,1.72rem);letter-spacing:-.047em;line-height:1.14;font-variant-numeric:tabular-nums}
+.transport{display:flex;flex-wrap:wrap;align-items:center;gap:.64rem 1.4rem}
+.timeKeys{gap:.36rem;flex:0 0 auto;max-width:100%}
+.timeKeys button.flat{padding-inline:.54rem}
+.timeKeys button.lineBtn,.slideRow button{padding:.55rem .6rem}
+@container (min-width:54.01rem){.fixedBench{position:sticky;top:.72rem}}
+#controls .pinNote h2{font-size:1.16rem}
+.phase{flex:1 1 12rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.1rem}
+.phase>span{font-size:.94rem;font-weight:500;font-variant-numeric:tabular-nums}
+#moment{font-variant-numeric:tabular-nums;color:#373737}
+input[type=range]{display:block;width:100%;height:46px;margin:0;cursor:pointer}
+#description{max-width:67ch}
+.toolPick{padding-top:.34rem}
+#toneMsg:empty,#feedback:empty,#pinned:empty{display:none}
+.fold{padding:.15rem 0;border-top:1px solid #c6c6c4}
+.fold summary{font-weight:600}
+.fold.card{padding:.38rem 1.4rem;border-color:#d7d7d6}
+.fold.card[open]{padding-bottom:1.44rem}
+.fold[open] summary{margin-bottom:.9rem}
+#controls{gap:1.04rem;padding:clamp(1.1rem,2.1vw,1.65rem)}
+.ask{font-size:clamp(1.18rem,1.61vw,1.42rem);font-weight:540;line-height:1.34;letter-spacing:-.023em}
+#settings{padding:.96rem 0 .34rem;border-top:1px solid #ddd;gap:.97rem}
+#settings.divided{grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.76rem}
+#settings.divided>.slider,#settings.divided>.stack:has(#set7){grid-column:1/-1}
+.slideRow{display:grid;align-items:center;gap:.68rem;grid-template-columns:46px minmax(0,1fr) 46px}
+.slideRow button{font-size:1.28rem}
+.slider .read{font-weight:560;font-variant-numeric:tabular-nums}
+.btnrow button.go{flex:auto}
+#controls>.compact{padding-top:.85rem;border-top:1px solid #d8d8d6}
+#controls>.compact button{padding:.56rem .81rem}
+#controls .jump{gap:.14rem}
+#controls .jump button{padding:.5rem .62rem}
+.note,.pinNote{background:#f0f0ed;border-radius:.98rem;padding:1rem}
+.note+.note{margin-top:.51rem}
+.note h2{font-size:1.25rem}
+.details{border-top:1px solid #d4d4d4;padding-top:1.4rem;gap:1rem}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1.1rem}
+.chart svg{display:block;width:100%;height:auto}
+.chart{font-variant-numeric:tabular-nums}
+.modeRow{display:grid;grid-template-columns:minmax(0,1.18fr) repeat(3,minmax(0,1fr)) minmax(0,1.7fr);border-top:1px solid #ddd;padding:.8rem .52rem;gap:.56rem;align-items:center;font-size:.98rem;font-variant-numeric:tabular-nums}
+.modeRow.current{background:#ecece9}
+.math{display:grid;gap:.47rem;font:1.03rem/1.43 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:1rem;table-layout:fixed;overflow-wrap:anywhere}
+th,td{padding:.64rem .5rem;text-align:left;border-bottom:1px solid #cececc;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:1rem}
+.tile{display:grid;text-align:left;justify-items:stretch;grid-template-columns:minmax(0,1fr);align-content:start;background:white;border:1px solid #d4d4d2;padding:.77rem;gap:1rem}
+.tile .curve{display:block;background:#171717;border-radius:.91rem;padding:.6rem}
+.tile .curve svg{display:block;width:100%;height:auto}
+.tile>.stack{padding:.28rem .63rem .87rem;gap:.54rem}
+.tile strong{font-size:1.34rem;letter-spacing:-.035em;line-height:1.08}
+.tile .small{font-weight:460;line-height:1.38}
+@container (max-width:68rem){
+ header nav{order:3;flex:1 0 100%}
+ header nav button{flex:1}
+ .layout{grid-template-columns:minmax(0,1.35fr) minmax(18rem,1fr)}
+ .benchRead strong{font-size:1.18rem}
+ .benchRead .stack+.stack{padding-left:.68rem}
+ #controls>.compact button{flex:auto}
+}
+@container (max-width:54rem){
+ .layout,.columns{grid-template-columns:minmax(0,1fr)}
+ .mast .stack{max-width:100%}
+ .mast{margin-top:0}
+ main{gap:1.09rem}
+ .studio{padding-bottom:1rem}
+ #instrument{gap:.63rem}
+ #controls{gap:.9rem}
+ .modeRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .modeRow strong,.modeRow .small{grid-column:1/-1}
+  .layout{--compact:yes}
+ #lead{gap:.66rem}
+ #lead .ask{font-size:1.07rem;color:#333;line-height:1.32;max-width:64ch}
+ .lesson{width:100%}
+}
+@container (max-width:36rem){
+ header{padding:.59rem 0}
+ header .line{gap:.46rem}
+ header .compact{gap:.15rem}
+ header .compact button,header nav button{font-size:.91rem;padding:.58rem .44rem}
+ header nav{display:flex;flex-wrap:wrap;gap:.2rem}
+ header nav button{flex:1 0 auto;font-size:.88rem;padding-inline:.4rem}
+ .benchRead span{font-size:.85rem}
+ .benchRead strong{font-size:1.12rem}
+ .benchRead{padding-top:.84rem;margin-top:.73rem;gap:.35rem}
+ .benchRead .stack+.stack{padding-left:.47rem}
+ .footrow{font-size:.9rem}
+ .toolPick .row{flex:auto;justify-content:flex-start}
+ .timeKeys button{padding-inline:.73rem}
+ .timeKeys{width:100%;justify-content:space-between}
+ .transport{row-gap:.42rem}
+ .phase{gap:0}
+ .modeRow{grid-template-columns:1fr}
+ .fold.card{padding-inline:1rem}
+ #controls{padding:1rem}
+}
+@container (max-width:23rem){header nav{display:grid;grid-template-columns:1fr 1fr}}
+@container (min-width:36rem) and (max-width:54rem){#world{aspect-ratio:2.5}#instrument{width:min(100%,42rem);margin:auto}}
+@container (max-width:17rem){
+ .benchRead{grid-template-columns:1fr}
+ .benchRead .stack{display:flex;flex-wrap:wrap;justify-content:space-between}
+ .benchRead .stack+.stack{padding-left:0;border:0}
+ .slideRow,.row{gap:.25rem}
+ .note,.pinNote{padding:.5rem}
+ .slider button{padding-inline:.12rem}
+ .card,.fold.card,#controls{padding-inline:.52rem}
+}
+@media(forced-colors:active){
+ .studio,.curve{forced-color-adjust:none}
+ .studio button,select{forced-color-adjust:auto}
+ select{-webkit-appearance:auto;appearance:auto;background-image:none}
+ .modeRow.current{border:3px solid Highlight}
+}
+@page{margin:12.5mm}
+@media print{
+ html,body{font-family:Arial,sans-serif!important;font-size:10.6pt!important;line-height:1.24!important;background:white!important;color:#111!important;overflow:visible!important}
+ body>*:not(#printout),#sheet,dialog[open],dialog::backdrop{display:none!important}
+ #printout{display:block!important}
+ .leaf{display:block;page-break-after:always;break-after:page}
+ .leaf:last-child{page-break-after:auto;break-after:auto}
+ .stamp{display:flex;justify-content:space-between;font-size:9.5pt;border-bottom:.35mm solid #222;padding-bottom:2.4mm}
+ .leaf h1{font-size:21pt;line-height:1.12;letter-spacing:-.048em;margin:3.5mm 0 2mm}
+ .leaf h2{font-size:13.3pt;line-height:1.15;letter-spacing:-.025em;margin:4.2mm 0 1.4mm}
+ .leaf p{margin:1.5mm 0 0}
+ .paperTask{font-size:11.8pt}
+ .leaf figure{margin:1.7mm 0 3mm;text-align:center}
+ .leaf svg{max-width:90%;height:45mm;margin-inline:auto}
+ .leaf figcaption{font-size:9.5pt}
+ .rule{height:7.45mm;border-bottom:.2mm solid #999}
+ .leaf .paperNote{font-size:9.6pt;border-top:.3mm solid #222;padding-top:2mm;margin-top:4.4mm}
+}</style>
+<style>.edRelease{border-top:1px solid #858585;color:#303030;background:#f6f6f4;margin:2rem auto 0;padding:1.5rem clamp(1rem,4vw,3rem);font:normal .96rem/1.65 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.edRelease nav{display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto .6rem;position:static}
+.edRelease nav a{color:#171717;text-decoration:underline;text-underline-offset:.23em;padding:.4rem}
+@media print{.edRelease{display:none!important}}</style></head>
+<body>
+<a id="skip" class="skip" href="#main">String lab</a>
+<header id="head"><h1>String lab · EdTech</h1></header>
+<main id="main" tabindex="-1"></main>
+<div id="say" class="sr" role="status"></div>
+<footer id="foot"></footer>
+<dialog id="sheet" aria-labelledby="dialogTitle"><h2 id="dialogTitle">EdTech</h2></dialog>
+<div id="printout"></div>
+<noscript>Enable JavaScript to try a string offline. Activa JavaScript para explorar la cuerda sin conexión.</noscript>
+<script>
+(function(){
+'use strict';
+const pages=["\u003c!doctype html>\n\u003chtml lang=\"en\" data-start=\"__ENTRY__\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta name=\"robots\" content=\"noindex,nofollow\">\n\u003cmeta name=\"description\" content=\"Pluck a string and explore waves, sensors and hidden harmonics. Free bilingual physics experiments offline.\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'\">\n\u003ctitle>String lab · EdTech\u003c/title>\n\u003c!--\nMIT License\n\nCopyright (c) 2026 Open Public Good Tools contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n-->\n\u003cstyle>*{box-sizing:border-box;min-width:0}\nhtml{font-family:-apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;font-size:100%;line-height:1.42;color:#101010;background:#fafafa;accent-color:#171717}\nbody{margin:0;overflow-wrap:anywhere}\n:is(h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset){margin:0;padding:0}\nh1,h2,h3{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}\nh1{font-size:clamp(2rem,4.4vw,3.25rem)}h2{font-size:1.5rem}h3{font-size:1.23rem}\na{color:inherit;text-underline-offset:.18em}\nmain,header,footer{width:min(100% - clamp(1.75rem,6vw,6rem),78rem);margin-inline:auto}\nmain{padding:1.5rem 0 3rem}\nmain:focus{outline:none}\nbutton,select,input,textarea{max-width:100%;font:inherit;color:inherit;text-align:start}\nbutton,.action{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;min-width:min(46px,100%);padding:.65rem 1rem;border-radius:.8rem;color:#111;background:#eaeaea;border:1px solid #dfdfdf;font-size:.97rem;font-weight:610;line-height:1.23;text-align:center;cursor:pointer;overflow-wrap:anywhere;text-decoration:none}\nbutton,summary{touch-action:manipulation}\nbutton svg{flex:0 0 auto}\nbutton.flat{background:transparent;border-color:transparent}\nbutton.go,button[aria-current=page],button[aria-pressed=true]{background:#151515;color:white;border-color:#151515}\n:where(button,.action):hover{box-shadow:inset 0 0 0 2px #777}\nbutton:disabled{background:#eee;color:#555;cursor:default;border-color:#dedede}\nsummary{cursor:pointer;display:list-item;min-height:46px;padding:.75rem 0;font-weight:640}\ninput[type=checkbox]{width:1.22rem;height:1.22rem;flex:none;cursor:pointer;margin:0}\nselect,input[type=text],textarea{display:block;width:100%;max-width:100%;padding:.65rem .74rem;border-radius:.7rem;border:1px solid #777;background:white;min-height:48px;font-size:1rem}\ntextarea{resize:vertical}\ncode,.mono,.mini,.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.017em}\ncode,.mono{font-size:.98em;overflow-wrap:anywhere;word-break:break-word}\ncode{display:block;user-select:all;direction:ltr}\n.mini,.kicker{font-size:.78rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650;color:#404040}\n.small{font-size:.94rem;color:#404040}\n.sr,.skip:not(:focus){position:fixed;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:normal;inset:0 auto auto 0;pointer-events:none}\n.skip:focus{position:fixed;top:.6rem;left:1rem;background:white;padding:.9rem;z-index:20}\n:focus-visible{outline:3px solid #131313;outline-offset:3px;box-shadow:0 0 0 3px white}\n:where(h1,h2,h3,p)[tabindex]:focus{outline:none;box-shadow:none}\n[hidden],#printout{display:none!important}\nsvg{max-width:100%;display:block}\n.row,.line,.stack{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}\n.line{justify-content:space-between}\n.stack{display:grid;align-content:start;align-items:start;gap:.88rem;grid-template-columns:minmax(0,1fr)}\n.card{background:#fff;border-radius:1.16rem;padding:clamp(1rem,2.1vw,1.65rem);border:1px solid #d9d9d9}\n.row>*,.line>*{max-width:100%}\n:is(header,footer) .brand{display:flex;align-items:center;gap:.68rem;white-space:nowrap;font-size:1.41rem;line-height:1.05;font-weight:740;letter-spacing:-.06em}\n.brand svg{width:2rem;height:2rem;flex:none}\nheader{padding:.65rem 0;border-bottom:1px solid #dadada}\nheader nav{display:flex;flex-wrap:wrap;gap:.25rem}\nheader nav button{background:none;border:0;font-size:.94rem;padding:.65rem .88rem}\nfooter{border-top:1px solid #d8d8d8;padding:1.5rem 0 3rem}\nfooter p{max-width:65ch;color:#424242;font-size:.93rem}\ndialog{margin:auto;padding:0;border:0;border-radius:1.4rem;background:white;box-shadow:0 18px 100px #0003;color:#111;width:min(37rem,calc(100% - 2rem));max-width:95vw;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}\ndialog::backdrop{background:rgb(0 0 0 / .54)}\ndialog .inside{padding:clamp(1rem,2.4vw,1.66rem);gap:1.24rem}\ndialog .body{font-size:1.1rem}\ndialog .line h2{flex:1 1 12rem}\nhtml:has(dialog[open]){overflow:hidden}\n#say{left:0}\n@media (max-width:45rem){\n main,header,footer{width:min(100% - 1.6rem,78rem)}\n main{padding-top:1rem}\n header nav{flex:1}\n header nav button{flex:1 1 auto}\n header .brand{font-size:1.24rem}\n}\n@media(prefers-reduced-motion:no-preference){button,.action{transition:box-shadow .15s}}\n@media(forced-colors:active){button,select,input,summary,a{border:1px solid ButtonText!important}button[aria-pressed=true],button[aria-current=page]{outline:2px solid Highlight;background:Highlight!important;color:HighlightText!important}}\nhtml{background:#f7f7f5}\n@media screen{body{container-type:inline-size}}\n#controls>#slot{width:100%}\nheader{padding:1rem 0}\nmain{display:grid;grid-template-columns:minmax(0,1fr);gap:1.65rem}\n.brand{white-space:normal}\nfooter .brand{font-size:1.24rem;white-space:normal}\nbutton,header nav button{border-radius:1.2rem;font-weight:590}\nbutton.go{min-height:50px;padding-inline:1.22rem}\nbutton.lineBtn{background:white;border-color:#c8c8c6}\nbutton.flat[aria-current],button.lineBtn[aria-pressed=true]{color:#fff;background:#111}\nbutton:disabled{background:#eee;color:#525252;box-shadow:none;cursor:default;border-color:transparent}\n.brief{gap:.3rem}\n.compact{gap:.33rem}\n.body{font-size:1.13rem;line-height:1.36;color:#333}\n.heading{padding-top:1rem;max-width:48rem;gap:.96rem}\n.mast{margin-top:.82rem}\nh1{font-size:clamp(2.17rem,4.3vw,3.85rem);letter-spacing:-.063em;line-height:1.01}\n.mast .stack{max-width:68%}\n.pass{border-radius:1.4rem;font-size:.88rem;font-weight:580;background:#222;color:#fff;padding:.18rem .78rem}\n.ctrl{display:grid;grid-template-columns:minmax(0,1fr);gap:.34rem;font-weight:630}\n.ctrl :is(select,input){font-weight:490}\nselect{overflow:hidden;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;min-height:3.05rem;padding-inline-end:2.18rem;background-image:linear-gradient(45deg,transparent 49%,currentColor 51%),linear-gradient(135deg,currentColor 49%,transparent 51%);background-position:calc(100% - 1.18rem) 50%,calc(100% - .8rem) 50%;background-repeat:no-repeat;background-size:.39rem .39rem}\n.lesson{width:22.3rem}\n.mast .lesson .mini{position:fixed;inset:0 auto auto 0;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}\n.lesson select{border-color:#b2b2b2;font-weight:550}\n.layout{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(21rem,1fr);align-items:start;gap:clamp(1rem,2vw,1.78rem)}\n#instrument{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.8rem}\n.studio{background:#171717;color:#fff;border-radius:1.65rem;padding:1rem clamp(.95rem,1.72vw,1.54rem) 1.54rem;overflow:hidden}\n.studio .mini,.studio .small{color:#e4e4e2}\n.toolrow{gap:.35rem;min-height:46px}\nbutton.glass{background:#2c2c2b;color:white;border-color:#747474;font-size:.92rem}\nbutton.glass:focus-visible{outline-color:white;box-shadow:none}\n#world{aspect-ratio:2.14;margin:.45rem 0 .65rem;position:relative;touch-action:pan-y;cursor:ew-resize}\n.handPanel{background:#ecece9;padding:1rem;border-radius:1rem}\n#world[data-drag=hand]{touch-action:none;cursor:crosshair}\n#world[data-drag=view]{cursor:grab}\n#world[data-drag=view]:active{cursor:grabbing}\n#solid,#two{position:absolute;inset:0;width:100%;height:100%;display:block}\n#two{display:grid;place-items:center}\n#two svg{display:block;width:100%;height:auto;max-height:100%}\n.footrow{font-size:.98rem;line-height:1.28;gap:.56rem;color:#f2f2f1;min-height:1.9rem}\n#probeLabel{font-variant-numeric:tabular-nums}\n.benchRead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;padding-top:1.28rem;margin-top:.83rem;border-top:1px solid #555}\n.benchRead .stack{gap:.32rem}\n.benchRead .stack+.stack{border-left:1px solid #555;padding-left:1.07rem}\n.benchRead span{font-size:.97rem;color:#d5d5d5}\n.benchRead strong{font-size:clamp(1.27rem,1.96vw,1.72rem);letter-spacing:-.047em;line-height:1.14;font-variant-numeric:tabular-nums}\n.transport{display:flex;flex-wrap:wrap;align-items:center;gap:.64rem 1.4rem}\n.timeKeys{gap:.36rem;flex:0 0 auto;max-width:100%}\n.timeKeys button.flat{padding-inline:.54rem}\n.timeKeys button.lineBtn,.slideRow button{padding:.55rem .6rem}\n@container (min-width:54.01rem){.fixedBench{position:sticky;top:.72rem}}\n#controls .pinNote h2{font-size:1.16rem}\n.phase{flex:1 1 12rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.1rem}\n.phase>span{font-size:.94rem;font-weight:500;font-variant-numeric:tabular-nums}\n#moment{font-variant-numeric:tabular-nums;color:#373737}\ninput[type=range]{display:block;width:100%;height:46px;margin:0;cursor:pointer}\n#description{max-width:67ch}\n.toolPick{padding-top:.34rem}\n#toneMsg:empty,#feedback:empty,#pinned:empty{display:none}\n.fold{padding:.15rem 0;border-top:1px solid #c6c6c4}\n.fold summary{font-weight:600}\n.fold.card{padding:.38rem 1.4rem;border-color:#d7d7d6}\n.fold.card[open]{padding-bottom:1.44rem}\n.fold[open] summary{margin-bottom:.9rem}\n#controls{gap:1.04rem;padding:clamp(1.1rem,2.1vw,1.65rem)}\n.ask{font-size:clamp(1.18rem,1.61vw,1.42rem);font-weight:540;line-height:1.34;letter-spacing:-.023em}\n#settings{padding:.96rem 0 .34rem;border-top:1px solid #ddd;gap:.97rem}\n#settings.divided{grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.76rem}\n#settings.divided>.slider,#settings.divided>.stack:has(#set7){grid-column:1/-1}\n.slideRow{display:grid;align-items:center;gap:.68rem;grid-template-columns:46px minmax(0,1fr) 46px}\n.slideRow button{font-size:1.28rem}\n.slider .read{font-weight:560;font-variant-numeric:tabular-nums}\n.btnrow button.go{flex:auto}\n#controls>.compact{padding-top:.85rem;border-top:1px solid #d8d8d6}\n#controls>.compact button{padding:.56rem .81rem}\n#controls .jump{gap:.14rem}\n#controls .jump button{padding:.5rem .62rem}\n.note,.pinNote{background:#f0f0ed;border-radius:.98rem;padding:1rem}\n.note+.note{margin-top:.51rem}\n.note h2{font-size:1.25rem}\n.details{border-top:1px solid #d4d4d4;padding-top:1.4rem;gap:1rem}\n.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1.1rem}\n.chart svg{display:block;width:100%;height:auto}\n.chart{font-variant-numeric:tabular-nums}\n.modeRow{display:grid;grid-template-columns:minmax(0,1.18fr) repeat(3,minmax(0,1fr)) minmax(0,1.7fr);border-top:1px solid #ddd;padding:.8rem .52rem;gap:.56rem;align-items:center;font-size:.98rem;font-variant-numeric:tabular-nums}\n.modeRow.current{background:#ecece9}\n.math{display:grid;gap:.47rem;font:1.03rem/1.43 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}\ntable{width:100%;border-collapse:collapse;font-size:1rem;table-layout:fixed;overflow-wrap:anywhere}\nth,td{padding:.64rem .5rem;text-align:left;border-bottom:1px solid #cececc;font-variant-numeric:tabular-nums}\n.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:1rem}\n.tile{display:grid;text-align:left;justify-items:stretch;grid-template-columns:minmax(0,1fr);align-content:start;background:white;border:1px solid #d4d4d2;padding:.77rem;gap:1rem}\n.tile .curve{display:block;background:#171717;border-radius:.91rem;padding:.6rem}\n.tile .curve svg{display:block;width:100%;height:auto}\n.tile>.stack{padding:.28rem .63rem .87rem;gap:.54rem}\n.tile strong{font-size:1.34rem;letter-spacing:-.035em;line-height:1.08}\n.tile .small{font-weight:460;line-height:1.38}\n@container (max-width:68rem){\n header nav{order:3;flex:1 0 100%}\n header nav button{flex:1}\n .layout{grid-template-columns:minmax(0,1.35fr) minmax(18rem,1fr)}\n .benchRead strong{font-size:1.18rem}\n .benchRead .stack+.stack{padding-left:.68rem}\n #controls>.compact button{flex:auto}\n}\n@container (max-width:54rem){\n .layout,.columns{grid-template-columns:minmax(0,1fr)}\n .mast .stack{max-width:100%}\n .mast{margin-top:0}\n main{gap:1.09rem}\n .studio{padding-bottom:1rem}\n #instrument{gap:.63rem}\n #controls{gap:.9rem}\n .modeRow{grid-template-columns:repeat(3,minmax(0,1fr))}\n .modeRow strong,.modeRow .small{grid-column:1/-1}\n  .layout{--compact:yes}\n #lead{gap:.66rem}\n #lead .ask{font-size:1.07rem;color:#333;line-height:1.32;max-width:64ch}\n .lesson{width:100%}\n}\n@container (max-width:36rem){\n header{padding:.59rem 0}\n header .line{gap:.46rem}\n header .compact{gap:.15rem}\n header .compact button,header nav button{font-size:.91rem;padding:.58rem .44rem}\n header nav{display:flex;flex-wrap:wrap;gap:.2rem}\n header nav button{flex:1 0 auto;font-size:.88rem;padding-inline:.4rem}\n .benchRead span{font-size:.85rem}\n .benchRead strong{font-size:1.12rem}\n .benchRead{padding-top:.84rem;margin-top:.73rem;gap:.35rem}\n .benchRead .stack+.stack{padding-left:.47rem}\n .footrow{font-size:.9rem}\n .toolPick .row{flex:auto;justify-content:flex-start}\n .timeKeys button{padding-inline:.73rem}\n .timeKeys{width:100%;justify-content:space-between}\n .transport{row-gap:.42rem}\n .phase{gap:0}\n .modeRow{grid-template-columns:1fr}\n .fold.card{padding-inline:1rem}\n #controls{padding:1rem}\n}\n@container (max-width:23rem){header nav{display:grid;grid-template-columns:1fr 1fr}}\n@container (min-width:36rem) and (max-width:54rem){#world{aspect-ratio:2.5}#instrument{width:min(100%,42rem);margin:auto}}\n@container (max-width:17rem){\n .benchRead{grid-template-columns:1fr}\n .benchRead .stack{display:flex;flex-wrap:wrap;justify-content:space-between}\n .benchRead .stack+.stack{padding-left:0;border:0}\n .slideRow,.row{gap:.25rem}\n .note,.pinNote{padding:.5rem}\n .slider button{padding-inline:.12rem}\n .card,.fold.card,#controls{padding-inline:.52rem}\n}\n@media(forced-colors:active){\n .studio,.curve{forced-color-adjust:none}\n .studio button,select{forced-color-adjust:auto}\n select{-webkit-appearance:auto;appearance:auto;background-image:none}\n .modeRow.current{border:3px solid Highlight}\n}\n@page{margin:12.5mm}\n@media print{\n html,body{font-family:Arial,sans-serif!important;font-size:10.6pt!important;line-height:1.24!important;background:white!important;color:#111!important;overflow:visible!important}\n body>*:not(#printout),#sheet,dialog[open],dialog::backdrop{display:none!important}\n #printout{display:block!important}\n .leaf{display:block;page-break-after:always;break-after:page}\n .leaf:last-child{page-break-after:auto;break-after:auto}\n .stamp{display:flex;justify-content:space-between;font-size:9.5pt;border-bottom:.35mm solid #222;padding-bottom:2.4mm}\n .leaf h1{font-size:21pt;line-height:1.12;letter-spacing:-.048em;margin:3.5mm 0 2mm}\n .leaf h2{font-size:13.3pt;line-height:1.15;letter-spacing:-.025em;margin:4.2mm 0 1.4mm}\n .leaf p{margin:1.5mm 0 0}\n .paperTask{font-size:11.8pt}\n .leaf figure{margin:1.7mm 0 3mm;text-align:center}\n .leaf svg{max-width:90%;height:45mm;margin-inline:auto}\n .leaf figcaption{font-size:9.5pt}\n .rule{height:7.45mm;border-bottom:.2mm solid #999}\n .leaf .paperNote{font-size:9.6pt;border-top:.3mm solid #222;padding-top:2mm;margin-top:4.4mm}\n}\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003ca id=\"skip\" class=\"skip\" href=\"#main\">String lab\u003c/a>\n\u003cheader id=\"head\">\u003c/header>\n\u003cmain id=\"main\" tabindex=\"-1\">\u003c/main>\n\u003cdiv id=\"say\" class=\"sr\" role=\"status\">\u003c/div>\n\u003cfooter id=\"foot\">\u003c/footer>\n\u003cdialog id=\"sheet\" aria-labelledby=\"dialogTitle\">\u003c/dialog>\n\u003cdiv id=\"printout\">\u003c/div>\n\u003cnoscript>Enable JavaScript to try a string offline. Activa JavaScript para explorar la cuerda sin conexión.\u003c/noscript>\n\u003cscript>\n__APP__\n\u003c/script>\n\u003c/body>\n\u003c/html>","\u003c!doctype html>\n\u003chtml lang=\"es\" data-start=\"__ENTRY__\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta name=\"robots\" content=\"noindex,nofollow\">\n\u003cmeta name=\"description\" content=\"Pulsa una cuerda y explora ondas, sensores y armónicos ocultos. Física bilingüe gratis y sin conexión.\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'\">\n\u003ctitle>Cuerda vibrante · EdTech\u003c/title>\n\u003c!--\nMIT License\n\nCopyright (c) 2026 Open Public Good Tools contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n-->\n\u003cstyle>*{box-sizing:border-box;min-width:0}\nhtml{font-family:-apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;font-size:100%;line-height:1.42;color:#101010;background:#fafafa;accent-color:#171717}\nbody{margin:0;overflow-wrap:anywhere}\n:is(h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset){margin:0;padding:0}\nh1,h2,h3{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}\nh1{font-size:clamp(2rem,4.4vw,3.25rem)}h2{font-size:1.5rem}h3{font-size:1.23rem}\na{color:inherit;text-underline-offset:.18em}\nmain,header,footer{width:min(100% - clamp(1.75rem,6vw,6rem),78rem);margin-inline:auto}\nmain{padding:1.5rem 0 3rem}\nmain:focus{outline:none}\nbutton,select,input,textarea{max-width:100%;font:inherit;color:inherit;text-align:start}\nbutton,.action{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;min-width:min(46px,100%);padding:.65rem 1rem;border-radius:.8rem;color:#111;background:#eaeaea;border:1px solid #dfdfdf;font-size:.97rem;font-weight:610;line-height:1.23;text-align:center;cursor:pointer;overflow-wrap:anywhere;text-decoration:none}\nbutton,summary{touch-action:manipulation}\nbutton svg{flex:0 0 auto}\nbutton.flat{background:transparent;border-color:transparent}\nbutton.go,button[aria-current=page],button[aria-pressed=true]{background:#151515;color:white;border-color:#151515}\n:where(button,.action):hover{box-shadow:inset 0 0 0 2px #777}\nbutton:disabled{background:#eee;color:#555;cursor:default;border-color:#dedede}\nsummary{cursor:pointer;display:list-item;min-height:46px;padding:.75rem 0;font-weight:640}\ninput[type=checkbox]{width:1.22rem;height:1.22rem;flex:none;cursor:pointer;margin:0}\nselect,input[type=text],textarea{display:block;width:100%;max-width:100%;padding:.65rem .74rem;border-radius:.7rem;border:1px solid #777;background:white;min-height:48px;font-size:1rem}\ntextarea{resize:vertical}\ncode,.mono,.mini,.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.017em}\ncode,.mono{font-size:.98em;overflow-wrap:anywhere;word-break:break-word}\ncode{display:block;user-select:all;direction:ltr}\n.mini,.kicker{font-size:.78rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650;color:#404040}\n.small{font-size:.94rem;color:#404040}\n.sr,.skip:not(:focus){position:fixed;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:normal;inset:0 auto auto 0;pointer-events:none}\n.skip:focus{position:fixed;top:.6rem;left:1rem;background:white;padding:.9rem;z-index:20}\n:focus-visible{outline:3px solid #131313;outline-offset:3px;box-shadow:0 0 0 3px white}\n:where(h1,h2,h3,p)[tabindex]:focus{outline:none;box-shadow:none}\n[hidden],#printout{display:none!important}\nsvg{max-width:100%;display:block}\n.row,.line,.stack{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}\n.line{justify-content:space-between}\n.stack{display:grid;align-content:start;align-items:start;gap:.88rem;grid-template-columns:minmax(0,1fr)}\n.card{background:#fff;border-radius:1.16rem;padding:clamp(1rem,2.1vw,1.65rem);border:1px solid #d9d9d9}\n.row>*,.line>*{max-width:100%}\n:is(header,footer) .brand{display:flex;align-items:center;gap:.68rem;white-space:nowrap;font-size:1.41rem;line-height:1.05;font-weight:740;letter-spacing:-.06em}\n.brand svg{width:2rem;height:2rem;flex:none}\nheader{padding:.65rem 0;border-bottom:1px solid #dadada}\nheader nav{display:flex;flex-wrap:wrap;gap:.25rem}\nheader nav button{background:none;border:0;font-size:.94rem;padding:.65rem .88rem}\nfooter{border-top:1px solid #d8d8d8;padding:1.5rem 0 3rem}\nfooter p{max-width:65ch;color:#424242;font-size:.93rem}\ndialog{margin:auto;padding:0;border:0;border-radius:1.4rem;background:white;box-shadow:0 18px 100px #0003;color:#111;width:min(37rem,calc(100% - 2rem));max-width:95vw;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}\ndialog::backdrop{background:rgb(0 0 0 / .54)}\ndialog .inside{padding:clamp(1rem,2.4vw,1.66rem);gap:1.24rem}\ndialog .body{font-size:1.1rem}\ndialog .line h2{flex:1 1 12rem}\nhtml:has(dialog[open]){overflow:hidden}\n#say{left:0}\n@media (max-width:45rem){\n main,header,footer{width:min(100% - 1.6rem,78rem)}\n main{padding-top:1rem}\n header nav{flex:1}\n header nav button{flex:1 1 auto}\n header .brand{font-size:1.24rem}\n}\n@media(prefers-reduced-motion:no-preference){button,.action{transition:box-shadow .15s}}\n@media(forced-colors:active){button,select,input,summary,a{border:1px solid ButtonText!important}button[aria-pressed=true],button[aria-current=page]{outline:2px solid Highlight;background:Highlight!important;color:HighlightText!important}}\nhtml{background:#f7f7f5}\n@media screen{body{container-type:inline-size}}\n#controls>#slot{width:100%}\nheader{padding:1rem 0}\nmain{display:grid;grid-template-columns:minmax(0,1fr);gap:1.65rem}\n.brand{white-space:normal}\nfooter .brand{font-size:1.24rem;white-space:normal}\nbutton,header nav button{border-radius:1.2rem;font-weight:590}\nbutton.go{min-height:50px;padding-inline:1.22rem}\nbutton.lineBtn{background:white;border-color:#c8c8c6}\nbutton.flat[aria-current],button.lineBtn[aria-pressed=true]{color:#fff;background:#111}\nbutton:disabled{background:#eee;color:#525252;box-shadow:none;cursor:default;border-color:transparent}\n.brief{gap:.3rem}\n.compact{gap:.33rem}\n.body{font-size:1.13rem;line-height:1.36;color:#333}\n.heading{padding-top:1rem;max-width:48rem;gap:.96rem}\n.mast{margin-top:.82rem}\nh1{font-size:clamp(2.17rem,4.3vw,3.85rem);letter-spacing:-.063em;line-height:1.01}\n.mast .stack{max-width:68%}\n.pass{border-radius:1.4rem;font-size:.88rem;font-weight:580;background:#222;color:#fff;padding:.18rem .78rem}\n.ctrl{display:grid;grid-template-columns:minmax(0,1fr);gap:.34rem;font-weight:630}\n.ctrl :is(select,input){font-weight:490}\nselect{overflow:hidden;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;min-height:3.05rem;padding-inline-end:2.18rem;background-image:linear-gradient(45deg,transparent 49%,currentColor 51%),linear-gradient(135deg,currentColor 49%,transparent 51%);background-position:calc(100% - 1.18rem) 50%,calc(100% - .8rem) 50%;background-repeat:no-repeat;background-size:.39rem .39rem}\n.lesson{width:22.3rem}\n.mast .lesson .mini{position:fixed;inset:0 auto auto 0;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}\n.lesson select{border-color:#b2b2b2;font-weight:550}\n.layout{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(21rem,1fr);align-items:start;gap:clamp(1rem,2vw,1.78rem)}\n#instrument{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.8rem}\n.studio{background:#171717;color:#fff;border-radius:1.65rem;padding:1rem clamp(.95rem,1.72vw,1.54rem) 1.54rem;overflow:hidden}\n.studio .mini,.studio .small{color:#e4e4e2}\n.toolrow{gap:.35rem;min-height:46px}\nbutton.glass{background:#2c2c2b;color:white;border-color:#747474;font-size:.92rem}\nbutton.glass:focus-visible{outline-color:white;box-shadow:none}\n#world{aspect-ratio:2.14;margin:.45rem 0 .65rem;position:relative;touch-action:pan-y;cursor:ew-resize}\n.handPanel{background:#ecece9;padding:1rem;border-radius:1rem}\n#world[data-drag=hand]{touch-action:none;cursor:crosshair}\n#world[data-drag=view]{cursor:grab}\n#world[data-drag=view]:active{cursor:grabbing}\n#solid,#two{position:absolute;inset:0;width:100%;height:100%;display:block}\n#two{display:grid;place-items:center}\n#two svg{display:block;width:100%;height:auto;max-height:100%}\n.footrow{font-size:.98rem;line-height:1.28;gap:.56rem;color:#f2f2f1;min-height:1.9rem}\n#probeLabel{font-variant-numeric:tabular-nums}\n.benchRead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;padding-top:1.28rem;margin-top:.83rem;border-top:1px solid #555}\n.benchRead .stack{gap:.32rem}\n.benchRead .stack+.stack{border-left:1px solid #555;padding-left:1.07rem}\n.benchRead span{font-size:.97rem;color:#d5d5d5}\n.benchRead strong{font-size:clamp(1.27rem,1.96vw,1.72rem);letter-spacing:-.047em;line-height:1.14;font-variant-numeric:tabular-nums}\n.transport{display:flex;flex-wrap:wrap;align-items:center;gap:.64rem 1.4rem}\n.timeKeys{gap:.36rem;flex:0 0 auto;max-width:100%}\n.timeKeys button.flat{padding-inline:.54rem}\n.timeKeys button.lineBtn,.slideRow button{padding:.55rem .6rem}\n@container (min-width:54.01rem){.fixedBench{position:sticky;top:.72rem}}\n#controls .pinNote h2{font-size:1.16rem}\n.phase{flex:1 1 12rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.1rem}\n.phase>span{font-size:.94rem;font-weight:500;font-variant-numeric:tabular-nums}\n#moment{font-variant-numeric:tabular-nums;color:#373737}\ninput[type=range]{display:block;width:100%;height:46px;margin:0;cursor:pointer}\n#description{max-width:67ch}\n.toolPick{padding-top:.34rem}\n#toneMsg:empty,#feedback:empty,#pinned:empty{display:none}\n.fold{padding:.15rem 0;border-top:1px solid #c6c6c4}\n.fold summary{font-weight:600}\n.fold.card{padding:.38rem 1.4rem;border-color:#d7d7d6}\n.fold.card[open]{padding-bottom:1.44rem}\n.fold[open] summary{margin-bottom:.9rem}\n#controls{gap:1.04rem;padding:clamp(1.1rem,2.1vw,1.65rem)}\n.ask{font-size:clamp(1.18rem,1.61vw,1.42rem);font-weight:540;line-height:1.34;letter-spacing:-.023em}\n#settings{padding:.96rem 0 .34rem;border-top:1px solid #ddd;gap:.97rem}\n#settings.divided{grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.76rem}\n#settings.divided>.slider,#settings.divided>.stack:has(#set7){grid-column:1/-1}\n.slideRow{display:grid;align-items:center;gap:.68rem;grid-template-columns:46px minmax(0,1fr) 46px}\n.slideRow button{font-size:1.28rem}\n.slider .read{font-weight:560;font-variant-numeric:tabular-nums}\n.btnrow button.go{flex:auto}\n#controls>.compact{padding-top:.85rem;border-top:1px solid #d8d8d6}\n#controls>.compact button{padding:.56rem .81rem}\n#controls .jump{gap:.14rem}\n#controls .jump button{padding:.5rem .62rem}\n.note,.pinNote{background:#f0f0ed;border-radius:.98rem;padding:1rem}\n.note+.note{margin-top:.51rem}\n.note h2{font-size:1.25rem}\n.details{border-top:1px solid #d4d4d4;padding-top:1.4rem;gap:1rem}\n.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1.1rem}\n.chart svg{display:block;width:100%;height:auto}\n.chart{font-variant-numeric:tabular-nums}\n.modeRow{display:grid;grid-template-columns:minmax(0,1.18fr) repeat(3,minmax(0,1fr)) minmax(0,1.7fr);border-top:1px solid #ddd;padding:.8rem .52rem;gap:.56rem;align-items:center;font-size:.98rem;font-variant-numeric:tabular-nums}\n.modeRow.current{background:#ecece9}\n.math{display:grid;gap:.47rem;font:1.03rem/1.43 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}\ntable{width:100%;border-collapse:collapse;font-size:1rem;table-layout:fixed;overflow-wrap:anywhere}\nth,td{padding:.64rem .5rem;text-align:left;border-bottom:1px solid #cececc;font-variant-numeric:tabular-nums}\n.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:1rem}\n.tile{display:grid;text-align:left;justify-items:stretch;grid-template-columns:minmax(0,1fr);align-content:start;background:white;border:1px solid #d4d4d2;padding:.77rem;gap:1rem}\n.tile .curve{display:block;background:#171717;border-radius:.91rem;padding:.6rem}\n.tile .curve svg{display:block;width:100%;height:auto}\n.tile>.stack{padding:.28rem .63rem .87rem;gap:.54rem}\n.tile strong{font-size:1.34rem;letter-spacing:-.035em;line-height:1.08}\n.tile .small{font-weight:460;line-height:1.38}\n@container (max-width:68rem){\n header nav{order:3;flex:1 0 100%}\n header nav button{flex:1}\n .layout{grid-template-columns:minmax(0,1.35fr) minmax(18rem,1fr)}\n .benchRead strong{font-size:1.18rem}\n .benchRead .stack+.stack{padding-left:.68rem}\n #controls>.compact button{flex:auto}\n}\n@container (max-width:54rem){\n .layout,.columns{grid-template-columns:minmax(0,1fr)}\n .mast .stack{max-width:100%}\n .mast{margin-top:0}\n main{gap:1.09rem}\n .studio{padding-bottom:1rem}\n #instrument{gap:.63rem}\n #controls{gap:.9rem}\n .modeRow{grid-template-columns:repeat(3,minmax(0,1fr))}\n .modeRow strong,.modeRow .small{grid-column:1/-1}\n  .layout{--compact:yes}\n #lead{gap:.66rem}\n #lead .ask{font-size:1.07rem;color:#333;line-height:1.32;max-width:64ch}\n .lesson{width:100%}\n}\n@container (max-width:36rem){\n header{padding:.59rem 0}\n header .line{gap:.46rem}\n header .compact{gap:.15rem}\n header .compact button,header nav button{font-size:.91rem;padding:.58rem .44rem}\n header nav{display:flex;flex-wrap:wrap;gap:.2rem}\n header nav button{flex:1 0 auto;font-size:.88rem;padding-inline:.4rem}\n .benchRead span{font-size:.85rem}\n .benchRead strong{font-size:1.12rem}\n .benchRead{padding-top:.84rem;margin-top:.73rem;gap:.35rem}\n .benchRead .stack+.stack{padding-left:.47rem}\n .footrow{font-size:.9rem}\n .toolPick .row{flex:auto;justify-content:flex-start}\n .timeKeys button{padding-inline:.73rem}\n .timeKeys{width:100%;justify-content:space-between}\n .transport{row-gap:.42rem}\n .phase{gap:0}\n .modeRow{grid-template-columns:1fr}\n .fold.card{padding-inline:1rem}\n #controls{padding:1rem}\n}\n@container (max-width:23rem){header nav{display:grid;grid-template-columns:1fr 1fr}}\n@container (min-width:36rem) and (max-width:54rem){#world{aspect-ratio:2.5}#instrument{width:min(100%,42rem);margin:auto}}\n@container (max-width:17rem){\n .benchRead{grid-template-columns:1fr}\n .benchRead .stack{display:flex;flex-wrap:wrap;justify-content:space-between}\n .benchRead .stack+.stack{padding-left:0;border:0}\n .slideRow,.row{gap:.25rem}\n .note,.pinNote{padding:.5rem}\n .slider button{padding-inline:.12rem}\n .card,.fold.card,#controls{padding-inline:.52rem}\n}\n@media(forced-colors:active){\n .studio,.curve{forced-color-adjust:none}\n .studio button,select{forced-color-adjust:auto}\n select{-webkit-appearance:auto;appearance:auto;background-image:none}\n .modeRow.current{border:3px solid Highlight}\n}\n@page{margin:12.5mm}\n@media print{\n html,body{font-family:Arial,sans-serif!important;font-size:10.6pt!important;line-height:1.24!important;background:white!important;color:#111!important;overflow:visible!important}\n body>*:not(#printout),#sheet,dialog[open],dialog::backdrop{display:none!important}\n #printout{display:block!important}\n .leaf{display:block;page-break-after:always;break-after:page}\n .leaf:last-child{page-break-after:auto;break-after:auto}\n .stamp{display:flex;justify-content:space-between;font-size:9.5pt;border-bottom:.35mm solid #222;padding-bottom:2.4mm}\n .leaf h1{font-size:21pt;line-height:1.12;letter-spacing:-.048em;margin:3.5mm 0 2mm}\n .leaf h2{font-size:13.3pt;line-height:1.15;letter-spacing:-.025em;margin:4.2mm 0 1.4mm}\n .leaf p{margin:1.5mm 0 0}\n .paperTask{font-size:11.8pt}\n .leaf figure{margin:1.7mm 0 3mm;text-align:center}\n .leaf svg{max-width:90%;height:45mm;margin-inline:auto}\n .leaf figcaption{font-size:9.5pt}\n .rule{height:7.45mm;border-bottom:.2mm solid #999}\n .leaf .paperNote{font-size:9.6pt;border-top:.3mm solid #222;padding-top:2mm;margin-top:4.4mm}\n}\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003ca id=\"skip\" class=\"skip\" href=\"#main\">Cuerda vibrante\u003c/a>\n\u003cheader id=\"head\">\u003c/header>\n\u003cmain id=\"main\" tabindex=\"-1\">\u003c/main>\n\u003cdiv id=\"say\" class=\"sr\" role=\"status\">\u003c/div>\n\u003cfooter id=\"foot\">\u003c/footer>\n\u003cdialog id=\"sheet\" aria-labelledby=\"dialogTitle\">\u003c/dialog>\n\u003cdiv id=\"printout\">\u003c/div>\n\u003cnoscript>Enable JavaScript to try a string offline. Activa JavaScript para explorar la cuerda sin conexión.\u003c/noscript>\n\u003cscript>\n__APP__\n\u003c/script>\n\u003c/body>\n\u003c/html>"];
+
+const icon=()=>'<svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M6 2h26l-4 5H2zm-1 8h22l-4 5H1zm-1 8h24l-4 5H0z"/></svg>';
+const motorScene=(()=>{
+ const I=()=>[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+ const mul=(a,b)=>{const c=[];for(let j=0;j<4;j++)for(let i=0;i<4;i++){
+  const h=4*j;c.push(a[i]*b[h]+a[i+4]*b[h+1]+a[i+8]*b[h+2]+a[i+12]*b[h+3]);
+ }return c};
+ const chain=(...ms)=>ms.reduce(mul),T=(x,y,z)=>{const a=I();a[12]=x;a[13]=y;a[14]=z;return a};
+ const S=(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+ const rot=(j,k,t)=>{const a=I();a[5*j]=a[5*k]=Math.cos(t);a[j*4+k]=Math.sin(t);a[k*4+j]=-Math.sin(t);return a};
+ const X=t=>rot(1,2,t),Y=t=>rot(2,0,t),Z=t=>rot(0,1,t),PI=Math.PI;
+ const proj=(m,x,y,z)=>[0,1,2].map(j=>m[j]*x+m[4+j]*y+m[8+j]*z+m[12+j]);
+ const vertex=`attribute vec3 position,normal;
+ uniform mat4 mvp,model;
+ varying vec3 n,p;
+ void main(){n=normalize(mat3(model)*normal);p=(model*vec4(position,1.)).xyz;gl_Position=mvp*vec4(position,1.);}`;
+ const fragment=`precision mediump float;
+ varying vec3 n,p;uniform vec3 tint;uniform float gloss;
+ void main(){
+ vec3 v=normalize(n);
+ if(gloss<0.){gl_FragColor=vec4(tint*(gloss<-.1&&gloss>-.9?.75+.25*abs(v.z):1.),1.);return;}
+ float a=max(0.,dot(v,normalize(vec3(-.55,.8,.66))));
+ float b=max(0.,dot(v,normalize(vec3(.72,.26,.27))));
+ float rim=pow(1.-abs(v.z),3.);
+ float hi=pow(max(0.,dot(v,normalize(vec3(-.35,.48,1.)))),22.)+pow(max(0.,dot(v,normalize(vec3(.54,.4,.8)))),42.);
+ vec3 c=tint*(.26+.6*a+.33*b+.32*rim)+vec3(gloss*(.73*hi+.17*rim+.13*smoothstep(.88,.99,abs(sin(v.x*5.+v.y*3.+v.z)))));
+ gl_FragColor=vec4(c,1.);
+ }`;
+ // Cylinder along Y, tapered or hollow, with optional cutaway through the front.
+ function cylinder(inner=0,arc=2*PI,top=1,N=48){
+  const mesh=[],h=arc/2,open=arc<2*PI;
+  const point=(a,y,r)=>[Math.sin(a)*r,y,-Math.cos(a)*r];
+  const norm=(a,side)=>[side*Math.sin(a),side===1?1-top:0,-side*Math.cos(a)];
+  function quad(a,b,c,d,n,k=n){mesh.push(...a,...n,...b,...k,...c,...k,...a,...n,...c,...k,...d,...n)}
+  for(let j=0;j<N;j++){
+   let a=-h+j*arc/N,b=-h+(j+1)*arc/N;
+   quad(point(a,-.5,1),point(b,-.5,1),point(b,.5,top),point(a,.5,top),norm(a,1),norm(b,1));
+   if(inner)quad(point(a,-.5,inner),point(b,-.5,inner),point(b,.5,inner),point(a,.5,inner),norm(a,-1),norm(b,-1));
+   for(const k of [-1,1]){
+    const r=k>0?top:1;
+    quad(point(a,k/2,inner),point(b,k/2,inner),point(b,k/2,r),point(a,k/2,r),[0,k,0]);
+   }
+  }
+  if(open)for(const k of [-1,1])quad(point(k*h,-.5,inner),point(k*h,.5,inner),point(k*h,.5,1),point(k*h,-.5,1),[k*Math.cos(h),0,Math.sin(h)]);
+  return mesh;
+ }
+ function cube(){
+  const v=[];
+  for(let i=0;i<3;i++)for(let k of [-1,1])for(let j of [0,1,2,0,2,3]){
+   const p=[0,0,0],n=[0,0,0];n[i]=k;p[i]=k*.5;p[(i+1)%3]=j===1||j===2?.5:-.5;p[(i+2)%3]=j>=2?.5:-.5;v.push(...p,...n)
+  }return v;
+ }
+ function make(canvas,lesson,wheels=false){
+  const gl=canvas.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:false});
+  if(!gl)return null;
+  const prog=gl.createProgram();
+  for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+   const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
+   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+   gl.attachShader(prog,sh);gl.deleteShader(sh)
+  }
+  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('Shader link failed');
+  gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+  const u={};for(let k of ['mvp','model','tint','gloss'])u[k]=gl.getUniformLocation(prog,k);
+  const attr=['position','normal'].map(x=>gl.getAttribLocation(prog,x));
+  const mesh={};
+  for(const [key,data] of Object.entries({tube:cylinder(),ring:cylinder(.78),block:cube(),shell:cylinder(.84,PI*1.04),rim:cylinder(.78,PI*1.04),taper:cylinder(0,PI*2,.24),hex:cylinder(0,PI*2,1,6),gas:cylinder(.98,PI*.91,1,20),...(wheels?{tire:cylinder(.927,PI*2,1,96),lip:cylinder(.966,PI*2,1,96),shaft:cylinder(0,PI*2,1,10)}:{})})){
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);mesh[key]=[buf,data.length/6]
+  }
+  const c=(n)=>[n,n,n];
+  let mv,focus=-1;
+  function draw(shape,m,tone,id=-1,shine=.7){
+   const [buffer,size]=mesh[shape];
+   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+   attr.forEach((a,j)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,12*j)});
+   const tint=id>=0&&id===focus?[1,.81,.44]:typeof tone==='number'?c(tone):tone;
+   gl.uniform3fv(u.tint,tint);gl.uniform1f(u.gloss,shine);gl.uniformMatrix4fv(u.mvp,false,mul(mv,m));gl.uniformMatrix4fv(u.model,false,m);gl.drawArrays(gl.TRIANGLES,0,size)
+  }
+  const tube=(x,y,z,r,h,col,id,shape='tube',shine)=>draw(shape,mul(T(x,y,z),S(r,h,r)),col,id,shine);
+  const axle=(x,y,z,r,h,col,id,shape='tube')=>draw(shape,chain(T(x,y,z),X(PI/2),S(r,h,r)),col,id);
+  const box=(x,y,z,w,h,d,col,id)=>draw('block',mul(T(x,y,z),S(w,h,d)),col,id);
+  function engine(s,option,view){
+   mv=view;focus=option.part;return lesson(s,option,{draw,box,tube,axle,T,X,Y,Z,S,chain})
+  }
+  function frame(s,o){
+   const d=Math.min(devicePixelRatio||1,2),width=Math.max(1,Math.round(canvas.clientWidth*d)),height=Math.max(1,Math.round(canvas.clientHeight*d));
+   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,width,height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   const scale=o.zoom/(o.fit|| (o.explode?3.86:3.34))*Math.min(1,width/height*1.17);
+   const m=chain(S(scale*height/width,scale,-.16),X(o.tilt),Y(o.yaw),T(0,o.center??(o.explode?-.82:-.42),0));
+   engine(s,o,m);return m
+  }
+  function dispose(){for(const item of Object.values(mesh))gl.deleteBuffer(item[0]);gl.deleteProgram(prog)}
+  return {frame,gl,engine,dispose};
+ }
+ return {make,T,X,Y,Z,S,chain,proj};
+})();
+// The optional headset uses WebXR select events from a pointing input.
+// The active model supplies the hit test.
+const BlockXR=(()=>{
+ 'use strict';
+ const M=motorScene;
+ function place(pose,scale=.115){
+  const p=pose?.transform?.position,m=pose?.transform?.matrix;
+  if(!p||![p.x,p.y,p.z,scale].every(Number.isFinite)||scale<=0)return null;
+  const yaw=m&&Number.isFinite(m[8])&&Number.isFinite(m[10])?Math.atan2(m[8],m[10]):0;
+  const x=p.x-.78*Math.sin(yaw),y=p.y-.36,z=p.z-.78*Math.cos(yaw);
+  return {world:M.chain(M.T(x,y,z),M.Y(yaw),M.S(scale,scale,scale)),
+    inverse:M.chain(M.S(1/scale,1/scale,1/scale),M.Y(-yaw),M.T(-x,-y,-z))}
+ }
+ function attach({renderer,button,say,alive,state,act,update,pick=null,roomScale=.115,advance=null}){
+  const xr=navigator.xr;
+  let stop=null,closed=false,active=false;
+  const ready=()=>!closed&&alive()&&button.isConnected;
+  const close=()=>{
+   if(closed)return;closed=true;
+   button.onclick=null;button.hidden=true;if(stop)stop()
+  };
+  if(renderer&&window.isSecureContext&&xr&&window.XRWebGLLayer&&typeof xr.isSessionSupported==='function'){
+   xr.isSessionSupported('immersive-vr').then(ok=>{if(ok&&ready()){button.hidden=false;say('ready')}}).catch(()=>{});
+   button.onclick=async()=>{
+    if(!ready()||active||button.disabled)return;
+    active=true;button.disabled=true;
+    let session,ended=false,base=null,target=null,tracked=false;
+    const gl=renderer.gl;
+    const restore=()=>{
+     if(ended)return;
+     ended=true;active=false;stop=null;target=null;tracked=false;
+     if(!ready())return;
+     button.disabled=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);say('ready');update()
+    };
+    const end=()=>{if(session&&!ended)session.end().catch(restore)};
+    const fail=()=>{end();restore();if(ready())say('failed')};
+    try{
+     session=await xr.requestSession('immersive-vr',{optionalFeatures:['hand-tracking']});
+     if(!ready()){await session.end();active=false;return}
+     stop=end;session.addEventListener('end',restore,{once:true});
+     await gl.makeXRCompatible();
+     if(!ready()||ended)return;
+     const layer=new XRWebGLLayer(session,gl);
+     session.updateRenderState({baseLayer:layer});
+     const space=await session.requestReferenceSpace('local');
+     if(!ready()||ended)return;
+     const detect=(frame,source)=>{
+      if(!source?.targetRaySpace||!frame?.getPose)return null;
+      // A removed controller can lose its ray before the next inputSources event.
+      try{return pick(state(),frame.getPose(source.targetRaySpace,space),base)}catch{return null}
+     };
+     session.addEventListener('select',e=>{
+      if(!tracked||!ready()||ended||session.visibilityState==='hidden')return;
+      let hit;try{hit=detect(e.frame,e.inputSource)}catch{return}
+      if(hit)act(hit.id,hit.pos)
+     });
+     function frame(time,f){
+      if(!ready()||ended)return;
+      try{
+       session.requestAnimationFrame(frame);tracked=false;target=null;
+       const pose=f.getViewerPose(space);if(!pose||session.visibilityState==='hidden'){advance?.(null);return}
+       advance?.(time);
+       if(!base)base=place(pose,typeof roomScale==='function'?roomScale(state()):roomScale);
+       if(!base)return;tracked=true;
+       for(const input of session.inputSources){target=detect(f,input);if(target)break}
+       gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
+       gl.clearColor(.046,.046,.05,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+       const v={...state(),headset:true,aim:target?.id??-1,dot:target?.pos};
+       for(const eye of pose.views){
+        const r=layer.getViewport(eye);if(!r)continue;
+        gl.viewport(r.x,r.y,r.width,r.height);
+        renderer.engine(v,{part:-1},M.chain(eye.projectionMatrix,eye.transform.inverse.matrix,base.world))
+       }
+      }catch{fail()}
+     }
+     session.requestAnimationFrame(frame)
+    }catch{fail()}
+   }
+  }
+  return {close,active:()=>active}
+ }
+ return {attach,place}
+})();
+// An ideal string, fixed at both ends. c = length (cm), tension (N),
+// mass per length (g/m), pluck (twelfths), pull (mm), probe (24ths),
+// selected harmonic, view (0 pluck, 1 isolate a term, 2 pure mode).
+const StringBench=(()=>{
+ 'use strict';
+ const numbers=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+ const PI=Math.PI,EPS=1e-10,K=12;
+ const presets=[
+  numbers(17,i=>40+i*5),[5,8,10,15,20,25,32,40,45,50,60,80,90,100],
+  [.5,1,1.25,1.5,2,2.5,3,4,4.5,5,6,8],
+  numbers(11,i=>i+1),numbers(7,i=>i+2),numbers(25),numbers(K,i=>i+1),[0,1,2]
+ ];
+ const start=[50,20,2,6,5,9,1,0];
+ const valid=c=>Array.isArray(c)&&c.length===8&&presets.every((a,i)=>a.includes(c[i]));
+ const same=(a,b)=>valid(a)&&valid(b)&&a.every((x,i)=>x===b[i]);
+ const change=(c,i,x)=>{
+  if(!valid(c)||!Number.isInteger(i)||!presets[i]?.includes(x))return null;
+  const r=c.slice();r[i]=x;return r
+ };
+ // The hand sets two controls at once. Values outside the rail snap to its stops.
+ function pull(c,station,height){
+  if(!valid(c)||c[7]!==0||!Number.isFinite(station)||!Number.isFinite(height))return null;
+  const a=c.slice();
+  a[3]=Math.min(11,Math.max(1,Math.round(station/2)));
+  a[4]=Math.min(8,Math.max(2,Math.round(height)));
+  return a
+ }
+ const clean=x=>Math.abs(x)<EPS?0:x;
+ const sinus=x=>clean(Math.sin(PI*x));
+ function divisor(a,b){return b?divisor(b,a%b):a}
+ const fraction=(x,d=12)=>{const g=divisor(x,d);return x%d===0?String(x/d):(x/g)+'/'+(d/g)};
+ const f2=c=>2500000*c[1]/(c[2]*c[0]**2);
+ const speed=c=>Math.sqrt(1000*c[1]/c[2]),fundamental=c=>Math.sqrt(f2(c));
+ function coefficient(c,n){
+  const p=c[3]/12;
+  return c[3]*n%12===0?0:(2*c[4]*sinus(n*p))/(PI*PI*n*n*p*(1-p))
+ }
+ // Triangular displacement extended oddly about each end. The two
+ // counterpropagating copies yield the exact lossless pluck at any phase.
+ function initial(c,x){
+  const pos=x-2*Math.floor(x/2),u=pos<=1?pos:2-pos,p=c[3]/12;
+  return clean((pos<=1?1:-1)*c[4]*Math.min(u/p,(1-u)/(1-p)))
+ }
+ const exact=(c,x,t)=>clean(.5*(initial(c,x-2*t)+initial(c,x+2*t)));
+ const count=(c,n)=>c[7]===0||n===c[6];
+ const active=(c,n)=>count(c,n)?c[7]===2?c[4]:coefficient(c,n):0;
+ const amp=(c,n,x)=>clean(active(c,n)*sinus(x*n));
+ function spectrum(c){
+  return numbers(K,i=>{
+   const n=i+1,m=coefficient(c,n);
+   return {n,Hz:n*fundamental(c),pluck:m,active:active(c,n),probe:amp(c,n,c[5]/24),node:n*c[5]%24===0,missing:n*c[3]%12===0}
+  })
+ }
+ function frame(c,t=0){
+  const weights=numbers(K,i=>clean(active(c,i+1)*Math.cos(2*PI*(i+1)*t)));
+  return x=>{let y=0;for(let i=0;i<K;i++)if(weights[i])y+=weights[i]*sinus((i+1)*x);return clean(y)}
+ }
+ const pos=(c,t=0,x=c[5]/24)=>frame(c,t)(x);
+ const point=(c,x)=>{const a=numbers(K,i=>amp(c,i+1,x));return t=>clean(a.reduce((s,x,j)=>s+x*Math.cos(2*PI*t*(j+1)),0))};
+ function read(c,t=0){
+  if(!valid(c))throw Error('Invalid string');
+  const f=fundamental(c),v=speed(c),n=c[6],s=spectrum(c),selected=s[n-1];
+  return {f,v,t0:1000/f,time:1000*t/f,lambda:2*c[0]/n,selected,s,
+   inside:n-1,nodes:numbers(n+1,i=>i/n),antinodes:numbers(n,i=>(i+.5)/n),
+   probe:pos(c,t),rest:s.every(x=>x.probe===0),flat:s.every(x=>x.active===0),
+   peak:Math.abs(selected.active),exact:exact(c,c[5]/24,t),
+   rms:Math.sqrt(s.reduce((sum,x)=>sum+x.probe**2/2,0))}
+ }
+ // Displacement at the measuring point, with one short fade at either end.
+ // No microphone, samples, pre-recorded clips, sequencing or background loop.
+ function trace(c,sampleRate,duration=.94){
+  if(!valid(c)||!Number.isInteger(sampleRate)||sampleRate<8000||sampleRate>192000||!Number.isFinite(duration)||duration<.05||duration>1.25)return null;
+  const bands=spectrum(c).filter(k=>k.probe!==0&&k.Hz<sampleRate*.47);
+  const N=Math.floor(sampleRate*duration),data=new Float32Array(N);
+  const peak=bands.reduce((s,k)=>s+Math.abs(k.probe),0);
+  if(!peak)return data;
+  const scale=.13/Math.max(peak,8);
+  for(let i=0;i<N;i++){
+   const t=i/sampleRate,ramp=Math.min(1,t/.018,(N-1-i)/(.09*sampleRate));
+   let y=0;
+   for(const k of bands)y+=k.probe*Math.cos(2*PI*k.Hz*t);
+   data[i]=y*scale*ramp
+  }
+  return data
+ }
+ const keyChars='0123456789ABCDEFGHJKLMNPQRSTUVWXY';
+ const digits=c=>valid(c)?c.map((n,i)=>keyChars[presets[i].indexOf(n)]).join(''):'';
+ const parse=s=>{
+  if(typeof s!=='string'||s.length!==8)return null;
+  const c=[...s].map((x,i)=>presets[i][keyChars.indexOf(x)]);
+  return valid(c)?c:null
+ };
+ function encode(c){
+  if(!valid(c))return '';
+  const s=digits(c),q=[...s].reduce((v,k)=>(v*31+keyChars.indexOf(k))%97,19);
+  return 'STR1-'+s.slice(0,4)+'-'+s.slice(4)+'-'+String(q).padStart(2,'0')
+ }
+ function decode(str){
+  if(typeof str!=='string'||str.length>35)return null;
+  const s=str.toUpperCase().trim(),data=s.split('-');
+  if(data.length!==4)return null;
+  const c=parse(data[1]+data[2]);
+  return c&&encode(c)===s?c:null
+ }
+ let cached=null;
+ function catalog(){
+  if(!cached){
+   cached=[];
+   for(const l of presets[0])for(const force of presets[1])for(const mu of presets[2]){
+    const c=[l,force,mu,...start.slice(3)];
+    cached.push({l,force,mu,f2:f2(c),f:fundamental(c),speed:speed(c)})
+   }
+  }
+  return cached
+ }
+ function matches(c,locks=[],target=fundamental(c),within=0){
+  if(!valid(c)||!Array.isArray(locks)||!locks.every(i=>[0,1,2].includes(i))||!Number.isFinite(target)||target<=0||!Number.isFinite(within)||within<0)return [];
+  return catalog().filter(m=>Math.abs(m.f-target)<=within+EPS&&locks.every(i=>[m.l,m.force,m.mu][i]===c[i]))
+ }
+ const from=(m,c)=>[m.l,m.force,m.mu,...c.slice(3)];
+ return {numbers,K,presets,start,valid,same,change,pull,fraction,f2,speed,fundamental,coefficient,initial,exact,active,amp,spectrum,frame,pos,point,read,trace,encode,decode,catalog,matches,from}
+})();
+const StringTasks=(()=>{
+ 'use strict';
+ const B=StringBench;
+ const pair=s=>typeof s==='string'?s.split('|'):s;
+ const f=(c,hz)=>Math.abs(B.fundamental(c)-hz)<1e-7;
+ const compare=(x,y)=>Math.abs(x-y)<1e-7;
+ const build=changes=>Object.assign(B.start.slice(),changes);
+ const loops={7:2},isolate={7:1};
+ const activities=[];
+ function add(start,can,goal,title,ask,clue,why,second=null){
+  const i=activities.length;
+  const job={i,code:'WAVE-'+String(i+1).padStart(2,'0'),stage:Math.floor(i/5),initial:build(start),can,goal,second,
+   title:pair(title),ask:pair(ask),clue:pair(clue),why:pair(why)};
+  activities.push(job);return job
+ }
+ const bands=['Look and move|Mira y mueve','Change the rate|Cambia la frecuencia','Separate the waves|Separa las ondas','Design and justify|Diseña y justifica'].map(pair);
+ add({...loops,6:2,5:6},[5],c=>c[5]===12,
+  'Find a quiet spot|Busca un punto quieto',
+  'Two loops move. Put the probe at a point between them that stays still. Try moving time to make sure.|Se mueven dos lóbulos. Pon el indicador en un punto entre ellos que no se mueva. Avanza el tiempo para comprobarlo.',
+  'Look for the spot where the two loops meet. The ends are fixed too, but stay inside the string.|Busca la unión de ambos lóbulos. Los extremos también están fijos, pero busca un punto interior.',
+  'The middle is a node. Both loops move while this point stays on the line at all times.|El centro es un nodo. Ambos lóbulos se mueven mientras este punto sigue siempre en la línea.');
+ add({...loops,5:12},[6],c=>c[6]===3,
+  'Make three loops|Forma tres lóbulos',
+  'Make three loops. Count the spaces between still points.|Forma tres lóbulos. Cuenta los espacios entre puntos quietos.',
+  'The mode number counts loops. Return to the start of the motion if the line looks flat.|El número de modo cuenta los lóbulos. Vuelve al inicio si la línea parece plana.',
+  'Mode 3 has three loops and four nodes, including both ends.|El modo 3 tiene tres lóbulos y cuatro nodos contando los extremos.');
+ add({...loops,5:12,4:3},[4],c=>c[4]===6,
+  'Twice as tall|El doble de altura',
+  'One loop reaches 3 mm. Make it twice as tall without changing how quickly it swings.|Un lóbulo llega a 3 mm. Hazlo el doble de alto sin cambiar la rapidez de la oscilación.',
+  'Height is measured from the middle line. Add one more group of 3 mm.|La altura se mide desde la línea central. Añade otros 3 mm.',
+  'The peak reaches 6 mm. In this ideal small-motion model, amplitude changes height while the frequency stays at 100 Hz.|La máxima separación es de 6 mm. En este modelo ideal de movimientos pequeños cambia la amplitud y se mantienen los 100 Hz.');
+ add({3:6},[3],c=>c[3]===3,
+  'Move the pluck|Cambia dónde pulsas',
+  'Move the point where you pull to one quarter of the length from the left end.|Mueve el punto donde tiras hasta un cuarto de la longitud desde la izquierda.',
+  'Think of twelve equal spaces. Split them into four equal groups. Use the first group.|Imagina doce espacios iguales. Forma cuatro grupos iguales y usa el primero.',
+  'Three twelfths equal one quarter. Plucking off center changes the mix of waves, even on the same string.|Tres doceavos son un cuarto. Al pulsar fuera del centro cambia la mezcla de ondas, incluso en la misma cuerda.');
+ add({...loops,5:8,6:3},[5],c=>[4,12,20].includes(c[5]),
+  'Catch a crest|Encuentra una cresta',
+  'Find any point that reaches the full 5 mm height above or below the line as this three-loop wave moves.|Busca un punto que alcance los 5 mm por encima o por debajo de la línea al moverse la onda de tres lóbulos.',
+  'Look halfway between two neighbors that stay still. Try one sixth of the way from the left.|Busca la mitad entre dos puntos quietos vecinos. Prueba a un sexto desde la izquierda.',
+  'Each loop has an antinode at its center. All three reach the same maximum distance from the line.|Cada lóbulo tiene un vientre en el centro. Los tres alcanzan la misma distancia máxima de la línea.');
+ add({0:100},[0],c=>f(c,100),
+  'A shorter string|Una cuerda más corta',
+  'The base rate is 50 cycles each second. Make it 100 by changing the vibrating length.|La frecuencia base es de 50 ciclos por segundo. Llévala a 100 cambiando la longitud que vibra.',
+  'The wave speed stays the same. A shorter string takes less time to travel out and back.|La rapidez de la onda se mantiene. Una cuerda más corta exige menos tiempo de ida y vuelta.',
+  'At half the length the trip takes half the time. At 50 cm the frequency doubles to 100 Hz.|Con la mitad de longitud el viaje tarda la mitad. Con 50 cm se duplica la frecuencia y llega a 100 Hz.');
+ add({},[1],c=>f(c,200),
+  'Tighter, faster|Más tensión, más rapidez',
+  'Double the base rate from 100 to 200 Hz. Change tension alone in the simulation.|Duplica la frecuencia base de 100 a 200 Hz. Cambia solo la tensión en la simulación.',
+  'The rate follows the square root of tension. What factor has a square root of 2?|La frecuencia depende de la raíz cuadrada de la tensión. ¿Qué factor tiene raíz cuadrada 2?',
+  'Four times the tension, from 20 to 80 N, gives twice the wave speed and frequency.|Cuatro veces la tensión, de 20 a 80 N, duplica la rapidez de la onda y la frecuencia.');
+ add({},[2],c=>f(c,50),
+  'More mass per meter|Más masa por metro',
+  'Keep the length and tension fixed. Use mass per meter to lower the base rate to 50 Hz.|Mantén longitud y tensión. Usa la masa por metro para bajar la frecuencia base a 50 Hz.',
+  'A fourfold increase in mass per meter cuts the wave speed in half.|Cuadruplicar la masa por metro reduce la rapidez de la onda a la mitad.',
+  '8 g/m is four times 2 g/m. The wave speed drops to 50 m/s. A full round trip is still one meter.|8 g/m es cuatro veces 2 g/m. La rapidez baja a 50 m/s. La ida y vuelta sigue siendo de un metro.');
+ add({0:75,1:45,2:2},[6],c=>c[6]===4,
+  'Four times the base|Cuatro veces la base',
+  'The base is 100 Hz. Find the mode at 400 Hz. Notice what a middle pluck does to it.|La base es de 100 Hz. Busca el modo de 400 Hz. Observa qué le ocurre al pulsar en el centro.',
+  'Divide the target by the base. A mode can be allowed yet absent from this pluck.|Divide el objetivo por la base. Un modo posible puede faltar al pulsar aquí.',
+  'Mode 4 is possible at 400 Hz. Its center is a node, so pulling there gives this mode zero weight.|El modo 4 es posible a 400 Hz. El centro es un nodo, así que pulsar allí no aporta este modo.');
+ add({0:50,1:5,2:2},[0,1],c=>f(c,100),
+  'Same rate, different trip|Misma frecuencia, otro recorrido',
+  'Find a 100 Hz string. Pin it. Keep its mass per meter and make another 100 Hz string with a different length.|Busca una cuerda de 100 Hz y fíjala. Conserva la masa por metro y forma otra de 100 Hz con distinta longitud.',
+  'Try 50 cm at 20 N. To double the length at the same frequency, double the speed.|Prueba 50 cm y 20 N. Para duplicar la longitud con la misma frecuencia, duplica la rapidez.',
+  'At equal mass per meter, tension must grow with the square of length. Both designs take 10 ms for a round trip.|Con igual masa por metro, la tensión debe crecer con el cuadrado de la longitud. Los dos diseños tardan 10 ms en ir y volver.',
+  (c,p)=>p[0]!==c[0]);
+ add({...isolate,3:3,6:2,5:6},[3],c=>B.coefficient(c,2)===0,
+  'Make a mode disappear|Haz desaparecer un modo',
+  'Choose a pluck point that removes mode 2 everywhere on the string.|Elige un punto de pulsación que quite el modo 2 de toda la cuerda.',
+  'Move the pluck to an interior node of mode 2. The probe can stay in place.|Mueve la pulsación a un nodo interior del modo 2. El indicador puede quedarse donde está.',
+  'A middle pluck has no even modes. A zero weight means this whole mode is absent, even though other modes can move.|La pulsación central no tiene modos pares. Un peso nulo indica que este modo entero falta, aunque otros puedan moverse.');
+ add({...isolate,3:6,6:2,5:12},[3,5],c=>B.coefficient(c,2)!==0&&c[5]===12,
+  'Quiet here, moving elsewhere|Quieto aquí, en movimiento allí',
+  'Bring mode 2 back. Put the probe at its still point inside the string. Can the mode move while the probe stays still?|Recupera el modo 2. Deja el indicador en el punto quieto interior. ¿Puede moverse el modo mientras el indicador sigue quieto?',
+  'Pluck off center. The probe and the pluck do different jobs.|Pulsa fuera del centro. El indicador y la pulsación tienen funciones distintas.',
+  'The mode is present. The probe sits on a node, so it reads zero there at every instant.|El modo está presente. El indicador está en un nodo y siempre marca cero en ese lugar.');
+ add({3:6},[3],c=>c[3]%4===0,
+  'Missing every third|Falta uno de cada tres',
+  'Find a pluck point that removes modes 3, 6, 9 and 12 but keeps modes 1 and 2.|Busca una pulsación que quite los modos 3, 6, 9 y 12 y conserve 1 y 2.',
+  'Try a place where three loops meet the line. Check the list of weights.|Busca dónde una onda de tres lóbulos cruza la línea. Revisa la lista de pesos.',
+  'One third or two thirds works. Both are nodes of every mode whose number is divisible by three.|Sirven un tercio o dos tercios. Son nodos de todos los modos cuyo número es divisible por tres.');
+ add({3:3,6:3,5:7},[3],c=>c[3]===3,
+  'A mirror pluck|La pulsación reflejada',
+  'Pin the first pluck at one quarter. Make its mirror image. Compare the signs of modes 1 and 2.|Fija la pulsación inicial en un cuarto. Haz su reflejo y compara los signos de los modos 1 y 2.',
+  'The same distance from the other end gives the same magnitudes. A negative sign flips the starting direction.|La misma distancia al otro extremo da magnitudes iguales. El signo negativo invierte la dirección inicial.',
+  'One quarter and three quarters give identical magnitudes. The sign stays for odd modes and reverses for even ones.|Un cuarto y tres cuartos dan magnitudes iguales. El signo de los impares se mantiene y el de los pares se invierte.',
+  (c,p)=>p[3]===3&&c[3]===9);
+ add({...loops,0:60,6:1},[6],c=>compare(B.read(c).lambda,24),
+  'Half waves|Medias ondas',
+  'Fit a wavelength of 24 cm on a 60 cm string. Choose the mode.|Ajusta una longitud de onda de 24 cm en una cuerda de 60 cm. Elige el modo.',
+  'Every loop spans half a wavelength. How many groups of 12 cm fit in 60 cm?|Cada lóbulo mide media longitud de onda. ¿Cuántos grupos de 12 cm caben en 60 cm?',
+  'Five loops span 60 cm. Each is half of a 24 cm wave, so the string holds two and a half wavelengths.|Cinco lóbulos ocupan 60 cm. Cada uno mide media onda de 24 cm. Caben dos ondas y media.');
+ add({0:60,2:4},[0,1,2],c=>f(c,200)&&c[1]===20,
+  'Lowest tension|Tensión mínima',
+  'Find 200 Hz with the lowest tension on this parts list. Check whether a lighter or shorter string helps.|Llega a 200 Hz con la menor tensión de esta lista. Prueba si ayuda una cuerda más ligera o corta.',
+  'Only compare designs that reach 200 Hz exactly. A low tension alone is not enough.|Compara solo diseños que alcancen 200 Hz exactos. No basta con una tensión baja.',
+  'Of the ten 200 Hz settings, the least tension is 20 N at 50 cm and 0.5 g/m. This minimum depends on the available parts.|Entre los diez ajustes de 200 Hz, la tensión mínima es 20 N con 50 cm y 0,5 g/m. Este mínimo depende de las piezas disponibles.');
+ add({0:60,1:25,2:3},[0,1,2],c=>f(c,300),
+  'Find the whole set|Busca el conjunto completo',
+  'Pin one exact 300 Hz setup. Find another using a different length, tension or mass per meter.|Fija un diseño de 300 Hz exactos. Encuentra otro cambiando longitud, tensión o masa por metro.',
+  'Look at light strings. To keep the same frequency, the speed must rise in proportion to the length.|Busca cuerdas ligeras. Para mantener la frecuencia, la rapidez debe aumentar en proporción a la longitud.',
+  'Exactly two hardware settings reach 300 Hz here. Both use 50 cm. One uses 45 N and 0.5 g/m. The other doubles both tension and mass per meter.|Hay dos ajustes de 300 Hz exactos. Ambos usan 50 cm. Uno usa 45 N y 0,5 g/m. El otro duplica tensión y masa por metro.',
+  (c,p)=>c.some((x,i)=>i<3&&p[i]!==x));
+ add({0:60,1:20,2:2},[0,1,2],c=>Math.abs(B.fundamental(c)-128)<=.25,
+  'A margin of error|Margen de error',
+  'No listed setting makes exactly 128 Hz. Get within a quarter of a hertz. Check the difference before rounding.|Ningún ajuste da 128 Hz exactos. Acércate a un cuarto de hercio o menos. Comprueba la diferencia antes de redondear.',
+  'Try a length of 70 cm. You need a speed close to 179.2 m/s. Match the ratio of tension to mass per meter.|Prueba 70 cm. Necesitas una rapidez cercana a 179,2 m/s. Ajusta la relación entre tensión y masa por metro.',
+  'A rate near 127.775 Hz is about 0.225 Hz low. Calling it exactly 128 Hz would hide that difference.|Una frecuencia cercana a 127,775 Hz queda unos 0,225 Hz por debajo. Decir 128 Hz exactos ocultaría la diferencia.');
+ add({0:100,1:20,2:2,3:6,6:3,5:6},[0,1,2,3],c=>f(c,150)&&B.coefficient(c,3)===0,
+  'Keep the rate, lose the third|Conserva la frecuencia, quita el tercero',
+  'Reach 150 Hz for the base. Make the 450 Hz mode absent everywhere without silencing the base.|Llega a una base de 150 Hz. Haz que falte el modo de 450 Hz en toda la cuerda sin eliminar la base.',
+  'Solve the frequency first. A pluck at a node of mode 3 will then remove its contribution.|Resuelve primero la frecuencia. Pulsa después en un nodo del modo 3 para quitar su aporte.',
+  'At 150 Hz the third mode would oscillate at 450 Hz. Plucking at one or two thirds removes it while keeping the base.|Con 150 Hz el tercer modo oscilaría a 450 Hz. Pulsar en uno o dos tercios lo elimina y conserva la base.');
+ add({0:80,1:40,2:1,3:6,5:6,6:2,7:1},[0,1,2,3,5],c=>f(c,100)&&c[3]!==6&&c[5]===12,
+  'The sensor puzzle|El enigma del sensor',
+  'Design a 100 Hz string with mode 2 present. First pin it with the probe at its middle node. Change only the probe to show full mode 2 motion.|Diseña una cuerda de 100 Hz que tenga modo 2. Fíjala con el indicador en el nodo central. Cambia solo el indicador para mostrar la máxima amplitud del modo 2.',
+  'Mode 2 has two loops. Its middle node is halfway along the string. Its two antinodes lie halfway along those loops.|El modo 2 tiene dos lóbulos. Su nodo interior queda a mitad de cuerda. Los dos vientres están a mitad de cada lóbulo.',
+  'Zero at the center and full amplitude at a quarter or three quarters can describe the same mode on the same string. A single measurement can be misleading.|Cero en el centro y amplitud máxima en un cuarto o tres cuartos pueden describir el mismo modo de la misma cuerda. Una sola medida puede engañar.',
+  (c,p)=>[6,18].includes(c[5])&&c.every((x,i)=>i===5||p[i]===x));
+ activities[13].current=c=>c[3]===9;
+ const last=activities.at(-1);
+ last.current=c=>f(c,100)&&c[3]!==6&&[6,18].includes(c[5]);
+ const valid=(m,c)=>!!m&&B.valid(c)&&m.initial.every((x,i)=>m.can.includes(i)||x===c[i]);
+ const result=(m,c,pin=null)=>{
+  if(!valid(m,c))return 'invalid';
+  if(m.second&&(!valid(m,pin)||!m.goal(pin)))return m.goal(c)?'pin':'first';
+  if(!(m.current||m.goal)(c))return 'again';
+  if(m.second&&!m.second(c,pin))return 'different';
+  return 'match'
+ };
+ function choices(m,visit,early=false){
+  let c=m.initial.slice();
+  function walk(i){
+   if(i===m.can.length){const found=visit(c.slice());return early&&found===true}
+   const j=m.can[i];for(const n of B.presets[j]){c[j]=n;if(walk(i+1))return true}
+  }
+  walk(0)
+ }
+ function example(m,held=null){
+  let found=null;
+  choices(m,c=>{
+   if(m.second&&!held?m.goal(c):result(m,c,held)==='match'){found=c;return true}
+  },true);
+  return found
+ }
+ function tally(m,held=null){
+  let tested=0,ok=0,example=null,first=null;
+  choices(m,c=>{
+   tested++;
+   if(!first&&m.goal(c))first=c.slice();
+   if(result(m,c,held)==='match'){if(!example)example=c;ok++}
+  });
+  return {tested,ok,first,example}
+ }
+ const forCode=s=>typeof s==='string'&&s.length<20?activities.find(m=>m.code===s.trim().toUpperCase())||null:null;
+ return {bands,activities,result,valid,choices,example,tally,forCode}
+})();
+// Teacher briefs are based on public targets, not the learner's controls.
+const StringDesign=(()=>{
+ 'use strict';
+ const B=StringBench,J=StringTasks;
+ const rates=[50,75,100,125,150,200,250,300],pool=[rates,[20,24,30,40,60,120],[2,3,4,6,8,9,10],rates,rates];
+ const types=[
+  ['Find a frequency','Busca una frecuencia'],
+  ['Fit a wavelength','Ajusta una longitud de onda'],
+  ['Hide from a sensor','Evita un sensor'],
+  ['Pin two solutions','Fija dos soluciones'],
+  ['Use the least tension','Usa la menor tensión']
+ ];
+ function encode(type,target){
+  if(!Number.isInteger(type)||!pool[type]?.includes(target))return '';
+  const s='RLSPD'[type],check=(17+type*31+target*7)%97;
+  return 'BRIEF-'+s+target+'-'+String(check).padStart(2,'0')
+ }
+ function decode(s){
+  if(typeof s!=='string'||s.length>25)return null;
+  s=s.trim().toUpperCase();
+  const m=s.match(/^BRIEF-([RLSPD])([0-9]{1,3})-[0-9]{2}$/);
+  if(!m)return null;
+  const type='RLSPD'.indexOf(m[1]),target=+m[2];
+  return encode(type,target)===s?[type,target]:null
+ }
+ function brief(type,target){
+  const code=encode(type,target);if(!code)return null;
+  const x=B.start.slice(),equal=c=>Math.abs(B.fundamental(c)-target)<1e-7;
+  const base={stage:4,i:-2,code,type,target,initial:x,title:types[type],can:[0,1,2],goal:equal,second:null};
+  if(type===1){
+   x[0]=60;x[6]=target===120?2:1;x[7]=2;
+   return {...base,can:[6],goal:c=>Math.abs(120/c[6]-target)<1e-9,
+    ask:[`Fit a wavelength of ${target} cm onto a 60 cm string. Choose the mode number.`,`Ajusta una longitud de onda de ${target} cm en una cuerda de 60 cm. Elige el número de modo.`],
+    clue:['How many half waves fit in 60 cm?','¿Cuántas medias ondas caben en 60 cm?'],
+    why:[`120 ÷ ${target} = ${120/target} loops. The two ends stay fixed.`,`120 ÷ ${target} = ${120/target} lóbulos. Los dos extremos se mantienen fijos.`]}
+  }
+  if(type===2){
+   x[6]=target;x[7]=1;x[5]=1;
+   return {...base,can:[3,5],goal:c=>c[5]>0&&c[5]<24&&c[5]*target%24===0&&B.coefficient(c,target)!==0,
+    ask:[`Make mode ${target} move. Find a point inside the string where the probe always reads zero.`,`Haz que se mueva el modo ${target}. Busca en el interior un punto donde el indicador siempre marque cero.`],
+    clue:['Pluck away from a node, then slide the probe onto an interior node.','Pulsa fuera de un nodo. Después mueve el indicador a un nodo interior.'],
+    why:['This mode is present but a sensor on a node cannot see it.','El modo está presente, pero un sensor en un nodo no puede detectarlo.']}
+  }
+  x[0]=65;x[1]=15;x[2]=1.5;
+  const options=B.matches(x,[],target),lo=Math.min(...options.map(m=>m.force));
+  const fc=[`The parts list has ${options.length} settings at exactly ${target} Hz.`,`La lista contiene ${options.length} ajustes de ${target} Hz exactos.`];
+  const clue=['For a chosen length, the required speed is twice the length in meters times the wanted rate.','Para una longitud elegida, la rapidez necesaria es dos veces la longitud en metros por la frecuencia deseada.'];
+  if(type===3)return {...base,clue,why:fc,second:(c,p)=>!B.same(c,p),
+   ask:[`Find one ${target} Hz design. Pin it. Reach the same rate with a second hardware setting.`,`Busca un diseño de ${target} Hz. Fíjalo y consigue la misma frecuencia con otra combinación de piezas.`]};
+  if(type===4)return {...base,clue,goal:c=>equal(c)&&c[1]===lo,
+   ask:[`Make ${target} Hz using the smallest possible tension on this list.`,`Logra ${target} Hz con la menor tensión posible de esta lista.`],
+   why:[fc[0]+' The minimum tension is '+lo+' N.',fc[1]+' La tensión mínima es de '+lo+' N.']};
+  return {...base,clue,why:fc,ask:[`Build a string with a base frequency of exactly ${target} Hz.`,`Crea una cuerda con una frecuencia base de ${target} Hz exactos.`]}
+ }
+ const from=id=>{const pair=decode(id);return pair?brief(...pair):null};
+ return {types,pool,encode,decode,brief,from}
+})();
+const StringArt=(()=>{
+ 'use strict';
+ const B=StringBench;
+ const clean=x=>Number(x.toFixed(2));
+ const grid=(n,f)=>B.numbers(n,f).join('');
+ const point=(x,y)=>clean(x)+' '+clean(y);
+ const pal=paper=>paper?{base:'#fff',ink:'#111',gray:'#555',fine:'#999'}:{base:'#171717',ink:'#fff',gray:'#cacaca',fine:'#717171'};
+ const label=(x,y,text,fill,font=18,anchor='middle')=>`<text x="${x}" y="${y}" fill="${fill}" text-anchor="${anchor}" font-size="${font}" stroke="none" font-family="Arial,sans-serif" font-weight="600">${text}</text>`;
+ const path=(d,stroke,width,dash='')=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}"${dash?' stroke-dasharray="'+dash+'"':''}/>`;
+ const line=(x,y,p,q,stroke,width=1.5,dash='')=>path('M'+point(x,y)+'L'+point(p,q),stroke,width,dash);
+ const circle=(x,y,r,fill,stroke,w=2)=>`<circle cx="${clean(x)}" cy="${clean(y)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+ const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+ const graph=(value,x,y,count,ink,size=3,dash='')=>path('M'+grid(count+1,i=>(i?'L':'')+point(x(i/count),y(value(i/count)))),ink,size,dash);
+ function shape(c,t=0,paper=false,compare=true,hand=false){
+  const {base,ink,gray,fine}=pal(paper),y=z=>141-z*13,x=z=>48+584*z;
+  const f=B.frame(c,t),level=y(0),probe=c[5]/24,where=x(probe);
+  const rail=grid(9,i=>line(48,y(i*2-8),632,y(i*2-8),fine,i===4?2:.75,i===4?'':'2 8'))+
+   grid(13,i=>line(x(i/12),36,x(i/12),248,fine,.8,'2 8')+line(x(i/12),257,x(i/12),i%3?263:269,ink,1.4))+
+   grid(2,i=>circle(x(i),level,8,ink,ink,2)+line(x(i),level-13,x(i),level+13,ink,4));
+  const pluck=c[7]===2?'':line(x(c[3]/12),level,x(c[3]/12),y(c[4]),gray,2,'4 6')+
+   path('M'+point(x(c[3]/12)-7,249)+'l7-11 7 11z',ink,2.4);
+  const guide=c[7]!==0?grid(c[6]-1,i=>circle(x((i+1)/c[6]),level,4,base,gray,2)):
+    compare?graph(u=>B.exact(c,u,t),x,y,288,gray,2.1,'5 6'):'';
+  const grip=hand?path('M'+point(x(c[3]/12),y(c[4])-11)+'l11 11 -11 11 -11 -11z',ink,3):'';
+  return svg(680,305,rail+guide+pluck+graph(f,x,y,288,ink,3.2)+grip+
+   line(where,y(f(probe)),where,258,gray,1.6,'2 5')+circle(where,y(f(probe)),9.5,base,ink,3.4)+circle(where,y(f(probe)),2,ink,ink)+
+   label(48,294,'0',ink)+label(632,294,c[0]+' cm',ink,17,'end')+label(340,294,'½',ink,21)+
+   label(43,26,'+8 mm',gray,16,'start')+label(632,26,'×'+c[6],gray,18,'end'))
+ }
+ function chart(c,t=0,pin=null){
+  const {base,ink,gray,fine}=pal(true),x=z=>48+584*z,y=h=>132-12.6*h,value=B.point(c,c[5]/24);
+  const old=pin?graph(B.point(pin,pin[5]/24),x,y,288,gray,2.1,'7 6'):'';
+  return svg(680,272,grid(5,i=>line(48,y(4*i-8),632,y(4*i-8),fine,1.3,i===2?'':'3 6'))+
+   grid(5,i=>line(x(i/4),28,x(i/4),236,fine,.9,'3 6')+label(x(i/4),260,['0','¼','½','¾','1'][i],gray))+
+   label(43,17,'+8 mm',gray,16,'start')+label(30,138,'0',gray)+old+graph(value,x,y,288,ink,3.1)+
+   line(x(t),27,x(t),236,ink,1.3)+circle(x(t),y(value(t)),7,base,ink,3))
+ }
+ function spectrum(c,held=null,paper=true){
+  const {ink,base,gray,fine}=pal(paper),sx=B.spectrum(c),ref=held?B.spectrum(held):null;
+  const x=i=>53+i*52,y=a=>174-Math.sqrt(Math.abs(a)/8)*142;
+  return svg(680,226,line(27,174,655,174,gray,1.3)+grid(12,i=>{
+   const s=sx[i],height=174-y(s.active),color=i===c[6]-1?ink:gray;
+   const shadow=ref?line(x(i)-12,174,x(i)-12,y(ref[i].active),fine,8):'';
+   return shadow+(s.active===0?circle(x(i)+4,174,3,base,gray,2):`<rect x="${x(i)-4}" y="${y(s.active)}" width="16" height="${height}" rx="1.5" fill="${color}"/>`)+
+    label(x(i)+4,207,i+1,color,18)+(i===c[6]-1?line(x(i)-10,218,x(i)+18,218,ink,3):'')+
+    (s.active===0?'':label(x(i)+4,y(s.active)-10,s.active<0?'−':'+',color,17))
+  }))
+ }
+ return {shape,chart,spectrum}
+})();
+// The string is a chain of short cylindrical sweeps along the calculated
+// displacement. Supports, measuring rail, bridge saddles and probe are solids.
+const StringStage=(()=>{
+ 'use strict';
+ const M=motorScene,{X,Y,Z,T,chain,S,proj}=M,B=StringBench,PI=Math.PI;
+ const span=c=>c[0]/6,ht=.265,line=.12,at=(c,u)=>span(c)*(u-.5);
+ const center=[0,-.45,.15];
+ function bounds(v){
+  const half=span(v.c)/2+2;
+  return [-half,half].flatMap(x=>[-4.18,2.75].flatMap(y=>[-1.52,1.76].map(z=>[x,y,z])))
+ }
+ function camera(v,w,h){
+  const ratio=Math.max(.05,w/Math.max(1,h)),orient=chain(X(v.tilt),Y(v.yaw));
+  const points=bounds(v).map(p=>proj(orient,...p));
+  const ranges=[0,1,2].map(i=>{const a=points.map(p=>p[i]);return [Math.min(...a),Math.max(...a)]});
+  const mid=ranges.map(([a,b])=>(a+b)/2),size=ranges.map(([a,b])=>(b-a)/2);
+  const fit=.966/Math.max(size[0]/ratio,size[1]);
+  const matrix=chain(S(fit/ratio,fit,-.034),T(...mid.map(x=>-x)),orient);
+  const inverse=chain(Y(-v.yaw),X(-v.tilt),T(...mid),S(ratio/fit,1/fit,-1/.034));
+  return {matrix,inverse,mid,fit}
+ }
+ const screen=(matrix,w,h,p)=>{const [x,y]=proj(matrix,...p);return [(x+1)*w/2,(1-y)*h/2]};
+ function orient(v,yaw,tilt){
+  if(!Number.isFinite(yaw+tilt))return false;
+  v.yaw=Math.max(-1.1,Math.min(1.1,yaw));v.tilt=Math.max(-.2,Math.min(1,tilt));return true
+ }
+ // Ray in model space meets the vertical string plane. The two buttons
+ // have their own plane on the front edge of the apparatus.
+ function cast(v,origin,dir,loose=false){
+  if(origin?.length!==3||dir?.length!==3||![...origin,...dir].every(Number.isFinite)||Math.abs(dir[2])<1e-9)return null;
+  const solve=z=>{
+   const t=(z-origin[2])/dir[2];if(t<0)return null;
+   return [origin[0]+t*dir[0],origin[1]+t*dir[1],z]
+  };
+  const btn=solve(1.67);
+  if(!loose&&btn&&Math.abs(btn[1]+3.55)<.43&&Math.abs(Math.abs(btn[0])-.86)<.75){
+   return {id:btn[0]<0?-2:-3,pos:btn}
+  }
+  if(!loose&&v.pick==='hand'&&btn&&Math.abs(btn[1]+3.55)<.43&&Math.abs(btn[0]-2.57)<.72)return {id:-4,pos:btn};
+  const p=solve(0);if(!p)return null;
+  const u=p[0]/span(v.c)+.5;
+  if(!loose&&(p[1]<-2.86||p[1]>2.74||u<-.03||u>1.03))return null;
+  return {id:Math.max(0,Math.min(24,Math.round(u*24))),pos:p}
+ }
+ function pointer(v,w,h,x,y,loose=false){
+  if(!(w>0&&h>0)||!Number.isFinite(x+y))return null;
+  if(!loose&&!(x>=0&&x<=w&&y>=0&&y<=h))return null;
+  const {inverse}=camera(v,w,h),p=proj(inverse,2*x/w-1,1-2*y/h,-1),q=proj(inverse,2*x/w-1,1-2*y/h,1);
+  return cast(v,p,q.map((a,i)=>a-p[i]),loose)
+ }
+ function xrPick(v,ray,base){
+  const a=ray?.transform?.matrix;
+  if(a?.length!==16||base?.inverse?.length!==16||![...a,...base.inverse].every(Number.isFinite))return null;
+  const inv=chain(T(...center),base.inverse),p=proj(inv,a[12],a[13],a[14]),q=proj(inv,a[12]-a[8],a[13]-a[9],a[14]-a[10]);
+  return cast(v,p,q.map((a,i)=>a-p[i]))
+ }
+ function scene(v,o,{draw}){
+  const c=v.c,w=span(c),a=w/2,y=B.frame(c,v.t),q=at(c,c[5]/24);
+  const base=v.headset?T(...center.map(x=>-x)):null;
+  const part=(shape,m,color,shine=.34)=>draw(shape,base?chain(base,m):m,color,-1,shine);
+  const box=(x,y,z,w,h,d,k,g)=>part('block',chain(T(x,y,z),S(w,h,d)),k,g);
+  const vert=(x,y,z,r,h,k,shape='tube',g)=>part(shape,chain(T(x,y,z),S(r,h,r)),k,g);
+  const front=(x,y,z,r,h,k,shape='tube',g)=>part(shape,chain(T(x,y,z),X(PI/2),S(r,h,r)),k,g);
+  const rod=(x,y,z,r,h,k,g)=>part('tube',chain(T(x,y,z),Z(PI/2),S(r,h,r)),k,g);
+  const seg=(x1,y1,x2,y2,z,r,k,g=-1)=>{
+   const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
+   if(len>1e-7)part('shaft',chain(T((x2+x1)/2,(y2+y1)/2,z),Z(-Math.atan2(dx,dy)),S(r,len+.006,r)),k,g)
+  };
+  // Dark anodized base, graduated face, polished frame.
+  box(0,-3.53,0,w+3.58,.91,2.88,.185);
+  box(0,-3.034,0,w+3.66,.09,2.94,.47);
+  box(0,-3.47,1.451,w+3.42,.72,.04,.105);
+  for(const side of [-1,1]){
+   for(const z of [-1,1])vert(side*(a+.94),-4.04,z,.41,.23,.12);
+   const x=side*(a+.64);
+   box(x,-1.69,0,1.03,2.54,1.22,.32);box(x,-1.55,0,.87,2.22,1.34,.115);
+   for(const z of [-.53,.53])vert(x,-1.66,z,.24,2.57,.61);
+   for(const h of [-2.73,-.54])box(x,h,0,1.31,.24,1.62,.51);
+   box(x,-.12,0,1.27,.5,1.45,.245);
+   front(x,-.1,.07,.51,1.38,.46);front(x,-.1,.84,.53,.13,.86);
+   front(x,-.1,.94,.38,.1,.125);front(x,-.1,1.04,.2,.13,.73,'hex');
+   for(const d of [-1,1])front(x+d*.4,-.52,.84,.055,.08,.9,'hex');
+   const end=side*a;
+   vert(end,line-.37,0,.103,.68,.9);front(end,line,0,.15,.43,.94);
+   rod(side*(a+.4),line,0,.046,.8,.72);
+   const wheelX=side*(a+1.34);
+   vert(wheelX,-2.87,0,.29,.18,.76,'hex');
+   rod(side*(a+1.39),-.1,0,.21,.3,.69);
+   for(let i=0;i<6;i++)rod(side*(a+1.62+.045*i),-.1,0,.39,.043,i%2?.31:.74);
+   for(const d of [-1,1])front(side*(a+.98)+d*.31,-3.54,1.52,.068,.11,.69,'hex')
+  }
+  box(0,-2.68,.2,w+.2,.43,.25,.22);
+  box(0,-2.47,.19,w+.2,.07,.35,.63);
+  for(let j=0;j<=48;j++){
+   const height=j%12===0?.33:j%4===0?.22:j%2===0?.16:.078;
+   box(at(c,j/48),-2.47-height/2,.343,j%12===0?.046:.021,height,.034,j%2?.59:.98,-1)
+  }
+  // Time buttons remain usable without audio.
+  for(const sign of [-1,1]){
+   const x=sign*.86,aim=v.headset&&v.aim===(sign<0?-2:-3);
+   box(x,-3.55,1.55,1.45,.58,.19,aim?.84:.31);
+   for(const d of [-1,1])seg(x-.07*sign,-3.55+d*.15,x+.09*sign,-3.55,1.659,.032,aim?.07:.99)
+  }
+  for(let i=0;i<12;i++){
+   const k=(w/2-.3)*(1.02-i/20);
+   if(k<1.87)break;
+   box(-k,-3.55,1.49,.07,.18,.05,i/12<=v.t?.89:.29,-1)
+  }
+  if(v.pick==='hand'){
+   const x=2.57,aim=v.headset&&v.aim===-4,y=-3.55,z=1.659,k=aim?.07:.99;
+   box(x,y,1.55,1.43,.58,.19,aim?.84:.31);
+   if(v.rolling){
+    for(const d of [-1,1])box(x+d*.095,y,z,.058,.305,.035,k,-1)
+   }else{
+    seg(x-.09,y-.15,x-.09,y+.15,z,.027,k);
+    for(const d of [-1,1])seg(x-.09,y+d*.15,x+.15,y,z,.027,k)
+   }
+   const gx=at(c,c[3]/12),gy=line+ht*c[4],r=.23;
+   for(const d of [-1,1])for(const b of [-1,1])seg(gx+r*d,gy,gx,gy+r*b,.146,.029,.98)
+  }
+  // A dim guide and fixed-node rings on a selected single mode.
+  for(let i=0;i<36;i++)box(at(c,(i+.3)/36),line,-.07,w/67,.025,.04,.52,-1);
+  if(c[7]!==0)for(let i=1;i<c[6];i++)front(at(c,i/c[6]),line,.04,.105,.06,.8,'ring',-1);
+  if(c[7]!==2){
+   const x=at(c,c[3]/12);
+   for(let n=0;n<8;n++)box(x,-2.32+n*.287,-.1,.024,.13,.018,.66,-1);
+   vert(x,-2.22,.04,.177,.32,.88,'taper',-1)
+  }
+  const pieces=144,r=Math.max(.043,w*.0044);
+  let last=line;
+  for(let i=1;i<=pieces;i++){
+   const h=line+ht*y(i/pieces);
+   seg(at(c,(i-1)/pieces),last,at(c,i/pieces),h,0,r,.985,-.5);
+   last=h
+  }
+  // Probe slides with x but measures the vertical motion at a fixed position.
+  const py=line+ht*y(c[5]/24);
+  const rad=Math.max(.216,w*.016);
+  front(q,py,.1,rad,.08,.98,'ring',-1);front(q,py,.025,rad*.38,.045,1,'tube',-1);
+  box(q,-2.75,.52,.48,.32,.36,.93);
+  box(q,-2.76,.713,.26,.18,.022,.071);
+  for(let i=0;i<7;i++)box(q,-2.35+(py+2.35)*i/7,.166,.016,.076,.016,.61,-1);
+  if(v.headset&&v.dot)front(...v.dot,.12,.1,.99,'ring',-1)
+ }
+ function render(renderer,canvas,v){
+  const d=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*d)),h=Math.max(1,Math.round(canvas.clientHeight*d));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const g=renderer.gl;
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,w,h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+  renderer.engine(v,{part:-1},camera(v,w,h).matrix)
+ }
+ return {span,at,ht,line,camera,bounds,screen,orient,pointer,cast,xrPick,center,scene,render}
+})();
+// One short measurement at a time. Does not request any input device.
+const HearPoint=(()=>{
+ 'use strict';
+ function create(say){
+  const Context=window.AudioContext||window.webkitAudioContext;
+  let ctx=null,src=null,token=0,dead=false;
+  function stop(report=true){
+   token++;
+   if(src){
+    src.onended=null;
+    try{src.stop()}catch{}
+    try{src.disconnect()}catch{}
+    src=null
+   }
+   if(report&&!dead)say('ready')
+  }
+  function close(){
+   if(dead)return;
+   dead=true;stop(false);
+   if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});
+   ctx=null
+  }
+  async function listen(c){
+   if(dead||!StringBench.valid(c))return;
+   if(src){stop();return}
+   stop(false);
+   if(StringBench.read(c).rest)return say('quiet');
+   if(!Context)return say('missing');
+   const own=token;
+   try{
+    if(!ctx)ctx=new Context();
+    if(ctx.state==='suspended')await ctx.resume();
+    if(dead||own!==token)return;
+    if(ctx.state!=='running')return say('missing');
+    const data=StringBench.trace(c,ctx.sampleRate);
+    if(!data||!data.some(x=>x!==0))return say('quiet');
+    const buf=ctx.createBuffer(1,data.length,ctx.sampleRate);
+    buf.getChannelData(0).set(data);
+    const node=ctx.createBufferSource();
+    node.buffer=buf;node.loop=false;
+    node.onended=()=>{if(src===node&&!dead){node.disconnect();src=null;say('ready')}};
+    node.connect(ctx.destination);src=node;node.start();say('playing')
+   }catch{if(!dead&&token===own){stop(false);say('missing')}}
+  }
+  return {listen,stop,close,isPlaying:()=>!!src}
+ }
+ return {create}
+})();
+const Sessions=(()=>{
+ 'use strict';
+ const B=StringBench,J=StringTasks,H=StringDesign;
+ const free='OPEN',first=J.activities[0].code;
+ const find=s=>J.forCode(s)||H.from(s);
+ const cFrom=s=>B.decode(s)||(s===free?B.start:null);
+ const known=s=>!!(find(s)||cFrom(s));
+ const activity=s=>{
+  const m=find(s),c=(m?.initial||cFrom(s))?.slice();if(!c)return null;
+  const pick=m?.can.includes(5)||!m?'probe':m.can.includes(3)?'pluck':'view';
+  return {m,c,start:c.slice(),pin:null,can:m?m.can:B.numbers(8),code:m?.code||s,
+   t:0,tilt:.19,yaw:-.09,pick,history:[],future:[],flat:false,
+   notice:'',status:'',help:false,ever:false,miss:false,clued:false,reading:0}
+ };
+ const at=s=>s.data.get(s.current);
+ function use(s,x){
+  const k=typeof x==='string'?x.trim().toUpperCase():'';
+  if(!known(k))return false;
+  if(!s.data.has(k))s.data.set(k,activity(k));
+  s.current=k;
+  if(k!==free&&!J.forCode(k)){
+   s.recent=[k,...s.recent.filter(x=>x!==k)];
+   while(s.recent.length>16)s.data.delete(s.recent.pop())
+  }
+  return true
+ }
+ function book(code=null){
+  const s={data:new Map(),current:'',recent:[],help:true,log:[]};
+  if(!use(s,code))use(s,first);return s
+ }
+ const snap=v=>({c:v.c.slice(),pin:v.pin?.slice()||null,t:v.t});
+ const same=(a,b)=>B.same(a.c,b.c)&&(a.pin===null&&b.pin===null||B.same(a.pin,b.pin));
+ const clear=v=>{v.notice='';v.status='';v.help=false};
+ function keep(v,before){
+  if(same(v,before))return false;
+  v.history.push(before);if(v.history.length>36)v.history.shift();
+  v.future=[];clear(v);return true
+ }
+ function edit(v,i,x,log=true){
+  if(!v.can.includes(i))return false;
+  const after=B.change(v.c,i,x);if(!after||B.same(v.c,after))return false;
+  const before=snap(v);
+  v.c=after;if(i!==5)v.t=0;
+  clear(v);if(log)keep(v,before);return true
+ }
+ function time(v,phase){
+  if(!Number.isFinite(phase)||phase<0||phase>1)return false;
+  v.t=phase;return true
+ }
+ function nudge(v,d){
+  const step=Math.round(96*v.t)+d;time(v,(step<0?step+96:step>96?step-96:step)/96)
+ }
+ function hold(v){
+  const prev=snap(v);v.pin=v.c.slice();
+  const changed=keep(v,prev);v.notice='pinned';return changed
+ }
+ function unpin(v){
+  const prev=snap(v);v.pin=null;return keep(v,prev)
+ }
+ function swap(v){
+  if(!v.pin)return false;
+  const prev=snap(v);[v.c,v.pin]=[v.pin,v.c];v.t=0;return keep(v,prev)
+ }
+ function history(v,back=true){
+  const from=back?v.history:v.future,into=back?v.future:v.history;
+  if(!from.length)return false;
+  into.push(snap(v));Object.assign(v,from.pop());clear(v);return true
+ }
+ function reset(v){
+  const prev=snap(v);v.pin=null;v.c=v.start.slice();v.t=0;
+  keep(v,prev);clear(v)
+ }
+ function help(v){
+  v.clued=true;v.help=true
+ }
+ function check(s){
+  const v=at(s);
+  if(!v.m)return false;
+  const out=J.result(v.m,v.c,v.pin);
+  v.status=out;v.notice='';
+  if(out==='pin')return out;
+  if(out!=='match'){v.miss=true;return out}
+  if(!v.ever&&v.m.i>=0){
+   const rec={i:v.m.i,help:v.clued,retry:v.miss};
+   s.log.push(rec)
+  }
+  v.ever=true;return out
+ }
+ function suggest(s){
+  if(!s.help||s.log.length<2)return null;
+  const v=at(s),b=s.log.at(-1),a=s.log.at(-2);
+  if(v.m?.i!==b.i||v.status!=='match')return null;
+  const group=i=>J.activities[i].stage;
+  if(group(a.i)!==group(b.i))return null;
+  const used=x=>x.help||x.retry;
+  if(used(a)!==used(b))return null;
+  const next=group(a.i)+(used(a)?-1:1);
+  const job=J.activities.find(m=>m.stage===next&&!s.log.some(r=>r.i===m.i));
+  return job?{job,up:!used(a)}:null
+ }
+ function move(s,from,to){
+  if(!B.valid(from)||!use(s,to))return false;
+  const v=at(s);
+  if(v.m)return false;
+  const old=snap(v);v.c=from.slice();v.pin=null;v.t=0;
+  keep(v,old);clear(v);return true
+ }
+ return {free,first,book,use,at,find,known,snap,same,edit,keep,time,nudge,hold,unpin,swap,history,reset,help,check,suggest,move}
+})();
+const bytes=document.currentScript.textContent.trim();
+const $=id=>document.getElementById(id);
+const B=StringBench,J=StringTasks,G=StringDesign,A=StringArt,R=StringStage,S=Sessions;
+const init=document.documentElement.dataset.start||S.first,book=S.book(init);
+const now=()=>S.at(book);
+let es=document.documentElement.lang==='es',typeSize=100,area='lab',draft=[0,100],typed='',selectedBand=-1;
+let scene=null;
+const audio=HearPoint.create(soundNotice);
+const T=(en,spanish)=>es?spanish:en,tr=p=>p[+es],lang=()=>T('en','es');
+const title=()=>T('String lab','Cuerda vibrante');
+const num=(x,d=2)=>{
+ if(Math.abs(x)<.5*10**(-d))x=0;
+ const s=String(Number(x.toFixed(d)));return es?s.replace('.',','):s
+};
+const mm=(x,d=2)=>num(x,d)+' mm',hz=(x,d=3)=>num(x,d)+' Hz',clock=x=>num(x,3)+' ms';
+const distance=x=>num(x)+' cm',part=x=>B.fraction(x,24);
+const escapeHTML=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const aim=(m)=>m?tr(m.title):T('Build your own string','Diseña tu cuerda');
+const layer=i=>[T('Pluck','Pulsación'),T('One part of the pluck','Un modo de la pulsación'),T('Pure mode','Modo puro')][i];
+const parameter=i=>[T('Length','Longitud'),T('Tension','Tensión'),T('Mass per meter','Masa por metro'),T('Pluck point','Punto de pulsación'),T('Height','Altura'),T('Probe','Indicador'),T('Mode','Modo'),T('Wave view','Vista de onda')][i];
+const value=(i,x)=>[distance(x),num(x)+' N',num(x)+' g/m',B.fraction(x),mm(x),part(x),num(x),layer(x)][i];
+const display=(i,x)=>[3,5].includes(i)?value(i,x)+
+ (x===0?T(' · Left end',' · Extremo izquierdo'):x===(i===3?12:24)?T(' · Right end',' · Extremo derecho'):x===(i===3?6:12)?T(' · Middle',' · Centro'):''):value(i,x);
+const units=(i,n)=>i===1?distance(n):i===2?T('Mode ','Modo ')+n:hz(n);
+const tipText=i=>[
+ T('Only the length between the two supports vibrates.','Solo vibra la parte situada entre los dos apoyos.'),
+ T('The pull along the string, in newtons. Virtual settings only.','La fuerza a lo largo de la cuerda, en newtons. Solo en el modelo.'),
+ T('Mass in grams for one meter of the string.','Los gramos de masa que tendría un metro de esta cuerda.'),
+ T('Where you pull, measured from the left. The triangle marks it. Pure mode ignores this setting.','Donde tiras, desde la izquierda. El triángulo lo marca. El modo puro ignora este ajuste.'),
+ T('How far the string is pulled, or the peak of a pure mode. Height is magnified.','Cuánto se tira o el máximo del modo puro. La altura se amplía.'),
+ T('The ring marks a measuring point, counted from the left in 24 equal steps.','El círculo marca dónde medimos, en 24 pasos desde la izquierda.'),
+ T('Mode number counts the loops in one standing wave.','El número de modo cuenta los lóbulos de una onda estacionaria.'),
+ T('Add the first 12 parts, isolate one part or display a pure mode independently of the pluck.','Suma los 12 primeros modos, aísla uno o muestra un modo puro sin depender de la pulsación.')
+][i];
+const shiftIcon=(turn=0)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" transform="rotate(${turn} 12 12)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const b=(id,t,cls='soft',attrs='')=>`<button type="button" class="${cls}" data-do="${id}" ${attrs}>${t}</button>`;
+const as=(id,pressed=null)=>'id="'+id+'"'+(pressed===null?'':' aria-pressed="'+pressed+'"');
+const disabled=v=>v?' disabled':'';
+const aria=z=>' aria-label="'+escapeHTML(z)+'"';
+const select=(id,label,options,x,rest='')=>`<label class="ctrl"><span>${label}</span><select id="${id}" ${rest}>${options.map(([n,s])=>`<option value="${n}"${n===x?' selected':''}>${s}</option>`).join('')}</select></label>`;
+const focus=(id,here=false)=>{
+ let el=$(id)||$('sheet').querySelector('[data-do="'+id+'"]')||document.querySelector('[data-do="'+id+'"]')||$('top');
+ if(!el||el.disabled||el.closest('[hidden]'))el=$('top');
+ el.focus({preventScroll:true});
+ if(!here){const r=el.getBoundingClientRect();if(r.top<4||r.bottom>innerHeight-4)el.scrollIntoView({block:'center'})}
+};
+let liveToken=0;
+function say(s){
+ const n=++liveToken;$('say').textContent='';requestAnimationFrame(()=>{if(liveToken===n)$('say').textContent=s})
+}
+function closeBox(){
+ if($('sheet').open)$('sheet').close();
+ $('sheet').replaceChildren()
+}
+function showBox(title,html,focusId='dialogTitle'){
+ const box=$('sheet');
+ scene?.pause();audio.stop();
+ box.innerHTML=`<div class="inside stack"><div class="line"><h2 id="dialogTitle" tabindex="-1">${title}</h2>${b('dismiss',T('Close','Cerrar'),'flat')}</div>${html}</div>`;
+ if(!box.open)box.showModal();
+ box.scrollTop=0;focus(focusId,true)
+}
+const statusKey=({notice,status})=>status||notice;
+const intro=(c)=>{
+ const r=B.read(c);
+ if(c[7]===2)return T('A pure mode. Watch the still points between loops.','Un modo puro. Mira los puntos quietos entre los lóbulos.');
+ if(c[7]===1)return r.flat?T('This pluck does not excite this mode. The whole contribution is zero.','Esta pulsación no excita ese modo. Su aporte es nulo en toda la cuerda.'):
+  r.rest?T('This mode moves, but the probe stays on a node.','Este modo se mueve, pero el indicador está en un nodo.'):
+  T('One part of the pluck. Its height depends on where you pulled.','Una parte de la pulsación. Su altura depende de dónde tiraste.');
+ return T('Twelve modes together. The triangle marks the pluck. The ring marks the probe.','Doce modos juntos. El triángulo marca la pulsación. El círculo marca el indicador.')
+};
+const probeDescription=(c,t)=>{
+ const r=B.read(c,t);
+ const status=r.flat?T('Mode absent','Modo ausente'):r.rest?T('Always still here','Aquí siempre está quieto'):
+  r.probe===0?T('On the line now','Ahora en la línea'):r.probe<0?T('Below','Debajo'):T('Above','Encima');
+ return status+' · '+mm(Math.abs(r.probe),3)
+};
+const readings=(c,details=false)=>{
+ const r=B.read(c);
+ return [hz(r.f),hz(r.selected.Hz),num(r.v)+' m/s',distance(r.lambda),clock(r.t0),mm(r.selected.pluck,4),mm(r.selected.active,4),mm(r.selected.probe,4),...details?[mm(r.rms,4)]:[]]
+};
+const entryCode=v=>v.m?.code||B.encode(B.start);
+const localLabel=v=>v.m?v.m.code:v.code===S.free?T('Open experiment','Experimento libre'):T('Opened setup','Montaje abierto');
+const queryName=(v)=>v.m?tr(v.m.title):title();
+function feedback(v){
+ const status=statusKey(v);
+ const go=T('Compare one change and try again.','Compara un cambio y vuelve a intentarlo.');
+ const text={
+  '': '',
+  match:T('The model fits','El modelo cumple'),
+  again:T('Another try','Otro intento'),
+  first:T('Try the first design','Prueba el primer diseño'),
+  invalid:go,
+  pin:T('First design found. Pin it, then change the model.','Encontraste el primer diseño. Fíjalo y cambia el modelo.'),
+  different:T('Check what changed between the two setups.','Comprueba qué cambió entre los dos montajes.'),
+  pinned:T('Setup pinned','Montaje fijado')
+ };
+ return text[status]||''
+}
+function soundNotice(key){
+ const label={ready:'',quiet:T('Silent at this point. Look at the trace to see why.','Hay silencio en este punto. Consulta la gráfica para ver por qué.'),
+ missing:T('Sound is unavailable. Use the same trace below.','El sonido no está disponible. Usa la misma gráfica abajo.'),
+ playing:T('Playing the reading at the probe.','Se oye la lectura del indicador.')}[key];
+ if($('tone')){
+  $('tone').textContent=key==='playing'?T('Stop sound','Parar sonido'):T('Hear probe','Oír indicador');
+  $('toneMsg').textContent=label
+ }
+}
+const views=()=>[['lab',T('Experiment','Explorar')],['list',T('Challenges','Retos')],['free',T('Build','Crear')],['give',T('Teach','Enseñar')]];
+function chrome(){
+ document.title=title()+' · EdTech';document.documentElement.lang=lang();document.documentElement.style.fontSize=typeSize+'%';
+ $('skip').textContent=T('Skip to activity','Ir a la actividad');
+ const current=area==='lab'&&!now().m?'free':area;
+ $('head').innerHTML=`<div class="line"><span class="brand">${icon()}EdTech</span>
+ <nav aria-label="${title()}">${views().map(([key,label])=>b('nav:'+key,label,'flat',as('menu'+key)+(current===key?' aria-current="page"':''))).join('')}</nav>
+ <div class="row compact">${b('lang',T('Español','English'),'flat','id="language" lang="'+T('es','en')+'"')}
+ ${b('size','Aa '+typeSize+'%','flat',as('size')+aria('Aa '+typeSize+'% · '+T('Text size','Tamaño de texto')))}${b('help',T('Help','Ayuda'),'lineBtn')}</div></div>`;
+ $('foot').innerHTML=`<div class="line"><div class="stack brief"><span class="brand">${icon()} EdTech · ${title()}</span><p>${T('Offline, free and silent by default. Keep your work by downloading a setup before closing the tab. No account or background saving.','Gratis, sin conexión y en silencio al abrir. Descarga tu montaje para guardarlo antes de cerrar. Sin cuenta ni guardado automático.')}</p></div>
+ <div class="row">${b('share',T('Keep a setup','Guardar montaje'))}${b('limits',T('How it works','Cómo funciona'),'flat')}</div></div>`
+}
+function problemTop(v){
+ return `<div class="mast line"><div class="stack brief" id="lead"><div class="row"><span class="kicker">${title()} / ${localLabel(v)}</span>
+ <span class="pass" id="badge"${v.ever?'':' hidden'}>${T('Solved','Resuelto')}</span></div>
+ <h1 id="top" tabindex="-1">${aim(v.m)}</h1></div>
+ <div class="row" id="slot">${v.m?chooseLesson(v):b('nav:list',T('Choose a challenge','Elegir reto'),'lineBtn')}</div></div>`
+}
+function chooseLesson(v){
+ const field=(m)=>`<option value="${m.code}"${v.m===m?' selected':''}>${String(m.i+1).padStart(2,'0')} · ${tr(m.title)}</option>`;
+ return `<label class="ctrl lesson"><span class="mini">${T('Choose a challenge','Elegir reto')}</span>
+ <select id="lesson">${v.m.i<0?'<option selected value="'+v.m.code+'">'+tr(v.m.title)+'</option>':''}
+ ${J.bands.map((name,i)=>`<optgroup label="${tr(name)}">${J.activities.filter(z=>z.stage===i).map(field).join('')}</optgroup>`).join('')}</select></label>`
+}
+function board(v){
+ const roles=[...(v.can.includes(5)?[['probe',T('Move probe','Mover indicador')]]:[]),
+ ...(v.can.includes(3)?[['pluck',T('Move pluck','Mover pulsación')]]:[]),
+ ...(!v.m?[['hand',T('Pull by hand','Tirar a mano')]]:[]),['view',T('Rotate','Girar')]];
+ return `<section id="instrument" aria-label="${T('String model','Modelo de cuerda')}">
+ <div class="studio">
+ <div class="line toolrow"><span id="lens" class="mini"></span>${b('flat',T('Drawing','Dibujo'),'glass',as('flat'))}</div>
+ <div id="world">
+ <canvas id="solid" aria-hidden="true" width="840" height="416"></canvas>
+ <div id="two" hidden></div></div>
+ <div class="line footrow"><span id="currentLayer"></span><span id="probeLabel"></span></div>
+ <div class="benchRead" id="meters"></div></div>
+ ${v.m?'':`<div class="handPanel stack brief" id="handPanel" hidden>
+ <div class="line"><strong id="handValues"></strong>${b('launch',T('Release once','Soltar una vez'),'go',as('launch'))}</div>
+ <p class="small">${T('Touch or drag upward to set the pull. Or change Pluck point and Height. Choose Release once for one slow cycle. The diamond marks your grip.','Toca o arrastra hacia arriba. También puedes cambiar Punto de pulsación y Altura. Pulsa Soltar una vez para ver un ciclo lento. El rombo marca tu agarre.')}</p></div>`}
+ <div class="transport">
+ <div class="row timeKeys">${b('play',T('Slow play','Ver despacio'),'go',as('play'))}
+ ${b('step:-1',shiftIcon(180),'lineBtn',aria(T('Step backward','Paso atrás')))}${b('step:1',shiftIcon(),'lineBtn',aria(T('Step forward','Paso adelante')))}
+ ${b('home',T('Start','Inicio'),'flat') }</div>
+ <label class="phase"><span class="line"><strong>${T('Time','Tiempo')}</strong><span id="moment"></span></span>
+ <input type="range" min="0" max="96" step="1" id="phase" value="${Math.round(v.t*96)}"></label></div>
+ <p class="small" id="description"></p>
+ <div class="line toolPick"><div class="row compact" id="maneuver" role="group" aria-label="${T('Drag the model to','Arrastra el modelo para')}">
+ ${roles.map(([id,txt])=>b('pick:'+id,txt,'',as('role'+id,id===v.pick))).join('')}</div>
+ <div class="row compact">${b('hear',T('Hear probe','Oír indicador'),'lineBtn',as('tone')+' aria-describedby="caution"')}
+ ${b('xron','VR','lineBtn','id="vr" hidden')}</div></div>
+ ${v.m?'':`<p class="small" id="handHint" hidden>${T('Use Pluck in Wave view to pull by hand.','Elige Pulsación en Vista de onda para tirar a mano.')}</p>`}
+ <p id="toneMsg" class="small" role="status"></p><p id="vrText" class="small" role="status" hidden></p>
+ <details class="fold" id="look"><summary>${T('View and playback','Vista y reproducción')}</summary>
+ <div class="stack"><p>${T('Drag across the model to use the selected control. The ring measures a point. The triangle marks where the pluck began. Use the controls below for the same changes. In Pull by hand, the diamond is the requested height. The sum of twelve modes rounds the corner slightly.','Arrastra para usar el control seleccionado. El círculo mide un punto. El triángulo marca dónde empezó la pulsación. Los botones y controles hacen los mismos cambios. Al tirar a mano el rombo marca la altura que pides. La suma de doce modos redondea la punta.')}</p>
+ <div class="row" id="turns">
+ ${b('turn:left',T('Left','Izquierda'))}${b('turn:right',T('Right','Derecha'))}${b('turn:up',T('Up','Arriba'))}${b('turn:down',T('Down','Abajo'))}${b('turn:front',T('Front','Frente'))}${b('turn:reset',T('Reset view','Restablecer vista'))}</div>
+ <p>${T('One base cycle takes six seconds on screen, whatever the actual frequency. Check Time for milliseconds on the string. String height is enlarged. The view fits the chosen length.','Un ciclo base tarda seis segundos en pantalla con cualquier frecuencia. Tiempo indica milisegundos de la cuerda. La altura está ampliada y la vista se adapta a la longitud.')}</p>
+ <p id="caution">${T('Sound is optional. Start with low device volume. The short tone follows the probe. It can be silent on a node, when the mode is absent or beyond what your speakers reproduce.','El sonido es opcional. Empieza con volumen bajo. El tono breve sigue al indicador. Puede haber silencio en un nodo, al faltar el modo o si el altavoz no reproduce esa frecuencia.')}</p></div></details>
+ </section>`
+}
+function selector(v,i){
+ const opts=B.presets[i],label=parameter(i),val=v.c[i],alone=v.can.length<=2;
+ if([3,4,5,6].includes(i)){
+  return `<div class="slider stack brief"><label class="line" for="set${i}"><strong>${label}</strong><span class="read" id="read${i}">${display(i,val)}</span></label>
+  <div class="slideRow">${b('minus:'+i,'−','lineBtn',as('minus'+i)+aria(T('Decrease ','Bajar ')+label))}
+  <input id="set${i}" type="range" min="${opts[0]}" max="${opts.at(-1)}" step="1" value="${val}" data-setting="${i}" aria-valuetext="${display(i,val)}" aria-describedby="how${i}">
+  ${b('plus:'+i,'+','lineBtn',as('plus'+i)+aria(T('Increase ','Subir ')+label))}</div>
+  <span class="${alone?'small':'sr'}" id="how${i}">${tipText(i)}</span></div>`
+ }
+ return `<div class="stack brief">${select('set'+i,label,opts.map(x=>[x,value(i,x)]),val,'data-setting="'+i+'" aria-describedby="how'+i+'"')}<span class="${alone?'small':'sr'}" id="how${i}">${tipText(i)}</span></div>`
+}
+function controller(v){
+ const list=v.m?v.can:[7,6,0,1,2,3,4,5];
+ return `<section id="controls" class="stack card" aria-label="${T('Set up the experiment','Configura el experimento')}">
+ <div class="line" id="promptHead"><span class="mini">${v.m?T('Your question','Tu pregunta'):T('Your design','Tu diseño')}</span>
+ ${b('steps',T('In steps','En pasos'),'lineBtn')}</div>
+ <p class="ask" id="task">${v.m?tr(v.m.ask):T('Build a string. Change one setting and compare what happens to the rate, shape and motion.','Crea una cuerda. Cambia un ajuste y compara los efectos en la frecuencia, la forma y el movimiento.')}</p>
+ <div id="settings" class="stack${list.length>2?' divided':''}">${list.map(i=>selector(v,i)).join('')}</div>
+ <div class="row btnrow">
+ ${v.m?b('check',T('Check my idea','Comprobar mi idea')+shiftIcon(),'go',as('check')):b('share',T('Keep this setup','Guardar montaje')+shiftIcon(),'go')}
+ ${v.m?b('hint',T('A clue','Pista'),'flat',as('hint')):''}
+ </div>
+ <div id="feedback"></div>
+ <div class="row compact">
+ ${b('pin',T('Pin setup','Fijar montaje'),'lineBtn',as('pin'))}
+ ${b('undo',T('Undo','Deshacer'),'flat',as('undo'))}${b('redo',T('Redo','Rehacer'),'flat',as('redo'))}${b('reset',T('Reset','Reiniciar'),'flat',as('reset'))}</div>
+ <div id="pinned"></div>
+ <div class="line jump">
+ ${b('detail',T('See measurements','Ver medidas'),'flat','id="toData"')}
+ ${b('share',T('Share','Compartir'),'flat','id="sendCopy"')}</div>
+ </section>`
+}
+function lab(){
+ const v=now();
+ return `${problemTop(v)}<div class="layout">${board(v)}${controller(v)}</div>
+ <section class="details stack" id="inspect"><div class="line"><h2 id="dataTitle" tabindex="-1">${T('Read the measurements','Lee las medidas')}</h2>
+ <div class="row compact">${b('limits',T('How it works','Cómo funciona'),'lineBtn')}${b('csv',T('Save readings','Guardar medidas'),'flat')}</div></div>
+ <div class="columns"><div class="stack card" id="timeTrace"></div><div class="stack card" id="partialPlot"></div></div>
+ <details id="breakdown" class="fold card"><summary>${T('All twelve modes','Los doce modos')}</summary><div id="fullModes"></div></details>
+ <details id="hardware" class="fold card"><summary>${T('Settings and calculations','Ajustes y cálculos')}</summary><div id="allParts"></div></details>
+ <div class="line"><div class="row">${b('backToTop',T('Back to model','Volver al modelo')+shiftIcon(-90),'lineBtn')}
+ ${v.m?b('freeCopy',T('Edit a copy','Editar una copia'),'flat'):''}</div><div class="row">${b('print',T('Print question','Imprimir pregunta'),'lineBtn')}${b('nav:give',T('Teaching notes','Guía docente'),'flat')}</div></div>
+ </section>`
+}
+function listPage(){
+ const list=J.activities.filter(m=>selectedBand<0||m.stage===selectedBand);
+ return `<section class="stack heading"><span class="kicker">${title()} / ${book.log.length} ${T('of 20 solved','de 20 resueltos')}</span>
+ <h1 id="top" tabindex="-1">${T('Choose a challenge','Elige un reto')}</h1>
+ <p class="body">${T('Begin anywhere. The model keeps each attempt in this tab until you close or reload it.','Empieza donde quieras. El modelo guarda tus intentos en esta pestaña hasta cerrarla o recargarla.')}</p></section>
+ <div class="line"><div class="row compact" role="group" aria-label="${T('Group','Grupo')}">
+ ${[T('All','Todos'),...J.bands.map(tr)].map((n,i)=>b('band:'+(i-1),n,'',as('band'+i,selectedBand===i-1))).join('')}</div>
+ ${b('offers',T('Suggestions','Sugerencias')+' · '+(book.help?T('On','Sí'):T('Off','No')),'lineBtn',as('suggestions',book.help))}</div>
+ <div class="tiles">${list.map(m=>{
+  const solved=book.log.some(x=>x.i===m.i),v=book.data.get(m.code);
+  return `<button type="button" class="tile" data-do="open:${m.code}"><span class="curve">${A.shape(m.initial,0)}</span>
+  <span class="stack brief"><span class="mini">${m.code} · ${solved?T('Solved','Resuelto'):v?T('Started','En curso'):T('Ready','Listo')}</span>
+  <strong>${tr(m.title)}</strong><span class="small">${tr(m.ask)}</span></span></button>`
+ }).join('')}</div>
+ <div class="line"><p class="small">${T('Two different solved tasks in the same group can offer a harder or a smaller step. Hints and retries guide the offer. Nothing changes without your choice.','Al resolver dos retos distintos del mismo grupo puedes recibir una sugerencia según las pistas e intentos. Nada cambia sin tu decisión.')}</p>
+ ${b('nav:give',T('Enter a code','Usar un código'),'lineBtn')}</div>`
+}
+function directions(v,slide=0){
+ const first=v.m?tr(v.m.ask):T('Start with a single loop. Choose Pure mode in Wave view.','Empieza con un lóbulo. Elige Modo puro en Vista de onda.');
+ const steps=[first,...v.can.map(i=>parameter(i)+' · '+tipText(i)),T('Move Time forward. Find something that stays still and something that moves.','Avanza el tiempo. Busca algo quieto y algo en movimiento.'),v.m?.second?T('Pin the first working design, then build its partner. Check your idea.','Fija el primer diseño que funcione, construye el segundo y comprueba tu idea.'):v.m?T('Check your idea. Ask for a clue if needed.','Comprueba tu idea. Pide una pista si hace falta.'):T('Pin the current setup, change one setting and compare the readings.','Fija este montaje, cambia un ajuste y compara las medidas.')];
+ const at=Math.max(0,Math.min(steps.length-1,slide));
+ v.reading=at;
+ showBox(T('In steps','En pasos'),`<div class="stack">
+ <span class="kicker">${at+1} / ${steps.length}</span>
+ <p class="ask" id="instruction" tabindex="-1">${steps[at]}</p>
+ <div class="row">${b('slide:-1',T('Previous','Anterior'),'lineBtn',disabled(!at))}
+ ${at===steps.length-1?b('dismiss',T('Try it','Probar'),'go'):b('slide:1',T('Next','Siguiente')+shiftIcon(),'go')}</div></div>`,'instruction')
+}
+function instructions(){
+ showBox(title(),`<div class="stack">
+ <p class="ask">${T('Touch a point. Move time. Ask what stays still.','Toca un punto. Avanza el tiempo. Busca lo que no se mueve.')}</p>
+ <p>${T('Experiment opens the last challenge. Choose Challenges to see the list or Build to edit every setting. Teach makes a new question or opens a code.','Explorar abre el último reto. Retos muestra la lista. En Crear puedes cambiar todo. Enseñar crea una pregunta o abre un código.')}</p>
+ <p>${T('The ring measures one point. In 3D, the two front arrows step through time. Choose Rotate and drag or use the buttons under View and playback. Every action works without dragging.','El círculo mide un punto. En 3D, las dos flechas delanteras cambian el tiempo. Elige Girar y arrastra o usa los botones de Vista y reproducción. Todo funciona sin arrastrar.')}</p>
+ <p>${T('Time shows one complete base cycle. Slow play stops after two. A pure mode can repeat more than once in that interval. All motion and sound start with your choice.','Tiempo muestra un ciclo base. Ver despacio se detiene tras dos. Un modo puro puede repetirse varias veces en ese intervalo. Solo tú activas el movimiento y el sonido.')}</p>
+ <p>${T('Keep a setup to reopen it later. The tab forgets your work when you close or reload it. A shared setup can show your solution. Share the question for a clean start.','Guarda un montaje para abrirlo más tarde. Al cerrar o recargar se pierde el trabajo. Un montaje compartido puede mostrar tu solución. Comparte la pregunta para empezar en blanco.')}</p>
+ <div class="row">${b('limits',T('How it works','Cómo funciona'),'go')}${b('nav:list',T('Challenges','Retos'),'lineBtn')}</div>
+ </div>`)
+}
+function theory(){
+ showBox(T('Reading the string','Interpreta la cuerda'),`<div class="stack">
+ <h3>${T('Loops and nodes','Lóbulos y nodos')}</h3>
+ <p>${T('The ends never move. A mode with three loops has four still points, called nodes. An antinode moves the most. Passing through the center line once does not make a node.','Los extremos no se mueven. Un modo con tres lóbulos tiene cuatro puntos fijos llamados nodos. Los vientres tienen el mayor recorrido. Pasar una vez por el centro no basta para ser un nodo.')}</p>
+ <h3>${T('Which wave am I seeing?','¿Qué onda estoy viendo?')}</h3>
+ <p>${T('Pluck adds the first twelve modes of a string released from a triangular shape. One part isolates the selected mode. Pure mode draws that standing wave on its own at full height, independent of the pluck.','Pulsación suma los primeros doce modos de una cuerda soltada desde una forma triangular. Un modo aísla la parte elegida. Modo puro dibuja esa onda estacionaria por separado y a toda altura, sin depender de la pulsación.')}</p>
+ <p>${T('In the drawing, the dotted curve follows the ideal sharp corner. The twelve-mode sum rounds it. A mode has zero weight if you pluck at one of its nodes.','En el dibujo la curva discontinua sigue la esquina ideal. La suma de doce modos la redondea. Un modo tiene peso cero si pulsas en uno de sus nodos.')}</p>
+ <p>${T('The short sound uses the probe displacement with a fade. Every activity works in silence. No recording or microphone.','El breve sonido usa el desplazamiento del indicador y se atenúa. Todas las actividades funcionan en silencio. No hay grabación ni micrófono.')}</p>
+ <h3>${T('An ideal model','Un modelo ideal')}</h3>
+ <p>${T('Uniform, flexible string. Fixed ends, small motion, no friction or energy loss. A real string also has stiffness, damping and a vibrating support. Use the controls only on screen. These are not instructions for tensioning an instrument.','Cuerda uniforme y flexible. Extremos fijos, movimientos pequeños, sin rozamiento ni pérdida de energía. Las cuerdas reales tienen rigidez, amortiguación y un soporte que vibra. Solo usa el modelo en pantalla. No uses los valores para tensar un instrumento.')}</p>
+ <p class="small">${T('Reference notes included in the ZIP.','El ZIP incluye las referencias.')} McGill PHYS 232 · Rochester PHY 103 · UCSB 44.21</p>
+ </div>`)
+}
+function teachPage(){
+ const v=now(),[i,k]=draft,job=G.brief(i,k);
+ return `<section class="stack heading"><span class="kicker">${title()} / ${T('For partners and teachers','Para parejas y docentes')}</span>
+ <h1 id="top" tabindex="-1">${T('Set a question','Propón una pregunta')}</h1>
+ <p class="body">${T('Give everyone the same goal. Invite different approaches, including a drawing or spoken explanation.','Propón una meta común. Invita a probar caminos distintos, con dibujos o explicaciones orales.')}</p></section>
+ <div class="columns">
+ <section class="card stack"><h2>${T('Create a challenge','Crear un reto')}</h2>
+ ${select('briefKind',T('Goal','Meta'),G.types.map((x,k)=>[k,tr(x)]),i)}
+ ${select('briefValue',T('Target','Objetivo'),G.pool[i].map(y=>[y,units(i,y)]),k)}
+ <p class="ask" id="newQuestion">${tr(job.ask)}</p>
+ <code id="briefCode">${job.code}</code>
+ <div class="row">${b('open:'+job.code,T('Try this','Probar'),'go','id="tryBrief"')}${b('give:'+job.code,T('Save question','Guardar pregunta'),'lineBtn','id="downloadBrief"')}</div>
+ <p class="small">${T('This code names the goal only. A saved question starts blank. An open tab keeps its earlier tries.','Este código solo indica la meta. La pregunta descargada empieza en blanco. Una pestaña abierta conserva sus intentos.')}</p></section>
+ <div class="stack">
+ <section class="card stack"><h2>${T('Open a code','Abrir un código')}</h2>
+ <label class="ctrl"><span>${T('Question or setup','Pregunta o montaje')}</span>
+ <input id="ticket" type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" maxlength="42" value="${escapeHTML(typed)}" placeholder="WAVE-04" aria-describedby="issue"></label>
+ <p class="small" id="issue" role="status">${T('WAVE and BRIEF open questions. STR1 opens settings in Build.','WAVE y BRIEF abren preguntas. STR1 abre ajustes en Crear.')}</p>
+ <div class="row">${b('preview',T('Preview','Revisar'),'go')}${b('clear',T('Clear code','Borrar código'),'flat')}</div></section>
+ <section class="card stack"><span class="mini">${T('Active model','Modelo activo')} · ${localLabel(v)}</span><h2>${aim(v.m)}</h2>
+ <div class="row">${b('nav:return',T('Go back','Volver'),'lineBtn')}${b('print',T('Print a blank sheet','Imprimir hoja en blanco'),'lineBtn')}${b('guide',T('Teacher key','Clave docente'),'flat')}</div>
+ <p class="small">${T('Ordinary print gives the current starting sheet. In Build it always uses the standard example, even after you open a saved setup.','La impresión normal genera la ficha inicial activa. En Crear siempre usa el ejemplo estándar, incluso si abres un montaje guardado.')}</p></section></div>
+ </div>
+ <section class="card stack"><h2>${T('Teach together','Aprender juntos')}</h2>
+ <p>${T('One partner predicts a change. A second moves a single control and reads the new numbers. Switch roles and look for an exception. Ask whether a still probe means the entire string is still.','Una persona predice un cambio. Otra mueve un solo control y lee los nuevos datos. Intercambien papeles y busquen una excepción. Pregunten si un indicador inmóvil implica que toda la cuerda está quieta.')}</p>
+ <p>${T('For a deeper question, check all eleven pluck points. Why do they all miss mode 12? Would a less restrictive instrument do the same?','Para profundizar prueba los once puntos de pulsación. ¿Por qué todos omiten el modo 12? ¿Ocurriría lo mismo con otro instrumento?')}</p>
+ <div class="row">${b('open:WAVE-11',T('Try the missing mode','Probar el modo ausente'))}${b('open:WAVE-20',T('Set the sensor puzzle','Probar el enigma del sensor'))}${b('limits',T('Model notes','Notas del modelo'),'flat')}</div></section>`
+}
+function shareModel(v){
+ const code=B.encode(v.c),id=v.m?.code;
+ showBox(T('Question or setup?','¿Pregunta o montaje?'),`${id?`<section class="stack brief"><h3>${T('Question','Pregunta')}</h3><p>${T('Start from the original challenge. Leave out your settings, pin and results.','Empieza desde el reto original. No incluye tus ajustes, montaje fijado ni resultados.')}</p>
+ <code>${id}</code>${b('give:'+id,T('Save blank question','Guardar pregunta en blanco'),'go','id="saveQuestion"')}</section>`:''}
+ <section class="stack brief"><h3>${T('Current settings','Ajustes actuales')}</h3>
+ <p>${T('These can reveal a solution. The code stores eight settings only. It leaves out the pin, time, history and results. Open in Teach.','Pueden revelar una solución. El código guarda ocho ajustes. Omite el montaje fijado, tiempo, historial y resultados. Se abre en Enseñar.')}</p>
+ <label class="ctrl"><span class="mini">${T('Setup code','Código de montaje')}</span><input id="setupCode" type="text" class="mono" value="${code}" readonly></label>
+ <div class="row">${b('sel',T('Select code','Seleccionar código'),'flat') }${b('give:'+code,T('Save this setup','Guardar montaje'),'lineBtn','id="saveSetup"')}</div></section>
+ <p class="small">${T('The downloaded HTML opens offline. No files are sent. The CSV includes your current readings (series 1) and any pinned readings (series 2).','El HTML descargado se abre sin conexión. No se envían archivos. El CSV incluye medidas del montaje actual (serie 1) y del fijado (serie 2) si existe.')}</p>
+ <div class="row">${b('csv',T('Save readings','Guardar medidas'),'lineBtn')}${b('nav:give',T('Teach','Enseñar'),'flat')}</div>`)
+}
+function previewCode(){
+ const field=$('ticket'),code=field.value.trim().toUpperCase();
+ const m=S.find(code),c=B.decode(code);
+ if(!m&&!c){
+  $('issue').textContent=T('That code does not match. Check every character. Nothing changed.','El código no coincide. Comprueba cada carácter. No se cambió nada.');
+  field.setAttribute('aria-invalid','true');field.focus();return
+ }
+ const held=book.data.has(code);
+ const sentence=m?tr(m.ask):T('See these settings in Build.','Abre los ajustes en Crear.');
+ showBox(aim(m),`<p class="ask">${sentence}</p>
+ <code>${code}</code>${c?table([T('Setting','Ajuste'),T('Value','Valor')],c.map((x,i)=>[parameter(i),value(i,x)])):''}
+ <p class="small">${held?T('You have used this code. Continue where you left off in this tab or reset it inside the model.','Ya usaste este código. Continúa en esta pestaña o reinícialo en el modelo.'):T('This opens a separate activity.','Se abrirá una actividad independiente.')}</p>
+ <div class="row">${b('dismiss',T('Cancel','Cancelar'),'lineBtn')}${b('open:'+code,T('Open','Abrir'),'go','id="confirmCode"')}</div>`)
+}
+function syncFast(v){
+ const c=v.c,r=B.read(c,v.t);
+ if(!$('moment'))return;
+ $('moment').textContent=clock(r.time)+' / '+clock(r.t0);
+ $('phase').value=String(Math.round(v.t*96));$('phase').setAttribute('aria-valuetext',clock(r.time));
+ $('probeLabel').textContent=probeDescription(c,v.t);
+ if($('phaseHead'))$('phaseHead').textContent=mm(r.probe,3);
+ if($('refValue')&&c[7]===0)$('refValue').textContent=mm(r.exact,3);
+ if($('graphHere')){
+  const marker=$('graphHere').querySelector('circle:last-child');
+  if(marker){marker.setAttribute('cx',48+584*v.t);marker.setAttribute('cy',132-12.6*r.probe);
+   marker.previousElementSibling.setAttribute('d','M'+(48+584*v.t)+' 27 V236')}
+ }
+}
+function metrics(v){
+ const c=v.c,r=B.read(c),active=c[7]===0?r.f:r.selected.Hz;
+ const rows=[[T('Base rate','Frecuencia base'),hz(r.f)],[T('Mode ','Modo ')+c[6],hz(r.selected.Hz)],[T('Speed','Rapidez'),num(r.v)+' m/s']];
+ $('meters').innerHTML=rows.map(([n,u])=>`<div class="stack brief"><span>${n}</span><strong>${u}</strong></div>`).join('');
+ $('currentLayer').textContent=layer(c[7])+(c[7]?(' · '+parameter(6)+' '+c[6]):'');
+ $('description').textContent=intro(c);
+}
+function feedbackView(v){
+ const status=statusKey(v),m=v.m,offer=S.suggest(book);
+ const data=feedback(v);
+ const pass=status==='match',shortcut=m&&m.i>=0&&m.i<J.activities.length-1?J.activities[m.i+1]:null;
+ const title=`<h2 id="feedbackTitle" tabindex="-1">${escapeHTML(data)}</h2>`;
+ $('badge').hidden=!v.ever;
+ $('feedback').innerHTML=(v.help&&m?`<div class="note"><p id="tip" tabindex="-1">${tr(m.clue)}</p></div>`:'')+
+ (!data?'':`<div class="note stack">${title}
+ ${pass?'<p>'+tr(m.why)+'</p>':m&&['again','different','first'].includes(status)?'<p>'+reconsider(v)+'</p>':''}
+ ${pass&&offer?`<div class="stack brief"><p>${offer.up?T('Two first checks fit without clues. Try a new group?','Acertaste dos veces a la primera sin pistas. ¿Probamos otro grupo?'):T('You used a clue or another try twice. Want a shorter step?','Dos veces usaste pista u otro intento. ¿Quieres un paso más corto?')}</p>
+ ${b('open:'+offer.job.code,tr(offer.job.title),'lineBtn','id="suggest"')}</div>`:''}
+ ${pass?`<div class="row compact">${shortcut?b('open:'+shortcut.code,T('Next','Siguiente')+shiftIcon(),'go','id="next"'):''}${b('nav:list',T('Choose a challenge','Elegir reto'),'lineBtn','id="other"')}</div>`:''}
+ </div>`)
+}
+function reconsider(v){
+ const c=v.c,m=v.m,r=B.read(c);
+ if(m.second&&(!v.pin||!m.goal(v.pin)))return T('When the first setup fits, pin it before making the next one.','Cuando el primer montaje cumpla, fíjalo antes de pasar al siguiente.');
+ if(v.status==='different')return T('Keep your pin. Which setting needs to change for the second design?','Conserva el montaje fijado. ¿Qué ajuste debe cambiar para el segundo diseño?');
+ if(m.i===17)return T('Distance from the target','Distancia al objetivo')+' · '+hz(Math.abs(128-r.f),4);
+ if(m.can.includes(0)||m.can.includes(1)||m.can.includes(2))return T('Your base rate','Tu frecuencia base')+' · '+hz(r.f,4)+'. '+T('Read each requirement before testing again.','Revisa cada condición antes de volver a probar.');
+ if(m.can.includes(5))return probeDescription(c,v.t)+'. '+T('Does it stay there through the entire cycle?','¿Permanece ahí durante todo el ciclo?');
+ if(m.can.includes(6))return T('You chose mode ','Elegiste el modo ')+c[6]+' · '+hz(r.selected.Hz)+' · '+distance(r.lambda);
+ return T('Adjust one control. Compare the new shape and try again.','Cambia un control. Compara la nueva forma y vuelve a intentarlo.')
+}
+function smallPair(v){
+ const p=v.pin,c=v.c;
+ if(!p)return '';
+ const changed=c.map((u,i)=>u===p[i]?null:`<p><b>${parameter(i)}</b> · ${value(i,p[i])} → ${value(i,u)}</p>`).filter(Boolean);
+ return `<section class="stack brief pinNote"><h2>${T('Pinned → now','Fijado → actual')}</h2>
+ <p>${hz(B.fundamental(p))} → ${hz(B.fundamental(c))}</p>
+ <div class="small">${changed.join('')||T('Same settings. Try a change.','Mismos ajustes. Prueba un cambio.')}</div>
+ <div class="row compact">${b('swap',T('Swap','Cambiar'),'lineBtn',as('swap')+disabled(B.same(p,c)))}${b('unpin',T('Unpin','Soltar'),'flat')}</div></section>`
+}
+function table(cols,rows,cls=''){
+ return `<table class="${cls}"><thead><tr>${cols.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead>
+ <tbody>${rows.map(([key,...cells])=>`<tr><th scope="row">${key}</th>${cells.map(e=>'<td>'+e+'</td>').join('')}</tr>`).join('')}</tbody></table>`
+}
+function modes(v){
+ const c=v.c,r=B.read(c);
+ const desc=T('Read one row per mode. The three signed values are the pluck coefficient, contribution used in the chosen view and contribution at the probe. All are in millimeters at release.','Lee una fila por modo. Los valores con signo dan el coeficiente de la pulsación, el aporte en la vista elegida y el aporte en el indicador. Se expresan en milímetros al soltar.');
+ return `<div class="stack"><p>${desc}</p>
+ <div class="rows">${r.s.map(k=>`<div class="modeRow${c[6]===k.n?' current':''}">
+ <strong>${parameter(6)} ${k.n} · ${hz(k.Hz)}</strong>
+ <span>${T('Pluck','Pulso')} ${mm(k.pluck,4)}</span><span>${T('View','Vista')} ${mm(k.active,4)}</span>
+ <span>${parameter(5)} ${mm(k.probe,4)}</span>
+ <span class="small">${k.missing?T('Pluck at node','Pulsación en nodo'):T('Pluck off node','Pulsación fuera de nodo')} · ${k.node?T('Probe at node','Indicador en nodo'):T('Probe off node','Indicador fuera de nodo')}</span></div>`).join('')}</div>
+ <p>${T('The pluck control moves in twelfths. Each available point is a node of mode 12. Try Pure mode in Build to see mode 12 independently.','La pulsación avanza en doceavos. Cada punto disponible es nodo del modo 12. En Crear elige Modo puro para ver el modo 12 por separado.')}</p></div>`
+}
+const metricTitles=()=>[T('Base rate','Frecuencia base'),T('Selected mode','Modo elegido'),T('Wave speed','Rapidez de onda'),T('Mode wavelength','Longitud de onda del modo'),T('Base period','Periodo base'),T('Pluck coefficient','Coeficiente de pulsación'),T('Mode in this view','Modo en esta vista'),T('Mode at probe','Modo en el indicador'),T('Probe displacement RMS','Desplazamiento eficaz')];
+function parts(v){
+ const c=v.c,r=B.read(c),given=v.pin? [v.pin,c]:[c];
+ const data=given.map(x=>readings(x,true));
+ const rows=c.map((_,i)=>[parameter(i),...given.map(u=>display(i,u[i]))]).concat(metricTitles().map((key,i)=>[key,...data.map(l=>l[i])]));
+ return `<div class="stack">
+ ${table([T('Reading','Medida'),...(v.pin?[T('Pinned','Fijado')]:[]),T('Now','Ahora')],rows)}
+ <p><strong>${T('From tension to frequency','De tensión a frecuencia')}</strong></p>
+ <div class="math">
+ <p>v = √(T / μ) = √(${c[1]} / ${num(c[2]/1000,6)}) ≈ ${num(r.v,3)} m/s</p>
+ <p>f₁ = v / (2L) ≈ ${num(r.v,3)} / (2 × ${num(c[0]/100)}) ≈ ${hz(r.f)}</p>
+ <p>f${String(c[6]).split('').map(n=>'₀₁₂₃₄₅₆₇₈₉'[n]).join('')} = ${c[6]} × f₁ ≈ ${hz(r.selected.Hz)}</p>
+ <p>λ = 2L / n ≈ ${num(r.lambda,3)} cm</p></div>
+ <p>${T('L is length in meters. T is tension in newtons. μ is mass in kilograms per meter. Mode number n counts half waves. Rounded labels never decide a match.','L es longitud en metros. T es tensión en newtons. μ es masa en kilogramos por metro. El modo n cuenta medias ondas. Se comprueba con valores sin redondear.')}</p>
+ <p>${T('RMS measures the typical distance from the center line over one cycle. A zero value means the probe never moves in this view.','El valor eficaz resume la separación respecto al centro durante un ciclo. Si es cero, el indicador no se mueve en esta vista.')}</p></div>`
+}
+function panels(v){
+ const c=v.c,r=B.read(c,v.t);
+ $('timeTrace').innerHTML=`<div class="line"><h3>${T('One base cycle','Un ciclo base')}</h3><strong id="phaseHead">${mm(r.probe,3)}</strong></div>
+ <div id="graphHere" class="chart">${A.chart(c,v.t,v.pin)}</div>
+ <p>${T('The horizontal line is time measured in fractions of a cycle. The height is the probe’s displacement. The dot shows now.','El eje horizontal muestra el tiempo en fracciones de ciclo. La altura indica el desplazamiento en el punto medido. El punto señala el instante actual.')}</p>
+ ${r.rest?'<p><strong>'+T('The probe remains still throughout.','El indicador está quieto todo el tiempo.')+'</strong></p>':''}
+ ${v.pin?'<p class="small">'+T('The dashed line is the pin. Each curve spans its own base period. Equal fractions may correspond to different times.','La línea discontinua indica el montaje fijado. Cada curva ocupa su propio periodo base. La misma fracción puede indicar tiempos distintos.')+'</p>':''}
+ ${c[7]===0?'<p class="small">'+T('Ideal corners before the 12-mode approximation','Perfil ideal antes de aproximar con 12 modos')+' · <span id="refValue">'+mm(r.exact,3)+'</span></p>':''}`;
+ $('partialPlot').innerHTML=`<div class="line"><h3>${T('Which modes contribute?','¿Qué modos intervienen?')}</h3><strong>${T('Mode ','Modo ')+c[6]} · ${mm(r.selected.active,4)}</strong></div>
+ <div class="chart">${A.spectrum(c,v.pin)}</div>
+ <p>${T('The bars show how much each mode contributes to the string at release. The sign sets its starting direction. An open dot means zero.','Las barras indican el aporte de cada modo a la cuerda al soltar. El signo da la dirección inicial. Un círculo vacío indica cero.')}</p>
+ <p class="small">${T('Height uses a square-root scale to show tiny contributions. The underline marks the chosen mode. Read the numbers below.','La altura usa una escala de raíz cuadrada para mostrar aportes pequeños. La raya marca el modo elegido. Consulta las cifras debajo.')}</p>
+ ${v.pin?'<p class="small">'+T('The thinner gray strokes are pinned.','Las líneas grises finas son del montaje fijado.')+'</p>':''}`;
+ $('fullModes').innerHTML=modes(v);$('allParts').innerHTML=parts(v)
+}
+function sync(v){
+ if(area!=='lab'||!$('meters'))return;
+ metrics(v);feedbackView(v);
+ for(const i of v.can){
+  const t=$('set'+i),x=v.c[i],opts=B.presets[i];
+  if(!t)continue;
+  t.value=String(x);
+  if(t.type==='range'){
+   $('read'+i).textContent=display(i,x);t.setAttribute('aria-valuetext',display(i,x));
+   $('minus'+i).disabled=x===opts[0];$('plus'+i).disabled=x===opts.at(-1)
+  }
+ }
+ $('undo').disabled=!v.history.length;$('redo').disabled=!v.future.length;
+ $('pinned').innerHTML=smallPair(v);
+ panels(v);syncFast(v);scene?.choice();scene?.paint()
+}
+function csv(v){
+ const c=v.c,rows=[['series','length_cm','tension_N','mass_g_per_m','pull_twelfths','height_mm','probe_24ths','mode','view','base_Hz','period_ms','sample','time_ms','displacement_mm','ideal_pluck_mm']];
+ for(const [k,x] of [c,...(v.pin?[v.pin]:[])].entries()){
+  const f=B.fundamental(x),wave=B.point(x,x[5]/24);
+  for(let i=0;i<=96;i++){
+   const t=i/96;
+   rows.push([k+1,...x,f,1000/f,i,1000/f*t,wave(t),x[7]===0?B.exact(x,x[5]/24,t):''].map(y=>typeof y==='number'?+y.toFixed(8):y))
+  }
+ }
+ return rows.map(fmt=>fmt.join(',')).join('\r\n')+'\r\n'
+}
+let keys=false,restoreFocus=null;
+function profile(c){
+ const r=B.read(c);
+ return `<p>${parameter(0)} ${distance(c[0])} · ${parameter(1)} ${c[1]} N · ${parameter(2)} ${num(c[2])} g/m</p>
+ <p>${parameter(3)} ${value(3,c[3])} · ${parameter(4)} ${mm(c[4])} · ${parameter(5)} ${value(5,c[5])} · ${parameter(6)} ${c[6]} · ${layer(c[7])}</p>
+ <p>${T('Base','Base')} ${hz(r.f)} · ${T('Selected','Elegido')} ${hz(r.selected.Hz)} · v ≈ ${num(r.v,3)} m/s · λ ≈ ${distance(r.lambda)}</p>`
+}
+function page(v,teacher=false){
+ const m=v.m,c=m?m.initial:B.start,blank=n=>'<div class="rule"></div>'.repeat(n);
+ const code=entryCode(v);
+ const header=`<div class="stamp"><strong>EdTech · ${title()} · ${teacher?T('Teacher key','Clave docente'):T('Investigation','Investigación')}</strong>
+ <span>${code}</span></div>
+ <h1>${aim(m)}</h1>
+ <p class="paperTask">${m?tr(m.ask):T('Choose one setting. Predict what changes and what stays the same.','Elige un ajuste. Predice qué cambia y qué se mantiene.')}</p>
+ <figure>${A.shape(c,0,true)}<figcaption>${T('Starting model. The ring marks the probe. Height is enlarged.','Modelo inicial. El círculo marca el indicador. Altura ampliada.')}</figcaption></figure>
+ ${profile(c)}`;
+ const permitted=v.can.map(parameter).join(' · ');
+ const solution=()=>{
+  const sample=m?J.example(m):null,held=m?.second?sample:null;
+  const pick=sample?(held?J.example(m,held):sample):B.change(c,0,100);
+  if(!pick||m&&J.result(m,pick,held)!=='match')throw Error('Missing worked example');
+  return `<h2>${T('One way to test it','Una manera de probar')}</h2>
+  ${held?'<p><b>'+T('Pin first','Fija primero')+'</b></p>'+profile(held):''}
+  ${!held?'':'<p><b>'+T('Then use','Después usa')+'</b></p>'}
+  ${profile(pick)}
+  <h2>${T('Evidence to listen for','Qué observar en la explicación')}</h2>
+  <p>${m?tr(m.why):T('Doubling the length changes the base reading from 100 Hz to 50 Hz. Wave speed stays at 100 m/s. Which two readings let you check that claim?','Al duplicar la longitud, la frecuencia base cambia de 100 Hz a 50 Hz. La rapidez se mantiene en 100 m/s. ¿Qué lecturas te permiten comprobarlo?')}</p>
+  <p>${m?tr(m.clue):T('Ask why one quiet measuring point does not prove that the entire string is still.','Pregunta por qué un punto quieto no demuestra que toda la cuerda esté quieta.')}</p>
+  ${m?.second?'':`<h2>${T('Push further','Para profundizar')}</h2><p>${T('Which change preserves the reading? Ask for a counterexample or a reason it cannot occur with these controls.','¿Qué cambio conserva la lectura? Pide un contraejemplo o una razón por la que sea imposible con estos controles.')}</p>`}`
+ };
+ const prompt=`<h2>${T('1 · Predict','1 · Predice')}</h2>
+ <p>${T('What would you change first? Available controls','¿Qué cambiarías primero? Ajustes disponibles')} · ${permitted}.</p>${blank(2)}
+ <h2>${T('2 · Make a test','2 · Haz una prueba')}</h2>
+ <p>${T('Draw the new wave or record a setting and a reading. Try a second setup. Circle one difference.','Dibuja la nueva onda o anota un ajuste y una lectura. Prueba un segundo montaje y marca una diferencia.')}</p>${blank(3)}
+ <h2>${T('3 · Explain','3 · Explica')}</h2>
+ <p>${T('Which result supports your idea? Tell a partner, point or sketch.','¿Qué resultado apoya tu idea? Explícalo, señala o dibuja.')}</p>${blank(2)}`;
+ return `<article class="leaf">${header}${teacher?solution():prompt}
+ <p class="paperNote">${T('Use the code under Teach. Only virtual settings. No sound needed.','Usa el código en Enseñar. Ajustes solo virtuales. No se necesita sonido.')}</p></article>`
+}
+function preparePrint(){
+ if($('sheet').open){restoreFocus=document.activeElement;$('sheet').close()}
+ scene?.pause();audio.stop();
+ if(!$('printout').childElementCount)$('printout').innerHTML=page(now(),keys)
+}
+function endPrint(){
+ $('printout').replaceChildren();keys=false;
+ const last=restoreFocus;restoreFocus=null;
+ if(last?.isConnected&&$('sheet').contains(last)&&!$('sheet').open){$('sheet').showModal();last.focus({preventScroll:true})}
+}
+function printPage(key){
+ keys=key;
+ try{preparePrint();window.print()}finally{endPrint()}
+}
+function mount(v){
+ const world=$('world'),canvas=$('solid'),drawing=$('two'),button=$('vr');
+ const listeners=[];
+ const on=(el,type,fn,option=false)=>{
+  el.addEventListener(type,fn,option);listeners.push(()=>el.removeEventListener(type,fn,option))
+ };
+ let gone=false,drag=null,xr=null,gl=null,frame=0,since=null,progress=0;
+ let oneCycle=false;
+ const alive=()=>!gone&&v===now()&&canvas.isConnected;
+ function stopVR(){
+  xr?.close();xr=null;button.hidden=true;button.disabled=false;$('vrText').hidden=true
+ }
+ function tellVR(key){
+  if(!alive())return;
+  if(key==='ready'&&v.rolling)pause();
+  const note=$('vrText');note.hidden=false;
+  note.textContent=key==='failed'?T('VR could not start. Keep using this screen.','No se pudo iniciar la RV. Sigue en esta pantalla.'):
+   v.pick==='hand'?T('In VR, select the grip point and height above the line. The front triangle releases one cycle. The arrows move time.','En RV selecciona el punto de agarre y la altura sobre la línea. El triángulo inicia un ciclo. Las flechas cambian el tiempo.'):
+   T('In VR, point at the string to set the chosen probe or pluck. The two front arrows step through time.','En RV apunta a la cuerda para mover el control elegido. Las flechas delanteras ajustan el tiempo.')
+ }
+ function paint(){
+  if(!alive()||xr?.active())return;
+  if(v.flat||!gl)drawing.innerHTML=A.shape(v.c,v.t,false,true,v.pick==='hand');
+  else R.render(gl,canvas,v)
+ }
+ function pause(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;since=null;progress=0;oneCycle=false;v.rolling=false;
+  if(!alive())return;
+  if($('launch'))$('launch').textContent=T('Release once','Soltar una vez');
+  $('play').textContent=T('Slow play','Ver despacio');$('play').setAttribute('aria-pressed','false');
+  syncFast(v);if(v.pick==='hand')paint()
+ }
+ function advance(stamp){
+  if(!v.rolling)return;
+  if(stamp===null||!Number.isFinite(stamp)){pause();return}
+  if(since==null)since=stamp;
+  const step=Math.min(Math.max(0,stamp-since),110)/6000;
+  since=stamp;progress+=step;
+  const next=v.t+step;
+  v.t=next>1?next-1:next;
+  if(progress>=(oneCycle?1:2)){
+   if(oneCycle)v.t=0;pause();paint();return
+  }
+  paint();syncFast(v)
+ }
+ function tick(stamp){
+  if(!alive()||!frame||xr?.active()||document.hidden){pause();return}
+  advance(stamp);
+  if(v.rolling)frame=requestAnimationFrame(tick)
+ }
+ function run(single){
+  if(v.rolling){pause();return}
+  if(!alive()||single&&v.pick!=='hand')return;
+  oneCycle=single;v.rolling=true;
+  if(single)v.t=0;
+  if($('launch'))$('launch').textContent=T('Pause','Pausa');
+  $('play').textContent=T('Pause','Pausa');$('play').setAttribute('aria-pressed','true');
+  if(!xr?.active())frame=requestAnimationFrame(tick)
+ }
+ function play(){run(false)}
+ function once(){run(true)}
+ function step(by){
+  pause();S.nudge(v,by);paint();syncFast(v)
+ }
+ function goAt(index,record=true){
+  const i=v.pick==='pluck'?3:5;if(!v.can.includes(i)||v.pick==='view')return false;
+  const k=i===3?Math.max(1,Math.min(11,Math.round(index/2))):index;
+  if(!S.edit(v,i,k,record))return false;
+  audio.stop();sync(v);return true
+ }
+ function pull(hit,record=false){
+  if(!hit||v.pick!=='hand'||v.m)return;
+  const h=hit.height??((hit.pos?.[1]-R.line)/R.ht);
+  const c=B.pull(v.c,hit.id,h);if(!c)return;
+  const before=S.snap(v);v.t=0;
+  if(!B.same(c,v.c)){
+   audio.stop();S.edit(v,3,c[3],false);S.edit(v,4,c[4],false);
+   if(record)S.keep(v,before);
+   sync(v)
+  }else{syncFast(v);paint()}
+ }
+ function aim(k,pos){
+  if(k===-2||k===-3){step(k===-2?-1:1);return}
+  if(k===-4){once();return}
+  pause();
+  if(v.pick==='hand'){pull({id:k,pos},true);return}
+  goAt(k)
+ }
+ function startVR(){
+  if(gl&&!v.flat&&!xr&&alive()){
+   xr=BlockXR.attach({renderer:gl,button,alive,say:tellVR,state:()=>v,act:aim,update:paint,pick:R.xrPick,roomScale:.039,advance})
+  }
+ }
+ function choice(){
+  if(v.pick==='hand'&&v.c[7]!==0)v.pick='probe';
+  if($('handPanel')){
+   $('handPanel').hidden=v.pick!=='hand';
+   $('handHint').hidden=v.c[7]===0;
+   $('handValues').textContent=parameter(3)+' · '+value(3,v.c[3])+' · '+mm(v.c[4])
+  }
+  for(const key of ['probe','pluck','view','hand']){
+   const el=$('role'+key);
+   if(!el)continue;
+   el.setAttribute('aria-pressed',String(key===v.pick));el.disabled=key==='view'&&(!gl||v.flat)||key==='hand'&&v.c[7]!==0
+  }
+  world.dataset.drag=v.pick;
+  $('maneuver').hidden=(!gl||v.flat)&&v.pick==='view'
+ }
+ function show(){
+  if(!alive())return;
+  const flat=v.flat||!gl;
+  canvas.hidden=flat;drawing.hidden=!flat;
+  $('flat').hidden=!gl;
+  $('flat').textContent=flat?T('See 3D','Ver 3D'):T('Drawing','Dibujo');
+  $('lens').textContent=flat?T('Flat view','Vista plana'):T('3D · String','3D · Cuerda');
+  $('turns').hidden=flat;
+  if(flat){
+   stopVR();
+   if(v.pick==='view')v.pick=v.can.includes(5)?'probe':v.can.includes(3)?'pluck':'view'
+  }else startVR();
+  choice();paint()
+ }
+ function initGL(){try{gl=motorScene.make(canvas,R.scene,true)}catch{gl=null}}
+ function locate(e,loose=false){
+  const box=world.getBoundingClientRect();
+  const x=e.clientX-box.left,y=e.clientY-box.top;
+  if(!v.flat&&gl)return R.pointer(v,box.width,box.height,x,y,loose);
+  const graphic=drawing.querySelector('svg');if(!graphic)return null;
+  const map=graphic.getScreenCTM();if(!map||!map.a||!map.d)return null;
+  const xDraw=(e.clientX-map.e)/map.a,yDraw=(e.clientY-map.f)/map.d;
+  if(!loose&&(xDraw<27||xDraw>653||yDraw<0||yDraw>305))return null;
+  return {id:Math.max(0,Math.min(24,Math.round(24*(xDraw-48)/584))),height:(141-yDraw)/13}
+ }
+ function down(e){
+  if(drag||e.button!==0||!e.isPrimary||!alive()||xr?.active())return;
+  const hit=locate(e);
+  if(hit?.id<0){aim(hit.id,hit.pos);return}
+  if(v.pick!=='view'&&!hit||v.pick==='view'&&(v.flat||!gl))return;
+  pause();
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:v.yaw,tilt:v.tilt,before:S.snap(v)};
+  try{world.setPointerCapture(e.pointerId)}catch{}
+  if(v.pick==='hand')pull(hit);
+  else if(hit&&v.pick!=='view')goAt(hit.id,false)
+ }
+ function move(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  if(v.pick==='view'){
+   R.orient(v,drag.yaw+3*(e.clientX-drag.x)/world.clientWidth,drag.tilt+1.75*(e.clientY-drag.y)/world.clientHeight);paint()
+  }else{
+   const hit=locate(e,true);if(v.pick==='hand')pull(hit);else if(hit)goAt(hit.id,false)
+  }
+ }
+ function release(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const x=drag;drag=null;
+  if(e.type==='pointercancel'){Object.assign(v,x.before);R.orient(v,x.yaw,x.tilt);sync(v);return}
+  if(S.keep(v,x.before)){
+   sync(v);
+   const i=v.pick==='pluck'?3:5;
+   say(v.pick==='hand'?$('handValues').textContent:parameter(i)+' · '+display(i,v.c[i]))
+  }
+ }
+ function turn(k){
+  const pos=k==='front'?[0,0]:k==='reset'?[-.09,.19]:[v.yaw+(k==='left'?-.19:k==='right'?.19:0),v.tilt+(k==='up'?.13:k==='down'?-.13:0)];
+  R.orient(v,...pos);paint()
+ }
+ function pick(k){
+  if(k==='view'&&(!gl||v.flat)||k==='pluck'&&!v.can.includes(3)||k==='probe'&&!v.can.includes(5))return;
+  if(k==='hand'&&(v.m||v.c[7]!==0))return;
+  pause();v.pick=k;choice();paint();if(!button.hidden)tellVR('ready');
+  if(k==='hand'){focus('launch');say($('handPanel').textContent)}
+ }
+ function close(){
+  if(gone)return;pause();gone=true;listeners.forEach(off=>off());size.disconnect();
+  stopVR();gl?.dispose();gl=null
+ }
+ const layout=$('instrument').parentElement;
+ function fit(){
+  if(!alive())return;
+  const narrow=getComputedStyle(layout).getPropertyValue('--compact').trim()==='yes';
+  const parent=narrow?$('lead'):$('controls');
+  if($('task').parentElement!==parent){
+   if(narrow){$('lead').append($('task'));$('controls').append($('slot'))}
+   else {$('promptHead').after($('task'));$('lead').after($('slot'))}
+  }
+  const el=$('instrument');el.classList.toggle('fixedBench',!narrow&&el.offsetHeight<=innerHeight-28);
+ }
+ const size=new ResizeObserver(()=>{paint();fit()});size.observe(world);size.observe($('instrument'));
+ on(window,'resize',fit);fit();
+ on(world,'pointerdown',down);on(world,'pointermove',move);
+ for(const type of ['pointercancel','lostpointercapture','pointerup'])on(world,type,release);
+ on(document,'visibilitychange',()=>{if(document.hidden){pause();audio.stop()}});
+ on(canvas,'webglcontextlost',e=>{e.preventDefault();pause();stopVR();gl=null;show()});
+ on(canvas,'webglcontextrestored',()=>{if(alive()){initGL();show()}});
+ on(button,'click',()=>{pause();audio.stop()});
+ initGL();show();
+ return {paint,pause,play,once,pick,show,turn,step,close,choice,active:()=>!!v.rolling}
+}
+let previousLab=S.find(init)?init:S.first;
+function save(name,bytes,type='text/html;charset=utf-8'){
+ const a=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([bytes],{type}));
+ a.href=url;a.hidden=true;a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),36000)
+}
+function download(code){
+ if(!S.known(code)||code===S.free)return;
+ const html=pages[+es].replace('__ENTRY__',code).replace('__APP__',()=>bytes)+'\n';
+ save(T('String-','Cuerda-')+code+'.html',html)
+}
+function render(place='top',hold=false){
+ const keep=hold?Array.from(document.querySelectorAll('details[open]')).map(x=>x.id):[];
+ closeBox();audio.stop();scene?.close();scene=null;chrome();
+ $('main').innerHTML=area==='lab'?lab():area==='list'?listPage():teachPage();
+ if(area==='lab'){scene=mount(now());sync(now())}
+ for(const id of keep)if(id&&$(id))$(id).open=true;
+ if(!hold)window.scrollTo(0,0);
+ if(place)focus(place,hold)
+}
+function choose(id){
+ if(!S.use(book,id))return;
+ if(now().m)previousLab=book.current;
+ area='lab';render()
+}
+function go(dest){
+ if(dest==='free')return choose(S.free);
+ if(dest==='lab')return choose(previousLab);
+ if(dest==='return'){area='lab';return render()}
+ if(!['give','list'].includes(dest))return;
+ area=dest;render()
+}
+function inputChanged(v,i,x){
+ scene?.pause();audio.stop();
+ if(S.edit(v,i,x))sync(v)
+}
+function update(id){
+ const v=now();
+ sync(v);
+ if(id)focus(id)
+}
+function handle(key){
+ const [cmd,arg]=key.split(':'),n=Number(arg),v=now();
+ switch(cmd){
+  case 'nav':return go(arg);
+  case 'open':return choose(arg);
+  case 'lang':es=!es;return render('language',true);
+  case 'size':typeSize=typeSize===150?100:typeSize+25;return render('size',true);
+  case 'dismiss':return closeBox();
+  case 'steps':return directions(v,0);
+  case 'slide':return directions(v,v.reading+n);
+  case 'help':return instructions();
+  case 'limits':return theory();
+  case 'share':return shareModel(v);
+  case 'give':return download(arg);
+  case 'sel':$('setupCode').select();return;
+  case 'csv':return save(T('Probe-reading','Lectura-del-indicador')+'.csv',csv(v),'text/csv;charset=utf-8');
+  case 'backToTop':window.scrollTo(0,0);return focus('top');
+  case 'detail':$('dataTitle').scrollIntoView({block:'start'});return focus('dataTitle');
+  case 'play':return scene?.play();
+  case 'launch':return scene?.once();
+  case 'home':scene.pause();S.time(v,0);scene.paint();syncFast(v);return;
+  case 'step':return scene.step(n);
+  case 'hear':return audio.listen(v.c.slice());
+  case 'turn':return scene.turn(arg);
+  case 'pick':return scene.pick(arg);
+  case 'flat':scene.pause();v.flat=!v.flat;scene.show();return;
+  case 'minus':case 'plus':{
+   const values=B.presets[n],x=values[values.indexOf(v.c[n])+(cmd==='plus'?1:-1)];
+   inputChanged(v,n,x);
+   if($(cmd+n)?.disabled)focus('set'+n);
+   say(parameter(n)+' · '+display(n,v.c[n]));return
+  }
+  case 'hint':scene.pause();S.help(v);feedbackView(v);return focus('tip');
+  case 'check':scene.pause();S.check(book);feedbackView(v);return focus('feedbackTitle');
+  case 'pin':scene.pause();S.hold(v);sync(v);say(feedback(v));return;
+  case 'swap':case 'unpin':
+   scene.pause();audio.stop();S[cmd](v);return update('pin');
+  case 'undo':case 'redo':
+   scene.pause();audio.stop();S.history(v,cmd==='undo');sync(v);
+   if($(cmd).disabled)focus(cmd==='undo'?'redo':'undo');say(T('Setup updated','Montaje actualizado'));return;
+  case 'reset':scene.pause();audio.stop();S.reset(v);sync(v);say(T('Starting model restored. Undo is available after a change.','Se recuperó el modelo inicial. Puedes deshacer los cambios.'));return;
+  case 'freeCopy':S.move(book,v.c,S.free);return choose(S.free);
+  case 'band':selectedBand=n;return render('band'+(n+1),true);
+  case 'offers':book.help=!book.help;return render('suggestions',true);
+  case 'clear':typed='';return render('ticket',true);
+  case 'preview':return previewCode();
+  case 'print':return printPage(false);
+  case 'guide':return showBox(T('Print a teacher key?','¿Imprimir la clave docente?'),`<p>${T('This includes an example answer for the active question. Keep it separate from the learner’s blank sheet.','Incluye una respuesta de ejemplo de la pregunta activa. Guárdala aparte de la ficha en blanco.')}</p><div class="row">${b('dismiss',T('Cancel','Cancelar'),'lineBtn')}${b('key',T('Print key','Imprimir clave'),'go')}</div>`);
+  case 'key':closeBox();return printPage(true);
+ }
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-do]');
+ if(!btn||btn.disabled||btn.closest('[hidden]')||$('sheet').open&&!$('sheet').contains(btn)||btn.id==='vr')return;
+ handle(btn.dataset.do)
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='ticket'){typed=el.value;el.removeAttribute('aria-invalid');return}
+ if(el.id==='phase'){const step=Number(el.value);scene.pause();S.time(now(),step/96);scene.paint();syncFast(now());return}
+ if(el.dataset.setting!==undefined&&el.type==='range')inputChanged(now(),+el.dataset.setting,+el.value)
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.id==='lesson'){choose(el.value);return}
+ if(el.id==='briefKind'||el.id==='briefValue'){
+  if(el.id==='briefKind')draft=[+el.value,G.pool[+el.value][0]];
+  else draft[1]=+el.value;
+  render(el.id,true);say($('newQuestion').textContent);return
+ }
+ if(el.dataset.setting!==undefined&&el.type!=='range')inputChanged(now(),+el.dataset.setting,+el.value)
+});
+document.addEventListener('keydown',e=>{
+ if($('sheet').open)return;
+ if(e.key==='Enter'&&e.target.id==='ticket'){e.preventDefault();previewCode()}
+ if(e.key==='Escape'&&scene){scene.pause();audio.stop()}
+});
+$('sheet').addEventListener('cancel',e=>{e.preventDefault();closeBox()});
+window.addEventListener('pagehide',()=>{scene?.pause();audio.stop()});
+window.addEventListener('beforeprint',preparePrint);
+window.addEventListener('afterprint',endPrint);
+render('');
+})();
+</script>
+<footer class="edRelease" lang="en"><nav aria-label="EdTech library"><a href="../../Learn.html">Learning library · <span lang="es">Biblioteca</span></a> &nbsp; <a href="https://github.com/graytomas11-crypto/open-public-good-tools">GitHub</a></nav>
+<strong>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</strong><br>Save this page with Ctrl+S or Cmd+S. For print materials, get the ZIP from the library.
+<br><span lang="es">Guarda esta página con Ctrl+S o Cmd+S. El ZIP incluye material para imprimir.</span></footer>
+</body>
+</html>

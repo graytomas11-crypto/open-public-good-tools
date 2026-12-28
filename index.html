@@ -365,7 +365,8 @@ body:has(dialog[open]) { overflow:hidden }
 #edtech {display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between;padding:clamp(1.4rem,3vw,2.4rem);color:white;background:#131313;border-radius:1.2rem;margin:0 0 2rem}
 #edtech h2 {font:700 clamp(2rem,4vw,3rem)/1.15 system-ui,sans-serif;letter-spacing:-.05em;margin:0;color:inherit}
 #edtech p {max-width:52ch;margin:.7em 0 0;color:#eee}
-#edtech .edlinks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));flex:1 1 22rem;gap:.4rem 1rem;max-width:29rem;align-items:center}
+#edtech .edlinks .library-link {grid-column:1/-1;flex-wrap:wrap;gap:.12em .4em}
+#edtech .edlinks {min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));flex:1 1 22rem;gap:.4rem 1rem;max-width:29rem;align-items:center}
 #edtech a {display:flex;gap:.75em;align-items:center;justify-content:center;min-height:44px;font:600 .96rem/1.4 system-ui,sans-serif;color:white;text-align:center}
 #edtech a:focus-visible {outline:3px solid white;outline-offset:3px}
 #edtech .edopen {border-radius:.6rem;background:white;color:#121212;padding:.7rem 1rem;text-decoration:none}
@@ -538,6 +539,7 @@ body:has(dialog[open]) { overflow:hidden }
       <p>Start a four-week homeschool pilot or follow your curiosity through 12 subjects, from storytelling to quantum computing.</p>
     </div>
     <div class="edlinks">
+      <a class="edopen library-link" href="edtech/Learn.html">Learning library · <span lang="es">Biblioteca</span></a>
       <a class="edopen" href="edtech/Home-learning.html">Open EdTech <span aria-hidden="true">↗</span></a>
       <a href="edtech/Home-learning-pilot.zip" download>Offline kit (ZIP)</a>
       <a href="edtech/Family-guide.pdf">Family guide (PDF)</a>

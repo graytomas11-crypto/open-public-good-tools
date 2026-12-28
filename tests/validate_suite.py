@@ -57,7 +57,7 @@ PRINT_FILES = {name for name in EDTECH_FILES if name.endswith(".pdf")} | {
 ASSET_TAGS = {"script", "img", "iframe", "embed", "audio", "video", "source", "track", "image"}
 NETWORK_CODE = re.compile(
     r"\b(?:fetch|importScripts|WebSocket|EventSource|XMLHttpRequest|sendBeacon|Worker|SharedWorker)\s*\("
-    r"""|\bimport\b\s*(?:\(|['"]|[\w{*])|\bfrom\s*['"]https?://"""
+    r"""|\bimport\s*\(|(?<!['"\x60])\bimport\s*(?:['"]|[\w{*][^;\r\n]{0,200}?\bfrom\s*['"])|\bfrom\s*['"]https?://"""
 )
 CSS_URL = re.compile(r"""(?:@import\b|url\s*\(\s*['"]?(?!data:))""", re.I)
 REFERENCE_ATTRS = ("for", "aria-labelledby", "aria-describedby", "aria-controls", "aria-errormessage")
@@ -65,6 +65,23 @@ SITE = "https://graytomas11-crypto.github.io/open-public-good-tools/"
 REPO = "https://github.com/graytomas11-crypto/open-public-good-tools"
 ARCHIVE = REPO + "/archive/refs/heads/main.zip"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+
+
+LEARN = ROOT / "edtech" / "learn"
+KIT_URL = REPO + "/releases/download/edtech-2026-12-28/"
+KIT_MANIFEST = ROOT / "edtech" / "checksums.txt"
+
+
+def lesson_kits():
+    files = {}
+    for line in KIT_MANIFEST.read_text().splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  ([a-zA-Z0-9-]+\.zip)", line)
+        if not match or match[2] in files:
+            raise ValueError("invalid or duplicate kit checksum")
+        files[match[2]] = match[1]
+    if len(files) != 30:
+        raise ValueError("expected 30 library downloads")
+    return files
 
 
 class Document(HTMLParser):
@@ -112,6 +129,8 @@ class Document(HTMLParser):
             self.check(not key.startswith("on"), f"inline handler {key} bypasses script checks", line)
         if "style" in a:
             self.check(not CSS_URL.search(a["style"]), "external style dependency", line)
+        if tag == "main" and a.get("id"):
+            self.main_id = a["id"]
         if tag == "html":
             self.check(bool(a.get("lang", "").strip()), "missing document language", line)
         if tag == "meta":
@@ -176,7 +195,7 @@ class Document(HTMLParser):
         self.check(not self.active, f"unclosed block {self.active}")
         self.check("connect-src 'none'" in self.meta.get("content-security-policy", ""),
                    "missing offline connection policy")
-        self.check("#main" in self.links, "missing skip link")
+        self.check("#" + getattr(self, "main_id", "main") in self.links, "missing skip link")
         for key, ref, line in self.refs:
             self.check(ref in self.ids, f"{key} points to missing ID {ref}", line)
 
@@ -191,7 +210,7 @@ class Document(HTMLParser):
                 continue
             self.check(kind in ("", "text/javascript", "application/javascript", "module"),
                        f"unrecognized script type {kind}", line)
-            self.check(not NETWORK_CODE.search(source), f"possible network dependency in script {n}", line)
+            self.check(not NETWORK_CODE.search(source) and not (kind == "module" and re.search(r"\bimport\b", source)), f"possible network dependency in script {n}", line)
             cmd = ["node", "--check"]
             if kind == "module":
                 cmd += ["--input-type=module"]
@@ -233,7 +252,9 @@ class Document(HTMLParser):
         for href in self.links:
             parts = urlsplit(href)
             if parts.scheme or parts.netloc:
-                self.check(href in {REPO, ARCHIVE}, f"unexpected external navigation target {href}")
+                library = self.path == ROOT / "edtech" / "Learn.html"
+                self.check(href in {REPO, ARCHIVE} or
+                           (library and href in {KIT_URL + f for f in lesson_kits()}), f"unexpected external navigation target {href}")
                 continue
             self.check(not parts.path.startswith("/") and "\\" not in parts.path,
                        f"deployment-specific link {href}")
@@ -281,6 +302,20 @@ def check_public_files(pages):
             problems.append(f"missing PDF structure tags: {name}")
     for name in EDTECH_KITS:
         problems.extend(check_edtech_kit(name, ROOT / name))
+    library = ROOT / "edtech" / "Learn.html"
+    if library not in pages or "edtech/Learn.html" not in pages[ROOT / "index.html"].links:
+        problems.append("missing learning library or hub link")
+    else:
+        downloads = [url for url in pages[library].links if url.startswith(KIT_URL)]
+        if Counter(downloads) != Counter(KIT_URL + f for f in lesson_kits()):
+            problems.append("missing or duplicate library downloads")
+        for app in LEARN.rglob("*.html"):
+            if app.relative_to(library.parent).as_posix() not in pages[library].links:
+                problems.append(f"unlinked activity {app.name}")
+        for pdf in LEARN.rglob("*.pdf"):
+            data = pdf.read_bytes()
+            if not data.startswith(b"%PDF-") or not data.rstrip().endswith(b"%%EOF"):
+                problems.append(f"incomplete activity PDF {pdf.name}")
     robots, sitemap = ROOT/"robots.txt", ROOT/"sitemap.xml"
     expected = ["User-agent: *", "Allow: /", "Sitemap: "+SITE+"sitemap.xml"]
     if not robots.is_file() or robots.read_text(encoding="utf-8").strip().splitlines() != expected:

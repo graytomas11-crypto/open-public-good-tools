@@ -1,0 +1,2286 @@
+<!doctype html>
+<html lang="es" data-challenge="new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Elevador hidráulico · EdTech</title>
+<meta name="robots" content="index, follow">
+<meta name="description" content="Compara pistones. ¿Cómo cambia la distancia de elevación cuando cambias la fuerza?">
+<meta property="og:title" content="Elevador hidráulico · EdTech">
+<meta property="og:description" content="Compara pistones. ¿Cómo cambia la distancia de elevación cuando cambias la fuerza?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/lift/Elevador-hidraulico.html">
+<meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/preview.png">
+<meta property="og:image:alt" content="EdTech · Open Public Good Tools">
+<!--
+MIT License
+
+Copyright (c) 2026 Open Public Good Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>*{box-sizing:border-box;min-width:0}
+html{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:100%;line-height:1.42;color:#101010;background:#fafafa;accent-color:#171717}
+body{margin:0;overflow-wrap:anywhere}
+:is(h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset){margin:0;padding:0}
+h1,h2,h3{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.4vw,3.25rem)}h2{font-size:1.5rem}h3{font-size:1.23rem}
+a{color:inherit;text-underline-offset:.18em}
+main,header,footer{width:min(100% - clamp(1.75rem,6vw,6rem),78rem);margin-inline:auto}
+main{padding:1.5rem 0 3rem}
+main:focus{outline:none}
+button,select,input,textarea{max-width:100%;font:inherit;color:inherit;text-align:start}
+button,.action{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;min-width:min(46px,100%);padding:.65rem 1rem;border-radius:.8rem;color:#111;background:#eaeaea;border:1px solid #dfdfdf;font-size:.97rem;font-weight:610;line-height:1.23;text-align:center;cursor:pointer;overflow-wrap:anywhere;text-decoration:none}
+button,summary{touch-action:manipulation}
+button svg{flex:0 0 auto}
+button.flat{background:transparent;border-color:transparent}
+button.go,button[aria-current=page],button[aria-pressed=true]{background:#151515;color:white;border-color:#151515}
+:where(button,.action):hover{box-shadow:inset 0 0 0 2px #777}
+button:disabled{background:#eee;color:#555;cursor:default;border-color:#dedede}
+summary{cursor:pointer;display:list-item;min-height:46px;padding:.75rem 0;font-weight:640}
+input[type=checkbox]{width:1.22rem;height:1.22rem;flex:none;cursor:pointer;margin:0}
+select,input[type=text],textarea{display:block;width:100%;max-width:100%;padding:.65rem .74rem;border-radius:.7rem;border:1px solid #777;background:white;min-height:48px;font-size:1rem}
+textarea{resize:vertical}
+code,.mono,.mini,.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.017em}
+code,.mono{font-size:.98em;overflow-wrap:anywhere;word-break:break-word}
+code{display:block;user-select:all;direction:ltr}
+.mini,.kicker{font-size:.78rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650;color:#404040}
+.small{font-size:.94rem;color:#404040}
+.sr,.skip:not(:focus){position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:.6rem;left:1rem;background:white;padding:.9rem;z-index:20}
+:focus-visible{outline:3px solid #131313;outline-offset:3px;box-shadow:0 0 0 3px white}
+:where(h1,h2,h3,p)[tabindex]:focus{outline:none;box-shadow:none}
+[hidden],#printout{display:none!important}
+svg{max-width:100%;display:block}
+.row,.line,.stack{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+.line{justify-content:space-between}
+.stack{display:grid;align-content:start;align-items:start;gap:.88rem;grid-template-columns:minmax(0,1fr)}
+.card{background:#fff;border-radius:1.16rem;padding:clamp(1rem,2.1vw,1.65rem);border:1px solid #d9d9d9}
+.row>*,.line>*{max-width:100%}
+:is(header,footer) .brand{display:flex;align-items:center;gap:.68rem;white-space:nowrap;font-size:1.41rem;line-height:1.05;font-weight:740;letter-spacing:-.06em}
+.brand svg{width:2rem;height:2rem;flex:none}
+header{padding:.65rem 0;border-bottom:1px solid #dadada}
+header nav{display:flex;flex-wrap:wrap;gap:.25rem}
+header nav button{background:none;border:0;font-size:.94rem;padding:.65rem .88rem}
+footer{border-top:1px solid #d8d8d8;padding:1.5rem 0 3rem}
+footer p{max-width:65ch;color:#424242;font-size:.93rem}
+dialog{margin:auto;padding:0;border:0;border-radius:1.4rem;background:white;box-shadow:0 18px 100px #0003;color:#111;width:min(37rem,calc(100% - 2rem));max-width:95vw;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0 / .54)}
+dialog .inside{padding:clamp(1rem,2.4vw,1.66rem);gap:1.24rem}
+dialog .body{font-size:1.1rem}
+dialog .line h2{flex:1 1 12rem}
+html:has(dialog[open]){overflow:hidden}
+#say{left:0}
+@media (max-width:45rem){
+ main,header,footer{width:min(100% - 1.6rem,78rem)}
+ main{padding-top:1rem}
+ header nav{flex:1}
+ header nav button{flex:1 1 auto}
+ header .brand{font-size:1.24rem}
+}
+@media(prefers-reduced-motion:no-preference){button,.action{transition:box-shadow .15s}}
+@media(forced-colors:active){button,select,input,summary,a{border:1px solid ButtonText!important}button[aria-pressed=true],button[aria-current=page]{outline:2px solid Highlight;background:Highlight!important;color:HighlightText!important}}
+.hf-zone{container:hoist / inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:1.08rem;min-width:0;text-align:left;line-height:1.43;overflow-wrap:anywhere}
+.hf-zone *,.hf-note *{min-width:0;box-sizing:border-box}
+.hf-zone [hidden]{display:none!important}
+.hf-zone :is(h1,h2,h3,p,ul,ol){margin:0}
+.hf-zone #hfTop{font-size:clamp(2rem,4vw,3.18rem);letter-spacing:-.053em;line-height:1.15;font-weight:675}
+.hf-zone :is(h2,h3){font-size:1.45rem;letter-spacing:-.035em;line-height:1.18;font-weight:650}
+.hf-zone :is(button,select,input,summary),.hf-note button{min-height:46px;min-width:min(46px,100%);max-width:100%;font-size:.98rem;line-height:1.3;overflow-wrap:anywhere;white-space:normal}
+.hf-zone :is(button,select,input,summary):focus-visible,.hf-note :is(button,textarea):focus-visible{outline:3px solid #111;outline-offset:3px;box-shadow:0 0 0 3px #fff;position:relative;z-index:4}
+.hf-zone button[aria-disabled=true]{color:#525252;background:#f0f0f0;border-color:#dedede;cursor:default}
+.hf-zone button[aria-pressed=true]{background:#141414;color:white;border-color:#141414}
+.hf-zone summary{padding:.7rem 0;font-weight:625;cursor:pointer}
+.hf-zone details{border-top:1px solid #d3d3d3}
+.hf-zone details p{margin:.5rem 0}
+.hf-zone .hf-row,.hf-zone .hf-line,.hf-note .hf-row{display:flex;flex-wrap:wrap;align-items:center;gap:.61rem}
+.hf-zone .hf-line{justify-content:space-between}
+.hf-zone .hf-line>.hf-row{max-width:100%}
+.hf-stack,.hf-stage,.hf-challenge{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:.77rem}
+.hf-zone .hf-header>.hf-row{align-items:flex-end}
+.hf-field{display:flex;flex-direction:column;gap:.31rem;flex:1 1 11rem;max-width:100%;font-size:.93rem;font-weight:640}
+.hf-zone .hf-field select,.hf-zone #hfInput{width:100%;max-width:100%;height:max(46px,2.98rem);font-size:1rem;padding:.4rem .65rem;white-space:nowrap;background:white;border:1px solid #777;border-radius:.71rem;text-overflow:ellipsis;overflow:hidden}
+.hf-zone .hf-header .hf-field{flex-basis:15.7rem}
+.hf-zone #hfInput{flex:1 1 9rem}
+.hf-zone .hf-load{flex:1 1 13rem;max-width:28rem;border:0}
+.hf-zone .hf-load summary{padding:.77rem .6rem;text-decoration:underline;text-underline-offset:.22rem}
+.hf-zone .hf-load[open]{flex-basis:100%}
+.hf-zone .hf-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(1.3rem,2.5vw,2.25rem);row-gap:1.12rem;align-items:start}
+.hf-challenge{grid-column:2;grid-row:1;gap:.5rem}
+.hf-challenge :is(h2,h3){font-size:clamp(1.55rem,2.6vw,2.14rem)}
+.hf-challenge p{font-size:1.13rem;letter-spacing:-.016em}
+.hf-actions{grid-column:2;grid-row:2}
+.hf-stage{grid-area:1/1/3/2;gap:.65rem}
+.hf-box{border:1px solid #d6d6d6;padding:clamp(.9rem,2vw,1.42rem);border-radius:1.15rem;background:white}
+.hf-parts,.hf-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.82rem),1fr));gap:.76rem}
+.hf-parts .hf-field{justify-content:flex-end}
+.hf-zone #hfView{border-radius:1.28rem;background:#111;color:#fff;overflow:hidden}
+.hf-zone .hf-stageHead{display:flex;justify-content:space-between;align-items:center;gap:.72rem;flex-wrap:wrap;padding:.86rem 1.12rem .25rem;font-size:.88rem;font-weight:610}
+.hf-stageHead .mini{color:white;letter-spacing:.11em}
+#hfWorld{position:relative;width:100%;aspect-ratio:1.49;max-height:max(336px,46vh);touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 72%,#2e2e2e 0%,#222 35%,#111 76%)}
+#hfWorld:active{cursor:grabbing}
+#hfWorld.hf-a2{touch-action:auto;cursor:default}
+#hfWorld>*{pointer-events:none;position:absolute;inset:0;display:block;width:100%;height:100%}
+#hfFlat svg{display:block;width:100%;height:100%;max-height:none}
+.hf-measures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#1d1d1d;border-top:1px solid #444;padding:.95rem 0;align-items:start}
+.hf-measures>div{display:flex;flex-direction:column;padding:0 .9rem;gap:.2rem}
+.hf-measures>div+div{border-left:1px solid #555}
+.hf-measures span{font-weight:560;font-size:.91rem;color:#dbdbdb}
+.hf-measures b{font-size:clamp(1.24rem,2vw,1.62rem);line-height:1.16;letter-spacing:-.035em;font-weight:630;font-variant-numeric:tabular-nums}
+.hf-zone .hf-motion{gap:.47rem}
+.hf-zone :is(.hf-motion,.hf-info,.hf-run) button{flex:1 1 auto;padding:.68rem .74rem}
+.hf-zone .hf-motion button{min-height:50px}
+.hf-zone #hfState{min-height:1.42rem;font-weight:620;letter-spacing:-.016em}
+.hf-zone .hf-slider{border-top:1px solid #d4d4d4;padding-top:.68rem}
+.hf-zone #hfTravel{width:100%;height:46px;margin:0;display:block}
+#hfTravelAt{font-variant-numeric:tabular-nums}
+.hf-zone .hf-edit{justify-content:space-between}
+.hf-zone #hfReply{background:#eee;padding:1rem;border-radius:.95rem;scroll-margin-top:1rem}
+.hf-zone #hfReply:focus-visible{outline:2px solid #222;outline-offset:3px}
+.hf-zone #hfReply button.soft{background:#fff}
+.hf-zone :is(.hf-intro,.hf-example,.hf-evidence){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1.45rem}
+.hf-zone .hf-example{grid-template-columns:1fr;gap:.62rem}
+.hf-zone .hf-example svg,.hf-sample svg,.hf-zone .hf-evidence svg{display:block;width:100%;height:auto;max-height:22rem}
+.hf-zone .hf-example svg{background:white;border-radius:.65rem}
+.hf-sample{width:min(100%,22rem);margin:auto}
+.hf-zone .hf-totals>div{display:flex;flex-direction:column;background:#f2f2f2;border-radius:.74rem;padding:.88rem;gap:.24rem}
+.hf-totals b{font-size:1.24rem;font-variant-numeric:tabular-nums}
+.hf-zone table{font-variant-numeric:tabular-nums;border-collapse:collapse;table-layout:fixed;width:100%;font-size:1rem}
+.hf-zone caption{text-align:left;font-weight:660;padding:.67rem 0}
+.hf-zone :is(td,th){font-size:.96rem;text-align:left;vertical-align:top;padding:.58rem .28rem;border-bottom:1px solid #d8d8d8;min-width:0;overflow-wrap:anywhere}
+.hf-zone tr>:first-child{width:37%}
+.hf-zone code,.hf-note code{font-size:1rem;letter-spacing:.038em;user-select:all;white-space:pre-wrap;overflow-wrap:anywhere}
+.hf-zone #hfCode{padding:.8rem 1rem;background:#f3f3f3;border-radius:.68rem;justify-self:start}
+.hf-note textarea{width:100%;min-height:6.5rem}
+@container hoist (max-width:52rem){
+ .hf-zone .hf-grid,.hf-zone .hf-intro,.hf-zone .hf-evidence{grid-template-columns:minmax(0,1fr)}
+ .hf-zone .hf-grid{row-gap:.84rem;grid-template-rows:auto}
+ .hf-zone .hf-grid>*{grid-area:auto}
+ .hf-zone .hf-challenge{gap:.32rem}
+ .hf-challenge h2,.hf-challenge h3{font-size:1.42rem}
+ .hf-zone .hf-challenge p{font-size:1rem}
+ .hf-zone .hf-stage{gap:.51rem}
+ .hf-zone .hf-header .hf-field{flex-basis:13rem}
+ .hf-zone .hf-header{gap:.46rem}
+ .hf-zone .hf-header>.hf-row{width:100%}
+ .hf-zone .hf-header label{flex:1}
+ .hf-zone .hf-motion button{font-size:.97rem;padding:.6rem .56rem;min-height:46px}
+ .hf-zone .hf-measures{padding:.74rem 0}
+ .hf-zone .hf-measures>div{padding:0 .58rem}
+ .hf-zone .hf-measures b{font-size:1.16rem}
+}
+@container hoist (max-width:32rem){
+ .hf-zone #hfTop{font-size:1.8rem}
+ .hf-zone .hf-stageHead{padding:.74rem .7rem 0;font-size:.84rem}
+ .hf-zone .hf-header .hf-field{flex:1 1 11rem}
+ .hf-zone .hf-motion{gap:.4rem}
+ .hf-zone .hf-motion button{padding-inline:.51rem}
+ .hf-zone .hf-info{gap:.44rem}
+ .hf-zone .hf-info button{padding-inline:.48rem}
+ .hf-zone .hf-inspect button{flex:1 1 6.8rem}
+ .hf-zone .hf-measures b{font-size:1.05rem}
+ .hf-zone .hf-measures span{font-size:.88rem}
+}
+@container hoist (max-width:18rem){
+ .hf-zone .hf-measures{grid-template-columns:1fr;gap:.28rem}
+ .hf-zone .hf-measures>div{flex-direction:row;justify-content:space-between;flex-wrap:wrap;border:0;gap:.25rem}
+ .hf-zone .hf-row button{flex-grow:1}
+ .hf-zone .hf-grid .hf-totals{grid-template-columns:1fr}
+ .hf-zone .hf-box{padding:.72rem}
+}
+@media print{
+ #printout .hf-paper{font-size:10.8pt;line-height:1.26}
+ #printout .hf-paper .hf-pair{display:grid;grid-template-columns:211pt minmax(0,1fr);gap:12pt;border-block:.65pt solid #888;margin-block:7pt;padding-block:6pt;align-items:center}
+ #printout .hf-pair svg{display:block;width:209pt;height:auto}
+ #printout .hf-paper .hf-pair :is(h2,p){margin:3pt 0}
+ #printout .hf-paper .hf-pair p{font-size:10.3pt}
+ #printout .hf-paper .hf-foot{border-top:.65pt solid #777;padding-top:5pt;margin-top:10pt;color:#222;font-size:9.6pt}
+}
+
+.hf-zone .hf-stageHead{padding:.42rem .86rem 0}
+.hf-zone #hfLens{font-size:.94rem;color:#fff;background:#282828;border:1px solid #606060;padding:.48rem .58rem;border-radius:.75rem;width:min(14.1rem,65%);height:max(46px,2.85rem);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.hf-zone #hfLens option{background:#222;color:white}
+.hf-zone #hfLens:focus-visible{outline:3px solid white;outline-offset:1px;box-shadow:0 0 0 2px #111}
+@container hoist (max-width:52rem){
+ .hf-zone .hf-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.48rem .6rem}
+ .hf-zone .hf-header>.hf-row{display:contents}
+ .hf-zone .hf-header .hf-field{grid-area:2/1/3/3}
+ .hf-zone .hf-header .hf-field span,.hf-header:has(#hfPick)+.hf-grid>.hf-challenge h2{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .hf-zone .hf-header .hf-row>button{grid-area:1/2/2/3}
+ .hf-zone #hfWorld{max-height:min(37.5vh,380px)}
+}
+@container hoist (max-width:30rem){
+ .hf-zone .hf-stageHead{padding:.35rem .56rem 0;gap:.3rem}
+ .hf-zone #hfLens{width:min(11rem,58%)}
+}
+@container hoist (max-width:20rem){
+ .hf-zone .hf-header{display:flex}
+ .hf-zone .hf-header>.hf-row{display:flex;gap:.46rem}
+ .hf-zone .hf-header .hf-field{flex-basis:100%}
+ .hf-zone #hfLens{width:100%}
+}
+@media(max-height:750px) and (max-width:970px) and (min-height:545px){
+ .hf-zone #hfWorld{max-height:28vh}
+}
+main>.card{margin-top:1.25rem}
+button,.check{letter-spacing:-.015em}
+.hf-zone .hf-header .hf-field select,.hf-zone #hfLens{font-size:1rem}
+@media(min-width:49rem){.hf-zone .hf-header>.hf-row{width:min(28rem,50%);flex-wrap:nowrap}.hf-zone .hf-header .hf-field{flex-basis:17rem}.hf-zone .hf-header>.hf-row button{flex-shrink:0}}
+.hf-zone #hfView{background:#141414}
+.hf-zone .hf-box{background:white}
+.hf-zone>.hf-box:last-child{gap:.9rem}
+.hf-zone :is(#hfCode,#replyCode),.large-code{letter-spacing:0;background:white;border:1px solid #d0d0d0;padding:.8rem .95rem;border-radius:.75rem;font-weight:580;font-size:1.05rem}
+.reply{display:grid;gap:.62rem}
+.help{scroll-margin:1rem}
+#prompt{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.025em;line-height:1.32}
+.make{gap:1.1rem}
+.make>.row{gap:.46rem}
+.make>.row button{flex:1 1 auto}
+.make>.line h1{flex:1 1 16rem}
+.create-columns{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:1.15rem;align-items:start}
+fieldset{min-inline-size:0;border:0}
+fieldset+fieldset{border-top:1px solid #ccc}
+legend{font-size:1.19rem;font-weight:660;letter-spacing:-.027em;margin-bottom:1rem;padding:0;max-width:100%}
+legend span{display:inline-block;font:600 .9rem ui-monospace,Menlo,monospace;padding:.39rem .5rem;background:#eee;border-radius:.48rem;margin-right:.26rem}
+.input{display:flex;flex-direction:column;gap:.32rem;font-weight:600;font-size:.98rem}
+.input select{display:block;box-sizing:border-box;width:100%;height:max(48px,3.1rem);font-size:1rem;padding-inline:.65rem;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.two,.three,.saves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.two{align-items:end}
+.check{display:inline-flex;align-items:center;cursor:pointer;gap:.5rem;font-size:.95rem;min-height:46px;line-height:1.18;font-weight:570}
+.author-part .check{padding-top:.14rem}
+.three,.saves{grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1.45rem}
+.three p,.guide p{font-size:1rem;line-height:1.51;color:#373737;margin-top:.5rem}
+.author-part{display:grid;align-content:end}
+.author-part .input span{display:block;line-height:1.2}
+.preview{gap:.6rem}
+.preview>h2{font-size:1.85rem}
+#blueprint svg,.miniature svg{max-height:17.4rem;width:100%;margin-inline:auto}
+#blueprint{padding:.2rem .5rem .55rem;border-bottom:1px solid #dadada}
+.share{padding-top:.8rem;gap:.59rem;border-top:1px solid #d9d9d9}
+.share code{font-size:1.05rem;font-weight:600}
+.share .row>*{flex:1 1 auto}
+#whyError:empty,#authorAlert:empty{display:none}
+#whyError,#authorAlert{padding:.85rem;background:#eee;border-radius:.8rem;font-weight:620}
+.score,.reading{background:#eee;border-radius:.9rem;padding:1rem}
+.score b{font-size:1.95rem;line-height:1.22;letter-spacing:-.04em}
+#spoken:empty{display:none}
+.saves .row>*{flex:1 1 auto}
+.saves article{gap:.8rem}
+.empty{max-width:42rem}
+.empty .miniature svg{max-height:12rem}
+.saves code{font-size:1rem}
+#testName,#statement,.reply{scroll-margin:1rem}
+#head{min-width:0}
+@media(max-width:61rem){.create-columns{grid-template-columns:minmax(0,1fr)}#blueprint svg{max-height:13rem}}
+@media(max-width:43rem){
+ .brand{display:none!important}
+ header{padding:.44rem 0}
+ header nav{gap:.25rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ header nav button{gap:.32rem;flex-direction:column;padding:.48rem .1rem;font-size:.9rem}
+ .hf-zone .hf-header .hf-field{flex-basis:13.5rem}
+ .templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .templates button{height:100%;padding-inline:.5rem}
+}
+@media(max-width:27rem){
+ header nav button{font-size:.842rem;font-weight:625}
+ .card{padding:.94rem}
+ .create-columns{gap:.9rem}
+ .two{gap:.58rem}
+ .input{font-size:.91rem}
+ .input select{padding-inline:.48rem}
+}
+@media(max-width:21rem){
+ header nav,.templates{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header nav button{flex-direction:row;gap:.36rem}
+ .two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:14rem){header nav,.templates{grid-template-columns:minmax(0,1fr)}.card{padding:.55rem}}
+@page{margin:12mm}
+@media print{
+ html,body{color:black;background:#fff;font:11pt/1.29 Arial,sans-serif;overflow:visible!important}
+ body>*:not(#printout),dialog,dialog[open]{display:none!important}
+ dialog::backdrop{display:none!important;background:transparent!important}
+ #printout{display:block!important;position:static;color:black}
+ #printout .mini{color:#111;font-size:9pt;letter-spacing:.025em}
+ #printout h1{font-size:21pt;margin:6pt 0 8pt;line-height:1.05}
+ #printout h2{font-size:13pt;line-height:1.19;margin:10pt 0 4pt}
+ #printout p{margin:5pt 0}
+ #printout .rule{border-bottom:1px solid #aaa;height:18pt}
+ #printout .hf-paper:not(:last-child){break-after:page}
+ #printout .hf-paper .hf-pair{grid-template-columns:minmax(0,192pt) minmax(0,1fr);gap:11pt}
+ #printout .hf-paper .hf-pair svg{width:190pt}
+}</style>
+<style>.edRelease{border-top:1px solid #858585;color:#303030;background:#f6f6f4;margin:2rem auto 0;padding:1.5rem clamp(1rem,4vw,3rem);font:normal .96rem/1.65 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.edRelease nav{display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto .6rem;position:static}
+.edRelease nav a{color:#171717;text-decoration:underline;text-underline-offset:.23em;padding:.4rem}
+@media print{.edRelease{display:none!important}}</style></head>
+<body>
+<a href="#main" class="skip" id="skip">Skip to activity</a>
+<header id="head"><h1>Elevador hidráulico · EdTech</h1></header>
+<main id="main" tabindex="-1"></main>
+<div role="status" class="sr" id="say"></div>
+<footer id="foot"></footer>
+<dialog id="sheet" aria-labelledby="dialogTitle"><h2 id="dialogTitle">EdTech</h2></dialog>
+<div id="printout"></div>
+<noscript>Enable JavaScript to work offline. Activa JavaScript para usar el elevador sin conexión.</noscript>
+<script>
+'use strict';
+const motorScene=(()=>{
+ const I=()=>[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+ const mul=(a,b)=>{const c=[];for(let j=0;j<4;j++)for(let i=0;i<4;i++){
+  const h=4*j;c.push(a[i]*b[h]+a[i+4]*b[h+1]+a[i+8]*b[h+2]+a[i+12]*b[h+3]);
+ }return c};
+ const chain=(...ms)=>ms.reduce(mul),T=(x,y,z)=>{const a=I();a[12]=x;a[13]=y;a[14]=z;return a};
+ const S=(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+ const rot=(j,k,t)=>{const a=I();a[5*j]=a[5*k]=Math.cos(t);a[j*4+k]=Math.sin(t);a[k*4+j]=-Math.sin(t);return a};
+ const X=t=>rot(1,2,t),Y=t=>rot(2,0,t),Z=t=>rot(0,1,t),PI=Math.PI;
+ const proj=(m,x,y,z)=>[0,1,2].map(j=>m[j]*x+m[4+j]*y+m[8+j]*z+m[12+j]);
+ const vertex=`attribute vec3 position,normal;
+ uniform mat4 mvp,model;
+ varying vec3 n,p;
+ void main(){n=normalize(mat3(model)*normal);p=(model*vec4(position,1.)).xyz;gl_Position=mvp*vec4(position,1.);}`;
+ const fragment=`precision mediump float;
+ varying vec3 n,p;uniform vec3 tint;uniform float gloss;
+ void main(){
+ vec3 v=normalize(n);
+ if(gloss<0.){gl_FragColor=vec4(tint*(gloss<-.1&&gloss>-.9?.75+.25*abs(v.z):1.),1.);return;}
+ float a=max(0.,dot(v,normalize(vec3(-.55,.8,.66))));
+ float b=max(0.,dot(v,normalize(vec3(.72,.26,.27))));
+ float rim=pow(1.-abs(v.z),3.);
+ float hi=pow(max(0.,dot(v,normalize(vec3(-.35,.48,1.)))),22.)+pow(max(0.,dot(v,normalize(vec3(.54,.4,.8)))),42.);
+ vec3 c=tint*(.26+.6*a+.33*b+.32*rim)+vec3(gloss*(.73*hi+.17*rim+.13*smoothstep(.88,.99,abs(sin(v.x*5.+v.y*3.+v.z)))));
+ gl_FragColor=vec4(c,1.);
+ }`;
+ // Cylinder along Y, tapered or hollow, with optional cutaway through the front.
+ function cylinder(inner=0,arc=2*PI,top=1,N=48){
+  const mesh=[],h=arc/2,open=arc<2*PI;
+  const point=(a,y,r)=>[Math.sin(a)*r,y,-Math.cos(a)*r];
+  const norm=(a,side)=>[side*Math.sin(a),side===1?1-top:0,-side*Math.cos(a)];
+  function quad(a,b,c,d,n,k=n){mesh.push(...a,...n,...b,...k,...c,...k,...a,...n,...c,...k,...d,...n)}
+  for(let j=0;j<N;j++){
+   let a=-h+j*arc/N,b=-h+(j+1)*arc/N;
+   quad(point(a,-.5,1),point(b,-.5,1),point(b,.5,top),point(a,.5,top),norm(a,1),norm(b,1));
+   if(inner)quad(point(a,-.5,inner),point(b,-.5,inner),point(b,.5,inner),point(a,.5,inner),norm(a,-1),norm(b,-1));
+   for(const k of [-1,1]){
+    const r=k>0?top:1;
+    quad(point(a,k/2,inner),point(b,k/2,inner),point(b,k/2,r),point(a,k/2,r),[0,k,0]);
+   }
+  }
+  if(open)for(const k of [-1,1])quad(point(k*h,-.5,inner),point(k*h,.5,inner),point(k*h,.5,1),point(k*h,-.5,1),[k*Math.cos(h),0,Math.sin(h)]);
+  return mesh;
+ }
+ function cube(){
+  const v=[];
+  for(let i=0;i<3;i++)for(let k of [-1,1])for(let j of [0,1,2,0,2,3]){
+   const p=[0,0,0],n=[0,0,0];n[i]=k;p[i]=k*.5;p[(i+1)%3]=j===1||j===2?.5:-.5;p[(i+2)%3]=j>=2?.5:-.5;v.push(...p,...n)
+  }return v;
+ }
+ function make(canvas,lesson,wheels=false){
+  const gl=canvas.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:false});
+  if(!gl)return null;
+  const prog=gl.createProgram();
+  for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+   const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
+   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+   gl.attachShader(prog,sh);gl.deleteShader(sh)
+  }
+  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('Shader link failed');
+  gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+  const u={};for(let k of ['mvp','model','tint','gloss'])u[k]=gl.getUniformLocation(prog,k);
+  const attr=['position','normal'].map(x=>gl.getAttribLocation(prog,x));
+  const mesh={};
+  for(const [key,data] of Object.entries({tube:cylinder(),ring:cylinder(.78),block:cube(),shell:cylinder(.84,PI*1.04),rim:cylinder(.78,PI*1.04),taper:cylinder(0,PI*2,.24),hex:cylinder(0,PI*2,1,6),gas:cylinder(.98,PI*.91,1,20),...(wheels?{tire:cylinder(.927,PI*2,1,96),lip:cylinder(.966,PI*2,1,96),shaft:cylinder(0,PI*2,1,10)}:{})})){
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);mesh[key]=[buf,data.length/6]
+  }
+  const c=(n)=>[n,n,n];
+  let mv,focus=-1;
+  function draw(shape,m,tone,id=-1,shine=.7){
+   const [buffer,size]=mesh[shape];
+   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+   attr.forEach((a,j)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,12*j)});
+   const tint=id>=0&&id===focus?[1,.81,.44]:typeof tone==='number'?c(tone):tone;
+   gl.uniform3fv(u.tint,tint);gl.uniform1f(u.gloss,shine);gl.uniformMatrix4fv(u.mvp,false,mul(mv,m));gl.uniformMatrix4fv(u.model,false,m);gl.drawArrays(gl.TRIANGLES,0,size)
+  }
+  const tube=(x,y,z,r,h,col,id,shape='tube',shine)=>draw(shape,mul(T(x,y,z),S(r,h,r)),col,id,shine);
+  const axle=(x,y,z,r,h,col,id,shape='tube')=>draw(shape,chain(T(x,y,z),X(PI/2),S(r,h,r)),col,id);
+  const box=(x,y,z,w,h,d,col,id)=>draw('block',mul(T(x,y,z),S(w,h,d)),col,id);
+  function engine(s,option,view){
+   mv=view;focus=option.part;return lesson(s,option,{draw,box,tube,axle,T,X,Y,Z,S,chain})
+  }
+  function frame(s,o){
+   const d=Math.min(devicePixelRatio||1,2),width=Math.max(1,Math.round(canvas.clientWidth*d)),height=Math.max(1,Math.round(canvas.clientHeight*d));
+   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,width,height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   const scale=o.zoom/(o.fit|| (o.explode?3.86:3.34))*Math.min(1,width/height*1.17);
+   const m=chain(S(scale*height/width,scale,-.16),X(o.tilt),Y(o.yaw),T(0,o.center??(o.explode?-.82:-.42),0));
+   engine(s,o,m);return m
+  }
+  function dispose(){for(const item of Object.values(mesh))gl.deleteBuffer(item[0]);gl.deleteProgram(prog)}
+  return {frame,gl,engine,dispose};
+ }
+ return {make,T,X,Y,Z,S,chain,proj};
+})();
+// The optional headset uses WebXR select events from a pointing input.
+// The active model supplies the hit test.
+const BlockXR=(()=>{
+ 'use strict';
+ const M=motorScene;
+ function place(pose,scale=.115){
+  const p=pose?.transform?.position,m=pose?.transform?.matrix;
+  if(!p||![p.x,p.y,p.z,scale].every(Number.isFinite)||scale<=0)return null;
+  const yaw=m&&Number.isFinite(m[8])&&Number.isFinite(m[10])?Math.atan2(m[8],m[10]):0;
+  const x=p.x-.78*Math.sin(yaw),y=p.y-.36,z=p.z-.78*Math.cos(yaw);
+  return {world:M.chain(M.T(x,y,z),M.Y(yaw),M.S(scale,scale,scale)),
+    inverse:M.chain(M.S(1/scale,1/scale,1/scale),M.Y(-yaw),M.T(-x,-y,-z))}
+ }
+ function attach({renderer,button,say,alive,state,act,update,pick=null,roomScale=.115}){
+  const xr=navigator.xr;
+  let stop=null,closed=false,active=false;
+  const ready=()=>!closed&&alive()&&button.isConnected;
+  const close=()=>{
+   if(closed)return;closed=true;
+   button.onclick=null;button.hidden=true;if(stop)stop()
+  };
+  if(renderer&&window.isSecureContext&&xr&&window.XRWebGLLayer&&typeof xr.isSessionSupported==='function'){
+   xr.isSessionSupported('immersive-vr').then(ok=>{if(ok&&ready()){button.hidden=false;say('ready')}}).catch(()=>{});
+   button.onclick=async()=>{
+    if(!ready()||active||button.disabled)return;
+    active=true;button.disabled=true;
+    let session,ended=false,base=null,target=null,tracked=false;
+    const gl=renderer.gl;
+    const restore=()=>{
+     if(ended)return;
+     ended=true;active=false;stop=null;target=null;tracked=false;
+     if(!ready())return;
+     button.disabled=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);say('ready');update()
+    };
+    const end=()=>{if(session&&!ended)session.end().catch(restore)};
+    const fail=()=>{end();restore();if(ready())say('failed')};
+    try{
+     session=await xr.requestSession('immersive-vr',{optionalFeatures:['hand-tracking']});
+     if(!ready()){await session.end();active=false;return}
+     stop=end;session.addEventListener('end',restore,{once:true});
+     await gl.makeXRCompatible();
+     if(!ready()||ended)return;
+     const layer=new XRWebGLLayer(session,gl);
+     session.updateRenderState({baseLayer:layer});
+     const space=await session.requestReferenceSpace('local');
+     if(!ready()||ended)return;
+     const detect=(frame,source)=>{
+      if(!source?.targetRaySpace||!frame?.getPose)return null;
+      const ray=frame.getPose(source.targetRaySpace,space);
+      return pick(state(),ray,base)
+     };
+     session.addEventListener('select',e=>{
+      if(!tracked||!ready()||ended||session.visibilityState==='hidden')return;
+      let hit;try{hit=detect(e.frame,e.inputSource)}catch{return}
+      if(hit)act(hit.id)
+     });
+     function frame(time,f){
+      if(!ready()||ended)return;
+      try{
+       session.requestAnimationFrame(frame);tracked=false;target=null;
+       const pose=f.getViewerPose(space);if(!pose||session.visibilityState==='hidden')return;
+       if(!base)base=place(pose,typeof roomScale==='function'?roomScale(state()):roomScale);
+       if(!base)return;tracked=true;
+       for(const input of session.inputSources){target=detect(f,input);if(target)break}
+       gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
+       gl.clearColor(.046,.046,.05,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+       const v={...state(),headset:true,aim:target?.id??-1,dot:target?.pos};
+       for(const eye of pose.views){
+        const r=layer.getViewport(eye);if(!r)continue;
+        gl.viewport(r.x,r.y,r.width,r.height);
+        renderer.engine(v,{part:-1},M.chain(eye.projectionMatrix,eye.transform.inverse.matrix,base.world))
+       }
+      }catch{fail()}
+     }
+     session.requestAnimationFrame(frame)
+    }catch{fail()}
+   }
+  }
+  return {close,active:()=>active}
+ }
+ return {attach,place}
+})();
+// An ideal lift at the balance limit. Lengths are cm, areas cm², forces N.
+// One travel tick is 1/6 cm. The load hangs vertically from a rigid arm.
+// A frictionless horizontal pad accommodates the ram pin's sideways motion.
+// The same cos(theta) multiplies both lever arms and does not vanish here.
+const LiftCore=(()=>{
+ 'use strict';
+ const values=[[1,2,3],[1,2,3,4,6],[6,9,12],[15,18,21],[4,6,8,10,12,15,18,20,24,30],[3,4,5,6,8,9,10,12,15,16,18,20,24,30,36,40,45,48,54,60,72,90]];
+ const units=['cm²','cm²','cm','cm','N','N'],start=[1,4,9,18,12,24];
+ const valid=c=>Array.isArray(c)&&c.length===6&&values.every((v,i)=>v.includes(c[i]));
+ const same=(a,b)=>valid(a)&&valid(b)&&a.every((u,k)=>b[k]===u);
+ const changed=(a,b)=>valid(a)&&valid(b)?values.map((v,k)=>a[k]===b[k]?-1:k).filter(k=>k!==-1):[];
+ const limit=([a,b])=>Math.min(48,24*b/a);
+ const strong=([a,b,r,l,f,w])=>f*b*r>=w*a*l;
+ function validStroke(c,t){
+  return valid(c)&&Number.isInteger(t)&&t>=0&&t<=limit(c)&&(t===0||strong(c))
+ }
+ function model(c,t=0){
+  if(!validStroke(c,t))return null;
+  const [a,b,r,l,f,w]=c,num=b*r,den=a*l,ready=strong(c),max=limit(c);
+  const push=t/6,volume=push*a,ram=volume/b,angle=Math.asin(ram/r),cos=Math.cos(angle);
+  const height=t*den/(6*num),ratio=num/den,need=w*den/num,loadCap=f*num/den;
+  const cap=ready?max*den/(6*num):0,travel=max*den/(6*num);
+  const pressure=10*w*l/num,effort=ready?need:f;
+  return {a,b,r,l,f,w,t,max,ready,num,den,push,volume,ram,angle,cos,ramX:r*cos,shift:r*(1-cos),
+   hookX:l*cos,height,ratio,need,loadCap,cap,travel,
+   pressure,pressureCap:10*f/a,effort,ramForce:w*l/r,work:w*height/100,
+   atEnd:ready&&t===max,stop:max<48?'ram':max*a===24*b?'both':'input'}
+ }
+ function encode(c,t){
+  return validStroke(c,t)?'LIFT-'+c.concat(t).join('-'):''
+ }
+ function parse(str){
+  if(typeof str!=='string'||str.length>48||!/^\s*LIFT(?:-[0-9]{1,2}){7}\s*$/i.test(str))return null;
+  const c=str.trim().toUpperCase().split('-').slice(1).map(Number),t=c.pop();
+  return encode(c,t)===str.trim().toUpperCase()?{c,t}:null
+ }
+ const ids=[0,1,2,3,4,5];
+ const within=(m,c)=>valid(c)&&ids.every(j=>m.free.includes(j)||c[j]===m.c[j]);
+ const goal=m=>m.line/2;
+ const required=(m,c)=>Math.ceil(3*m.line*c[1]*c[2]/(c[0]*c[3]));
+ // Compare actual height with the target without rounding a measurement.
+ function side(m,c,t){
+  return Math.sign(t*c[0]*c[3]-3*m.line*c[1]*c[2])
+ }
+ function feasible(m,c){
+  if(!within(m,c))return false;
+  if(m.job==='stall')return !strong(c);
+  const t=required(m,c);
+  return strong(c)&&t<=limit(c)&&(m.job!=='exact'||side(m,c,t)===0)
+ }
+ // All scores are exact rational pairs. Lower scores win.
+ function score(m,c,t){
+  const [a,b,r,l,,w]=c;
+  switch(m.job){
+   case 'gentle':return [w*a*l,b*r];
+   case 'high':return [-t*a*l,6*b*r];
+   case 'heavy':return [-w,1];
+   case 'short':return [t,6];
+   default:return [0,1]
+  }
+ }
+ const compare=(u,v)=>Math.sign(u[0]*v[1]-v[0]*u[1]);
+ const end=(m,c)=>m.job==='high'?limit(c):m.job==='stall'?0:Math.max(1,required(m,c));
+ function all(m,fn){
+  function extend(c,j){
+   if(j===m.free.length){fn(c);return}
+   const key=m.free[j];
+   for(const x of values[key]){const d=c.slice();d[key]=x;extend(d,j+1)}
+  }
+  extend(m.c.slice(),0)
+ }
+ function solve(m){
+  let best=null,count=0,canLift=0,possible=0,ties=0,choice=null,other=null,near=0;
+  all(m,c=>{
+   count++;
+   if(strong(c)){canLift++;near=Math.max(near,model(c).cap)}
+   if(!feasible(m,c))return;
+   possible++;
+   const t=end(m,c),s=score(m,c,t),cmp=!best?-1:compare(s,best);
+   if(cmp<0){ties=1;choice={c,t};best=s;other=null}
+   else if(cmp===0){ties++;if(!other)other={c,t}}
+  });
+  const [, , , ,f,w]=m.c;
+  const proof=possible?'':w*m.line>16*f?'work':!canLift?'force':'gap';
+  return {count,canLift,possible,choice,other,ties,best,proof,near}
+ }
+ return {values,units,start,valid,validStroke,same,changed,limit,strong,model,encode,parse,
+  within,goal,required,side,feasible,compare,score,end,all,solve}
+})();
+const LiftJobs=(()=>{
+ 'use strict';
+ const C=LiftCore;
+ const bands=[['Move and watch','Mueve y observa'],['Change one part','Cambia una pieza'],['Link the parts','Combina las piezas'],['Meet a limit','Respeta un límite'],['Prove your design','Demuestra tu diseño']];
+ // The line is a target in half centimeters. Only the listed controls can change.
+ const data=[
+  ['exact',1,C.start,[],
+   'One small push','Un pequeño empujón',
+   'Push 1 cm once. Stop the box at the first mark, half a centimeter up.','Pulsa Empuja 1 cm una vez. Sube la caja hasta la primera marca, a medio centímetro.',
+   'Watch the left plate. Now find the striped box at the other end.','Mira la placa izquierda. Ahora busca la caja de rayas en el otro extremo.',
+   'Point to the part that moved down. Which two parts moved up?','Señala la pieza que bajó. ¿Qué dos piezas subieron?',
+   'The left piston goes down 1 cm. The middle piston rises 0.25 cm. The box rises 0.5 cm.','El pistón izquierdo baja 1 cm. El del centro sube 0,25 cm. La caja sube 0,5 cm.'],
+  ['exact',4,C.start,[],
+   'Park at the line','Para en la línea',
+   'Stop the box exactly 2 cm above the start. Count the pushes.','Detén la caja justo a 2 cm del inicio. Cuenta cuántas veces empujas.',
+   'Each 1 cm push lifts the box half a centimeter. Try another push or go back one.','Cada empujón de 1 cm sube la caja medio centímetro. Prueba otro o retrocede uno.',
+   'How far will the next push move the box? Draw where it will go.','¿Cuánto subirá la caja si vuelves a empujar? Dibuja dónde quedará.',
+   'Four 1 cm pushes give a 2 cm rise. A fifth push gives 2.5 cm in all.','Cuatro empujones de 1 cm la suben 2 cm. El quinto la deja a 2,5 cm en total.'],
+  ['return',8,C.start,[],
+   'Up and back','Sube y vuelve',
+   'Raise the box 4 cm. Then bring it back to the bottom.','Sube la caja 4 cm. Después devuélvela al inicio.',
+   'Try Full stroke. Watch the fluid as you return.','Prueba Recorrido completo. Mira el líquido cuando vuelvas.',
+   'What moved back to the left? Could the box rise twice as far with this setup?','¿Qué volvió hacia la izquierda? ¿Podría la caja subir el doble con estas piezas?',
+   'The liquid moves back. The left piston has only 8 cm of travel, enough to lift the box 4 cm.','El líquido regresa. El pistón izquierdo solo recorre 8 cm, suficientes para subir la caja 4 cm.'],
+  ['stall',0,[1,2,9,18,12,24],[],
+   'Too heavy?','¿Pesa demasiado?',
+   'Try to push. Check whether this box leaves the bottom.','Intenta empujar. Comprueba si la caja se separa de la base.',
+   'Watch the box while you try one push. No motion is also a result.','Mira la caja al intentar empujar. Que no se mueva también es un resultado.',
+   'Point to a part you might make wider. Use a free design to test your idea.','Señala una pieza que podrías ensanchar. Prueba tu idea en diseño libre.',
+   'The box stays down. This setup can lift 12 N. The box weighs 24 N. Widening the middle piston to 4 cm² would work.','La caja se queda abajo. Estas piezas pueden levantar 12 N. La caja pesa 24 N. Un pistón central de 4 cm² sí funcionaría.'],
+  ['reach',6,[1,2,9,18,12,24],[1],
+   'Choose a ram','Elige el pistón central',
+   'Choose the middle piston area. Lift 24 N at least 3 cm.','Elige el área del pistón central. Sube 24 N al menos 3 cm.',
+   'A wider middle piston can push harder. It also takes more liquid to fill.','Un pistón central más ancho empuja con más fuerza. También requiere más líquido.',
+   'Can the widest piston lift this box high enough? Compare it with your choice.','¿El pistón más ancho puede elevar la caja lo suficiente? Compáralo con el que elegiste.',
+   'The 4 cm² ram can lift 24 N up to 4 cm. With 6 cm² the height is only 8/3 cm.','El pistón de 4 cm² puede subir 24 N hasta 4 cm. Con 6 cm² solo sube 8/3 cm.'],
+  ['reach',7,[1,4,6,18,12,24],[2],
+   'Slide the support','Desplaza el apoyo',
+   'Move the ram pin along the arm. Lift 24 N at least 3.5 cm.','Mueve el pasador del pistón a lo largo del brazo. Sube 24 N al menos 3,5 cm.',
+   'Farther from the hinge, the ram turns the arm more easily. But the box moves less.','Más lejos de la bisagra, el pistón gira el brazo con más facilidad. La caja recorre menos.',
+   'Compare the nearest and farthest pin positions. Why does each miss the goal?','Compara las posiciones más cercana y más lejana. ¿Por qué falla cada una?',
+   'At 6 cm the lift can carry only 16 N. At 12 cm it rises only 3 cm. A pin at 9 cm works.','A 6 cm solo levanta 16 N. A 12 cm solo sube 3 cm. El pasador a 9 cm funciona.'],
+  ['heavy',8,[1,4,9,18,12,36],[5],
+   'Load the basket','Carga la cesta',
+   'Choose the heaviest listed load you can raise at least 4 cm.','Elige la carga más pesada de la lista que puedas elevar al menos 4 cm.',
+   'If the box stays down, try a lighter load. Test the next heavier one too.','Si la caja no sube, prueba una carga menor. Comprueba también la siguiente más pesada.',
+   'Try a 12 N load. Does it go farther at full stroke? Why?','Prueba una carga de 12 N. ¿Llega más lejos con el recorrido completo? ¿Por qué?',
+   '24 N works. A lighter load needs less effort. The same piston travel still sends the same volume and lifts it just 4 cm.','24 N funciona. Una carga menor necesita menos fuerza. El mismo recorrido envía el mismo volumen y solo la sube 4 cm.'],
+  ['reach',10,[1,6,9,18,12,18],[1],
+   'Reach the shelf','Alcanza la repisa',
+   'Lift 18 N at least 5 cm. Change only the ram area.','Sube 18 N al menos 5 cm. Cambia solo el área del pistón central.',
+   'When the load moves but stops too low, try a smaller ram. Check that it still lifts.','Si la carga se mueve pero queda baja, prueba un pistón central menor. Comprueba que aún pueda levantarla.',
+   'Would doubling that area also double the height? Predict before comparing.','Si duplicas esa área, ¿también se duplica la altura? Predice antes de comparar.',
+   '3 cm² gives a 1.5 force gain. The rise is 16/3 cm. At 6 cm² the gain doubles and the rise halves.','Con 3 cm² la fuerza se multiplica por 1,5 y la carga sube 16/3 cm. Con 6 cm² la fuerza se duplica y la altura se reduce a la mitad.'],
+  ['reach',10,[2,2,12,18,18,24],[1],
+   'Follow the liquid','Sigue el líquido',
+   'Choose a ram area and lift 24 N at least 5 cm. Use the volume reading to explain.','Elige el área central y sube 24 N al menos 5 cm. Explica tu elección con el volumen.',
+   'The input can send 16 cm³. Divide by the middle area to find its possible travel.','El pistón izquierdo puede enviar 16 cm³. Divide entre el área central para hallar el recorrido posible.',
+   'How far can each piston move before either reaches its limit?','¿Cuánto puede avanzar cada pistón antes de que alguno llegue al límite?',
+   'At 4 cm² the ram travels 4 cm when the input travels 8 cm. Both reach their stops. The 18/12 arm ratio lifts the load 6 cm.','Con 4 cm², el pistón central recorre 4 cm cuando el izquierdo recorre 8 cm. Ambos llegan al tope. La proporción 18/12 eleva la carga 6 cm.'],
+  ['exact',28,[2,1,6,21,24,3],[],
+   'Which stop comes first?','¿Qué tope llega primero?',
+   'Raise this light load exactly 14 cm. Watch how far the input can travel.','Sube esta carga ligera exactamente 14 cm. Observa cuánto puede avanzar el pistón izquierdo.',
+   'The middle piston rises twice as far as the input moves. It has a 4 cm stop.','El pistón central sube el doble de lo que baja el izquierdo. Tiene un tope a 4 cm.',
+   'Why does the left piston stop before its 8 cm mark? Trace the liquid volume.','¿Por qué se detiene el pistón izquierdo antes de 8 cm? Sigue el volumen del líquido.',
+   'Moving 2 cm with 2 cm² sends 4 cm³. That fills the 1 cm² ram to its 4 cm stop. The hook rises 4 × 21/6 = 14 cm.','Un recorrido de 2 cm con 2 cm² envía 4 cm³. Así el pistón de 1 cm² alcanza su tope de 4 cm. El gancho sube 4 × 21/6 = 14 cm.'],
+  ['reach',10,[1,2,9,18,15,18],[0,1],
+   'Two piston pairs','Dos pares de pistones',
+   'Choose both areas. Lift 18 N at least 5 cm. Pin one working pair, then try another.','Elige ambas áreas. Sube 18 N al menos 5 cm. Fija un par que funcione y busca otro.',
+   'Try a middle area three times the input area. Can you keep that ratio with larger pistons?','Prueba un área central tres veces mayor que la izquierda. ¿Puedes mantener esa proporción con pistones mayores?',
+   'What stays the same when you double both areas? What happens to pressure?','¿Qué se conserva si duplicas las dos áreas? ¿Qué pasa con la presión?',
+   'The pairs (1,3) and (2,6) each give 1.5 times the force and a maximum rise of 16/3 cm. The balancing pressure halves from 120 to 60 kPa.','Los pares (1,3) y (2,6) multiplican la fuerza por 1,5 y permiten subir hasta 16/3 cm. La presión de equilibrio baja de 120 a 60 kPa.'],
+  ['high',0,[1,2,12,15,18,24],[3],
+   'Move the hook','Mueve el gancho',
+   'Find the hook position that takes 24 N highest. Reach that height.','Busca la posición del gancho que eleva más los 24 N. Llega a esa altura.',
+   'Move the hook farther out for more reach. Test whether you can still start the lift.','Aleja el gancho para ganar altura. Comprueba si aún puedes iniciar la subida.',
+   'Does the farthest hook win? Compare all three heights at the stop.','¿Gana el gancho más alejado? Compara las tres alturas en el tope.',
+   'At 15 cm the load rises 5 cm. At 18 cm it rises 6 cm. At 21 cm capacity is only 144/7 N, below 24 N.','A 15 cm la carga sube 5 cm. A 18 cm sube 6 cm. A 21 cm solo puede levantar 144/7 N, menos de 24 N.'],
+  ['gentle',10,[1,2,9,18,18,20],[1,2],
+   'Lightest touch','La menor fuerza',
+   'Lift 20 N at least 5 cm. Minimize the effort needed to balance the load.','Sube 20 N al menos 5 cm. Minimiza la fuerza necesaria para equilibrar la carga.',
+   'At 5 cm, the 8 cm input limit caps force gain at 8/5. Find the largest available gain up to that value.','Para subir 5 cm con un recorrido de 8 cm, la ganancia no puede superar 8/5. Busca la mayor disponible hasta ese valor.',
+   'Could a gain of 2 reduce the effort further while meeting the height requirement?','¿Podría una ganancia de 2 reducir aún más la fuerza sin perder la altura requerida?',
+   'A gain of 1.5 needs 40/3 N and permits a rise of 16/3 cm. A gain of 2 would reach just 4 cm.','Una ganancia de 1,5 requiere 40/3 N y permite subir 16/3 cm. Con una ganancia de 2 solo se alcanzan 4 cm.'],
+  ['heavy',12,[2,4,9,18,20,10],[0,1,5],
+   'Freight contract','Contrato de carga',
+   'Select both areas and the heaviest listed load you can lift at least 6 cm with at most 20 N.','Elige ambas áreas y la carga más pesada de la lista que puedas subir al menos 6 cm con un máximo de 20 N.',
+   'To lift 6 cm, the force gain cannot exceed 8/6. Check the available piston ratios and both stops.','Para subir 6 cm, la ganancia de fuerza no puede superar 8/6. Comprueba las proporciones disponibles y los dos topes.',
+   'The available work seems enough to raise 24 N. Why does no listed piston pair do it?','El trabajo disponible parece suficiente para elevar 24 N. ¿Por qué no lo consigue ningún par de pistones?',
+   '20 N works with twice the area on the ram. For 24 N the gain must be from 1.2 to 4/3. No listed pair gives that gain with these arms.','20 N funciona con el doble de área en el centro. Para 24 N la ganancia debe estar entre 1,2 y 4/3. Ningún par de la lista la da con estos brazos.'],
+  ['reach',8,[1,3,9,18,12,30],[0,1,2],
+   'A promise to check','Una promesa por comprobar',
+   'Can you raise 30 N at least 4 cm with at most 12 N? Find a design or show why none fits.','¿Puedes subir 30 N al menos 4 cm con un máximo de 12 N? Busca un diseño o demuestra por qué ninguno sirve.',
+   'Multiply the load by the requested rise. Compare with the most work the input could supply.','Multiplica la carga por la subida pedida. Compara el resultado con el trabajo máximo que puede aportar el pistón izquierdo.',
+   'With 12 N available over 8 cm, what height bound applies to every 30 N design?','Si dispones de 12 N a lo largo de 8 cm, ¿qué límite de altura se aplica a todos los diseños con 30 N?',
+   'It needs at least 1.2 J. The input has at most 0.96 J. Even an ideal lift cannot raise 30 N more than 3.2 cm with this budget.','Requiere al menos 1,2 J. La entrada puede aportar como máximo 0,96 J. Incluso un elevador ideal no puede subir 30 N más de 3,2 cm con ese límite.'],
+  ['short',8,[1,3,9,18,18,15],[2,3],
+   'Shortest push','El recorrido más corto',
+   'Lift 15 N at least 4 cm. Minimize the input stroke using the available steps of 1/6 cm.','Sube 15 N al menos 4 cm. Minimiza el recorrido izquierdo con los pasos disponibles de 1/6 cm.',
+   'Try smaller force gains that still balance the load. Use the fine control at the first tick above the mark.','Prueba ganancias menores que aún equilibren la carga. Usa el ajuste fino en el primer paso que alcance la marca.',
+   'Explain why the shortest continuous stroke and the shortest available stroke differ.','Explica la diferencia entre el recorrido continuo más corto y el más corto disponible.',
+   'At 6 and 21 cm, gain is 6/7. The target would take 24/7 cm, between two ticks. Use 21 ticks, or 3.5 cm. Twenty ticks fall short.','Con 6 y 21 cm la ganancia es 6/7. Harían falta 24/7 cm, entre dos pasos. Usa 21 pasos o 3,5 cm. Veinte pasos no bastan.'],
+  ['exact',11,[1,2,9,21,18,18],[0,1,2,3],
+   'One exact landing','Una parada exacta',
+   'Stop 18 N exactly 5.5 cm up. Use the pin to compare two distinct designs that both land on that mark.','Detén 18 N justo a 5,5 cm de altura. Fija un diseño y compáralo con otro distinto que alcance la misma marca.',
+   'A gain of 1 maps each input tick to a 1/6 cm rise. Look for two ways to reach that gain.','Una ganancia de 1 convierte cada paso de entrada en una subida de 1/6 cm. Busca dos maneras de obtener esa ganancia.',
+   'For gain G, which integer condition must 33G meet? Check the ram stop as well.','Para una ganancia G, ¿qué condición entera debe cumplir 33G? Comprueba también el tope central.',
+   '33G must be a whole number of ticks within both stops. For example, use (1,2) and (2,4) with the 9 and 18 cm pins. Both need 33 ticks.','33G debe ser un número entero de pasos que respete ambos topes. Prueba (1,2) y (2,4) con pasadores a 9 y 18 cm. Ambos requieren 33 pasos.'],
+  ['heavy',10,[1,4,9,18,24,30],[0,1,2,3,5],
+   'Maximize the payload','Maximiza la carga útil',
+   'Which listed load is heaviest among all designs that reach at least 5 cm with at most 24 N? Build one.','¿Cuál es la carga más pesada de la lista que puede subir al menos 5 cm con un máximo de 24 N? Construye un diseño.',
+   'Use the 8 cm stroke to bound the load before searching. Look for a gain that can lift the best candidate.','Usa el recorrido de 8 cm para acotar la carga antes de buscar. Elige una ganancia que levante la mejor candidata.',
+   'Find a second design. Explain why moving the hook can substitute for changing a piston.','Busca otro diseño. Explica por qué mover el gancho puede sustituir a un cambio de pistón.',
+   'The work bound is 24 × 8/5 = 38.4 N. The largest listed load below it is 36 N. Gain 1.5 with 1 and 3 cm², 9 and 18 cm works.','El límite por trabajo es 24 × 8/5 = 38,4 N. La mayor carga de la lista por debajo es 36 N. Sirve una ganancia de 1,5 con 1 y 3 cm², 9 y 18 cm.'],
+  ['reach',12,[1,3,9,18,15,20],[0,1],
+   'A gap in the parts list','Un hueco en el catálogo',
+   'Can these two sets of piston sizes lift 20 N at least 6 cm with at most 15 N? Choose a pair or prove none fits.','¿Permiten estas áreas levantar 20 N al menos 6 cm con un máximo de 15 N? Elige un par o demuestra por qué ninguno sirve.',
+   'A working gain must be at least 20/15 and no more than 8/6. What piston ratio would that require?','La ganancia debe ser al menos 20/15 y como máximo 8/6. ¿Qué proporción de áreas exige eso?',
+   'Free the ram pin in a new design. Can you meet the goal without adding new pistons?','Mueve el pasador central en un diseño libre. ¿Puedes lograr la meta sin añadir pistones?',
+   'The gain must equal 4/3. The fixed arm ratio is 1/2. No available area ratio is 8/3. In a free design, 1 and 2 cm² with 12 and 18 cm works.','La ganancia debe ser 4/3. La proporción fija del brazo es 1/2. Ninguna proporción de áreas es 8/3. En diseño libre sirven 1 y 2 cm² con 12 y 18 cm.'],
+  ['high',0,[1,4,9,18,30,48],[0,1,2,3],
+   'An ideal ceiling','Un límite ideal',
+   'Raise 48 N as high as possible with a 30 N effort limit. Reach the best height and justify it for all designs.','Sube 48 N lo máximo posible con un límite de 30 N. Alcanza la mejor altura y justifícala para todos los diseños.',
+   'Start with a work bound. Equality needs a full 8 cm stroke at exactly 30 N and enough room for the ram.','Empieza con un límite de trabajo. La igualdad requiere 8 cm completos con 30 N exactos y espacio suficiente para el pistón central.',
+   'Can two different ram pin positions achieve the bound? What would friction change?','¿Pueden dos posiciones del pasador central alcanzar el límite? ¿Qué cambiaría con rozamiento?',
+   'At most 2.4 J is available, so the rise cannot exceed 5 cm. At 1 and 4 cm² with 6 and 15 cm, gain is 1.6. Another solution uses 1 and 2 cm² with 12 and 15 cm. Losses reduce useful work.','Hay como máximo 2,4 J. La subida no puede superar 5 cm. Con 1 y 4 cm² y 6 y 15 cm, la ganancia es 1,6. También sirven 1 y 2 cm² con 12 y 15 cm. Las pérdidas reducen el trabajo útil.']
+ ];
+ const tasks=data.map(([job,line,c,free,en,es,ask,askEs,hint,hintEs,extra,extraEs,why,whyEs],i)=>({
+  i,band:Math.floor(i/4),code:'HOIST-'+String(i+1).padStart(2,'0'),job,line,c:c.slice(),free,
+  name:[en,es],ask:[ask,askEs],hint:[hint,hintEs],extra:[extra,extraEs],why:[why,whyEs],pair:i===10||i===16
+ }));
+ const ticket=code=>tasks.find(t=>t.code===code)||null;
+ return {bands,tasks,ticket}
+})();
+const LiftStudy=(()=>{
+ 'use strict';
+ const C=LiftCore,J=LiftJobs;
+ const fresh=(m=null,c=m?.c||C.start,t=0)=>({
+  m,c:c.slice(),t,peak:t,tried:t>0,pin:null,initial:{c:c.slice(),t},history:[],future:[],
+  yaw:-.3,tilt:.21,flat:false,focus:-1,part:-1,labels:true,
+  reply:'',detail:'',prediction:'',revealed:false,proof:'',guided:false,found:null
+ });
+ const book=()=>({id:0,es:false,sessions:new Map([[0,fresh(J.tasks[0])],[-1,fresh()]]),records:[]});
+ const now=b=>b.sessions.get(b.id);
+ function pick(b,k){
+  if(!Number.isInteger(k)||k< -2||k>=J.tasks.length||k===-2&&!b.sessions.has(k))return false;
+  if(!b.sessions.has(k))b.sessions.set(k,fresh(J.tasks[k]));
+  b.id=k;return true
+ }
+ const ticket=raw=>{
+  if(typeof raw!=='string'||raw.length>48)return null;
+  const x=J.ticket(raw.trim().toUpperCase());
+  return x?{i:x.i}:C.parse(raw)
+ };
+ const copy=o=>({c:o.c.slice(),t:o.t,peak:o.peak,tried:o.tried});
+ const snap=v=>({...copy(v),pin:v.pin?copy(v.pin):null,prediction:v.prediction,revealed:v.revealed});
+ const resetMsg=v=>{v.detail='';v.reply='';v.proof=''};
+ const rem=v=>{v.history.push(snap(v));if(v.history.length>80)v.history.shift();v.future=[]};
+ const canTune=(v,j)=>Number.isInteger(j)&&j>=0&&j<6&&(!v.m||v.m.free.includes(j));
+ const copyInto=(v,j)=>{
+  v.c=j.c.slice();v.t=j.t;v.peak=j.peak;v.tried=j.tried;v.prediction='';v.revealed=false;resetMsg(v)
+ };
+ function load(b,d){
+  if(!d)return false;
+  if(Number.isInteger(d.i)&&d.i>=0)return pick(b,d.i);
+  if(!C.validStroke(d.c,d.t))return false;
+  const old=b.sessions.get(-2),v=fresh(null,d.c,d.t);
+  if(old){
+   if(C.same(old.c,d.c)&&old.t===d.t){b.id=-2;return true}
+   v.history=[...old.history,snap(old)].slice(-80)
+  }
+  b.sessions.set(-2,v);b.id=-2;return true
+ }
+ function undo(v,redo=false){
+  const prev=redo?v.future:v.history,next=redo?v.history:v.future;
+  if(!prev.length)return false;
+  const s=prev.pop();next.push(snap(v));copyInto(v,s);v.pin=s.pin;v.prediction=s.prediction;v.revealed=s.revealed;
+  return true
+ }
+ function tune(v,j,x){
+  if(!canTune(v,j)||!C.values[j].includes(x)||v.c[j]===x)return false;
+  rem(v);const c=v.c.slice();c[j]=x;
+  copyInto(v,{c,t:0,peak:0,tried:false});return true
+ }
+ function pin(v){
+  rem(v);v.pin=copy(v);resetMsg(v)
+ }
+ function drop(v){
+  if(!v.pin)return false;
+  rem(v);v.pin=null;resetMsg(v);return true
+ }
+ function swap(v){
+  if(!v.pin)return false;
+  rem(v);const j=copy(v);copyInto(v,v.pin);v.pin=j;return true
+ }
+ function reset(v){
+  rem(v);copyInto(v,{...v.initial,peak:v.initial.t,tried:v.initial.t>0});
+  v.pin=null
+ }
+ function move(v,n,record=true){
+  if(!Number.isInteger(n))return 'bad';
+  const top=C.limit(v.c),value=Math.min(top,Math.max(0,n));
+  if(n>0&&!C.strong(v.c)){
+   if(record&&!v.tried)rem(v);
+   v.tried=true;v.revealed=true;resetMsg(v);return 'blocked'
+  }
+  if(v.t===value)return v.t===0?'base':v.t===top?'end':'same';
+  if(record)rem(v);
+  v.t=value;v.tried=true;v.peak=Math.max(value,v.peak);resetMsg(v);
+  if(value===top)v.revealed=true;
+  return value===top?'end':value===0?'base':'moved'
+ }
+ function predict(v,k){
+  if(!['ram','input','both','blocked'].includes(k)||v.tried||v.t)return false;
+  v.prediction=k;v.revealed=false;return true
+ }
+ const first=v=>C.strong(v.c)?C.model(v.c).stop:'blocked';
+ const solution=v=>v.m?(v.found||(v.found=C.solve(v.m))):null;
+ function reason(v,q=solution(v),claim=''){
+  const {m,c,t}=v;
+  if(!m||!C.within(m,c)||!C.validStroke(c,t))return 'bad';
+  if(claim){
+   if(!['force','work','gap'].includes(claim)||m.band<3)return 'bad';
+   if(q.possible)return 'possible';
+   return claim===q.proof?'match':'other'
+  }
+  if(!v.tried)return 'try';
+  if(m.job==='stall')return C.strong(c)?'bad':'match';
+  if(!C.strong(c))return 'blocked';
+  if(m.job==='return'){
+   if(C.side(m,c,v.peak)<0)return 'higher';
+   return t===0?'match':'back'
+  }
+  if(!t)return 'try';
+  const side=C.side(m,c,t);
+  if(side<0)return t===C.limit(c)?'low':'higher';
+  if(m.job==='exact'&&side>0)return 'lower';
+  if(!q.possible)return 'bad';
+  if(C.compare(C.score(m,c,t),q.best)!==0)return m.job;
+  if(m.pair){
+   const other=v.pin;
+   if(!other)return 'compare';
+   if(C.same(other.c,c))return 'different';
+   if(!C.feasible(m,other.c)||C.side(m,other.c,other.t)<0||m.job==='exact'&&C.side(m,other.c,other.t)!==0)return 'first'
+  }
+  return 'match'
+ }
+ function ask(b,kind,claim=''){
+  const v=now(b);
+  if(!v.m||!['check','hint','example'].includes(kind)||claim&&kind!=='check')return false;
+  const q=solution(v),out=reason(v,q,claim);
+  if(out==='bad')return false;
+  v.detail=out;v.reply=kind;v.proof=claim;
+  if(kind!=='check'&&out!=='match')v.guided=true;
+  if(kind==='check'&&out==='match'&&v.m.i>=0&&!b.records.some(x=>x.i===v.m.i))b.records.push({i:v.m.i,guided:v.guided});
+  return true
+ }
+ function suggest(b,allowed=true){
+  const {id,records}=b;
+  if(id<0||!allowed)return null;
+  const t=J.tasks[id],h=records.filter(x=>J.tasks[x.i].band===t.band).slice(-2);
+  if(h.length<2||h[1].i!==id||h[0].guided!==h[1].guided)return null;
+  const n=h[1].guided?-1:1,x=J.tasks.find(y=>y.band===t.band+n&&!records.some(k=>k.i===y.i));
+  return x?{i:x.i,n}:null
+ }
+ return {fresh,book,now,pick,load,ticket,copy,snap,canTune,undo,tune,pin,drop,swap,reset,move,predict,first,solution,reason,ask,suggest}
+})();
+// All coordinates of the mechanism are in centimeters. Front is toward +z.
+// In the headset the tabletop has an independent display scale set by BlockXR.
+const LiftScene=(()=>{
+ 'use strict';
+ const C=LiftCore,M=motorScene,{X,Y,Z,T,chain,S,proj}=M;
+ const PI=Math.PI,base=-12.55,pipe=-12.13,riser=.94,input=-5.8,beam=-1.36,hook=4.02;
+ const width=a=>Math.sqrt(a/PI);
+ const center=[7,-1,1];
+ function geom(v){
+  const t=v.t,c=v.c,d=C.model(c,t);
+  if(!d)return null;
+  let s=d;
+  // Continuous interpolation of the exact trajectory is for the screen only.
+  if(Number.isFinite(v.motion)&&v.motion>=0&&v.motion<=d.max&&d.ready&&v.motion!==t){
+   const push=v.motion/6,volume=push*d.a,ram=volume/d.b,angle=Math.asin(ram/d.r),cos=Math.cos(angle);
+   s={...d,push,volume,ram,angle,cos,ramX:d.r*cos,hookX:d.l*cos,height:d.l*Math.sin(angle)}
+  }
+  return {...s,plate:8-s.push,inSeal:-2.35-s.push,outSeal:-6.05+s.ram,crate:s.height-4.18}
+ }
+ // Fit one envelope for the complete stroke. The view stays put as the load rises.
+ function bounds(v){
+  const {r,l,max,a,b}=C.model(v.c),up=max/6*a/b/r;
+  const boxes=[
+   [[-8.75,23.45],[-14,-11.4],[-3.35,6.05]],
+   [[-8.8,-3.4],[-12,9.6],[-1.3,3.1]],
+   [[-1.75,1.7],[-12,1.5],[-3,1.25]],
+   [[r-2.95,r+2],[-12,4.6],[-2.25,3.05]],
+   [[-1.2,22.25],[-1.12,1.1],[-2.25,-.25]],
+   [[l*Math.sqrt(1-up**2)-2.12,l+2.12],[-5.7,up*l+1],[-2.2,5.66]],
+   [[0,22.25],[-1,22.25*up+1],[-2.2,-.16]]
+  ];
+  const close=[
+   [[input-2.26,input+2.26],[-12.6,8.37],[-1.3,3.2]],
+   [[input-1.8,r+1.9],[-13.94,-9.4],[-1.12,3]],
+   [[r-3.1,r+2.28],[-12.5,4.95],[-2.29,3.1]],
+   [[-1.25,22.29],[-1.31,22.25*up+1.1],[-2.31,2.24]],
+   [[l*Math.sqrt(1-up**2)-2.32,l+2.55],[-6.12,l*up+1.12],[-2.5,5.74]]
+  ];
+  const region=close[v.focus]?[close[v.focus]]:boxes;
+  return region.flatMap(([xs,ys,zs])=>xs.flatMap(x=>ys.flatMap(y=>zs.map(z=>[x,y,z]))))
+ }
+ function camera(v,w,h){
+  const ratio=Math.max(.05,w/Math.max(1,h)),orient=chain(X(v.tilt),Y(v.yaw));
+  const a=bounds(v).map(p=>proj(orient,...p));
+  const ranges=[0,1,2].map(i=>{const k=a.map(p=>p[i]);return [Math.min(...k),Math.max(...k)]});
+  const mid=ranges.map(([a,b])=>(a+b)/2),size=ranges.map(([a,b])=>(b-a)/2);
+  const fit=.958/Math.max(size[0]/ratio,size[1]);
+  const matrix=chain(S(fit/ratio,fit,-.032),T(...mid.map(x=>-x)),orient);
+  const inverse=chain(Y(-v.yaw),X(-v.tilt),T(...mid),S(ratio/fit,1/fit,-1/.032));
+  return {matrix,inverse,mid,fit}
+ }
+ const distance=(v,w,h)=>camera(v,w,h).fit*h*Math.cos(v.tilt)/2;
+ const screen=(matrix,w,h,p)=>{const [x,y]=proj(matrix,...p);return [(x+1)*w/2,(1-y)*h/2]};
+ function turn(v,yaw,tilt){
+  if(!Number.isFinite(yaw+tilt))return false;
+  v.yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));v.tilt=Math.max(-.08,Math.min(1.15,tilt));return true
+ }
+ function targets(v){
+  const g=geom(v);
+  return [
+   [0,[input,g.plate-.5,riser],[2.17,.78,2.17]],
+   [0,[input,-6.35,riser],[width(g.a)+.48,5.72,width(g.a)+.48]],
+   [1,[(input+g.r)/2,pipe,riser],[(g.r-input)/2,.52,.57]],
+   [2,[g.r,-6.35,riser],[width(g.b)+.49,5.55,width(g.b)+.49]],
+   [2,[g.r-.75,g.ram-.45,riser],[2,.7,1]],
+   [3,[0,-5.2,beam],[1.04,6.3,1.1]],
+   [4,[g.hookX,g.crate,hook],[1.91,1.56,1.45]],
+   ...Array.from({length:12},(_,k)=>[3,[1.9*k*g.cos,1.9*k*Math.sin(g.angle),beam],[1.04,1,.56]])
+  ]
+ }
+ function cast(v,origin,dir,xr=false){
+  if(!Array.isArray(origin)||!Array.isArray(dir)||origin.length!==3||dir.length!==3||
+     ![...origin,...dir].every(Number.isFinite)||Math.hypot(...dir)<1e-9)return null;
+  let best=null;
+  for(const [id,p,r] of targets(v)){
+   if(xr&&id!==0&&id!==4)continue;
+   let t0=0,t1=Infinity;
+   for(let i=0;i<3;i++){
+    const x=origin[i]-p[i],d=dir[i];
+    if(Math.abs(d)<1e-8){if(Math.abs(x)>r[i])t0=Infinity;continue}
+    const a=(-r[i]-x)/d,b=(r[i]-x)/d;
+    t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b))
+   }
+   if(Number.isFinite(t0)&&t0<=t1&&(!best||t0<best.depth))best={id,depth:t0,pos:origin.map((x,i)=>x+t0*dir[i])}
+  }
+  return best
+ }
+ function pointer(v,w,h,x,y){
+  if(!(w>0&&h>0&&x>=0&&x<=w&&y>=0&&y<=h))return null;
+  const {inverse}=camera(v,w,h);
+  const p=proj(inverse,2*x/w-1,1-2*y/h,-1),q=proj(inverse,2*x/w-1,1-2*y/h,1);
+  return cast(v,p,q.map((a,i)=>a-p[i]))
+ }
+ function xrPick(v,ray,base){
+  const a=ray?.transform?.matrix;
+  if(a?.length!==16||base?.inverse?.length!==16||![...a,...base.inverse].every(Number.isFinite))return null;
+  const inv=chain(T(...center),base.inverse);
+  const p=proj(inv,a[12],a[13],a[14]),q=proj(inv,a[12]-a[8],a[13]-a[9],a[14]-a[10]);
+  return cast(v,p,q.map((a,i)=>a-p[i]),true)
+ }
+ function scene(v,o,{draw}){
+  const g=geom(v),{a,b,r,l,plate,ram,ramX,angle,hookX,height,crate,inSeal,outSeal}=g;
+  const origin=v.headset?T(...center.map(k=>-k)):null;
+  const focus=v.headset?v.aim:v.part;
+  function metal(shape,m,c,id=-1,shine=.31){
+   const dim=focus>=0&&focus!==id&&id>=0;
+   const tint=focus===id&&id>=0?Math.min(1,c*.72+.33):dim?c*.46:c;
+   draw(shape,origin?chain(origin,m):m,tint,-1,dim&&shine>0?.08:shine)
+  }
+  const box=(x,y,z,w,h,d,c,id,gloss)=>metal('block',chain(T(x,y,z),S(w,h,d)),c,id,gloss);
+  const cyl=(x,y,z,r,h,c,id,form='tube',shine)=>metal(form,chain(T(x,y,z),S(r,h,r)),c,id,shine);
+  const axle=(x,y,z,r,h,c,id,form='tube',shine)=>metal(form,chain(T(x,y,z),X(PI/2),S(r,h,r)),c,id,shine);
+  const wire=(x,y,u,w,z,s,c,id)=>metal('shaft',chain(T((x+u)/2,(y+w)/2,z),Z(-Math.atan2(u-x,w-y)),S(s,Math.hypot(u-x,w-y),s)),c,id,.45);
+  const bolt=(x,y,z,s,id)=>{
+   axle(x,y,z,s,.16,.19,id);
+   axle(x,y,z+.1,s*.79,.14,.94,id,'hex');
+   axle(x,y,z+.18,s*.33,.04,.15,id,'hex')
+  };
+  // Tiered base, feet and recessed mounting slots.
+  box(7.25,base-.43,1.25,32,.85,8.18,.27,-1,.24);
+  box(7.25,base+.015,1.25,31.95,.09,8.12,.49,-1,.06);
+  box(7.25,base-.76,5.35,31.94,.12,.06,.65,-1,-.9);
+  for(const x of [-7.25,21.7])for(const z of [-1.55,4.05]){
+   cyl(x,base-1.05,z,.7,.49,.135,-1);
+   cyl(x,base+.075,z,.25,.065,.1,-1,'hex')
+  }
+  for(const z of [-2.08,3.77])box(7.3,base+.079,z,26,.044,.13,.105,-1,-1);
+  // The hinge is fixed. An axle goes through both cheeks.
+  box(0,base+.31,beam,3.6,.54,2.36,.5,3);
+  for(const x of [-1.33,1.33])cyl(x,base+.68,beam,.24,.21,.81,3,'hex');
+  for(const z of [beam-.66,beam+.66]){
+   box(0,-6.15,z,1.58,12.34,.38,.46,3);
+   box(0,-6.23,z+.2,.68,9.68,.05,.18,3,.04);
+   axle(0,0,z,1.02,.39,.53,3)
+  }
+  // Fluid reaches both ports at the same elevation. A moving train of
+  // tracer marks follows displaced volume, including on the return stroke.
+  const pipeX=(r+input)/2,pipeL=r-input;
+  metal('shell',chain(T(pipeX,pipe,riser),Z(PI/2),S(.41,pipeL,.41)),.53,1);
+  metal('tube',chain(T(pipeX,pipe,riser),Z(PI/2),S(.327,pipeL,.327)),.9,1,-.5);
+  for(let j=0;j<12;j++){
+   const u=(j/12+g.volume/(PI*.327**2*pipeL))%1,x=input+u*pipeL;
+   if(x>input+width(a)+.45&&x<r-width(b)-.42)box(x,pipe,riser+.32,.16,.33,.05,.17,1,-1)
+  }
+  for(const x of [input+2.05,r-2.05])metal('ring',chain(T(x,pipe,riser),Z(PI/2),S(.48,.37,.48)),.77,1);
+  function cylinder(x,area,y,top,id){
+   const h=width(area),outer=h/.84;
+   cyl(x,-12.13,riser,outer+.23,.7,.49,id,'hex');cyl(x,-11.73,riser,outer+.12,.14,.18,id);
+   cyl(x,-6.65,riser,outer,10.04,.47,id,'shell',.17);
+   cyl(x,(y-11.68)/2,riser,h-.008,11.68+y,.75,1,'tube',-.52);
+   cyl(x,y-.087,riser,h-.005,.17,.95,1,'tube',-.97);
+   for(const [at,size,tone] of [[.08,.16,.12],[.235,.17,.92],[.36,.087,.1],[.455,.10,.69]])
+    cyl(x,y+at,riser,h-.01,size,tone,id);
+   cyl(x,(y+.5+top)/2,riser,h*.49,top-y-.5,.86,id,'tube',.52);
+   for(const z of [-1,1]){
+    cyl(x+z*outer,-6.6,riser-.12,.077,10.25,.82,id);
+    cyl(x+z*outer,-1.27,riser-.12,.15,.19,.8,id,'hex')
+   }
+   for(const k of [-10.75,-2.85])cyl(x,k,riser,outer+.068,.18,.67,id,'rim');
+   cyl(x,-1.59,riser,outer+.18,.29,.59,id,'ring');
+   cyl(x,-1.37,riser,outer+.07,.15,.2,id,'ring');
+   for(let i=0;i<=(id===0?8:4)*2;i++){
+    const z=riser+.06,h0=id===0?-2.35-i/2:-6.05+i/2;
+    box(x-outer-.08,h0,z,i%2?.21:.44,.051,.067,i%2?.63:.98,id,-1)
+   }
+  }
+  cylinder(input,a,inSeal,plate-.67,0);
+  cylinder(r,b,outSeal,ram-1.02,2);
+  // Piston plate and its sliding scale.
+  cyl(input,plate-.83,riser,.83,.42,.41,0,'hex');
+  cyl(input,plate-.49,riser,1.86,.32,.55,0);
+  cyl(input,plate-.29,riser,2.04,.25,.15,0);
+  cyl(input,plate-.104,riser,2.07,.19,.91,0,'tube',.13);
+  cyl(input,plate,riser,1.69,.04,.27,0,'lip');
+  for(let k=0;k<8;k++){
+   const d=k*PI/4;
+   cyl(input+1.32*Math.sin(d),plate+.008,riser+1.32*Math.cos(d),.08,.06,.2,0,'hex')
+  }
+  // Pad carries a freely rolling pin. Its top remains horizontal.
+  box(r-.76,ram-.804,riser,3.9,.52,1.65,.66,2);
+  box(r-.76,ram-.522,riser,3.97,.077,1.69,.95,2);
+  box(r-.76,ram-.82,riser+.83,3.48,.12,.06,.16,2);
+  axle(ramX,ram,.02,.26,4.2,.49,2);
+  axle(ramX,ram,riser,.484,1.11,.19,2);
+  axle(ramX,ram,riser+.57,.421,.11,.89,2,'ring');
+  bolt(ramX,ram,2.16,.34,2);
+  // Rigid arm. Hole spacing is 3 cm. The two outer flanges share the web.
+  const arm=chain(T(0,0,beam),Z(angle));
+  const bar=(at,y,z,w,h,d,c)=>metal('block',chain(arm,T(at,y,z),S(w,h,d)),c,3,.23);
+  bar(10.66,0,0,21.84,1.12,.64,.51);
+  for(const y of [-.58,.58])bar(10.66,y,0,21.84,.19,.86,.88);
+  for(const i of [0,3,6,9,12,15,18,21]){
+   const x=i*g.cos,y=i*Math.sin(angle),k=i===r||i===l;
+   axle(x,y,beam,.495,.77,.74,3,'ring');
+   axle(x,y,beam,.364,.78,k?.7:.105,3);
+   if(!k&&i)axle(x,y,beam+.41,.313,.05,.24,3,'ring')
+  }
+  axle(0,0,beam,.562,2.39,.2,3);
+  bolt(0,0,-.13,.53,3);
+  // The suspended box translates vertically and sideways but stays level.
+  axle(hookX,height,1.15,.24,6.8,.54,4);
+  axle(hookX,height,hook,.65,.67,.84,4,'ring');bolt(hookX,height,hook+.49,.39,4);
+  for(const k of [-1,1]){
+   wire(hookX,height-.3,hookX+1.25*k,height-2.83,hook,.103,.82,4);
+   axle(hookX+1.25*k,height-2.8,hook,.24,.61,.48,4,'ring')
+  }
+  box(hookX,crate,hook,3.56,2.62,2.52,.71,4,.12);
+  for(const dy of [-1.24,1.24])box(hookX,crate+dy,hook,3.72,.27,2.67,.22,4);
+  for(const dx of [-1.17,1.17])box(hookX+dx,crate,hook,.23,2.61,2.68,.19,4,.22);
+  box(hookX,crate,hook+1.281,1.63,1.44,.08,.15,4);
+  for(let j=-1;j<=1;j++)box(hookX,crate+.39*j,hook+1.333,1.05,.145,.04,.97,4,-1);
+  // Target plane at the required elevation of the bottom of the crate.
+  if(v.m?.line&&v.labels){
+   const y=C.goal(v.m)-5.555;
+   const lo=Math.min(g.l,g.l*Math.sqrt(1-(g.max*g.a/(6*g.b*g.r))**2));
+   const n=Math.ceil((g.l-lo+5.1)/.77),z=hook+1.41;
+   for(let j=0;j<n;j++)box(lo-2.26+.77*j,y,z,.46,.083,.068,.99,-1,-1)
+  }
+  if(v.headset&&v.dot)axle(...v.dot,.195,.31,1,-1,'tube',-1);
+  if(v.headset&&(v.t===g.max||v.tried&&!g.ready)){
+   for(const n of [-1,1])wire(input+.56*n,plate+1.63,input-.56*n,plate+.71,riser,.127,.92,0)
+  }
+ }
+ function render(renderer,canvas,v){
+  const d=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*d)),h=Math.max(1,Math.round(canvas.clientHeight*d));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const g=renderer.gl;
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,w,h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+  renderer.engine(v,{part:-1},camera(v,w,h).matrix)
+ }
+ return {geom,scene,camera,distance,screen,pointer,cast,xrPick,turn,render,targets,width,base,pipe,riser,input,hook,beam,center}
+})();
+const LiftWords=(()=>{
+ 'use strict';
+ const C=LiftCore,S=LiftStudy;
+ const lang=es=>(a,b)=>es?b:a;
+ const value=(x,es,k=2)=>{
+  const n=Number(x.toFixed(k)),s=String(n);
+  return (Math.abs(x-n)>1e-9?'≈':'')+(es?s.replace('.',','):s)
+ };
+ const title=es=>lang(es)('Hydraulic lift','Elevador hidráulico');
+ const name=(v,es)=>v.m?.name[+es]||lang(es)('Free design','Diseño libre');
+ const intro=(v,es)=>v.m?.ask[+es]||lang(es)('Set the two piston areas, the pins and the load. Can you lift a heavier box and still reach the same height?','Elige las áreas, las posiciones y la carga. ¿Puedes levantar una caja más pesada hasta la misma altura?');
+ const fields=[['Input area','Área izquierda'],['Ram area','Área central'],['Ram pin','Pasador central'],['Hook pin','Pasador del gancho'],['Effort limit','Límite de fuerza'],['Load','Carga']];
+ const part=[['Input','Entrada'],['Fluid','Líquido'],['Ram','Pistón central'],['Arm','Brazo'],['Load','Carga']];
+ const object=(j,es)=>part[j][+es];
+ const label=(j,es)=>fields[j][+es];
+ const setting=(c,j,es)=>label(j,es)+' '+c[j]+' '+C.units[j];
+ const settings=(c,es)=>c.map((x,j)=>setting(c,j,es)).join(' · ');
+ function explain(j,g,es){
+  const T=lang(es),n=x=>value(x,es);
+  switch(j){
+   case 0:return T('The plate drives the left piston down. Each centimeter pushes '+g.a+' cm³ of liquid into the tube. Travel stops at 8 cm or when the other end runs out of space.','La placa empuja el pistón izquierdo hacia abajo. Cada centímetro envía '+g.a+' cm³ de líquido al tubo. Se detiene a los 8 cm o si no queda espacio al otro lado.');
+   case 1:return T('The bright channel connects the cylinders. The same volume leaves one end and enters the other. So far, '+n(g.volume)+' cm³ has moved. The black marks follow the flow.','El canal claro conecta los cilindros. El volumen que sale de un lado entra en el otro. Han pasado '+n(g.volume)+' cm³. Las marcas negras siguen el flujo.');
+   case 2:return T('The middle piston is the ram. Its area is '+g.b+' cm². A wider ram gives more force at the same pressure, but the same volume moves it a shorter distance.','El pistón central tiene un área de '+g.b+' cm². Un pistón más ancho da más fuerza con la misma presión, pero recorre menos con el mismo volumen.');
+   case 3:return T('The arm turns around the fixed hinge. Watch the round pin move sideways on its pad as it rises. The hook is '+n(g.l/g.r)+' times as far from the hinge as that pin.','El brazo gira sobre la bisagra fija. Observa cómo el rodillo se desplaza sobre la base al subir. El gancho está '+n(g.l/g.r)+' veces más lejos de la bisagra que el pasador central.');
+   case 4:return T('The box weighs '+g.w+' newtons. Follow the bottom edge. Only the vertical rise counts toward lifting work. It has risen '+n(g.height)+' cm.','La caja pesa '+g.w+' newtons. Sigue el borde inferior. Solo la subida vertical cuenta para el trabajo de elevación. Ha subido '+n(g.height)+' cm.');
+   default:return T('Follow the liquid from the input to the moving arm. Choose a part to see it close up.','Sigue el líquido desde la entrada hasta el brazo móvil. Elige una pieza para verla de cerca.')
+  }
+ }
+ function positions(g,es){
+  const T=lang(es),n=x=>value(x,es);
+  return T('Input down ','Entrada abajo ')+n(g.push)+' cm · '+T('Ram up ','Pistón central arriba ')+n(g.ram)+' cm · '+T('Box up ','Caja arriba ')+n(g.height)+' cm'
+ }
+ const stops={
+  input:['Input at 8 cm','Entrada a 8 cm'],ram:['Ram at 4 cm','Pistón central a 4 cm'],
+  both:['Both together','Ambos a la vez'],blocked:['No lift','No se eleva']
+ };
+ const stop=(s,es)=>stops[s]?.[+es]||'';
+ function state(v,g,es){
+  const T=lang(es);
+  if(!v.tried&&!g.t)return T('Ready to test','Listo para probar');
+  if(!g.ready)return T('Stays down. The load is too heavy for this setup.','No sube. La carga es demasiado pesada para este diseño.');
+  if(!g.t)return T('Back at the start','De vuelta al inicio');
+  if(g.atEnd)return T('Stop reached','Tope alcanzado')+' · '+stop(g.stop,es);
+  return T('Partway up','Subida parcial')
+ }
+ const proof=[
+  ['work','The requested work exceeds the input budget.','El trabajo pedido supera lo que puede aportar la entrada.'],
+  ['force','The work limit allows it, but no setup can lift this load.','El trabajo disponible alcanza, pero ninguna combinación puede levantar la carga.'],
+  ['gap','There is enough work and a setup can move. The available parts and steps miss the goal.','Hay trabajo suficiente y un diseño que se mueve. Las piezas y los pasos disponibles impiden lograr la meta.']
+ ];
+ function reply(v,es){
+  const T=lang(es),g=C.model(v.c,v.t),n=x=>value(x,es);
+  if(v.reply==='hint')return v.m.hint[+es];
+  if(v.reply==='example')return v.m.why[+es];
+  switch(v.detail){
+   case 'match':return T('That fits the challenge.','Cumple el reto.');
+   case 'blocked':return T('This load needs ','La carga necesita ')+n(g.need)+T(' N. The limit is ',' N. El límite es ')+g.f+T(' N. Try more force gain or a smaller load if allowed.',' N. Prueba una ganancia mayor o una carga menor si el reto lo permite.');
+   case 'higher':return T('Almost there. Push farther and check the box height.','Sigue empujando y comprueba la altura de la caja.');
+   case 'lower':return T('The box passed the mark. Back up a little with Fine control.','La caja pasó la marca. Retrocede un poco con Ajuste fino.');
+   case 'back':return T('That was high enough. Now bring it back down.','Alcanzaste la altura. Ahora bájala.');
+   case 'low':return T('This design reached its stop too soon. Try trading force for distance.','Este diseño llegó al tope antes de alcanzar la meta. Prueba menos fuerza y más recorrido.');
+   case 'heavy':return T('The height works. Can another design carry more weight?','La altura sirve. ¿Puede otro diseño levantar más peso?');
+   case 'high':return !g.atEnd?T('Test the rest of the stroke.','Prueba el resto del recorrido.'):T('Another setup can go higher. Reduce force gain without losing the lift.','Otro diseño puede subir más. Reduce la ganancia sin perder la capacidad de elevar.');
+   case 'gentle':return T('The lift works. Increase force gain while keeping enough reach. Compare the balancing force.','Funciona. Aumenta la ganancia sin perder el alcance necesario. Compara la fuerza de equilibrio.');
+   case 'short':return T('You met the height goal. Can you use less travel? Try the fine steps.','Alcanzaste la altura. ¿Puedes usar menos recorrido? Prueba el ajuste fino.');
+   case 'compare':return T('One design works. Pin it, change the parts and reach the target again.','Ya funciona un diseño. Fíjalo, cambia las piezas y vuelve a alcanzar la meta.');
+   case 'different':return T('The two setups use the same parts. Find a second combination.','Las dos configuraciones usan las mismas piezas. Busca otra combinación.');
+   case 'first':return T('Your current setup works, but the pinned one missed the target. Replace that pin.','El diseño actual funciona, pero la referencia no alcanzó la meta. Reemplázala.');
+   case 'possible':return T('At least one combination works. Compare the force limit with the force needed.','Al menos una combinación funciona. Compara el límite de fuerza con la fuerza necesaria.');
+   case 'other':return T('Try another explanation. Check work first, then the parts that can lift the box.','Prueba otra explicación. Comprueba primero el trabajo y después las piezas que pueden levantar la caja.');
+   default:return T('Test the lift first. Try one push.','Prueba el elevador antes. Empuja una vez.')
+  }
+ }
+ function mechanics(g,es){
+  const T=lang(es),n=x=>value(x,es,3),cm=x=>n(x)+' cm';
+  return [
+   [T('Volume','Volumen'),T('Input area × push','Área izquierda × recorrido')+' = '+g.a+' cm² × '+cm(g.push)+' → '+n(g.volume)+' cm³. '+T('Divide by ram area','Divide entre el área central')+' → '+n(g.volume)+' ÷ '+g.b+' → '+cm(g.ram)+'.'],
+   [T('Arm','Brazo'),T('Rise at the hook','Subida del gancho')+' = '+cm(g.ram)+' × '+g.l+' / '+g.r+' → '+cm(g.height)+'. '+T('Both distances along the arm share the same tilt.','Las dos distancias a lo largo del brazo tienen la misma inclinación.')],
+   [T('Force gain','Ganancia de fuerza'),'G = ('+g.b+' / '+g.a+') × ('+g.r+' / '+g.l+') → '+n(g.ratio)+'. '+T('To balance the load','Para equilibrar la carga')+' → '+g.w+' N ÷ G → '+n(g.need)+' N. '+T('Available','Disponible')+' · '+g.f+' N.'],
+   [T('Pressure above ambient','Presión por encima del ambiente'),T('At balance','En equilibrio')+' · '+n(g.need)+' N ÷ '+g.a+' cm² → '+n(g.pressure)+' kPa. '+T('Available up to','Disponible hasta')+' '+n(g.pressureCap)+' kPa. 1 N/cm² = 10 kPa.'],
+   [T('Lifting work','Trabajo de elevación'),g.ready?T('Effort used','Fuerza usada')+' × '+T('push','recorrido')+' → '+n(g.need)+' N × '+cm(g.push)+' ÷ 100 → '+n(g.work)+' J. '+g.w+' N × '+cm(g.height)+' ÷ 100 → '+n(g.work)+' J.':T('No motion. The effort is too small. The lifting work is 0 J.','Sin movimiento. La fuerza es insuficiente. El trabajo de elevación es 0 J.')],
+   [T('Travel stops','Topes'),T('The input can travel up to 8 cm. The ram can rise 4 cm. For these areas, the first travel limit is at ','El pistón izquierdo puede recorrer 8 cm y el central 4 cm. Con estas áreas, el primer tope limita el recorrido izquierdo a ')+cm(g.max/6)+T(' of input travel if the load moves.',' si la carga se mueve.')]
+  ]
+ }
+ const assumptions=es=>lang(es)('An ideal, slow lift. The force setting is a limit. A moving load uses the balancing force. A stop holds the plate if the load is too heavy. We ignore acceleration, friction, leaks, the weights of the parts and fluid, and the effects of fluid depth. The fluid cannot be compressed. The view shows a cutaway with thicker fittings. Values are rounded for display.','Elevador ideal y lento. El ajuste de fuerza es un límite. Si la carga se mueve se usa la fuerza de equilibrio. Un tope sujeta la placa si la carga es demasiado pesada. Se ignoran la aceleración, el rozamiento, las fugas, el peso de las piezas y el líquido y los efectos de la profundidad. El líquido es incompresible. La vista muestra un corte con conexiones ampliadas. Los valores se redondean en pantalla.');
+ return {lang,value,title,name,intro,fields,object,label,setting,settings,explain,positions,stops,stop,state,proof,reply,mechanics,assumptions}
+})();
+const LiftArt=(()=>{
+ 'use strict';
+ const C=LiftCore,D=LiftScene,W=LiftWords;
+ const f=x=>Number(x.toFixed(3));
+ function drawing(v,es,paper=false){
+  const g=D.geom(v),{a,b,plate,r,l,angle,inSeal,outSeal,ram,ramX,hookX,height,crate}=g;
+  const white=paper?'#fff':'#141414',dark=paper?'#141414':'#fafafa',gray=paper?'#bcbcbc':'#666',fluid=paper?'#ddd':'#bdbdbd';
+  const x0=D.input,top=Math.max(10.7,3+g.max*g.a/(6*g.b*g.r)*22.1),bottom=-14.32;
+  const k=Math.min(19.2,476/(top-bottom)),xx=x=>340+(x-7)*k,yy=y=>249+((top+bottom)/2-y)*k;
+  const box=(x,y,w,h,c=white,s=dark,l=.1)=>'<rect x="'+f(x-w/2)+'" y="'+f(y-h/2)+'" width="'+f(w)+'" height="'+f(h)+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+l+'"/>';
+  const disk=(x,y,r,c=white,s=dark,w=.09)=>'<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r)+'" stroke="'+s+'" fill="'+c+'" stroke-width="'+w+'"/>';
+  const line=(x,y,a,b,w=.12,c=dark,dash=false)=>'<path d="M'+[x,y].map(f)+'L'+[a,b].map(f)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray=".36 .37"':'')+'/>';
+  const group=(id,str)=>'<g opacity="'+(paper||v.part===-1||id===v.part?1:.55)+'">'+str+'</g>';
+  const arrow=(x,a,b)=>{
+   const sign=Math.sign(b-a);
+   return line(x,a,x,b,.15)+line(x-.31,b-sign*.56,x,b,.15)+line(x+.31,b-sign*.56,x,b,.15)
+  };
+  let q=box(7.25,-13.06,31.9,.72,white)+line(-7,-13.7,21,-13.7,.2);
+  q+=group(3,box(0,-6.25,1.31,12.5,gray)+box(0,-12.35,3.1,.53,white));
+  let tubing=box((r+x0)/2,D.pipe,r-x0,.78,fluid);
+  const length=r-x0;
+  for(let k=0;k<11;k++){
+   const x=x0+length*((k/11+g.volume/(Math.PI*.327**2*length))%1);
+   if(x>x0+1.45&&x<r-1.45)tubing+=line(x,D.pipe+.18,x,D.pipe-.18,.12,'#1a1a1a')
+  }
+  q+=group(1,tubing);
+  function cylinder(id,x,a,y,roof){
+   const R=D.width(a);
+   let b=box(x,-6.72,2*R+.37,10.52,white);
+   b+=box(x,(y-11.89)/2,R*2,11.89+y,fluid,fluid,.01);
+   b+=box(x,y+.25,2*R,.5,dark)+box(x,(y+.5+roof)/2,R*.72,roof-y-.5,gray,dark,.06);
+   b+=box(x,-1.46,2*R+.69,.26,dark);
+   for(let k=0;k<=(id===0?8:4)*2;k++){
+    const mark=id===0?-2.35-k/2:-6.05+k/2;
+    b+=line(x-R-.33,mark,x-R-(k%2?.54:.76),mark,.097)
+   }
+   return group(id,b)
+  }
+  q+=cylinder(0,x0,a,inSeal,plate-.51)+cylinder(2,r,b,outSeal,ram-1);
+  q+=group(0,box(x0,plate-.35,3.95,.7,white)+line(x0-1.92,plate-.51,x0+1.92,plate-.51,.24));
+  q+=group(2,box(r-.76,ram-.8,3.94,.59,gray));
+  let bar=box(10.45,0,22.05,1.16,gray);
+  for(let i=3;i<=21;i+=3)bar+=disk(i,0,.37);
+  q+=group(3,'<g transform="rotate('+f(180*angle/Math.PI)+')">'+bar+'</g>'+disk(0,0,.87)+disk(0,0,.31,dark));
+  q+=group(2,disk(ramX,ram,.49)+disk(ramX,ram,.2,dark));
+  let boxArt=disk(hookX,height,.48);
+  for(const off of [-1,1])boxArt+=line(hookX,height-.25,hookX+off*1.26,height-2.93,.15);
+  boxArt+=box(hookX,crate,3.6,2.75,white,dark,.2);
+  for(let j=-1;j<=1;j++)boxArt+=line(hookX-.7,crate+j*.4,hookX+.7,crate+j*.4,.18);
+  q+=group(4,boxArt);
+  if(v.labels!==false){
+   if(g.t&&g.height>.3)q+=line(l-1.85,-5.555,l+1.85,-5.555,.08,gray,true);
+   if(v.m?.line)q+=line(hookX-2.52,-5.555+C.goal(v.m),hookX+2.5,-5.555+C.goal(v.m),.134,dark,true);
+   q+=arrow(x0,plate+2.16,plate+.36)+arrow(r-2.68,ram-3.83,ram-1.92);
+  }
+  const label=(x,y,t)=>'<circle cx="'+f(xx(x))+'" cy="'+f(yy(y)-7)+'" r="15.5" fill="'+white+'" stroke="'+dark+'" stroke-width="1.7"/><text x="'+f(xx(x))+'" y="'+f(yy(y))+'" font-family="Arial,sans-serif" font-weight="600" font-size="22" fill="'+dark+'" text-anchor="middle">'+t+'</text>';
+  const tags=v.labels===false?'':label(x0,-6.52,'A')+label(r,-6.52,'B')+label(hookX,crate-.36,'C');
+  const alt=W.positions(g,es);
+  return '<svg viewBox="0 0 680 498" role="img" aria-label="'+alt+'" xmlns="http://www.w3.org/2000/svg"><g transform="translate('+f(xx(0))+' '+f(yy(0))+') scale('+f(k)+' -'+f(k)+')">'+q+'</g>'+tags+'</svg>'
+ }
+ function comparison(before,now,es){
+  const T=W.lang(es),one=C.model(before.c,before.t),two=C.model(now.c,now.t);
+  const width=390,height=206,left=39,wide=322,high=142,low=167;
+  const maxH=Math.max(2,2*Math.ceil(Math.max(one.travel,two.travel)/2));
+  const x=q=>f(left+q/8*wide),y=h=>f(low-h/maxH*high);
+  let grid='';
+  for(let i=0;i<=4;i++){
+   const a=x(i*2);
+   grid+='<path d="M'+a+' 25V167" stroke="#ccc"/><text x="'+a+'" y="191" text-anchor="middle">'+(2*i)+'</text>'
+  }
+  for(const h of [0,maxH/2,maxH]){
+   grid+='<path d="M39 '+y(h)+'H361" stroke="#ccc"/><text x="30" y="'+(y(h)+6)+'" text-anchor="end">'+h+'</text>'
+  }
+  const line=(p,pin)=>{
+   const limit=p.ready?p.max/6:0,end=x(limit),last=y(p.cap);
+   const cx=x(p.push),cy=y(p.height);
+   return '<path d="M39 167L'+end+' '+last+'" fill="none" stroke="'+(pin?'#444':'#111')+'" stroke-width="'+(pin?3:2.8)+'"'+(pin?' stroke-dasharray="5 6"':'')+'/>'+
+    (pin?'<circle cx="'+cx+'" cy="'+cy+'" r="8" fill="white" stroke="#262626" stroke-width="2.5"/>':'<rect x="'+(cx-4.5)+'" y="'+(cy-4.5)+'" width="9" height="9" fill="#111"/>')
+  };
+  return '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+T('Push against height. Circle for the pin, square for now.','Recorrido y altura. Círculo para la referencia y cuadrado para el diseño actual.')+'" xmlns="http://www.w3.org/2000/svg"><g font-size="16" font-family="Arial,sans-serif" fill="#161616">'+grid+
+    '<path d="M39 25V167H361" fill="none" stroke="#666"/>'+line(one,true)+line(two,false)+'</g></svg>'
+ }
+ return {drawing,comparison}
+})();
+// A worksheet code represents only built-in parts, a task, a line, and four switches.
+// The check character detects typos. No learner identifier or free text is encoded.
+const Rig=(()=>{
+ 'use strict';
+ const C=LiftCore,W=LiftWords;
+ const modes=[
+  ['reach','Reach the line','Alcanza la línea'],
+  ['exact','Land exactly','Aterriza en la línea'],
+  ['gentle','Least force','Menor fuerza'],
+  ['short','Shortest push','Recorrido más corto'],
+  ['pair','Two different designs','Dos diseños distintos']
+ ];
+ const examples=[
+  [[1,2,9,18,12,24],2,6,'reach'],
+  [[1,2,9,21,18,18],15,11,'exact'],
+  [[1,3,9,18,18,20],6,10,'gentle'],
+  [[1,3,9,18,18,15],12,8,'short'],
+  [[1,2,9,18,15,18],3,10,'pair'],
+  [[1,3,9,18,15,20],3,12,'reach']
+ ];
+ const selections=[...C.values,Array.from({length:16},(_,i)=>i),Array.from({length:28},(_,i)=>i+1),modes.map(x=>x[0])];
+ const capacity=selections.reduce((v,row)=>v*row.length,1);
+ const check=s=>'0123456789X'[Array.from(s,(c,i)=>(i+2)*Number(c)).reduce((a,b)=>a+b,0)%11];
+ function code(c,mask,line,kind){
+  if(!C.valid(c))return '';
+  const fields=c.concat(mask,line,kind);let id=0;
+  if(fields.length!==selections.length)return '';
+  for(let i=0;i<fields.length;i++){
+   const set=selections[i],k=set.indexOf(fields[i]);
+   if(k<0)return '';
+   id=id*set.length+k
+  }
+  const key=String(id).padStart(8,'0');
+  return 'RIG-'+key.slice(0,4)+'-'+key.slice(4)+'-'+check(key)
+ }
+ function normalize(s){
+  if(typeof s!=='string'||s.length>84||/[^A-Za-z0-9 \u00a0\u2010-\u2014\u2212-]/.test(s))return '';
+  return s.toUpperCase().trim().replace(/[ \u00a0]*[-\u2010-\u2014\u2212][ \u00a0]*/g,'-')
+ }
+ function parts(s){
+  const m=/^RIG-(\d{4})-(\d{4})-([0-9X])$/.exec(normalize(s));
+  if(!m||check(m[1]+m[2])!==m[3])return null;
+  let id=Number(m[1]+m[2]);if(id>=capacity)return null;
+  const result=[];
+  for(let i=selections.length-1;i>=0;i--){
+   const v=selections[i];result.unshift(v[id%v.length]);id=Math.floor(id/v.length)
+  }
+  return [result.slice(0,6),...result.slice(6)]
+ }
+ function describe(m,q,es){
+  const T=W.lang(es),n=x=>W.value(x,es,3),[a,b,r,l,f,w]=m.c,h=n(m.line/2)+' cm';
+  const name=modes.find(z=>z[0]===m.kind)[1+Number(es)];
+  let ask=m.kind==='exact'?
+   T('Lift '+w+' N to exactly '+h+'.','Sube '+w+' N exactamente '+h+'.'):
+   T('Lift '+w+' N at least '+h+'.','Sube '+w+' N al menos '+h+'.');
+  ask+=' '+T('Use at most '+f+' N.','Usa como máximo '+f+' N.');
+  if(m.pair)ask+=' '+T('Pin a working design. Make a second one with different parts.','Fija un diseño que funcione. Crea otro con piezas distintas.');
+  if(m.kind==='gentle')ask+=' '+T('Find the smallest balancing force.','Busca la menor fuerza de equilibrio.');
+  if(m.kind==='short')ask+=' '+T('Use the shortest input travel.','Reduce al mínimo el recorrido de la entrada.');
+  if(!m.pair)ask+=' '+T('If none fit, show why.','Si ninguno sirve, explica por qué.');
+  const hint=T('Check the load limit first. Then compare how far the box can move before either stop.','Comprueba primero la carga límite. Después compara las alturas que se alcanzan antes de llegar a un tope.');
+  const extra=m.kind==='exact'?T('What changes if you only need to reach or pass the mark?','¿Qué cambia si puedes pasar la marca?'):
+   T('Which single change would make the test harder? Show why with a second reading.','¿Qué cambio haría la prueba más difícil? Usa otra medida para explicarlo.');
+  let why='';
+  if(q.possible){
+   const g=C.model(q.choice.c,q.choice.t);
+   why=T('The parts allow this lift. With the example below, G is ','Las piezas permiten esta subida. En el ejemplo, G vale ')+n(g.ratio)+
+    T('. The box needs ','. La caja necesita ')+n(g.need)+' N'+T(' at the input and rises ',' en la entrada y sube ')+n(g.height)+' cm.';
+   if(m.kind==='gentle')why+=' '+T('No smaller force can reach the mark with these parts.','Ninguna fuerza menor alcanza la marca con estas piezas.');
+   if(m.kind==='short')why+=' '+T('This is the first tick that can reach the mark across the allowed designs.','Es el primer paso que alcanza la línea entre los diseños permitidos.');
+   if(m.pair)why=T('Both designs reach the mark. Compare the distances moved by the two pistons.','Los dos diseños llegan a la marca. Compara los recorridos de los pistones.')
+  }else if(q.proof==='work'){
+   why=T('The box would need ','La caja necesitaría ')+n(w*m.line/200)+' J. '+T('Even an 8 cm push offers only ','Incluso con un recorrido de 8 cm solo hay ')+n(f*.08)+' J.'
+  }else if(q.proof==='force'){
+   why=T('Even the largest allowed force gain is too small to balance this load. No listed setup can start.','Ni la mayor ganancia permitida basta para equilibrar la carga. Ninguna combinación puede empezar.')
+  }else if(m.kind==='exact'&&q.near>=m.line/2-1e-9){
+   why=T('An allowed lift can pass the line, but no setting lands on it in whole steps of 1/6 cm.','Un elevador permitido puede pasar la línea, pero ninguno llega justo a ella en pasos completos de 1/6 cm.')
+  }else{
+   why=T('There is enough work in theory. With the available parts, even the highest usable lift reaches only ','En teoría hay trabajo suficiente. Con las piezas disponibles la mayor altura alcanzable es ')+n(q.near)+' cm.'
+  }
+  return {name,ask,hint,extra,why}
+ }
+ function make(c,mask,line,kind){
+  const id=code(c,mask,line,kind);if(!id)return null;
+  const m={i:-3,code:id,band:4,c:c.slice(),mask,line,kind,job:kind==='pair'?'reach':kind,pair:kind==='pair',free:[0,1,2,3].filter(i=>mask&(1<<i))};
+  const q=C.solve(m);m.valid=!m.pair||q.possible>=2;
+  const copy=[false,true].map(es=>describe(m,q,es));
+  for(const k of ['name','ask','hint','extra','why'])m[k]=copy.map(d=>d[k]);
+  return m
+ }
+ function open(s){
+  const z=parts(s);
+  if(!z)return null;
+  const m=make(...z);
+  return m?.valid?m:null
+ }
+ const preset=i=>make(...examples[i]);
+ // A learner's reply is plain text. Recalculate the score from parts and motion.
+ // A previously checked flag, a grade and a typed claim of success have no effect.
+ const short=x=>C.encode(x.c,x.t).slice(5);
+ function reply(v,claim=''){
+  if(!v.m?.valid||!C.within(v.m,v.c)||!C.validStroke(v.c,v.t))return '';
+  const t=v.m.code;
+  if(claim)return ['work','force','gap'].includes(claim)?t+' / '+claim.toUpperCase():'';
+  if(v.m.pair&&(!v.pin||!C.within(v.m,v.pin.c)||!C.validStroke(v.pin.c,v.pin.t)))return '';
+  return t+' / '+(v.m.pair?short(v.pin)+' / ':'')+short(v)
+ }
+ function read(s){
+  if(typeof s!=='string'||s.length>112||/[\r\n\t]/.test(s))return null;
+  const chunks=s.split('/').map(normalize);
+  if(chunks.length<2||chunks.length>3||chunks.some(x=>!x))return null;
+  const m=open(chunks.shift());if(!m)return null;
+  const v=LiftStudy.fresh(m),last=chunks.pop(),claim=['FORCE','WORK','GAP'].includes(last)?last.toLowerCase():'';
+  if(claim){if(chunks.length||m.pair)return null}
+  else{
+   if(m.pair!==!!chunks.length)return null;
+   const configs=[...chunks,last].map(u=>C.parse('LIFT-'+u));
+   if(configs.some(z=>!z||!C.within(m,z.c)))return null;
+   if(m.pair)v.pin={...configs.shift(),tried:true};
+   const z=configs[0];v.c=z.c;v.t=v.peak=z.t;v.tried=true
+  }
+  const detail=LiftStudy.reason(v,C.solve(m),claim);
+  if(detail!=='match'||reply(v,claim)!==[m.code,...s.split('/').slice(1).map(normalize)].join(' / '))return null;
+  return {m,v,claim,detail}
+ }
+ return {modes,capacity,preset,code,parts,normalize,make,open,reply,read}
+})();
+const LiftPanel=(()=>{
+ 'use strict';
+ const S=LiftStudy,J=LiftJobs,C=LiftCore,A=LiftArt,W=LiftWords;
+ const b=(cmd,label,kind='soft',extra='')=>`<button type="button" data-lift="${cmd}" class="${kind}" ${extra}>${label}</button>`;
+ const opt=(id,text,sel)=>`<option value="${id}"${id===sel?' selected':''}>${esc(text)}</option>`;
+ const field=(id,label,options)=>`<label class="hf-field"><span>${label}</span><select id="hf${id}">${options}</select></label>`;
+ const lang=es=>b('language',es?'English':'Español','soft','lang="'+(es?'en':'es')+'"');
+ const heading=(tag,name,id='')=>`<${tag}${id?' tabindex="-1" id="'+id+'"':''}>${name}</${tag}>`;
+ function menu(book){
+  const {id,es}=book,T=W.lang(es);
+  return field('Pick',T('Choose a challenge','Elige un reto'),opt(-1,T('Free design','Diseño libre'),id)+
+   (book.sessions.has(-3)?opt(-3,T('Partner challenge','Reto en pareja'),id):'')+
+   (book.sessions.has(-2)?opt(-2,T('Imported lift','Elevador importado'),id):'')+
+   J.bands.map(([a,b],k)=>'<optgroup label="'+T(a,b)+'">'+J.tasks.filter(m=>m.band===k).map(m=>opt(m.i,(1+m.i)+' · '+m.name[+es],id)).join('')+'</optgroup>').join(''))
+ }
+ function controls(v,es){
+  const T=W.lang(es);
+  const fields=C.values.map((list,j)=>S.canTune(v,j)?field('Set'+j,W.label(j,es),list.map(n=>opt(n,n+' '+C.units[j],v.c[j])).join('')):'').join('');
+  return fields?`<div class="hf-stack"><div class="hf-parts">${fields}</div>
+    <p class="small">${T('Changing a part returns the lift to the start. Pin a test first to compare two setups.','Al cambiar una pieza, el elevador vuelve al inicio. Fija una prueba para compararla con otra.')}</p></div>`:''
+ }
+ function guess(es){
+  const T=W.lang(es);
+  return `<details class="hf-guess"><summary>${T('Predict the first stop','Predice el primer tope')}</summary><div class="hf-stack">
+   <p>${T('Before a push, guess what will happen at full stroke. Test to the end.','Antes de empujar, predice qué ocurrirá al completar el recorrido. Haz la prueba hasta el final.')}</p>
+   <div class="hf-parts">${Object.keys(W.stops).map(k=>b('guess:'+k,W.stop(k,es),'soft','id="hfG'+k+'" aria-pressed="false"')).join('')}</div>
+   <p id="hfGuess" role="status"></p>
+   </div></details>`
+ }
+ function proof(es){
+  const T=W.lang(es);
+  return `<details id="hfProve"><summary>${T('No design fits?','¿Ningún diseño sirve?')}</summary><p>${T('Check the work limit first. Then check whether a design can move. Last, check the parts and step size.','Comprueba el trabajo primero. Luego mira si algún diseño puede moverse. Al final revisa las piezas y los pasos.')}</p>
+    <div class="hf-stack">${W.proof.map(([k,a,z])=>b('prove:'+k,T(a,z))).join('')}</div></details>`
+ }
+ function machine(v,es){
+  const T=W.lang(es);
+  return `<div class="hf-stage">
+    <div id="hfView"><div class="hf-stageHead"><span class="mini" id="hfMode"></span>
+      <select id="hfLens" aria-label="${T('View or part to inspect','Vista o pieza para examinar')}" hidden>
+       ${opt(-1,T('3D · Cutaway','3D · En corte'),v.focus)}${[0,1,2,3,4].map(j=>opt(j,W.object(j,es),v.focus)).join('')}${opt(-2,T('Drawing','Dibujo'),v.flat?-2:-3)}
+      </select><span id="hfMark"></span></div>
+     <div id="hfWorld" aria-hidden="true"><canvas id="hfCanvas" width="660" height="470"></canvas><div id="hfFlat" hidden></div></div>
+     <div class="hf-measures" id="hfMeters"></div>
+    </div>
+    <div class="hf-motion hf-row">
+     ${b('push',T('Push 1 cm','Empuja 1 cm'),'go','id="hfPush"')+b('full',T('Full stroke','Recorrido completo'),'soft','id="hfFull"')+b('zero',T('Return','Volver a cero'),'soft','id="hfZero"')}
+    </div>
+    <div id="hfState" role="status"></div><p class="small" id="hfPartHint" hidden></p>
+    <div class="hf-slider"><label for="hfTravel" class="hf-line">${T('Input travel','Recorrido izquierdo')}<span id="hfTravelAt"></span></label>
+     <input id="hfTravel" type="range" min="0" max="48" value="0" step="1"></div>
+    <div class="hf-info hf-row">${b('back',T('Back 1 cm','Retrocede 1 cm'),'soft','id="hfBack"')+b('minus','− ⅙ cm','soft','id="hfMinus" aria-label="'+T('− ⅙ cm · Decrease','− ⅙ cm · Resta')+'"')+b('plus','+ ⅙ cm','soft','id="hfPlus" aria-label="'+T('+ ⅙ cm · Increase','+ ⅙ cm · Suma')+'"')}</div>
+    <p class="small" id="hfFine">${T('Fine control moves the input 1/6 cm at a time. A stop can shorten the last push.','El ajuste fino mueve el pistón izquierdo 1/6 cm por paso. Un tope puede acortar el último empujón.')}</p>
+   </div>`
+ }
+ function inspect(group,es){
+  const T=W.lang(es);
+  const id=(k)=>'id="hf'+k+'"';
+  return `<section class="hf-box hf-stack">${heading(group?'h3':'h2',T('Look inside','Mira por dentro'))}
+   <div class="hf-row hf-inspect">${[0,1,2,3,4].map(j=>b('part:'+j,W.object(j,es),'soft',id('Part'+j)+' aria-pressed="false"')).join('')}</div>
+   <p id="hfDetail"></p>
+   <div class="hf-row">${b('closeup',T('Closer','Acercar'),'soft',id('Zoom'))+b('left',T('Turn left','Gira a la izquierda'),'soft',id('Left'))+b('right',T('Turn right','Gira a la derecha'),'soft',id('Right'))+
+    b('front',T('Front','De frente'),'soft',id('Front'))+b('home',T('Reset view','Vista inicial'))+b('flat',T('Use drawing','Usar dibujo'),'flat',id('Drawing'))}</div>
+   <p id="hfDirections" class="small"></p>
+   <button type="button" class="go" id="hfVR" hidden>${T('Enter VR','Entrar en RV')}</button><p class="small" id="hfVrInfo" hidden></p>
+  </section>`
+ }
+ function layout(book){
+  const group=false;
+  const v=S.now(book),{es}=book,T=W.lang(es),m=v.m;
+  const h=group?'h2':'h1',sub=group?'h3':'h2',key=m?(m.i>=0&&es?'ES-':'')+m.code:T('Build','Diseñar');
+  const outside=lang(es);
+  const free=group?'':m?b('design',T('Edit a copy','Editar una copia')):b('start',T('Try a challenge','Probar un reto'));
+  const done=group?'':b('print',T('Print a page','Imprimir una hoja'),'flat');
+  return `<section class="hf-zone" id="hfRoot" lang="${es?'es':'en'}" aria-labelledby="hfTop">
+   <div class="hf-line hf-header">${heading(h,W.title(es),'hfTop')}<div class="hf-row">${group?'':menu(book)}${outside}</div></div>
+   <div class="hf-grid">
+    <div class="hf-challenge"><div class="mini">${key}${m&&m.i>=0?' · '+J.bands[m.band][+es]:''}</div>
+     ${heading(sub,W.name(v,es))}<p>${W.intro(v,es)}</p>${m?.i===-3&&m.free.length?'<span class="small">'+T('You may change only the parts listed below.','Solo puedes cambiar las piezas indicadas.')+'</span>':m?.i===-3?'<span class="small">'+T('Keep all parts fixed.','Mantén todas las piezas fijas.')+'</span>':''}
+    </div>
+    ${machine(v,es)}
+    <div class="hf-actions hf-stack">
+     ${controls(v,es)}
+     <div class="hf-row hf-run">${m?b('check',T('Check my lift','Comprobar'),'go')+b('hint',T('One clue','Una pista')):''}
+       ${b('pin',T('Pin test','Fijar prueba'),'soft','id="hfPin"')}</div>
+     <div id="hfReply" tabindex="-1" class="hf-stack" hidden></div>
+     <div class="hf-row hf-edit">${b('undo',T('Undo','Deshacer'),'flat','id="hfUndo"')+b('redo',T('Redo','Rehacer'),'flat','id="hfRedo"')+b('reset',T('Start over','Reiniciar'),'flat')}</div>
+     ${m?.band>=3?proof(es):''}
+     ${guess(es)}
+     <details><summary>${T('All settings','Todos los ajustes')}</summary><p id="hfSettings"></p>
+      <p class="small">${T('Pins are measured along the arm from its hinge. N stands for newtons, a unit of force.','La posición de cada pasador se mide desde la bisagra a lo largo del brazo. N indica newtons, una unidad de fuerza.')}</p></details>
+     <div class="hf-row">${b('read',T('Read in parts','Leer por partes'))}${m?b('example',T('Worked example','Ejemplo resuelto'),'flat'):''}${free}</div>
+    </div>
+   </div>
+   <div id="hfLive" class="sr" role="status"></div>
+   ${inspect(group,es)}
+   <section class="hf-box hf-stack"><div class="hf-line">${heading(sub,T('Compare tests','Compara pruebas'))}
+    <div class="hf-row">${b('pin',T('Pin this test','Fijar esta prueba'),'soft','id="hfKeep"')+b('swap',T('Swap','Intercambiar'),'soft','id="hfSwap"')+b('drop',T('Remove pin','Quitar referencia'),'flat','id="hfDrop"')}</div></div>
+    <div class="hf-stack" id="hfCompare"></div>
+    <details id="hfMath"><summary>${T('How the lift works','Cómo funciona el elevador')}</summary>
+     <div class="hf-stack" id="hfSteps"></div><p class="small">${W.assumptions(es)}</p></details>
+   </section>
+   ${group?'':`<section class="hf-box hf-stack">${heading(sub,T('Keep a design','Guarda un diseño'))}
+    <p>${T('The code keeps this setup and its position. It leaves out your attempts, predictions and other test. Save the other test separately.','El código guarda este diseño y su posición. Los intentos, las predicciones y la otra prueba quedan fuera. Guarda la otra prueba aparte.')}</p>
+    <code dir="ltr" id="hfCode"></code><div class="hf-row">${b('save',T('Keep this test','Guardar esta prueba'),'go')+done}</div></section>`}
+  </section>`
+ }
+ return {b,lang,heading,menu,layout}
+})();
+const LiftPaper=(()=>{
+ 'use strict';
+ const C=LiftCore,S=LiftStudy,A=LiftArt,J=LiftJobs,W=LiftWords;
+ const rule=n=>'<div class="rule"></div>'.repeat(n);
+ function page(es,key,code,body){
+  const T=W.lang(es);
+  return `<section class="sb-print sb-sheet hf-paper" lang="${es?'es':'en'}"><div class="mini">EdTech · ${W.title(es)} · ${key?T('Teaching notes','Notas docentes'):T('Student page','Hoja del estudiante')} · ${code}</div>${body}</section>`
+ }
+ function summary(es){
+  const T=W.lang(es);
+  return T('A pushes liquid into B. B moves the arm and lifts box C. The input can move 8 cm and the ram 4 cm. N measures force. These are ideal, slow lifts.','A envía líquido a B. B mueve el brazo y eleva la caja C. La entrada recorre hasta 8 cm y el pistón central hasta 4 cm. N mide fuerza. Los elevadores son ideales y lentos.')
+ }
+ function rules(es){
+  return lang(es)('G = (ram area / input area) × (ram pin / hook pin). At balance, effort = load / G. Rise = push / G. Check both stops. The ram moves by push × input area / ram area.','G = (área central / área izquierda) × (pasador central / pasador del gancho). En equilibrio, fuerza = carga / G. Subida = recorrido izquierdo / G. Comprueba los topes. B sube lo que baja A por el área de A entre el área de B.')
+ }
+ const lang=W.lang;
+ function blank(es){
+  const T=lang(es);
+  return page(es,false,T('Design','Diseño'),`<h1>${T('Design a lift','Diseña un elevador')}</h1>
+   <p>${summary(es)}</p><div class="hf-pair"><div>${A.drawing(S.fresh(),es,true)}</div>
+   <div><h2>${T('Pick one of each','Elige una de cada')}</h2>${C.values.map((list,i)=>'<p><b>'+W.label(i,es)+'</b> · '+list.join(', ')+' '+C.units[i]+'</p>').join('')}</div></div>
+   <p>${rules(es)}</p>
+   <h2>${T('Set a challenge','Propón un reto')}</h2><p>${T('Lift ___ N by ___ cm using at most ___ N.','Sube ___ N una distancia de ___ cm con un máximo de ___ N.')}</p>${rule(2)}
+   <h2>${T('Compare two designs','Compara dos diseños')}</h2><p>${T('Change one setting. Record the input travel and box height for each design.','Cambia un ajuste. Anota el recorrido y la altura de la caja en cada diseño.')}</p>${rule(2)}
+   <h2>${T('Where is the limit?','¿Dónde está el límite?')}</h2><p>${T('What keeps each lift from going higher?','¿Qué impide que cada elevador suba más?')}</p>${rule(2)}`)
+ }
+ function example(x,es){
+  if(!x)return '';
+  const g=C.model(x.c,x.t),T=lang(es),n=k=>W.value(k,es,3);
+  return '<p><b>'+W.settings(x.c,es)+'</b></p><p>'+W.positions(g,es)+'. '+T('Balancing force','Fuerza de equilibrio')+' '+n(g.need)+' N. '+T('Work','Trabajo')+' '+n(g.work)+' J.</p>'
+ }
+ function sheet(m,es=false,key=false){
+  if(!m)return blank(es);
+  const T=lang(es),i=+es,q=key?C.solve(m):null;
+  const settings=m.free.length?m.free.map(j=>'<p><b>'+W.label(j,es)+'</b> · '+C.values[j].join(', ')+' '+C.units[j]+'</p>').join(''):'<p>'+T('Keep these settings.','Mantén estos ajustes.')+'</p>';
+  const numbers=m.band>1?rules(es):T('A wider middle piston can push harder. With the same amount of liquid it moves less.','Un pistón central más ancho puede empujar con mayor fuerza. Con el mismo volumen se mueve menos.');
+  const take=T('Open Hydraulic lift and choose Open code. Follow the bottom of the box. ','En Elevador hidráulico pulsa Abrir código. Sigue el borde inferior de la caja.');
+  return page(es,key,(es&&m.i>=0?'ES-':'')+m.code,`<h1>${m.name[i]}</h1><p><b>${m.ask[i]}</b></p>
+    <div class="hf-pair"><div>${A.drawing(S.fresh(m),es,true)}</div><div><h2>${T('Starting parts','Piezas iniciales')}</h2>
+    <p>${W.settings(m.c,es)}</p><h2>${T('Allowed changes','Cambios permitidos')}</h2>${settings}</div></div>
+    <p>${summary(es)}</p><p>${numbers}</p>
+    ${key?`<h2>${T('One clue','Una pista')}</h2><p>${m.hint[i]}</p>
+      <h2>${q.choice?T('One example','Un ejemplo'):T('Why none fits','Por qué ninguno sirve')}</h2>
+      ${example(q.choice,es)}${m.pair?example(q.other,es):''}<p>${m.why[i]}</p>`:
+      `<h2>${T('My prediction','Mi predicción')}</h2><p>${T('Point, draw or write. Which piece moves first or stops the lift?','Señala, dibuja o escribe. ¿Qué pieza se mueve primero o detiene la subida?')}</p>${rule(1)}
+      <h2>${T('My test','Mi prueba')}</h2><p>${T('Which parts did you choose? Input travel ___ cm. Rise ___ cm.','¿Qué piezas elegiste? Recorrido izquierdo ___ cm. Subida ___ cm.')}</p>${rule(2)}`}
+    <h2>${T('Try a change','Prueba un cambio')}</h2><p>${m.extra[i]}</p>${key?'':rule(2)}
+    <div class="hf-foot">${take}</div>`)
+ }
+ return {sheet,all:(es,key)=>J.tasks.map(t=>sheet(t,es,key)).join('')}
+})();
+const LiftPlayer=(()=>{
+ 'use strict';
+ const C=LiftCore,J=LiftJobs,S=LiftStudy,W=LiftWords,D=LiftScene,A=LiftArt,B=LiftPanel.b;
+ function result(book,v,group){
+  if(!v.reply||!v.m)return '';
+  const {es}=book,T=W.lang(es),q=S.solution(v),m=v.m;
+  let html='<strong>'+W.reply(v,es)+'</strong>';
+  const sample=x=>'<div class="hf-example"><div>'+A.drawing(S.fresh(m,x.c,x.t),es,true)+'</div><div class="hf-stack"><p>'+W.settings(x.c,es)+'</p><b>'+W.positions(C.model(x.c,x.t),es)+'</b></div></div>';
+  if(v.reply==='example'){
+   const action=m.job==='return'?T('Then choose Return.','Después elige Volver a cero.'):m.job==='stall'?T('Try a push. The plate stays still.','Intenta empujar. La placa no se mueve.'):'';
+   return html+(q.choice?sample(q.choice)+(m.pair?sample(q.other):'')+(action?'<p>'+action+'</p>':''):
+    '<p>'+T('Setups checked','Combinaciones comprobadas')+' · '+q.count+'. '+T('Best rise','Mayor subida')+' · '+W.value(q.near,es)+' cm.</p>')
+  }
+  if(v.reply==='check'&&v.detail==='match'){
+   if(m.i===-3)html+='<div class="reply"><b>'+T('Result code','Código del resultado')+'</b><code dir="ltr" id="replyCode">'+Rig.reply(v,v.proof)+'</code>'+B('reply',T('Share result','Compartir resultado'))+'</div>';
+   if(v.proof)html+='<p>'+m.why[+es]+'</p>';
+   html+='<p>'+m.extra[+es]+'</p>';
+   const offer=group?null:S.suggest(book,book.suggest);
+   if(offer)html+='<p>'+(offer.n>0?T('Two on your own. Try a new challenge if you like.','Ya resolviste dos sin ayuda. Si quieres, prueba un reto nuevo.'):T('You can try an earlier challenge or keep going here.','Puedes probar un reto anterior o seguir aquí.'))+'</p>';
+   html+='<div class="hf-row">'+(offer?B('offer:'+offer.i,T('Try ','Prueba ')+(1+offer.i),'go'):'')+
+     (!group&&book.id>=0&&book.id<J.tasks.length-1?B('next',T('Next challenge','Siguiente reto'),offer?'soft':'go'):'')+
+     (!group?B('design',T('Free design','Diseño libre')):'')+'</div>'
+  }
+  return html
+ }
+ function comparison(v,g,es){
+  const T=W.lang(es),n=x=>W.value(x,es),item=(a,b)=>'<div><span>'+a+'</span><b>'+b+'</b></div>';
+  const s='<div class="hf-totals">'+item(T('Load limit','Carga límite'),n(g.loadCap)+' N')+item(T('Force needed','Fuerza necesaria'),n(g.need)+' N')+
+    item(T('Liquid sent','Volumen enviado'),n(g.volume)+' cm³')+item(T('Lifting work','Trabajo útil'),W.value(g.work,es,3)+' J')+'</div>';
+  if(!v.pin)return s+'<p>'+T('Pin a test, change one part or the travel, then compare the two results here.','Fija una prueba, cambia una pieza o el recorrido y compara aquí los resultados.')+'</p>';
+  const p=C.model(v.pin.c,v.pin.t),delta=C.changed(v.pin.c,v.c);
+  const line=(a,b,c)=>'<tr><th scope="row">'+a+'</th><td>'+b+'</td><td>'+c+'</td></tr>';
+  const labels=T('Pinned','Referencia'),current=T('Now','Ahora');
+  const change=delta.length===0?T('Same design. Compare the travel.','Mismo diseño. Compara los recorridos.'):
+    delta.length===1?T('Only one part changed.','Solo cambió una pieza.'):
+    T('Several settings changed. For a fair test, try changing one.','Cambiaste varios ajustes. Intenta cambiar solo uno para hacer una comparación justa.');
+  return s+`<div class="hf-evidence"><div class="hf-stack"><p><strong>${change}</strong></p>${A.comparison(v.pin,v,es)}
+   <p class="small">${T('Read push across and rise up, both in cm. The circle marks the pinned test. The square marks the current one. Lines run to the stops. Matching paths overlap. A blocked lift stays at zero.','Lee el recorrido en horizontal y la subida en vertical, ambos en cm. El círculo indica la referencia y el cuadrado la prueba actual. Las líneas llegan hasta los topes. Los recorridos iguales se superponen. Un elevador bloqueado queda en cero.')}</p></div>
+   <table><caption>${T('Compare settings and results','Ajustes y resultados')}</caption><thead><tr><th scope="col">${T('Reading','Medida')}</th>
+    <th scope="col">${labels}</th><th scope="col">${current}</th></tr></thead>
+    <tbody>${delta.map(j=>line(W.label(j,es),v.pin.c[j]+' '+C.units[j],v.c[j]+' '+C.units[j])).join('')}
+     ${[['push','cm','Push','Recorrido'],['height','cm','Rise','Subida'],['cap','cm','Max rise','Máxima subida'],['loadCap','N','Load limit','Carga límite'],['need','N','Force needed','Fuerza necesaria'],['work','J','Work','Trabajo']].map(([k,u,a,b])=>line(T(a,b),W.value(p[k],es,3)+' '+u,W.value(g[k],es,3)+' '+u)).join('')}
+    </tbody></table></div>`
+ }
+ function mount(book,group){
+  const v=S.now(book),{es}=book,T=W.lang(es),get=k=>$('hf'+k),root=get('Root'),world=get('World'),canvas=get('Canvas');
+  let dead=false,gl=null,xr=null,drag=null,raf=0,travel=0,scrub=false;
+  const alive=()=>!dead&&root.isConnected&&S.now(book)===v,ready=()=>alive()&&!dialog.open;
+  const listeners=[],on=(node,key,fn)=>{node.addEventListener(key,fn);listeners.push(()=>node.removeEventListener(key,fn))};
+  const text=(k,s)=>{const el=get(k);if(el&&el.textContent!==s)el.textContent=s};
+  const disabled=(k,x)=>get(k)?.setAttribute('aria-disabled',String(x));
+  const pressed=(k,x)=>get(k)?.setAttribute('aria-pressed',String(x));
+  const n=x=>W.value(x,es);
+  const stopMotion=()=>{if(travel)cancelAnimationFrame(travel);travel=0;if(v.motion!=null){delete v.motion;draw()}};
+  function draw(){
+   if(!alive()||xr?.active())return;
+   const flat=!gl||v.flat;
+   canvas.hidden=flat;get('Flat').hidden=!flat;
+   if(flat)get('Flat').innerHTML=A.drawing(v,es);else D.render(gl,canvas,v);
+  }
+  function animate(start){
+   const diff=v.t-start;
+   if(!diff||!ready()||xr?.active()||matchMedia('(prefers-reduced-motion: reduce)').matches||v.flat||!gl)return;
+   const duration=Math.min(1020,190+Math.abs(diff)*18),begin=performance.now();
+   v.motion=start;
+   const step=time=>{
+    travel=0;
+    if(!ready()||xr?.active()){stopMotion();draw();return}
+    const u=Math.min(1,Math.max(0,(time-begin)/duration));
+    if(u<1){v.motion=start+diff*(u*u*(3-2*u));travel=requestAnimationFrame(step)}else delete v.motion;
+    draw()
+   };
+   travel=requestAnimationFrame(step)
+  }
+  function appearance(){
+   const flat=!gl||v.flat;
+   get('Drawing').hidden=!gl;text('Drawing',flat?T('Use 3D','Usar 3D'):T('Use drawing','Usar dibujo'));
+   for(const k of ['Front','Left','Right','Zoom'])get(k).hidden=flat;
+   get('World').classList.toggle('hf-a2',flat);
+   text('Zoom',v.focus===-1?T('Closer','Acercar'):T('Whole lift','Elevador completo'));
+   get('Lens').hidden=!gl;get('Mode').hidden=!!gl;
+   get('Lens').value=String(flat?-2:v.focus);
+   text('Mode',flat?T('Drawing','Dibujo'):v.focus!==-1?W.object(v.focus,es):T('3D · Cutaway','3D · En corte'));
+   text('Mark',v.m?.line?T('Mark','Marca')+' · '+n(C.goal(v.m))+' cm':T('Load','Carga')+' · '+v.c[5]+' N');
+   text('Directions',flat?T('A is the input. B is the ram. C is the box. Follow its bottom edge.','A es la entrada. B es el pistón central. C es la caja. Sigue el borde inferior.'):
+    T('Drag the plate down or tap it to push. Tap the striped box to return. Drag the background to turn. You can also use the buttons.','Arrastra la placa hacia abajo o tócala para empujar. Toca la caja de rayas para volver. Arrastra el fondo para girar. También puedes usar los botones.'));
+   text('Detail',W.explain(v.part,C.model(v.c,v.t),es));
+   get('PartHint').hidden=v.part<0;
+   text('PartHint',v.part>=0?get('Detail').textContent:'');
+   for(let i=0;i<5;i++)pressed('Part'+i,v.part===i);
+   draw()
+  }
+  function update(msg='',target=''){
+   if(!alive())return;
+   const g=C.model(v.c,v.t),read=W.positions(g,es);
+   for(let i=0;i<6;i++)if(get('Set'+i))get('Set'+i).value=String(v.c[i]);
+   text('Settings',W.settings(v.c,es));
+   text('Code',C.encode(v.c,v.t));
+   get('Meters').innerHTML=[[T('Push ↓','Entrada ↓'),n(g.push)],[T('Ram ↑','Pistón ↑'),n(g.ram)],[T('Box ↑','Caja ↑'),n(g.height)]].map(([label,value])=>'<div><span>'+label+'</span><b>'+value+' cm</b></div>').join('');
+   text('State',msg||W.state(v,g,es));
+   const control=get('Travel');
+   control.max=String(g.max);control.value=String(v.t);
+   control.setAttribute('aria-valuetext',n(g.push)+' cm. '+T('Box','Caja')+' '+n(g.height)+' cm.');
+   text('TravelAt',n(g.push)+' / '+n(g.max/6)+' cm');
+   for(const k of ['Back','Minus','Zero'])disabled(k,!v.t);
+   for(const k of ['Push','Full','Plus'])disabled(k,v.t===g.max);
+   disabled('Undo',!v.history.length);disabled('Redo',!v.future.length);
+   for(const k of ['Swap','Drop'])get(k).hidden=!v.pin;
+   text('Pin',v.pin?T('Replace pin','Reemplazar'):T('Pin test','Fijar prueba'));
+   text('Keep',v.pin?T('Replace pin','Reemplazar referencia'):T('Pin this test','Fijar esta prueba'));
+   for(const key of Object.keys(W.stops)){
+    pressed('G'+key,v.prediction===key);disabled('G'+key,v.tried)
+   }
+   const correct=v.prediction===S.first(v);
+   text('Guess',v.revealed?(v.prediction?(correct?T('Your prediction fits. ','Tu predicción coincide. '):T('A different result. ','Otro resultado. ')):'')+W.stop(S.first(v),es):
+    v.tried?T('Keep pushing to the stop. Start over for a new prediction.','Sigue empujando hasta el tope. Reinicia para predecir otra vez.'):
+    v.prediction?T('Your prediction','Tu predicción')+' · '+W.stop(v.prediction,es):'');
+   const reply=result(book,v,group);get('Reply').innerHTML=reply;get('Reply').hidden=!reply;
+   get('Compare').innerHTML=comparison(v,g,es);
+   get('Steps').innerHTML=W.mechanics(g,es).map(([key,t])=>'<div><b>'+key+'</b><p>'+t+'</p></div>').join('');
+   appearance();
+   if(target)aim(get(target));
+   text('Live',read)
+  }
+  function move(t,direct=false,record=true){
+   if(!ready())return;
+   const from=v.motion??v.t;stopMotion();
+   S.move(v,t,record);if(!direct)animate(from);update()
+  }
+  function choose(i){
+   if(!ready())return;
+   if(i===0)move(v.t+6);
+   else if(i===4)move(0);
+   else if([1,2,3].includes(i)){
+    v.part=i;if(v.focus!==-1)v.focus=i;
+    appearance();text('State',W.explain(i,C.model(v.c,v.t),es))
+   }
+  }
+  function vrHelp(k){
+   get('VrInfo').hidden=false;
+   text('VrInfo',k==='failed'?T('VR could not start. Keep using the model.','No se pudo iniciar la RV. Usa el modelo.'):
+    T('In VR, aim at the left piston and select for a push. Select the striped box to return. A cross marks a stop or a blocked load.','En RV, señala el pistón izquierdo y selecciona para empujar. Selecciona la caja de rayas para volver. Una cruz indica un tope o un bloqueo.'))
+  }
+  function headset(){
+   if(gl&&!v.flat&&alive()&&!group)xr=BlockXR.attach({renderer:gl,button:get('VR'),say:vrHelp,alive,state:()=>v,act:choose,update:draw,pick:D.xrPick,roomScale:.021})
+  }
+  function stop(){
+   xr?.close();xr=null;
+   if(alive()){get('VR').hidden=get('VrInfo').hidden=true;get('VR').disabled=false}
+  }
+  function setup(){try{gl=motorScene.make(canvas,D.scene,true)}catch{gl=null}}
+  setup();
+  on(canvas,'webglcontextlost',e=>{e.preventDefault();drag=null;stopMotion();stop();gl=null;v.flat=true;appearance();text('State',T('Drawing shown. Your lift is unchanged.','Se muestra el dibujo. El elevador sigue igual.'))});
+  on(canvas,'webglcontextrestored',()=>{if(alive()){setup();appearance()}});
+  on(world,'pointerdown',e=>{
+   if(!ready()||e.button!==0||!e.isPrimary||!gl||v.flat)return;
+   stopMotion();draw();
+   const r=world.getBoundingClientRect(),hit=D.pointer(v,r.width,r.height,e.clientX-r.left,e.clientY-r.top);
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:v.t,yaw:v.yaw,tilt:v.tilt,hit:hit?.id,moved:false,started:false,unit:D.distance(v,r.width,r.height)};
+   world.setPointerCapture(e.pointerId)
+  });
+  on(world,'pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId||!ready())return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+   drag.moved=true;
+   if(drag.hit===0){
+    const n=drag.t+Math.round(dy/drag.unit*6);
+    if(n!==v.t){const t=v.t,tested=v.tried;move(n,true,!drag.started);drag.started=drag.started||v.t!==t||v.tried!==tested}
+   }else{D.turn(v,drag.yaw+.011*dx,drag.tilt+.008*dy);draw()}
+  });
+  on(world,'pointerup',e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const d=drag;drag=null;
+   if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)choose(d.hit)
+  });
+  for(const k of ['pointercancel','lostpointercapture'])on(world,k,e=>{if(drag?.id===e.pointerId)drag=null});
+  on(get('Travel'),'input',e=>{
+   if(!ready())return;
+   move(Number(e.target.value),true,!scrub);scrub=true
+  });
+  for(const key of ['change','blur','pointercancel'])on(get('Travel'),key,()=>{scrub=false});
+  on(get('Lens'),'change',e=>{
+   if(!ready()||!gl)return;
+   const idx=Number(e.target.value);
+   if(idx===-2){v.flat=true;v.focus=v.part=-1;stop()}
+   else{const prior=v.flat;v.flat=false;v.focus=v.part=idx;if(prior)headset()}
+   appearance();text('Live',get('Detail').textContent)
+  });
+  on(root,'change',e=>{
+   if(!ready()||!/^hfSet[0-5]$/.test(e.target.id))return;
+   stopMotion();
+   if(S.tune(v,Number(e.target.id.slice(-1)),Number(e.target.value)))update(T('New setup. The lift is back at the start.','Nuevo diseño. El elevador vuelve al inicio.'))
+  });
+  on(root,'click',e=>{
+   const item=e.target.closest('[data-lift]'),key=item?.dataset.lift;
+   if(!ready()||!key||item.getAttribute('aria-disabled')==='true')return;
+   const [cmd,arg]=key.split(':'),j=Number(arg);
+   const motion={push:v.t+6,back:v.t-6,plus:v.t+1,minus:v.t-1,full:48,zero:0};
+   if(Object.hasOwn(motion,cmd)){move(motion[cmd]);return}
+   let msg='',target='';
+   stopMotion();
+   switch(cmd){
+    case 'left':case 'right':D.turn(v,v.yaw+(cmd==='left'?-.38:.38),v.tilt);draw();return;
+    case 'front':D.turn(v,0,0);draw();return;
+    case 'home':D.turn(v,-.3,.21);v.part=v.focus=-1;appearance();return;
+    case 'closeup':
+     if(v.focus===-1){if(v.part<0)v.part=2;v.focus=v.part}else v.focus=-1;
+     appearance();return;
+    case 'part':if(Number.isInteger(j)&&j>=0&&j<5){v.part=v.part===j?-1:j;v.focus=v.part;appearance();text('Live',get('Detail').textContent)}return;
+    case 'flat':v.flat=!v.flat;v.focus=v.part=-1;stop();headset();appearance();return;
+    case 'guess':if(!S.predict(v,arg))return;break;
+    case 'pin':S.pin(v);msg=T('Test pinned. Change one setting to compare.','Prueba fijada. Cambia un ajuste para comparar.');break;
+    case 'swap':if(!S.swap(v))return;break;
+    case 'drop':S.drop(v);target='Keep';break;
+    case 'undo':case 'redo':if(!S.undo(v,cmd==='redo'))return;break;
+    case 'reset':S.reset(v);break;
+    case 'check':case 'hint':case 'example':case 'prove':
+     if(!S.ask(book,cmd==='prove'?'check':cmd,arg||''))return;
+     target='Reply';break;
+    default:return
+   }
+   update(msg,target)
+  });
+  const resize=new ResizeObserver(()=>{if(alive()&&!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})});resize.observe(world);
+  headset();update();
+  return ()=>{dead=true;stopMotion();stop();if(raf)cancelAnimationFrame(raf);resize.disconnect();for(const off of listeners)off();gl?.dispose();gl=null}
+ }
+ return {mount}
+})();
+const $=id=>document.getElementById(id);
+const root=$('main'),dialog=$('sheet');
+const C=LiftCore,W=LiftWords,S=LiftStudy,J=LiftJobs,A=LiftArt,P=LiftPanel,B=P.b;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const book=S.book(),now=()=>S.now(book);
+book.es=document.documentElement.lang==='es';
+book.suggest=true;
+let screen='play',leave=null,closeTo=null,scale=0,recordId=0;
+let saved=[],lesson=Rig.preset(0),before=null,printing=false;
+const T=(en,es)=>book.es?es:en;
+const number=(v,n=2)=>W.value(v,book.es,n);
+const announce=t=>{$('say').textContent=t};
+const action=(key,title,skin='soft',attr='')=>`<button type="button" class="${skin}" data-do="${key}" ${attr}>${title}</button>`;
+const mark=path=>`<svg width="20" height="20" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
+const imagePaths={
+ play:'M6 4l14 8-14 8V4Z',make:'M12 3v18M3 12h18',log:'M5 3h14v18H5ZM9 8h6m-6 4h6m-6 4h3',
+ enter:'M8 4H3v16h5m8-12 4 4-4 4M7 12h13',print:'M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 12h.2',
+ down:'M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4',reset:'M5 6v5h5M5 11a7 7 0 11.7 4'
+};
+const symbol=k=>mark(imagePaths[k]);
+function aim(n,top=false){
+ if(typeof n==='string')n=$(n);
+ if(!n||!n.isConnected)return;
+ n.focus({preventScroll:true});
+ if(top)window.scrollTo(0,0);
+ else{
+  const b=n.getBoundingClientRect();
+  if(b.top<4||b.bottom>innerHeight-4)n.scrollIntoView({block:'start',behavior:'instant'})
+ }
+}
+function headline(){
+ $('skip').textContent=T('Skip to activity','Ir a la actividad');
+ const buttons=[
+  ['play','Lift','Elevador'],['make','Create','Crear'],['log','My tests','Pruebas'],['enter','Open code','Abrir código']
+ ];
+ $('head').innerHTML=`<div class="line"><div class="brand">
+  <svg viewBox="0 0 32 32" aria-hidden="true" width="32" height="32"><rect width="32" height="32" fill="#141414" rx="9"/>
+  <path d="M8 9h16M8 16h11M8 23h16" stroke="#fff" stroke-width="3"/></svg>EdTech</div>
+  <nav aria-label="${T('Activity','Actividad')}">${buttons.map(([k,a,b])=>action(k,symbol(k)+'<span>'+T(a,b)+(k==='log'&&saved.length?' · '+saved.length:'')+'</span>','soft',screen===k?'aria-current="page"':'')).join('')}</nav></div>`;
+ $('foot').innerHTML=`<div class="line"><p>${T('This file works offline. Closing or reloading it clears your tests. Keep a code first.','El archivo funciona sin conexión. Al cerrar o recargar se borran las pruebas. Guarda un código antes.')}</p><div class="row">
+  ${action('guide',T('How to use it','Cómo usarlo'),'flat')+action('size',T('Text','Texto')+' · '+[100,125,150][scale]+'%')+action('restart',T('New learner','Otra persona'))}</div></div>`;
+ document.documentElement.lang=T('en','es');
+ document.title=W.title(book.es)+' · EdTech'
+}
+function draw(focus='',top=false){
+ if(leave){leave();leave=null}
+ headline();
+ if(screen==='make'){root.innerHTML=designer();updateCreator()}
+ else if(screen==='log')root.innerHTML=journal();
+ else{
+  root.innerHTML=P.layout(book)+linkTray();
+  leave=LiftPlayer.mount(book,false)
+ }
+ if(focus)aim($(focus)||root.querySelector('h1'),top);
+ else if(top)scrollTo(0,0)
+}
+function go(where,focus='title'){
+ screen=where;draw(focus,true)
+}
+function task(m,v=null,claim=null){
+ const old=book.sessions.get(-3);
+ if(v||!old||m.code!==old.m.code)book.sessions.set(-3,v||S.fresh(m));
+ book.id=-3;
+ if(claim!=null)S.ask(book,'check',claim);
+ go('play')
+}
+function sign(es=book.es){return B('language',es?'English':'Español','soft','lang="'+(es?'en':'es')+'"')}
+function openCode(raw){
+ const reply=Rig.read(raw);
+ if(reply){shut();task(reply.m,reply.v,reply.claim);aim('hfReply');return true}
+ const code=Rig.normalize(raw);
+ const custom=Rig.open(code);
+ if(custom){shut();task(custom);return true}
+ const match=/^(ES-)?(HOIST-\d{2})$/.exec(code);
+ const record=match?J.ticket(match[2]):null;
+ if(record){
+  shut();book.es=!!match[1];S.pick(book,record.i);go('play');return true
+ }
+ const config=C.parse(code);
+ if(!config)return false;
+ shut();S.load(book,config);go('play');return true
+}
+function linkTray(){
+ const v=now(),m=v.m;
+ return `<aside class="card stack"><div class="line"><h2>${T('Give a partner a turn','En pareja')}</h2>
+  <label class="check"><input id="suggestion" type="checkbox" ${book.suggest?'checked':''}>${T('Suggest next steps','Sugerir otros retos')}</label></div>
+  <p>${T('Try a different load or decide which parts a partner can change. Give them a clean copy or a short code.','Cambia la carga o decide qué piezas puede modificar tu pareja. Dale una copia limpia o un código breve.')}</p>
+  <div class="row">${action('based',T('Create from these parts','Crear con estas piezas'),'go')+
+  (m?action('take',symbol('down')+T('Download fresh activity','Descargar actividad nueva')):'')+
+  action('sheet',symbol('print')+T('Print blank activity','Imprimir actividad en blanco'))}</div></aside>`
+}
+// A pristine worksheet is captured once, before any activity or pasted reply can appear.
+const clean='<!doctype html>\n'+document.documentElement.outerHTML;
+function deliver(m){
+ if(!m||m.i===-3&&!m.valid)return;
+ const key=m.code;
+ if(!(J.ticket(key)||Rig.open(key)))return;
+ const copy=clean.replace(/<html [^>]*>/,'<html lang="'+T('en','es')+'" data-challenge="'+key+'">')
+  .replace(/<title>[^<]*<\/title>/,'<title>'+W.title(book.es)+' · EdTech</title>');
+ const payload=new Blob([copy],{type:'text/html;charset=utf-8'});
+ const link=document.createElement('a'),url=URL.createObjectURL(payload);
+ link.href=url;link.download=(book.es?'ES-':'')+key+'.html';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+ announce(T('Fresh activity requested. Open the downloaded HTML file in a browser.','Se solicitó la actividad. Abre el archivo HTML descargado en un navegador.'))
+}
+function select(id,name,pairs,selected){
+ return `<label class="input"><span>${name}</span><select id="${id}">${pairs.map(([n,label])=>'<option value="'+n+'"'+(n===selected?' selected':'')+'>'+esc(label)+'</option>').join('')}</select></label>`
+}
+function designer(){
+ const es=book.es,{mask,line,c,kind}=lesson;
+ const control=i=>select('part'+i,W.label(i,es),C.values[i].map(n=>[n,n+' '+C.units[i]]),c[i]);
+ const difficulty=select('goalMode',T('Goal','Objetivo'),Rig.modes.map(row=>[row[0],row[es?2:1]]),kind);
+ const height=select('goalLine',T('Height','Altura'),Array.from({length:28},(_,i)=>[i+1,number((i+1)/2)+' cm']),line);
+ const choices=[['A stuck box','Caja atascada'],['Exact stop','Parada exacta'],['Gentle push','Con poca fuerza'],['Short push','Recorrido corto'],['Two ways','Dos maneras'],['Part limits','Piezas limitadas']];
+ const parts=[0,1,2,3].map(i=>`<div class="author-part">${control(i)}
+   <label class="check"><input type="checkbox" id="permit${i}" aria-label="${T('Can change','Puede cambiar')+' · '+W.label(i,es)}" ${mask&(1<<i)?'checked':''}>${T('Can change','Puede cambiar')}</label>
+  </div>`).join('');
+ return `<section class="stack make">
+  <div class="line"><h1 id="title" tabindex="-1">${T('Create a challenge','Crea un reto')}</h1>${sign()}</div>
+  <p>${T('Choose a starting point. Set the goal and decide which parts someone else may change.','Elige un punto de partida. Fija la meta y decide qué piezas podrá cambiar otra persona.')}</p>
+  <div class="row templates" role="group" aria-label="${T('Examples','Ejemplos')}">${choices.map(([a,b],i)=>action('preset:'+i,T(a,b),'soft','aria-pressed="'+(Rig.preset(i).code===lesson.code)+'"')).join('')}</div>
+  <div class="create-columns">
+   <div class="card stack">
+    <fieldset class="stack"><legend><span>01</span> ${T('What counts?','¿Qué se pide?')}</legend>
+     <div class="two">${difficulty+height+control(5)+control(4)}</div>
+     <p class="small">${T('The load hangs from the hook. The load and force limit stay fixed.','La carga cuelga del gancho. Los dos valores de fuerza son fijos.')}</p>
+    </fieldset>
+    <fieldset><legend><span>02</span> ${T('Which parts can they change?','¿Qué piezas se pueden cambiar?')}</legend>
+     <div class="two parts">${parts}</div>
+     <p class="small">${T('Both pins are measured from the hinge along the arm. A tick moves the input 1/6 cm.','Los pasadores se miden desde la bisagra a lo largo del brazo. Un paso mueve la entrada 1/6 cm.')}</p>
+    </fieldset>
+   </div>
+   <section class="card stack preview" aria-labelledby="testName">
+    <div class="line"><span class="mini">${T('Student view','Vista del estudiante')}</span><span class="small" id="space"></span></div>
+    <div id="blueprint"></div>
+    <h2 id="testName"></h2><p id="statement"></p>
+    <div id="authorAlert" role="status"></div>
+    <div class="share stack" id="share">
+     <div class="line"><code id="rigCode"></code>${action('copy',T('Select code','Seleccionar código'))}</div>
+     <div class="row">${action('assign',T('Try this','Probar'),'go')+action('export',symbol('down')+T('Download activity','Descargar actividad'))}</div>
+     <div class="row">${action('handout',symbol('print')+T('Print question','Imprimir pregunta'))+action('key',T('See teaching notes','Ver notas docentes'),'flat')}</div>
+    </div>
+   </section>
+  </div>
+  <aside class="card stack"><h2>${T('How to trade challenges','Cómo intercambiar retos')}</h2>
+   <div class="three">
+    <div><h3>${T('1. Share the question','1. Comparte la pregunta')}</h3><p>${T('Share the RIG code with someone who has this file. Or download a fresh HTML activity. It contains the app and question. Earlier tests stay here.','Comparte el código RIG con quien tenga el archivo o descarga la actividad HTML. Incluye la aplicación y la pregunta. Las pruebas anteriores se quedan aquí.')}</p></div>
+    <div><h3>${T('2. Look for evidence','2. Busca pruebas')}</h3><p>${T('Your partner can use Open code, try a design and check it. If no design works, they can give a reason. Hints and examples are available.','Tu pareja puede usar Abrir código, probar y comprobar un diseño. Si ninguno sirve, puede explicar la razón. Hay pistas y ejemplos.')}</p></div>
+    <div><h3>${T('3. Recheck the result','3. Revisa el resultado')}</h3><p>${T('Paste their result in Open code. This app recomputes the physics. Have them explain what changed. The code cannot tell you who did the work or what help they used.','Introduce el resultado en Abrir código. Se repiten los cálculos. Pide que te expliquen el cambio. El código no identifica a la persona ni la ayuda recibida.')}</p></div>
+   </div>
+   <div>${action('enter',T('Open code','Abrir código'))}</div>
+  </aside>
+ </section>`
+}
+function updateCreator(){
+ if(screen!=='make'||!$('part0'))return;
+ const c=C.values.map((_,i)=>Number($('part'+i).value));
+ const mask=[0,1,2,3].reduce((x,i)=>x+($('permit'+i).checked?2**i:0),0);
+ const m=Rig.make(c,mask,Number($('goalLine').value),$('goalMode').value);
+ if(!m)return;
+ lesson=m;
+ for(const b of root.querySelectorAll('[data-do^="preset:"]'))b.setAttribute('aria-pressed',String(Rig.preset(+b.dataset.do.slice(7)).code===m.code));
+ const n=m.free.reduce((p,i)=>p*C.values[i].length,1);
+ $('space').textContent=n+(n===1?T(' setup',' diseño'):T(' possible setups',' diseños para probar'));
+ $('blueprint').innerHTML=A.drawing(S.fresh(m),book.es,true);
+ $('testName').textContent=m.name[+book.es];
+ $('statement').textContent=m.ask[+book.es];
+ $('share').hidden=!m.valid;
+ $('authorAlert').textContent=m.valid?'':T('Fewer than two designs work. Lower the line, change the load or unlock more parts.','Funcionan menos de dos diseños. Baja la línea, cambia la carga o permite más cambios.');
+ $('rigCode').textContent=m.valid?m.code:''
+}
+function based(){
+ const v=now(),g=C.model(v.c,v.t);
+ const line=v.m?.line||Math.max(1,Math.min(28,Math.round((g.height||g.cap||3)*2)));
+ lesson=Rig.make(v.c,15,line,'reach');go('make')
+}
+function keyDialog(){
+ if(!lesson.valid)return;
+ const m=lesson,q=C.solve(m),es=book.es;
+ const show=x=>x?`<div class="reading"><p><b>${W.settings(x.c,es)}</b></p><p>${W.positions(C.model(x.c,x.t),es)}</p></div>`:'';
+ reveal(T('Teaching notes','Notas docentes'),`<div class="stack">
+  <code>${m.code}</code>
+  <p>${m.ask[+es]}</p>
+  <div class="score"><b>${q.possible} / ${q.count}</b><p>${T('setups reach the goal before comparing scores','diseños alcanzan la meta antes de comparar resultados')}</p></div>
+  <p>${m.why[+es]}</p>${show(q.choice)}${m.pair?show(q.other):''}
+  <h3>${T('Investigate','Investiga')}</h3><p>${m.extra[+es]}</p>
+  ${action('notes',symbol('print')+T('Print teaching notes','Imprimir notas docentes'))}
+ </div>`)
+}
+function selectCode(id){
+ const element=$(id);
+ if(!element)return;
+ const selection=getSelection(),range=document.createRange();
+ range.selectNodeContents(element);selection.removeAllRanges();selection.addRange(range);
+ announce(T('Selected. Use Copy to keep the code.','Seleccionado. Usa Copiar para guardar el código.'))
+}
+function reveal(title,body){
+ if(!dialog.open)closeTo=document.activeElement;
+ dialog.innerHTML=`<div class="inside stack"><div class="line"><h2 id="dialogTitle" tabindex="-1">${title}</h2>${action('close',T('Close','Cerrar'))}</div><div class="body">${body}</div></div>`;
+ if(!dialog.open)dialog.showModal();
+ aim('dialogTitle');dialog.scrollTop=0
+}
+function shut(){
+ if(!dialog.open)return;
+ stopVoice();dialog.close();dialog.replaceChildren();
+ if(closeTo?.isConnected)aim(closeTo);
+ closeTo=null
+}
+function enter(){
+ reveal(T('Open code','Abrir código'),`<form id="accept" class="stack" autocomplete="off">
+  <label class="stack"><span>${T('Enter a challenge, design or result','Introduce un reto, diseño o resultado')}</span>
+  <input id="code" type="text" maxlength="112" spellcheck="false" autocorrect="off" autocapitalize="characters" placeholder="HOIST-05" dir="ltr" aria-describedby="whyError"></label>
+  <p role="status" id="whyError"></p>
+  <button class="go" type="submit">${T('Open','Abrir')}</button>
+  <div class="small stack"><p>${T('A RIG code opens a partner challenge. A result includes the same code and a slash. It is checked again here.','Un código RIG abre un reto en pareja. El resultado incluye ese código y una barra. Se comprueba de nuevo aquí.')}</p>
+   <p>${T('Use a LIFT code to try someone’s design. To open a numbered challenge in Spanish, put ES- before HOIST.','Prueba un diseño con su código LIFT. Escribe ES- antes de HOIST para abrir el reto numerado en español.')}</p>
+   <p>${T('Only the current partner challenge and imported design stay in the menu. Save tests before switching codes.','Solo el reto en pareja y el diseño importado más recientes quedan en el menú. Guarda tus pruebas antes de cambiar de código.')}</p></div>
+ </form>`);$('code').focus()
+}
+function explainReply(){
+ const v=now();
+ if(v.m?.i!==-3||v.detail!=='match'||v.reply!=='check')return;
+ const code=Rig.reply(v,v.proof);
+ if(!Rig.read(code))return;
+ reveal(T('Share a result','Comparte un resultado'),`<div class="stack">
+  <code class="large-code" id="shareCode">${code}</code>
+  <p>${T('Give this whole line to a partner. Ask them to choose Open code. They can recheck your result and try another design.','Dale esta línea completa a tu pareja. Pídele que use Abrir código. Puede comprobar el resultado y probar otro diseño.')}</p>
+  <p class="small">${T('It includes the question and the successful settings or reason. It leaves out your identity, help used and earlier trials.','Incluye la pregunta y los ajustes o la razón que funciona. No incluye tu identidad, la ayuda usada ni las pruebas anteriores.')}</p>
+  ${action('selectReply',T('Select code','Seleccionar código'),'go')}
+ </div>`)
+}
+let speaking=null,readIndex=0,portions=[];
+function stopVoice(){
+ if(speaking){
+  speaking=null;
+  try{speechSynthesis.cancel()}catch{}
+ }
+}
+function voice(){
+ try{
+  if(!('SpeechSynthesisUtterance' in window))return null;
+  return window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===T('en','es'))||null
+ }catch{return null}
+}
+function speak(){
+ const local=voice();
+ if(!local||!dialog.open)return;
+ stopVoice();
+ const talk=new SpeechSynthesisUtterance(portions[readIndex].join('. '));
+ talk.voice=local;talk.lang=local.lang;talk.rate=.91;speaking=talk;
+ talk.onend=()=>{if(speaking===talk)speaking=null};
+ talk.onerror=()=>{if(speaking!==talk)return;stopVoice();if($('spoken'))$('spoken').textContent=T('Voice unavailable. You can keep reading.','No hay voz disponible. Puedes seguir leyendo.')};
+ try{speechSynthesis.speak(talk)}catch{talk.onerror()}
+}
+function readPart(i){
+ if(i<0||i>=portions.length)return;
+ stopVoice();readIndex=i;
+ const [label,prompt]=portions[i];
+ reveal(T('Read in parts','Leer por partes'),`<div class="stack">
+  <p class="mini">${i+1} / ${portions.length} · ${esc(label)}</p>
+  <p id="prompt">${esc(prompt)}</p>
+  <div class="row">${action('backText',T('Previous','Anterior'),'soft',i?'':'disabled')}
+  ${i<portions.length-1?action('nextText',T('Next part','Siguiente parte'),'go'):action('close',T('Back to lift','Volver al elevador'),'go')}</div>
+  <div id="spoken" class="row" role="status">${voice()?action('talk',T('Listen','Escuchar'))+action('quiet',T('Stop','Detener')):'<span class="small">'+T('Read aloud is available when your browser offers a local English voice.','Puedes escuchar si el navegador ofrece una voz local en español.')+'</span>'}</div>
+ </div>`)
+}
+function reader(){
+ const v=now(),es=book.es,g=C.model(v.c,v.t);
+ portions=[[W.name(v,es),W.intro(v,es)],[T('Parts','Piezas'),W.settings(v.c,es)],[T('Right now','Ahora'),W.positions(g,es)]];
+ for(let i=0;i<5;i++)portions.push([W.object(i,es),W.explain(i,g,es)]);
+ if(v.pin)portions.push([T('Pinned test','Referencia'),W.positions(C.model(v.pin.c,v.pin.t),es)]);
+ if(v.reply)portions.push([T('Feedback','Comentario'),W.reply(v,es)]);
+ if(v.detail==='match')portions.push([T('Further question','Otra pregunta'),v.m.extra[+es]]);
+ readPart(0)
+}
+function keep(){
+ const v=now(),m=v.m;
+ if(saved.length>=12){reveal(T('Twelve tests kept','Doce pruebas guardadas'),`<div class="stack"><p>${T('Open My tests and remove one before saving another.','Abre Pruebas y quita una antes de guardar otra.')}</p>${action('log',T('My tests','Pruebas'))}</div>`);return}
+ const unique=++recordId;
+ const entered={id:unique,m,s:S.snap(v),reply:v.reply,detail:v.detail,proof:v.proof};
+ saved.unshift(entered);headline();
+ reveal(T('Test kept here','Prueba guardada aquí'),`<div class="stack">
+  <code id="keptCode">${C.encode(v.c,v.t)}</code><p>${T('Use My tests to revisit this setup and any pinned test until you close or reload the file. Keep the code above to reopen the current design later.','Abre Pruebas para volver a este diseño y su referencia hasta que cierres o recargues el archivo. Guarda el código para abrir el diseño actual en otro momento.')}</p>
+  <div class="row">${action('close',T('Back to lift','Volver al elevador'),'go')+action('log',T('My tests','Pruebas'))}</div>
+ </div>`)
+}
+function testView(test){
+ const v=S.fresh(test.m,test.s.c,test.s.t);
+ Object.assign(v,JSON.parse(JSON.stringify(test.s)));
+ v.reply=test.reply;v.detail=test.detail;v.proof=test.proof;
+ return v
+}
+function byId(n){return saved.find(x=>x.id===n)}
+function journal(){
+ const es=book.es;
+ return `<section class="stack">
+  <div class="line"><h1 tabindex="-1" id="title">${T('My tests','Mis pruebas')}</h1>${sign()}</div>
+  <p>${T('You can keep up to twelve tests here until you reload or close the file. Reopen a design to experiment with its parts.','Puedes guardar doce pruebas hasta recargar o cerrar el archivo. Vuelve a abrir un diseño para hacer cambios.')}</p>
+  ${saved.length?'<div class="saves">'+saved.map((item,i)=>{
+   const v=testView(item),m=item.m,number=T('Test ','Prueba ')+item.id;
+   const link=k=>k+':'+item.id;
+   const shown=v.detail==='match'&&v.reply==='check'&&m?.i===-3?Rig.reply(v,v.proof):'';
+   return `<article class="card stack"><div class="line"><span class="mini">${number}</span><span class="small">${m?.code||T('Design','Diseño')}</span></div>
+    <h2 tabindex="-1" id="test${item.id}">${W.name(v,es)}</h2>
+    <div class="miniature">${A.drawing(v,es,true)}</div>
+    <p>${W.positions(C.model(v.c,v.t),es)}</p>
+    <code>${C.encode(v.c,v.t)}</code>
+    ${v.pin?'<p>'+T('Pinned','Referencia')+' · '+W.positions(C.model(v.pin.c,v.pin.t),es)+'</p><code>'+C.encode(v.pin.c,v.pin.t)+'</code>':''}
+    ${shown?'<details><summary>'+T('Result code','Código del resultado')+'</summary><code>'+shown+'</code></details>':''}
+    <div class="row">${action(link('restore'),T('Reopen','Abrir'),'go')+action(link('record'),T('Print test','Imprimir'))+action(link('remove'),T('Remove','Quitar'),'flat')}</div>
+   </article>`
+  }).join('')+'</div>':`<div class="card empty stack"><div class="miniature">${A.drawing(S.fresh(),es,true)}</div>
+    <h2>${T('Keep your first test','Guarda la primera prueba')}</h2>
+    <p>${T('Push the plate and choose Keep this test below the model.','Empuja la placa y elige Guardar esta prueba debajo del modelo.')}</p>
+    <div>${action('play',T('Back to lift','Volver al elevador'),'go')}</div></div>`}
+ </section>`
+}
+function restore(item){
+ const v=testView(item);
+ if(v.m?.i===-3)task(v.m,v);
+ else{
+  const b=S.fresh(null,v.c,v.t);
+  if(v.pin)b.pin=v.pin;
+  const old=book.sessions.get(-2);
+  if(old)b.history=[...old.history,S.snap(old)].slice(-80);
+  book.sessions.set(-2,b);book.id=-2;go('play')
+ }
+}
+function printRecord(item){
+ const v=testView(item),es=book.es;
+ const one=x=>`<div class="hf-pair"><div>${A.drawing(S.fresh(null,x.c,x.t),es,true)}</div><div>
+   <p>${W.settings(x.c,es)}</p><p>${W.positions(C.model(x.c,x.t),es)}</p><p>${C.encode(x.c,x.t)}</p></div></div>`;
+ return `<section class="sb-sheet hf-paper" lang="${T('en','es')}"><div class="mini">EdTech · ${W.title(es)} · ${v.m?.code||T('Design','Diseño')}</div>
+  <h1>${W.name(v,es)}</h1>
+  <p>${W.intro(v,es)}</p>
+  ${one(v)}${v.pin?one(v.pin):''}
+  <h2>${T('What happened?','¿Qué ocurrió?')}</h2>
+  <p>${T('Describe the force, the first stop or a change you would try.','Explica la fuerza, el primer tope o un cambio que quieras probar.')}</p>
+  <div class="rule"></div><div class="rule"></div></section>`
+}
+function ordinary(){
+ // A browser print shortcut always starts from an unsolved, unannotated sheet.
+ const m=screen==='play'?now().m:screen==='make'&&lesson.valid?lesson:null;
+ return LiftPaper.sheet(m,book.es,false)
+}
+function clearPrint(){before=null;$('printout').replaceChildren();printing=false}
+window.addEventListener('beforeprint',()=>{
+ const markup=before;
+ before=null;
+ $('printout').innerHTML=markup||ordinary()
+});
+window.addEventListener('afterprint',clearPrint);
+function askPrint(markup){
+ if(printing)return;
+ printing=true;before=markup;
+ try{window.print()}catch{
+  reveal(T('Print unavailable','Impresión no disponible'),'<p>'+T('You can read the question here without printing.','Puedes leer la pregunta aquí sin imprimir.')+'</p>')
+ }finally{clearPrint()}
+}
+function guide(){
+ const es=book.es;
+ const paragraphs=es?[
+  ['Empuja y mira','Pulsa Empuja 1 cm. La placa izquierda baja, el pistón central sube y el brazo eleva la caja. En Dibujo observa A, B y C. Todos los cambios se pueden hacer con botones o teclado.'],
+  ['Prueba una idea','En ES-HOIST-05 prueba el recorrido completo con un área central de 2 cm². Fija la prueba. Repite con 4 y 6 cm². ¿Qué diseño sube 24 N al menos 3 cm? Elige Compara pruebas.'],
+  ['Elige un reto','Después de resolver dos retos de un mismo grupo, puedes recibir una sugerencia según la ayuda usada. Puedes desactivarla debajo del elevador. Puedes ir a cualquier reto en todo momento.'],
+  ['Pruébalo en pareja','En Crear elige las piezas y la altura. Algunas metas son imposibles. Primero comprueba el trabajo disponible, después si algún diseño puede moverse y por último las piezas y los pasos de 1/6 cm. Un reto de dos diseños siempre necesita dos soluciones.'],
+  ['Lo que se guarda','Pruebas existe solo hasta cerrar o recargar. El código LIFT conserva una posición. RIG lleva una pregunta. Un código de resultado añade una razón o los ajustes. No son pruebas de autoría. La actividad descargada incluye ejemplos resueltos.'],
+  ['Modelo ideal',W.assumptions(true)]
+ ]:[
+  ['Push and watch','Choose Push 1 cm. The left plate goes down, the middle piston rises and the arm lifts the box. In Drawing follow A, B and C. Buttons and keyboard controls can make every adjustment.'],
+  ['Try one change','In HOIST-05 try a full stroke with a ram area of 2 cm². Pin the test. Repeat with 4 and 6 cm². Which design raises 24 N at least 3 cm? Open Compare tests.'],
+  ['Choose your path','Finishing two challenges in the same group can suggest a next step based on help used. Switch suggestions off below the lift if you like. All twenty challenges remain open.'],
+  ['Work in pairs','Use Create to set the parts and height. Some goals are impossible. Check the work limit first, then whether any design can move, then the available parts and 1/6 cm steps. A two-design task always needs two solutions.'],
+  ['What you can keep','My tests lasts until you close or reload. LIFT carries one position. RIG carries a question. A result code adds a reason or settings. A code cannot prove who did the work. Downloaded activities include worked examples.'],
+  ['Ideal model',W.assumptions(false)]
+ ];
+ reveal(T('How to use it','Cómo usarlo'),'<div class="stack guide">'+paragraphs.map(([a,b])=>'<section><h3>'+a+'</h3><p>'+b+'</p></section>').join('')+
+  '<div class="row">'+action('close',T('Back','Volver'),'go')+action('enter',T('Open code','Abrir código'))+'</div></div>')
+}
+function wipe(){
+ shut();if(leave){leave();leave=null}
+ const es=book.es;
+ Object.assign(book,S.book(),{es,suggest:true});
+ lesson=Rig.preset(0);saved=[];recordId=0;portions=[];readIndex=0;clearPrint();
+ const start=Rig.open(document.documentElement.dataset.challenge),m=J.ticket(document.documentElement.dataset.challenge);
+ if(start){book.sessions.set(-3,S.fresh(start));book.id=-3}
+ else if(m)S.pick(book,m.i);
+ $('say').textContent='';screen='play';draw('',true)
+}
+function doIt(key,id,el){
+ if(dialog.open&&!dialog.contains(el))return;
+ const item=byId(id);
+ switch(key){
+  case 'close':shut();break;
+  case 'enter':enter();break;
+  case 'log':case 'play':case 'make':shut();go(key);break;
+  case 'guide':guide();break;
+  case 'talk':speak();break;
+  case 'quiet':stopVoice();break;
+  case 'backText':readPart(readIndex-1);break;
+  case 'nextText':readPart(readIndex+1);break;
+  case 'sheet':askPrint(ordinary());break;
+  case 'take':deliver(now().m);break;
+  case 'selectReply':selectCode('shareCode');break;
+  case 'record':if(item)askPrint(printRecord(item));break;
+  case 'remove':
+   if(!item)return;
+   reveal(T('Remove test ','¿Quitar la prueba ')+item.id+T('?','?'),`<div class="stack"><p>${T('Only the copy here will be removed.','Solo se quitará esta copia.')}</p>
+    <div class="row">${action('close',T('Keep it','Conservar'))+action('confirm:'+id,T('Remove this copy','Quitar esta copia'),'go')}</div></div>`);break;
+  case 'confirm':
+   if(!item||!dialog.open)return;
+   shut();saved=saved.filter(z=>z.id!==id);draw('title',true);break;
+  case 'restore':if(item)restore(item);break;
+  case 'size':
+   scale=(scale+1)%3;document.documentElement.style.fontSize=[100,125,150][scale]+'%';
+   el.textContent=T('Text','Texto')+' · '+[100,125,150][scale]+'%';aim(el);break;
+  case 'restart':reveal(T('Start fresh?','¿Empezar de nuevo?'),`<div class="stack">
+    <p>${T('This clears your tests, pins, imported work and suggestions from this window. Keep any codes you need first.','Se borrarán las pruebas, referencias, importaciones y sugerencias de esta ventana. Guarda antes los códigos necesarios.')}</p>
+    <div class="row">${action('close',T('Keep working','Continuar'))+action('wipe',T('Clear and restart','Borrar y reiniciar'),'go')}</div>
+   </div>`);break;
+  case 'wipe':if(dialog.open){wipe();aim('hfTop',true)}break;
+  case 'preset':
+   if(screen!=='make'||id<0||id>5)return;
+   lesson=Rig.preset(id);draw();aim(root.querySelector('[data-do="preset:'+id+'"]'));break;
+  case 'copy':selectCode('rigCode');break;
+  case 'based':based();break;
+  case 'key':keyDialog();break;
+  case 'notes':if(dialog.open&&lesson.valid)askPrint(LiftPaper.sheet(lesson,book.es,true));break;
+  case 'handout':if(lesson.valid)askPrint(LiftPaper.sheet(lesson,book.es,false));break;
+  case 'assign':if(lesson.valid)task(lesson);break;
+  case 'export':if(lesson.valid)deliver(lesson);break
+ }
+}
+function fromLab(cmd,arg){
+ if(dialog.open)return;
+ if(cmd==='language'){book.es=!book.es;draw('title',true);return}
+ if(screen!=='play')return;
+ const v=now();
+ switch(cmd){
+  case 'read':reader();break;
+  case 'save':keep();break;
+  case 'reply':explainReply();break;
+  case 'start':S.pick(book,0);go('play');break;
+  case 'print':askPrint(ordinary());break;
+  case 'design':S.load(book,{c:v.c,t:v.t});go('play');break;
+  case 'next':case 'offer':{
+   if(v.reply!=='check'||v.detail!=='match'||book.id<0)return;
+   const n=cmd==='next'?book.id+1:S.suggest(book,book.suggest)?.i;
+   if((cmd==='next'||n===+arg)&&S.pick(book,n))go('play');break
+  }
+ }
+}
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('button');
+ if(!el?.isConnected||el.disabled||el.getAttribute('aria-disabled')==='true')return;
+ if(el.hasAttribute('data-lift')){const [key,arg]=el.dataset.lift.split(':');fromLab(key,arg)}
+ if(el.hasAttribute('data-do')){const [key,id]=el.dataset.do.split(':');doIt(key,Number(id),el)}
+});
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(!root.contains(el)||dialog.open)return;
+ if(el.id==='hfPick'){
+  const n=Number(el.value);
+  if(n===-3&&book.sessions.has(-3))book.id=-3;
+  else if(!S.pick(book,n))return;
+  draw('hfPick');return
+ }
+ if(el.id==='suggestion'){
+  book.suggest=el.checked;draw();aim('suggestion');return
+ }
+ if(screen==='make')updateCreator()
+});
+document.addEventListener('submit',ev=>{
+ if(ev.target.id!=='accept'||!dialog.open)return;
+ ev.preventDefault();
+ if(!openCode($('code').value)){
+  $('whyError').textContent=T('Check the code. A result needs a complete challenge and a working solution.','Comprueba el código. Un resultado requiere un reto completo y una solución válida.');
+  $('code').setAttribute('aria-invalid','true');$('code').focus()
+ }
+});
+dialog.addEventListener('cancel',ev=>{ev.preventDefault();shut()});
+window.addEventListener('pagehide',()=>{stopVoice();if(leave){leave();leave=null}clearPrint()});
+window.addEventListener('pageshow',ev=>{if(ev.persisted){shut();draw()}});
+wipe();
+</script>
+<footer class="edRelease" lang="en"><nav aria-label="EdTech library"><a href="../../Learn.html">Learning library · <span lang="es">Biblioteca</span></a> &nbsp; <a href="https://github.com/graytomas11-crypto/open-public-good-tools">GitHub</a></nav>
+<strong>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</strong><br>Save this page with Ctrl+S or Cmd+S. For print materials, get the ZIP from the library.
+<br><span lang="es">Guarda esta página con Ctrl+S o Cmd+S. El ZIP incluye material para imprimir.</span></footer>
+</body>
+</html>

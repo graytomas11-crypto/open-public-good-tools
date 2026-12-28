@@ -8,16 +8,17 @@ import argparse
 import hashlib
 import sys
 
+from validate_suite import KIT_URL, LEARN, lesson_kits
 from validate_suite import ARCHIVE, REPO, ROOT, SITE, REQUIRED, PRINT_FILES, EDTECH_KITS, check_edtech_kit
 
 
-def fetch(url):
+def fetch(url, limit=12 * 1024 * 1024):
     request = Request(url, headers={"User-Agent": "OpenPublicGoodTools-release-check/1.0",
                                     "Accept-Encoding": "identity", "Cache-Control": "no-cache"})
-    with urlopen(request, timeout=30) as reply:
+    with urlopen(request, timeout=90) as reply:
         if reply.status != 200 or not reply.geturl().startswith("https://"):
             raise ValueError("expected HTTPS 200 for " + url)
-        content = reply.read(12 * 1024 * 1024)
+        content = reply.read(limit)
         if not content or reply.read(1):
             raise ValueError("empty or unexpectedly large response for " + url)
         return content
@@ -27,13 +28,15 @@ def public_files():
     paths = {f.relative_to(ROOT).as_posix() for f in ROOT.rglob("*.html") if ".git" not in f.parts}
     paths |= REQUIRED | PRINT_FILES | set(EDTECH_KITS) | {"robots.txt", "sitemap.xml",
         "assets/preview.png", "edtech/preview.png", "edtech/reading.md"}
+    paths.add("edtech/checksums.txt")
+    paths.update(f.relative_to(ROOT).as_posix() for f in LEARN.rglob("*.pdf"))
     return sorted(paths)
 
 
 def verify_page(item):
     route, local = item
     source = (ROOT/local).read_bytes()
-    remote = fetch(SITE+route)
+    remote = fetch(SITE+route, len(source))
     if remote != source:
         checksum = hashlib.sha256(remote).hexdigest()[:12]
         raise ValueError(f"{route or '/'} differs from the local release (live SHA-256 begins {checksum})")
@@ -47,9 +50,9 @@ def verify_page(item):
 def verify_archive():
     if b"open-public-good-tools" not in fetch(REPO):
         raise ValueError("repository page is not public")
-    archive = fetch(ARCHIVE)
     files = set(public_files()) | {"README.md", "LICENSE", ".nojekyll", ".gitignore", "PUBLIC_DISTRIBUTION_KIT.md"}
     files.update("tests/"+f.name for f in (ROOT/"tests").iterdir() if f.is_file() and f.suffix in {".py", ".js", ".md"})
+    archive = fetch(ARCHIVE, sum((ROOT/f).stat().st_size for f in files) + 2_000_000)
     with ZipFile(BytesIO(archive)) as bundle:
         entries = [entry.filename for entry in bundle.infolist() if not entry.is_dir()]
         names = set(entries)
@@ -60,9 +63,20 @@ def verify_archive():
             raise ValueError("unexpected or missing ZIP files: "+", ".join(sorted(names ^ expected)))
         for local in sorted(files):
             member = "open-public-good-tools-main/"+local
-            if bundle.getinfo(member).file_size > 2_000_000 or bundle.read(member) != (ROOT/local).read_bytes():
+            if bundle.getinfo(member).file_size != (ROOT/local).stat().st_size or bundle.read(member) != (ROOT/local).read_bytes():
                 raise ValueError(f"download mismatch for {local}")
     return f"PASS public repository and ZIP · {len(files)} files compared"
+
+
+def verify_lesson_kit(item):
+    name, digest = item
+    data = fetch(KIT_URL + name, 70_000_000)
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError("different library kit: " + name)
+    with ZipFile(BytesIO(data)) as z:
+        if z.testzip():
+            raise ValueError("corrupt library kit: " + name)
+    return f"PASS {name} · SHA-256 and ZIP integrity"
 
 
 def main():
@@ -74,6 +88,7 @@ def main():
         jobs = [pool.submit(verify_page, (route, route or "index.html")) for route in [""]+public_files()]
         if not args.pages_only:
             jobs.append(pool.submit(verify_archive))
+            jobs.extend(pool.submit(verify_lesson_kit, item) for item in lesson_kits().items())
         for job in jobs:
             try:
                 print(job.result())

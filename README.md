@@ -4,6 +4,14 @@ Free EdTech lessons and engineering labs, plus seven browser tools for teaching 
 
 [Open the tool library](https://graytomas11-crypto.github.io/open-public-good-tools/) · [Download the offline ZIP](https://github.com/graytomas11-crypto/open-public-good-tools/archive/refs/heads/main.zip)
 
+## EdTech · Learning library
+
+[Browse the activities in English and Spanish](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Learn.html) · [Download individual kits](https://github.com/graytomas11-crypto/open-public-good-tools/releases/tag/edtech-2026-12-28) · [Verify downloads](edtech/checksums.txt)
+
+Start with Skill Trails for math practice, Learning Paths for a four-week project, or EdTech Studio for a family learning plan. Open **Offline kits** under any activity to choose a download. Extract the whole folder before opening an HTML file. Teaching kits can include answers. Keep personal progress files private.
+
+[Abre la biblioteca](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Learn.html#es). Elige **Senderos de práctica** para matemáticas o **Rutas de aprendizaje** para un proyecto de cuatro semanas. Para trabajar sin conexión, descarga el ZIP y extrae toda la carpeta antes de abrir el HTML.
+
 ## EdTech · Lifelong learning
 
 [Start EdTech](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Home-learning.html) · [Download the family ZIP](edtech/Home-learning-pilot.zip) · [English guide](edtech/Family-guide.pdf) · [Guía en español](edtech/Guia-familiar.pdf) · [Sources and extensions](edtech/reading.md)
