@@ -72,7 +72,18 @@ small{font-size:.84em}
 .lead h2{letter-spacing:-.035em;font-size:clamp(1.47rem,2.4vw,2.1rem)}
 .lead p{line-height:1.5;max-width:42ch}
 .lead p.quick{font-size:.95rem;color:#484848;margin:.3rem 0}
-.finderLinks{margin:1.5rem 0 .85rem}
+.finderLinks{margin:1.3rem 0 .65rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:31rem}
+.finderLinks a{justify-content:center;text-align:center;padding:.68rem .8rem}
+.finderLinks.bookLinks{margin:.55rem 0 .85rem}
+.bookLinks .primary{background:white;color:#111;border:1px solid #787878}
+.bookLinks .primary:hover{background:#ededeb}
+#familyStart{padding:1rem 1.3rem;margin:.9rem 0 1.2rem;border:1px solid #cacac7;background:white;border-radius:1rem}
+#familyStart p{margin:.2rem 0 .5rem}
+#familyStart .finderLinks{margin-top:.9rem;margin-bottom:0}
+.lead p.quick{max-width:55ch}.lead .quick strong{display:inline-block;max-width:100%}
+.lead .quick+.quickLine{margin-top:.65rem;padding-top:.4rem;border-top:1px solid #d3d3d0}
+@media(max-width:29rem){.finderLinks{gap:.4rem}.finderLinks a{padding:.55rem .3rem}}
+@media(forced-colors:active){.finderLinks a{border:1px solid ButtonText}}
 .quickLine,.unitLine,.waterButtons,.tryLinks{display:flex;gap:.55rem 1.2rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .quickLine{gap:.3rem .9rem;justify-content:flex-start}
 .quickLine a{padding:.45rem 0;text-align:left;text-underline-offset:.25em;font-weight:520;font-size:.96rem}
@@ -118,9 +129,18 @@ small{font-size:.84em}
  <p>Start with a question or plan a week around a favorite subject. Learn at your pace, free, without an account.</p>
  <p lang="es">Empieza con una pregunta o prepara una semana sobre tu tema favorito. Aprende a tu ritmo, gratis y sin cuenta.</p>
  <div class="finderLinks">
+   <a class="primary" href="learn/Start-here.html">Start a plan</a>
+   <a class="primary" lang="es" href="learn/Start-here.html#es">Crear un plan</a>
+ </div>
+ <div class="finderLinks bookLinks">
    <a class="primary" href="learn/studio/Explore.html">Find a lesson</a>
    <a class="primary" lang="es" href="learn/studio/Explore.html#es">Buscar una actividad</a>
  </div>
+ <div class="quickLine">
+   <a class="weekKit" href="learn/Learning-desk.zip" download><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 2v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Learning desk · <span lang="es">Mesa de aprendizaje</span> · ZIP 7.6 MB</span></a>
+   <a href="learn/Learning-desk.sha256" aria-label="SHA-256 · Learning desk">SHA-256</a>
+ </div>
+ <p class="quick">Studio, Word lab &amp; Particle lab. Extract and open <strong>Start-here.html</strong>.<br><span lang="es">Studio, palabras y partículas. Extrae y abre <strong>Start-here.html</strong>.</span></p>
  <div class="quickLine">
    <a class="weekKit" href="learn/studio/Try-a-week.zip" download><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 2v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Try a week · <span lang="es">Prueba una semana</span> · ZIP 2.0 MB</span></a>
    <a href="learn/studio/Try-a-week.sha256" aria-label="SHA-256 · Try a week">SHA-256</a>
@@ -205,7 +225,23 @@ small{font-size:.84em}
 <p>Can your garden get through a dry day? Route rainwater from a tank to the roots.</p><p lang="es">¿Pasará tu huerto un día sin lluvia? Lleva el agua del depósito a las raíces.</p>
 <div class="actions"><a class="primary" href="learn/studio/Home-learning.html#rain" aria-label="Try it · Rain to roots">Try it</a>
 <a lang="es" href="learn/studio/Home-learning.html#huerto" aria-label="Probar · De la lluvia al huerto">Probar</a></div></article></div></section>
-<section id="labs"><h2>Try a lab <span lang="es">/ Prueba un laboratorio</span></h2><div class="grid"><article><h3>Robot school</h3><h4 lang="es">Escuela de robots</h4><p>Train a delivery robot, change the rewards and watch which route it takes.</p><p lang="es">Entrena un robot de reparto, cambia los premios y observa qué ruta toma.</p><div class="actions"><a class="primary" href="learn/robot-school/Robot-school.html">Open in English</a><a href="learn/robot-school/Escuela-de-robots.html" lang="es">Abrir en español</a></div><details><summary>Offline kits · Sin conexión</summary><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Robot-school-student.zip">Student · Estudiante <small>ZIP · 2.0 MB</small></a><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Robot-school-teaching.zip">Teaching · Docente <small>ZIP · 4.0 MB</small></a></details></article>
+<section id="labs"><h2>Try a lab <span lang="es">/ Prueba un laboratorio</span></h2><div class="grid"><article id="wordLab"><h3>Word lab</h3><h4 lang="es">Laboratorio de palabras</h4>
+<p>Which word will a tiny model predict? Count picture cards, trace copied evidence or test two predictions on new data.</p>
+<p lang="es">¿Qué palabra va a predecir el modelo? Cuenta dibujos, identifica copias o compara dos reglas con datos nuevos.</p>
+<div class="actions"><a class="primary" href="learn/word-lab/Word-lab.html">Try word lab</a>
+<a lang="es" href="learn/word-lab/Word-lab.html#es">Probar en español</a></div>
+<div class="actions"><a href="learn/word-lab/Word-cards.pdf">16 student sheets · PDF</a><a lang="es" href="learn/word-lab/Tarjetas.pdf">16 fichas · PDF</a>
+<a href="learn/word-lab/Word-guide.pdf">Teacher keys · PDF</a><a lang="es" href="learn/word-lab/Guia-docente.pdf">Guía docente · PDF</a></div>
+<div class="actions"><a href="learn/word-lab/Word-lab.zip" download><span>Offline kit · <span lang="es">Sin conexión</span> · ZIP 1.5 MB</span></a><a href="learn/word-lab/Word-lab.sha256" aria-label="SHA-256 · Word lab">SHA-256</a></div>
+</article>
+<article id="particles"><h3>Particle lab</h3><h4 lang="es">Laboratorio de partículas</h4>
+<p>What pushes on the walls of a box of gas? Follow a dot in 3D. Test a prediction and compare short and long measurements.</p>
+<p lang="es">¿Qué empuja las paredes de una caja de gas? Sigue un punto en 3D. Haz una predicción y compara dos medidas.</p>
+<div class="actions"><a class="primary" href="learn/particles/Particle-lab.html">Try particle lab</a><a lang="es" href="learn/particles/Particle-lab.html#es">Probar en español</a></div>
+<div class="actions"><a href="learn/particles/Particle-cards.pdf">25 student sheets · PDF</a><a lang="es" href="learn/particles/Particulas.pdf">25 fichas · PDF</a>
+<a href="learn/particles/Particle-guide.pdf">Teacher keys · PDF</a><a lang="es" href="learn/particles/Particulas-guia.pdf">Guía docente · PDF</a></div>
+<div class="actions"><a href="learn/particles/Particle-lab.zip" download><span>Offline kit · <span lang="es">Sin conexión</span> · ZIP 2.4 MB</span></a><a href="learn/particles/Particle-lab.sha256" aria-label="SHA-256 · Particle lab">SHA-256</a></div></article>
+<article><h3>Robot school</h3><h4 lang="es">Escuela de robots</h4><p>Train a delivery robot, change the rewards and watch which route it takes.</p><p lang="es">Entrena un robot de reparto, cambia los premios y observa qué ruta toma.</p><div class="actions"><a class="primary" href="learn/robot-school/Robot-school.html">Open in English</a><a href="learn/robot-school/Escuela-de-robots.html" lang="es">Abrir en español</a></div><details><summary>Offline kits · Sin conexión</summary><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Robot-school-student.zip">Student · Estudiante <small>ZIP · 2.0 MB</small></a><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Robot-school-teaching.zip">Teaching · Docente <small>ZIP · 4.0 MB</small></a></details></article>
 <article><h3>Glider lab</h3><h4 lang="es">Laboratorio de vuelo</h4><p>Build a glider and compare two flights. Can you land near a target in a crosswind?</p><p lang="es">Diseña un planeador y compara dos vuelos. ¿Puedes aterrizar cerca de la meta con viento lateral?</p><div class="actions"><a class="primary" href="learn/glider-lab/Glider-lab.html">Open in English</a><a href="learn/glider-lab/Laboratorio-de-vuelo.html" lang="es">Abrir en español</a></div><details><summary>Offline kits · Sin conexión</summary><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Glider-lab-student.zip">Student · Estudiante <small>ZIP · 1.6 MB</small></a><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Glider-lab-teaching.zip">Teaching · Docente <small>ZIP · 3.3 MB</small></a></details></article>
 <article><h3>Rover lab</h3><h4 lang="es">Laboratorio de exploración</h4><p>Drive a rover, try a sensor program and design a mission for a partner.</p><p lang="es">Conduce un vehículo, prueba un programa con sensores y diseña una misión para otra persona.</p><div class="actions"><a class="primary" href="learn/rover-lab/Rover-lab.html">Open in English</a><a href="learn/rover-lab/Laboratorio-de-exploracion.html" lang="es">Abrir en español</a></div><details><summary>Offline kits · Sin conexión</summary><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Rover-lab-student.zip">Student · Estudiante <small>ZIP · 2.3 MB</small></a><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Rover-lab-teaching.zip">Teaching · Docente <small>ZIP · 5.1 MB</small></a></details></article>
 <article><h3>Hydraulic lift</h3><h4 lang="es">Elevador hidráulico</h4><p>Compare piston sizes. How does a change in force affect lifting distance?</p><p lang="es">Compara pistones. ¿Cómo cambia la distancia de elevación cuando cambias la fuerza?</p><div class="actions"><a class="primary" href="learn/lift/Hydraulic-lift.html">Open in English</a><a href="learn/lift/Elevador-hidraulico.html" lang="es">Abrir en español</a></div><details><summary>Offline kits · Sin conexión</summary><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Lift-practice.zip">Student · Estudiante <small>ZIP · 1.6 MB</small></a><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Lift-teaching.zip">Teaching · Docente <small>ZIP · 4.0 MB</small></a></details></article>
@@ -215,6 +251,11 @@ small{font-size:.84em}
 <article><h3>Discovery fair</h3><h4 lang="es">Feria de ciencias</h4><p>Choose exhibits, write a question for visitors and assemble a tour to share.</p><p lang="es">Elige exhibiciones, escribe una pregunta para tus visitantes y organiza un recorrido.</p><div class="actions"><a class="primary" href="learn/discovery-fair/Discovery-fair.html">Open in English</a><a href="learn/discovery-fair/Feria-de-ciencias.html" lang="es">Abrir en español</a></div><details><summary>Offline kits · Sin conexión</summary><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Discovery-fair-student.zip">Student · Estudiante <small>ZIP · 11.8 MB</small></a><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Discovery-fair-teaching.zip">Teaching · Docente <small>ZIP · 19.5 MB</small></a></details></article>
 <article><h3>Lab days</h3><h4 lang="es">Días de laboratorio</h4><p>Try a month of hands-on projects. Compare designs and explain what changed.</p><p lang="es">Prueba un mes de proyectos, compara diseños y explica qué cambió.</p><div class="actions"><a class="primary" href="learn/lab-days/Lab-days.html">Open in English</a><a href="learn/lab-days/Dias-de-laboratorio.html" lang="es">Abrir en español</a></div><details><summary>Offline kits · Sin conexión</summary><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Lab-days-student.zip">Student · Estudiante <small>ZIP · 4.6 MB</small></a><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Lab-days-teaching.zip">Teaching · Docente <small>ZIP · 8.9 MB</small></a></details></article></div></section>
 <section id="paper"><h2>On paper <span lang="es">/ En papel</span></h2>
+<div id="familyStart">
+<p>A one-page family starter with a water puzzle, three project links and a QR code.</p>
+<p lang="es">Una página para empezar en familia, con un reto de agua, tres proyectos y un código QR.</p>
+<div class="finderLinks bookLinks"><a class="primary" href="learn/Family-start.pdf">Family starter (PDF)</a><a class="primary" href="learn/Inicio-en-familia.pdf" lang="es">Inicio en familia (PDF)</a></div>
+</div>
 <p class="note">Teaching kits can include answers. Keep saved work private on shared devices.</p>
 <p class="note" lang="es">Los paquetes docentes pueden incluir respuestas. Protege los archivos guardados en dispositivos compartidos.</p>
 <div class="grid"><article><h3>Four cards</h3><h4 lang="es">Cuatro tarjetas</h4><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Learner-packet.zip">Student · Estudiante <small>ZIP · 1.7 MB</small></a><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Four-cards.zip">Teaching · Docente <small>ZIP · 2.1 MB</small></a></article><article><h3>Printable packet builder</h3><h4 lang="es">Creador de fichas</h4><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Student.zip">Student · Estudiante <small>ZIP · 0.5 MB</small></a><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Teacher.zip">Teaching · Docente <small>ZIP · 0.6 MB</small></a></article><article><h3>Block city</h3><h4 lang="es">Ciudad de bloques</h4><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Block-city-bilingual.zip">Both languages · Bilingüe <small>ZIP · 1.5 MB</small></a></article><article><h3>Map room</h3><h4 lang="es">Sala de mapas</h4><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/Map-room-bilingual.zip">Both languages · Bilingüe <small>ZIP · 6.0 MB</small></a></article><article><h3>One change</h3><h4 lang="es">Un cambio</h4><a href="https://github.com/graytomas11-crypto/open-public-good-tools/releases/download/edtech-2026-12-28/One-change-bilingual.zip">Both languages · Bilingüe <small>ZIP · 0.8 MB</small></a></article></div>

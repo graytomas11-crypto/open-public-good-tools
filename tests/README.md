@@ -49,3 +49,15 @@ The Studio download is versioned separately. The library links to both languages
 Run `node tests/test_explore.js` alongside the model checks. It cross-checks the public finder against Studio’s learner and teacher code handlers. Its 1,933 catalog entries expand to 3,033 launch codes when time options are included. The five-step plans can be opened from an activity list without a profile.
 
 The small `edtech/learn/studio/Try-a-week.zip` kit has its own SHA-256 file. Its finder, guides, license and Studio program must match the website. The live check compares the public ZIP and its digest to the checkout. It also compares the quick kit program byte for byte to the full Studio download.
+
+## Particle lab
+
+Run `node tests/test_particles.js` for the reduced-unit physics checks. These compare simulated wall impacts with a separate calculation across the control ranges. They also exercise the camera, investigation and progress models.
+
+## Word lab
+
+Run `node tests/test_word_lab.js` for independent word counts, sampling boundaries, answer and practice checks, and model comparisons on new data. The published validator compares the public pages, print booklets and exact kit members. The live check also verifies the ZIP and checksum. No browser, account, learner record or network connection is needed for the model checks.
+
+## Learning desk
+
+Run `node tests/test_desk.js` to check the available plans, exact activity paths, summary imports, separate learner records, review dates and file rejection using synthetic examples. The site validator also compares all three offline releases to the combined desk kit.

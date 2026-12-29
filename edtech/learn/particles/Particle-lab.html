@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Particle lab · See how a gas pushes · EdTech</title>
+<meta name="description" content="Explore moving particles in a three-dimensional box. Change temperature, volume, mass or count, then measure pressure from wall collisions. Free in English and Spanish.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Particle lab · See how a gas pushes · EdTech">
+<meta property="og:description" content="Explore moving particles in a three-dimensional box. Change temperature, volume, mass or count, then measure pressure from wall collisions. Free in English and Spanish.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/particles/Particle-lab.html">
+<meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/preview.png">
+<meta property="og:image:alt" content="EdTech · Free learning tools">
+<style>*{box-sizing:border-box}
+:root{font:100%/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--paper:#fff;--fog:#f5f5f3;--light:#ebebe8;--rule:#d4d4d0;--ink:#171817;--shade:#4f514d;--round:1.15rem;color:var(--ink);background:#f8f8f6}
+body,h1,h2,h3,h4,p,ul,ol,fieldset,figure,hr{margin:0}
+body{overflow-wrap:anywhere;min-width:0}
+#screen{min-height:100dvh}
+::selection{color:#fff;background:#2e322c}
+a,button,select,input,textarea{color:inherit;font:inherit;max-width:100%;touch-action:manipulation}
+a,button,.file{display:inline-flex;gap:.48rem;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;line-height:1.28;font-size:.98rem;font-weight:610;min-height:46px;min-width:44px;border:1px solid #8a8b88;border-radius:.68rem;background:#fff;padding:.72rem 1rem;text-align:center}
+a:hover,button:hover,.file:hover{border-color:var(--ink);background:var(--light)}
+button:disabled,button[aria-disabled=true]{cursor:default;color:#585a57;background:var(--light);border-color:var(--rule)}
+button[aria-pressed=true],.primary{color:white;background:var(--ink);border-color:var(--ink)}
+button[aria-pressed=true]:hover,.primary:hover{color:white;background:#383938}
+.text,footer a{color:inherit;padding-inline:0;border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:.23em}
+.text:hover,footer a:hover{background:transparent;border-color:transparent;text-decoration-thickness:2px}
+:focus-visible,.file:focus-within,.field:focus-within{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+[hidden]{display:none!important}
+.skip:not(:focus),.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;padding:0;border:0;overflow:hidden;white-space:nowrap}
+.skip:focus{position:fixed;left:.7rem;top:.7rem;z-index:10}
+svg{flex:none;vertical-align:middle;max-width:100%}
+summary{cursor:pointer;font-weight:630;min-height:46px;padding:.7rem 0}
+h1,h2,h3,h4{font-weight:675;line-height:1.12;letter-spacing:-.028em;text-wrap:pretty}
+h1{font-size:clamp(2rem,4.1vw,3.65rem);letter-spacing:-.042em}
+h2{font-size:clamp(1.46rem,2.1vw,2rem)}
+h3{font-size:1.21rem}
+h4{font-size:1.08rem}
+hr{border:none;border-block-start:1px solid var(--rule);margin-block:1rem}
+p+p{margin-top:.55rem}
+.wrap{width:min(92%,78rem);margin-inline:auto}
+main{padding-block:clamp(1.25rem,2.4vw,2.25rem) 3rem}
+header{background:white;border-bottom:1px solid var(--rule)}
+.head,.brand,.head nav,.actions,.line,.tools,.countPills,.modes,.tipRow,.identity,.choiceTitle,.goals{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+.head,.line{justify-content:space-between}
+.head{min-height:5.3rem;padding-block:.8rem;gap:.8rem 1.1rem}
+.head nav{gap:.15rem}
+.head nav button,#lang{padding:.55rem .86rem;border-color:transparent;background:transparent}
+.head nav button:hover,#lang:hover{background:var(--fog)}
+.head nav [aria-current=page]{text-decoration:underline;text-underline-offset:.42rem;text-decoration-thickness:2px}
+.brand{font-weight:730;font-size:1.48rem;letter-spacing:-.035em}
+.brand span{font-weight:410;color:#999}
+.brand strong{font-size:1.21rem;font-weight:590}
+.end{gap:.35rem}
+#personal{border-color:#9b9b98}
+.progressline{display:flex;align-items:center;gap:.52rem;font-size:.9rem;color:var(--shade)}
+.micro,.badge{font-size:.79rem;line-height:1.42;text-transform:uppercase;letter-spacing:.09em;font-weight:670;color:var(--shade)}
+.micro{margin-bottom:.58rem}
+.badge{letter-spacing:.035em;color:var(--ink);padding:.27rem .54rem;border-radius:.35rem;background:var(--light);display:inline-block}
+.muted,.support{color:var(--shade)}
+.muted{font-size:.95rem}
+.mono{font:590 .91rem/1.4 ui-monospace,monospace;color:#444641;letter-spacing:.015em}
+.card,.fill,.bar{min-width:0;max-width:100%;background:white;border:1px solid var(--rule);border-radius:var(--round)}
+.card,.fill{padding:clamp(1.15rem,2vw,1.8rem)}
+.fill{background:var(--light);border:0}
+.bar{padding:.85rem 1rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;gap:1rem;align-items:end}
+.fields{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));align-items:start}
+.field{position:relative;min-width:0;display:block;border-radius:.55rem}
+.field .cap,.order .cap{display:block;color:var(--shade);font-size:.87rem;font-weight:610;margin:0 0 .31rem}
+.fieldValue{min-width:0;display:flex;align-items:center;position:relative;line-height:1.32;min-height:47px;border:1px solid #858782;padding:.6rem 2.4rem .6rem .85rem;background:#fff;border-radius:.55rem;font-weight:570;font-size:1rem}
+.fieldValue:after{position:absolute;right:1rem;content:"";width:.49rem;height:.49rem;border:solid currentColor;border-width:0 .115rem .115rem 0;transform:translateY(-.12rem) rotate(45deg)}
+.fieldWrap{position:relative;display:block;overflow:hidden;border-radius:.55rem}
+.field select{opacity:0;position:absolute;cursor:pointer;display:block;inset:0;width:100%;height:100%;border:0;min-width:0}
+.order .actions{gap:.42rem}
+.order button{width:3.1rem;height:47px;padding:.4rem;position:relative;border-radius:.58rem}
+.order button.done:after{content:"";width:.38rem;height:.38rem;position:absolute;right:.29rem;top:.29rem;background:currentColor;border-radius:50%}
+.introduction{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);align-items:center;gap:clamp(1rem,3.25vw,3rem);margin:0 0 1.45rem}
+.introduction .leadText{max-width:57ch;color:var(--shade);margin-top:.68rem;font-size:1.03rem}
+.notebook{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.notebook>*{min-width:0}
+.file{display:inline-flex;position:relative;overflow:hidden}
+.file input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+input[type=text],textarea{font:normal 1rem/1.45 ui-monospace,monospace;min-height:48px;min-width:0;width:100%;display:block;padding:.62rem .8rem;border:1px solid #757671;border-radius:.6rem;background:#fff;margin:.5rem 0;resize:vertical}
+footer{padding:1rem 0 2rem;border-top:1px solid var(--rule);font-size:.92rem;color:#535550}
+footer a{padding-block:.15rem}
+#more{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;margin-bottom:.8rem}
+dialog{max-width:95%;width:37rem;max-height:89dvh;overflow:auto;padding:0;border:1px solid #41423f;border-radius:1.1rem;color:#171817}
+dialog::backdrop{background:#12131295}
+#dialogContent{padding:clamp(1rem,3vw,2rem)}
+#dialogContent h2{font-size:1.72rem;margin-bottom:1rem}
+#dialogContent h3{margin-block:1.1rem .56rem}
+#dialogContent .actions{margin-top:1rem}
+#dialogContent .actions button{flex:auto}
+#dialogContent li{margin:.5rem 0}
+ul,ol{padding-inline-start:1.5rem}
+li+li{margin-top:.4rem}
+#dialogContent details{margin-top:1rem}
+#dialogContent summary{border-top:1px solid var(--rule)}
+#printout{display:none}
+@media(max-width:70em){.introduction{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .85rem}.order .cap{margin:0}}
+@media(max-width:59em){.notebook .question{position:static}.notebook,.introduction{grid-template-columns:minmax(0,1fr)}.introduction .bar{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto}.order{grid-column:auto;display:block}.order .cap{margin:0 0 .3rem}.head nav{order:3;width:100%;justify-content:space-between}.head{gap:.4rem}.data{grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr))}}
+@media(max-width:42em){.wrap{width:92%}.head nav{justify-content:space-around}.head nav button,#lang,#personal{padding:.57rem .48rem}.head nav button{font-size:.94rem}.brand{font-size:1.16rem;gap:.34rem}.brand strong{font-size:1.02rem}.brand svg{width:1.32rem}.introduction .bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding:.8rem}.order{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem}.order .cap{margin:0}.introduction{gap:1rem;margin-bottom:1rem}.scene{padding:1rem}.notebook{gap:.94rem}.cards{padding:.93rem}.phrase{font-size:1.63rem;margin:.8rem 0}.micro{margin-bottom:.46rem}.data{grid-template-columns:repeat(2,minmax(0,1fr))}.tokenCard{display:block;padding:.66rem}.tokenCard .prefix{font-size:.84rem}.tokenCard .mark{position:absolute;right:.62rem;top:.65rem}.tokenCard svg{width:1.73rem;height:1.73rem}.question .answers button{font-size:1rem}.feedback .actions>*{flex:1 1 auto}.question,.card{padding:1rem}.answers{gap:.5rem}.answers button{padding:.65rem}.brand{margin-inline:.15rem}.leadText{font-size:1rem!important}}
+@media(max-width:26em){.head{justify-content:center}.end{gap:.3rem}.tokenCard{padding:.6rem}.actions{gap:.42rem}.answers button{flex-basis:5rem}}
+@media(max-width:21em){.introduction .bar{grid-template-columns:1fr}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px double ButtonText}.fieldValue{border-color:ButtonText}.meterBar>span{background:CanvasText}.scene{border:1px solid CanvasText}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.miniLinks{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:1.2rem 0 0;padding-bottom:0}
+.reports li{list-style:none;justify-content:flex-start;padding:.65rem .8rem}
+.reports li svg{flex:none}
+#readResult,#inputError,#copyStatus{font-weight:600}
+#dialogContent hr{margin:1.1rem 0;border:0;border-top:1px solid var(--rule)}
+#dialogContent .mono{overflow-wrap:anywhere}
+.return{margin-bottom:1rem}
+[tabindex="-1"]{scroll-margin-block:1rem}
+@media(forced-colors:active){.field select{opacity:1}.fieldValue{visibility:hidden}.tokenCard[aria-pressed=true],button[aria-current=page]{outline:3px solid Highlight;outline-offset:-4px}}
+.bench{margin-top:1.4rem}
+.bench .muted,.bench .actions,.bench .lead,.benchOutput p,.benchOutput .methodRows{margin:.75rem 0}
+.bar{grid-template-columns:minmax(9rem,1fr) auto}
+.bar .actions{gap:.32rem}
+.bar .order button{width:2.85rem;min-width:44px}
+.notebook{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+.apparatus{min-width:0;border-radius:var(--round);border:1px solid var(--rule);background:#fff;overflow:hidden}
+.instrument{background:#1b1e1c;border-radius:1rem;color:white}
+.plate,.motionBar,.switches{display:flex;flex-wrap:wrap;gap:.52rem;align-items:center}
+.plate{padding:.95rem 1.4rem .86rem;justify-content:space-between;border-bottom:1px solid #464a47}
+.plate h2,.time{font-size:1.07rem;font-weight:600;letter-spacing:0}
+.time{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#gasView{width:100%;height:clamp(13rem,23vw,20.6rem);display:block;touch-action:none;cursor:grab}
+#gasView:active{cursor:grabbing}
+#gasView:focus-visible{outline:2px solid white;outline-offset:-5px;box-shadow:none}
+.motionBar{padding:.88rem 1.15rem;border-top:1px solid #424643;gap:.45rem}
+.motionBar button{background:#2d302e;color:white;border-color:#878b87;min-height:46px;padding-block:.52rem}
+.motionBar button:hover{background:#404442}
+.motionBar .primary{background:white;color:#141614;border-color:white;min-width:6.4rem}
+.motionBar .primary:hover{background:#e6e7e6}
+.motionBar .square{min-width:46px;padding:.58rem}
+.motionBar button:focus-visible{outline-color:#fff;outline-offset:3px;box-shadow:none}
+.switches{padding:.85rem 1.1rem .05rem}
+.settingsView,.benchMeters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7rem,100%),1fr));gap:1rem;padding:1.15rem 1.35rem;font-variant-numeric:tabular-nums}
+.settingsView>div,.benchMeters>div{min-width:0;display:grid;align-content:space-between;gap:.2rem}
+.settingsView span,.benchMeters span{font-size:.9rem;color:#474a47}
+.settingsView b,.benchMeters b{font-size:1.5rem;letter-spacing:-.04em}
+.benchMeters{grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr))}
+.viewOpts{border-top:1px solid var(--rule);margin:0 1.35rem;padding:1rem 0}
+.actions,.fields,.choices,.reasons,.bar+.actions,.study,.prep{margin-top:1rem}
+header .actions,.bar .actions{margin-top:0}
+summary{padding-block:.85rem}
+details{margin:1rem 0;border-top:1px solid var(--rule)}
+details>p,details>ul,.study ol,details>dl,.positionList{margin:.7rem 0}
+details summary:focus-visible{outline-offset:0}
+#trackPane .field{max-width:15rem}
+#tracking{margin-top:.8rem;font-variant-numeric:tabular-nums}
+.shifts{display:grid;gap:.4rem;margin:1.25rem 0 .65rem}
+.shifts .line{background:var(--fog);border-radius:.85rem;padding:.85rem 1rem}
+.diff{display:flex;gap:.57rem;align-items:center;font-weight:620;font-size:1.25rem}
+.choices,.reasons{display:flex;gap:.6rem;flex-wrap:wrap}
+.choices button{flex:1 1 6.4rem;min-height:3.35rem}
+.reasons{flex-direction:column;margin-bottom:1rem}
+.reasons button{text-align:left;justify-content:flex-start;line-height:1.4;min-height:3.2rem}
+.question .primary,.variables .primary{min-height:3rem}
+.insight,.callout,.study,.clue,.group,.compared,.next{margin-top:1.25rem;border-top:1px solid var(--rule);padding:1.15rem 0 0}
+.clue,.callout{border:0;padding:1rem 1.08rem;border-radius:.84rem;background:var(--fog)}
+h3+p,h2+p,.resultBox+h3{margin-top:.75rem}
+.miniLinks{border-top:1px solid var(--rule);padding-top:1rem}
+.resultBox{padding:0 0 .8rem}
+.bars,.calc{border:1px solid var(--rule);border-radius:.8rem;padding:.95rem;margin:1rem 0}
+.measure{display:flex;align-items:center;gap:.65rem;margin-top:.75rem}
+.measure strong{font-variant-numeric:tabular-nums}
+.scale{flex:1 1 1rem;min-width:0;height:.85rem;border-radius:3rem;background:var(--light)}
+.scale div{background:var(--ink);height:100%;border-radius:3rem}
+.measure:last-child .scale div{background:repeating-linear-gradient(-45deg,#444 0 4px,#aaa 4px 6px)}
+.options{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;padding:0;margin:1rem 0}
+.options li{padding:.7rem .95rem;border:1px solid var(--rule);border-radius:.8rem;font-weight:570;margin:0}
+.prep{margin:0 0 1.4rem}
+.skipPane{display:none}
+.twins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));margin-top:1.35rem;gap:1.35rem;align-items:start}
+.twins h2{font-size:1.48rem}
+.variables .fields{grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr))}
+.variables .duration{min-width:3rem}
+#keepCount{margin-top:.8rem}
+.pair{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .65rem;padding:.53rem .06rem;border-top:1px solid var(--rule)}
+dt,dd,dl{margin:0}
+dd{font-variant-numeric:tabular-nums;font-weight:630}
+p+dl,dl+p,.summary,.figure,.empty,.log,figure+dl{margin-top:1.25rem}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem}
+figcaption span{font-size:.91rem;color:var(--shade)}
+.plot{width:100%;height:auto;display:block;margin:1rem 0 .55rem}
+.figure details:last-child{margin-bottom:0}
+.trials{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(21rem,100%),1fr));gap:.7rem;align-items:start;padding:0;margin-top:1.1rem}
+.trials>li{padding:1.2rem;border-radius:.9rem;background:var(--fog);margin:0}
+.positionList li{font-variant-numeric:tabular-nums}
+@media(min-width:59.01em){.notebook.experiment .apparatus{position:sticky;top:1rem}}
+@media(max-width:70em){.introduction{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.bar{grid-template-columns:1fr}.order{grid-column:auto}.bar .order{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem}}
+@media(max-width:59em){.notebook,.introduction{grid-template-columns:1fr}.introduction .bar{grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))}.skipPane{display:block;margin-bottom:.6rem}.introduction{margin-bottom:.75rem}#gasView{height:clamp(12rem,48vw,20rem)}}
+@media(max-width:37em){.wrap{width:93%}.head{justify-content:center}.introduction .bar{grid-template-columns:1fr;padding:.86rem;gap:.7rem}.bar .order{display:block}.bar .order .actions{justify-content:space-between}.order .cap{margin:0 0 .3rem}.viewOpts{margin-inline:1rem}.plate,.motionBar,.settingsView,.benchMeters{padding:.9rem}.motionBar{gap:.44rem}.motionBar button{flex-grow:1}.motionBar .square{flex:1 0 2.8rem}.settingsView,.benchMeters{grid-template-columns:repeat(auto-fit,minmax(min(6.8rem,100%),1fr))}.motionBar button:nth-child(-n+2){min-width:min(40%,9rem);flex:1 1 41%}.settingsView b,.benchMeters b{font-size:1.32rem}.card{padding:1.1rem}.choices button{flex:1 1 5rem}}
+@media print{
+ @page{margin:15mm}
+ #screen,#pop,#pop::backdrop,dialog[open]{display:none!important}
+ body{background:white;color:black;font-size:11pt}
+ #printout{display:block!important}
+ #printout h2{font-size:18pt;margin:0 0 .8rem}
+ #printout h3{font-size:13pt;margin-top:.8rem}
+ #printout p{margin:.43rem 0}
+ #printout section,#printout .settingsView{break-inside:avoid}
+ #printout .settingsView{padding:.5rem 0;grid-template-columns:repeat(4,1fr);border-bottom:1pt solid}
+ #printout .settingsView b{font-size:1.1rem}
+ #printout .blank p{height:1.25rem;border-bottom:.7pt solid #676767}
+ #printout .printedRun{padding:.6rem 0;border-top:1px solid}
+}
+.tallyTray{display:grid;gap:.48rem;grid-template-columns:repeat(auto-fit,minmax(min(3.1rem,100%),1fr));padding-block:.85rem}
+.tallyDot{min-height:3.15rem;padding:.35rem}
+.tallyDot span:empty{display:block;width:1.28rem;height:1.28rem;background:#222;border-radius:50%}
+#tallyState{font-size:1.21rem;font-weight:640;margin-bottom:.65rem}
+.plotKey{display:flex;justify-content:space-between;margin:-.45rem 6% .9rem 7%;font-variant-numeric:tabular-nums}
+.topScale{font-size:.92rem;color:var(--shade);margin-top:.3rem}
+.plot{margin:.28rem 0 0}</style></head>
+<body>
+<div id="screen">
+<a class="skip" id="skip" href="#main">Skip to the activity</a>
+<header>
+<div class="wrap head">
+ <div class="brand" lang="en"><svg aria-hidden="true" viewBox="0 0 34 32" width="30" height="29"><path fill="currentColor" d="M0 11 9 1H34L25 11ZM0 21 9 12H34L25 21ZM0 31 9 22H34L25 31Z"/></svg>EdTech <span>/</span> <strong id="brand">Particle lab</strong></div>
+ <nav id="tabs" aria-label="Particle lab">
+   <button type="button" id="play" data-go="play">Investigate</button>
+   <button type="button" id="build" data-go="build">Experiment</button>
+   <button type="button" id="teach" data-go="teach">Teach</button>
+ </nav>
+ <div id="es" class="actions end">
+  <button type="button" id="lang" lang="es" data-go="lang">Español</button>
+  <button type="button" id="personal" data-go="personal">My work</button>
+ </div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1"><h1 id="heading">Particle lab</h1>
+<noscript>Turn on JavaScript to use this offline activity. The ZIP also includes printable student pages and teaching notes.</noscript>
+</main>
+<footer class="wrap">
+<div id="more"></div>
+<p lang="en"><strong>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</strong></p>
+<p lang="en">Save a fresh page before starting with Ctrl+S or Cmd+S. Share a code or the original ZIP. Save progress privately in My work. <a href="https://github.com/graytomas11-crypto/open-public-good-tools" rel="noreferrer">GitHub</a></p>
+<p lang="es">Guarda la página con Ctrl+S o Cmd+S antes de empezar. Comparte un código o el ZIP original. Guarda el progreso en privado en Mi trabajo.</p>
+</footer>
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+<dialog id="pop" aria-labelledby="dialogTitle"><div id="dialogContent"><h2 id="dialogTitle">EdTech</h2></div></dialog>
+</div>
+<div id="printout"></div>
+<script>'use strict';
+const REFERENCES=[["OpenStax · Pressure, Temperature, and RMS Speed","https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed"],["OpenStax · The Ideal Gas Law","https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law"],["NASA Glenn · Equation of State","https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/equation-of-state/"],["NGSS · 5-PS1-1 · Matter and Its Interactions","https://www.nextgenscience.org/pe/5-ps1-1-matter-and-its-interactions"]];
+/* A reduced-unit model with three spatial dimensions, k_B = 1.
+ * Identical point particles, elastic fixed walls and no intermolecular forces.
+ * The camera projects the same positions used in the wall impulse measurements. */
+const Gas=(()=>{
+ 'use strict';
+ const axes=['n','v','t','m'];
+ const choices={n:[4,6,8,12,16,24,32,48,64,96],v:[1,2,3,4,5,6,7,8],t:[1,2,3,4,6,8,9,12,16],m:[1,2,3,4,6,8,9,12,16],seed:[1,2,3,4,5,6,7,8,9]};
+ const fields=Object.keys(choices);
+ const start=()=>({n:12,v:4,t:2,m:2,seed:1});
+ const config=(n,v,t,m,seed=1)=>({n,v,t,m,seed});
+ const valid=s=>!!s&&typeof s==='object'&&!Array.isArray(s)&&fields.every(k=>choices[k].includes(s[k]))&&Object.keys(s).length===fields.length;
+ const encode=s=>valid(s)?'AIR1-'+fields.map(k=>s[k]).join('-'):'';
+ function decode(raw){
+  if(typeof raw!=='string'||raw.length>40)return null;
+  const q=raw.trim().toUpperCase();
+  if(!/^AIR1-\d{1,2}-\d-\d{1,2}-\d{1,2}-\d$/.test(q))return null;
+  const s=config(...q.slice(5).split('-').map(Number));return encode(s)===q?s:null
+ }
+ const update=(s,patch)=>{
+  if(!valid(s)||!patch||!Object.keys(patch).every(k=>fields.includes(k)))return null;
+  const result={...s,...patch};return valid(result)?result:null
+ };
+ function theory(s){
+  if(!valid(s))return null;
+  return {pressure:s.n*s.t/s.v,density:s.n/s.v,rms:Math.sqrt(3*s.t/s.m),energy:1.5*s.t,total:1.5*s.n*s.t,mass:s.n*s.m,pv:s.n*s.t}
+ }
+ // This repeatable number sequence is for classroom starting positions only.
+ function generator(seed){
+  let value=seed*1703+211;
+  return ()=>{value=value*16807%2147483647;return value/2147483647}
+ }
+ function prepare(s){
+  if(!valid(s))return null;
+  const random=generator(s.seed);
+  const particles=Array.from({length:s.n},(_,i)=>{
+   const pos=[random(),random(),random()];
+   const velocity=pos.map(()=>Math.sqrt(-2*Math.log(random()))*Math.cos(2*Math.PI*random()));
+   return {i,pos,velocity}
+  });
+  // Set the mean squared component of velocity to T/m on every axis.
+  for(let a=0;a<3;a++){
+   const squares=particles.reduce((v,p)=>v+p.velocity[a]**2,0);
+   const factor=Math.sqrt(s.n*s.t/(s.m*squares));
+   for(const p of particles)p.velocity[a]*=factor
+  }
+  return {state:{...s},side:[s.v/2,1.6,1.25],particles,expected:theory(s)}
+ }
+ // Coordinates reflect at each end, including crossings between rendered frames.
+ function position(p,L,time){
+  const pos=[],velocity=[],hits=[];
+  for(let j=0;j<3;j++){
+   const v=p.velocity[j],x=p.pos[j],step=(v>=0?x:1-x)+Math.abs(v)*time/L[j];
+   const k=Math.floor(step),r=step-k,f=k%2?1-r:r;
+   pos.push((v>=0?f:1-f)*L[j]);velocity.push(k%2?-v:v);hits.push(k)
+  }
+  return {i:p.i,pos,velocity,hits}
+ }
+ const seconds=ticks=>ticks/100;
+ const maxTick=36000;
+ function sample(bench,ticks){
+  if(!bench||!Number.isInteger(ticks)||ticks<0||ticks>maxTick)return null;
+  const time=seconds(ticks),s=bench.state;
+  let hits=0,left=0,impulse=0,all=0;
+  const points=bench.particles.map(p=>{
+   const row=position(p,bench.side,time),n=row.hits[0];
+   hits+=n;all+=n+row.hits[1]+row.hits[2];
+   left+=p.velocity[0]<0?Math.ceil(n/2):Math.floor(n/2);
+   impulse+=n*2*s.m*Math.abs(p.velocity[0]);
+   return row
+  });
+  // Combined area of the left and right end walls is 2 × 1.6 × 1.25.
+  const area=2*bench.side[1]*bench.side[2];
+  const observed=ticks?impulse/(area*time):null;
+  return {ticks,time,points,hits,all,left,right:hits-left,impulse,area,observed,expected:bench.expected.pressure}
+ }
+ function series(bench,ticks){
+  if(!bench||!Number.isInteger(ticks)||ticks<1||ticks>maxTick)return [];
+  const times=[10,25,50,100,200,500,1000,2000,5000,10000,20000,36000].filter(t=>t<ticks);
+  return [...times,ticks].map(t=>{const v=sample(bench,t);return [v.time,v.observed,v.hits]})
+ }
+ function sweep(s,axis){
+  if(!valid(s)||!axes.includes(axis))return [];
+  return choices[axis].map(value=>{const q=update(s,{[axis]:value});return {value,...theory(q)}})
+ }
+ function experiment(s,ticks){
+  const bench=prepare(s),reading=sample(bench,ticks);
+  if(!reading||!ticks)return null;
+  return {s:{...s},ticks,seconds:reading.time,hits:reading.hits,left:reading.left,right:reading.right,impulse:reading.impulse,observed:reading.observed,...bench.expected}
+ }
+ const refresh=(a,b)=>fields.filter(k=>a[k]!==b[k]);
+ function csv(records){
+  if(!Array.isArray(records)||!records.length||records.length>24)return null;
+  const runs=records.map(r=>r?experiment(r.s,r.ticks):null);
+  if(runs.some(x=>!x))return null;
+  const rows=runs.map((r,i)=>[i+1,encode(r.s),...fields.map(k=>r.s[k]),r.seconds,r.left,r.right,r.hits,r.impulse,r.observed,r.pressure,r.rms,r.energy,r.total].join(','));
+  return ['trial,model_code,particle_count,volume,temperature,particle_mass,start_set,time,left_hits,right_hits,end_wall_hits,normal_impulse,pressure_observed,pressure_predicted,rms_speed,mean_kinetic_energy,total_kinetic_energy',...rows].join('\r\n')+'\r\n'
+ }
+ return {axes,choices,fields,start,config,valid,encode,decode,update,theory,prepare,position,sample,seconds,maxTick,series,sweep,experiment,refresh,csv}
+})();
+const AirTasks=(()=>{
+ 'use strict';
+ const G=Gas,band=[['K–2','K–2'],['3–5','3–5'],['6–8','6–8'],['9–12','9–12'],['Advanced','Avanzado']];
+ const paths=[['See and count','Mira y cuenta'],['Look inside matter','Observa la materia'],['Compare and predict','Compara y predice'],['Model the gas','Crea un modelo'],['Question the measurements','Examina las medidas']];
+ const names={n:['Particles','Partículas'],v:['Room in the box','Espacio en la caja'],t:['Temperature','Temperatura'],m:['Mass of one particle','Masa de una partícula'],seed:['Starting pattern','Patrón inicial'],
+  mass:['Total mass','Masa total'],density:['Particles per unit of space','Partículas por unidad de espacio'],pressure:['Predicted pressure','Presión prevista'],rms:['RMS speed','Rapidez cuadrática media'],energy:['Energy per particle on average','Energía media por partícula'],total:['Total motion energy','Energía total de movimiento'],pv:['Pressure × volume','Presión × volumen'],observed:['Measured pressure','Presión medida'],hits:['End wall hits','Choques en los extremos'],impulse:['Total impulse on the end walls','Impulso total en los extremos'],bound:['Sampling error bound','Cota del error de muestreo']};
+ const data=[];
+ function add(k,a,b,title,help,reason,other,more,ticks=400,otherTicks=ticks){
+  data.push({k,a,b,title,help,reason,other,more,ticks,otherTicks})
+ }
+ add('n',[4,4,1,1],[8,4,1,1],['Count the dots','Cuenta los puntos'],
+  ['Touch each dot on the still picture as you count. The ring belongs to one dot.','Señala cada punto en el dibujo quieto. El anillo pertenece a un punto.'],
+  ['Every dot stands for one tiny particle.','Cada punto representa una partícula pequeña.'],
+  ['A ring adds another particle.','El anillo añade otra partícula.'],
+  ['Draw the first group. Add or take away dots to make the second.','Dibuja el primer grupo. Añade o quita puntos para crear el segundo.']);
+ add('n',[6,2,1,2],[6,6,1,2],['The box changes shape','La caja cambia de forma'],
+  ['No dots enter or leave. Imagine moving them into a wider box.','No entran ni salen puntos. Imagina que los pasas a una caja más ancha.'],
+  ['Moving the wall changes the space and keeps every dot.','Al cambiar de lugar la pared cambia el espacio y se conservan los puntos.'],
+  ['A wider box always creates more dots.','Una caja más ancha siempre crea más puntos.'],
+  ['Draw the same four dots in two boxes of different sizes.','Dibuja los mismos cuatro puntos en dos cajas de distinto tamaño.']);
+ add('v',[4,2,1,1],[4,4,1,1],['Make some room','Haz espacio'],
+  ['Only the two ends move between pictures. Compare the width.','Solo cambian los extremos entre los dos dibujos. Compara el ancho.'],
+  ['A wider box with the same height and depth has more room.','Con la misma altura y profundidad, una caja más ancha tiene más espacio.'],
+  ['The number of dots decides how large the box is.','La cantidad de puntos decide el tamaño de la caja.'],
+  ['Trace the long edges of each box with your finger.','Recorre con un dedo los bordes largos de cada caja.']);
+ add('n',[8,4,1,2],[8,4,4,2],['Chase one dot','Sigue un punto'],
+  ['Watch the dot with the ring. Does it split at a wall?','Mira el punto con anillo. ¿Se divide al chocar con una pared?'],
+  ['Moving faster changes where a dot goes. It stays one dot.','Al ir más rápido cambia de lugar. Sigue siendo un punto.'],
+  ['A faster dot splits into two dots when it bounces.','Al rebotar, un punto más rápido se divide en dos.'],
+  ['Pause and point to the ring. Take a small step in time and find it again.','Haz una pausa y señala el anillo. Avanza un paso y búscalo otra vez.']);
+ add('m',[6,4,2,1],[12,4,2,1],['One of many','Una entre muchas'],
+  ['Check the mass label for one dot. Count the group separately.','Mira la masa de un solo punto. Cuenta el grupo aparte.'],
+  ['There can be more dots with the same mass for each dot.','Puede haber más puntos sin que cambie la masa de cada uno.'],
+  ['Every extra dot makes each old dot heavier.','Cada punto nuevo hace más pesados los anteriores.'],
+  ['Make two groups of equal blocks. Compare just one block from each group.','Forma dos grupos con bloques iguales. Compara solo un bloque de cada grupo.']);
+ add('mass',[4,4,2,2],[8,4,2,2],['A collection of tiny masses','Una colección de masas pequeñas'],
+  ['Give each particle the number of counters shown by its mass. Count all counters.','Da a cada partícula tantas fichas como indique su masa. Cuenta todas las fichas.'],
+  ['We add the mass of each particle to get the total.','Sumamos las masas de las partículas para hallar el total.'],
+  ['The total mass comes only from the width of the box.','La masa total depende solo del ancho de la caja.'],
+  ['Can a group with fewer particles have the same mass? Change the mass setting.','¿Puede tener la misma masa un grupo con menos partículas? Cambia el valor de la masa.']);
+ add('mass',[8,2,2,2],[8,6,2,2],['A sealed box','Una caja cerrada'],
+  ['Look for changes in the count and in the mass of one particle.','Busca cambios en el recuento y en la masa de una partícula.'],
+  ['All the same particles remain in the sealed box.','En la caja cerrada se conservan todas las partículas.'],
+  ['More empty space between particles makes the gas heavier.','Más espacio vacío entre partículas hace que el gas sea más pesado.'],
+  ['Compare two sketches. Label what changed and what stayed the same.','Compara dos dibujos. Marca lo que cambió y lo que siguió igual.']);
+ add('density',[12,4,2,1],[12,2,2,1],['Close neighbors','Vecinas cercanas'],
+  ['Share the dots equally among the units of space. How many go in each?','Reparte los puntos por igual entre las unidades de espacio. ¿Cuántos tocan a cada una?'],
+  ['With the same count in less room, there are more particles per unit of space.','Con igual recuento y menos espacio, hay más partículas por unidad de espacio.'],
+  ['With less room the model removes dots to make space.','Con menos espacio, el modelo quita puntos para hacer sitio.'],
+  ['Try two boxes with different counts and the same particles per unit of space.','Prueba dos cajas con distintos recuentos e igual cantidad por unidad de espacio.']);
+ add('energy',[8,4,1,2],[8,4,4,2],['Warmer or cooler','Más caliente o más frío'],
+  ['Watch several particles for the same amount of model time. Here motion energy depends on temperature.','Mira varias partículas durante el mismo tiempo. Aquí la energía de movimiento depende de la temperatura.'],
+  ['In this gas a higher temperature means more motion energy per particle on average.','En este gas una temperatura mayor implica más energía de movimiento por partícula en promedio.'],
+  ['Temperature only changes the number of particles.','La temperatura solo cambia la cantidad de partículas.'],
+  ['Is every dot moving at the same speed? Track two dots.','¿Van todos los puntos a la misma rapidez? Sigue dos puntos.']);
+ add('v',[8,4,1,1],[16,4,1,1],['Look beyond the crowd','Observa más allá del grupo'],
+  ['Compare the edges of the boxes separately from the number of dots.','Compara los bordes de las cajas por separado de la cantidad de puntos.'],
+  ['Both groups spread through the same available space.','Los dos grupos se distribuyen por el mismo espacio disponible.'],
+  ['More dots always make a rigid box grow.','Más puntos siempre agrandan una caja rígida.'],
+  ['Write two questions that start with “How many” and “How much space”.','Escribe dos preguntas que comiencen con «Cuántas» y «Cuánto espacio».']);
+ add('pressure',[12,4,2,2],[24,4,2,2],['More wall pushes','Más empujes en la pared'],
+  ['At fixed temperature and volume, each new particle adds to the expected push.','Con temperatura y volumen fijos, cada partícula nueva contribuye al empuje esperado.'],
+  ['More particles at the same temperature in the same box raise the average push per unit area.','Más partículas a la misma temperatura y en la misma caja aumentan el empuje medio por unidad de área.'],
+  ['Pressure is set by particle size alone.','Solo el tamaño de las partículas determina la presión.'],
+  ['Compare equal times. Does twice the predicted pressure always give exactly twice as many hits?','Compara tiempos iguales. ¿El doble de presión prevista da siempre el doble de choques?']);
+ add('pressure',[12,2,2,2],[12,4,2,2],['A longer path','Un camino más largo'],
+  ['At the same speed a particle takes longer to reach the opposite end of a wider box.','A igual rapidez, una partícula tarda más en llegar al extremo opuesto de una caja más ancha.'],
+  ['With count and temperature fixed, doubling volume halves predicted pressure.','Si el recuento y la temperatura se mantienen, al duplicar el volumen la presión prevista se reduce a la mitad.'],
+  ['Longer trips between ends create more end hits per unit time.','Los viajes más largos entre extremos producen más choques por unidad de tiempo.'],
+  ['Make a graph of volume against pressure. Would a straight line fit all the points?','Representa el volumen y la presión. ¿Pasaría una recta por todos los puntos?']);
+ add('pressure',[12,3,1,1],[12,3,3,1],['Quick rebounds','Rebotes rápidos'],
+  ['A faster particle can hit the ends more often and transfer more momentum at each hit.','Una partícula más rápida puede chocar más a menudo y transferir más cantidad de movimiento en cada choque.'],
+  ['At fixed count and volume, predicted pressure scales with absolute temperature.','Con cantidad y volumen fijos, la presión prevista es proporcional a la temperatura absoluta.'],
+  ['Speed can change only where a particle starts.','La rapidez solo puede cambiar el lugar de inicio de la partícula.'],
+  ['Hold count fixed. Can you change both temperature and volume without changing pressure?','Mantén fijo el recuento. ¿Puedes cambiar temperatura y volumen sin alterar la presión?']);
+ add('density',[8,2,2,1],[16,4,2,1],['Growing together','Crecen a la vez'],
+  ['Divide count by volume for each state.','Divide la cantidad entre el volumen en cada estado.'],
+  ['Multiplying count and volume by the same factor leaves the ratio unchanged.','Si multiplicas la cantidad y el volumen por el mismo factor, la razón se conserva.'],
+  ['The larger count always gives the larger number per unit of volume.','El recuento mayor siempre da la cantidad mayor por unidad de volumen.'],
+  ['Keep this ratio. Does temperature alone change number density in a rigid box?','Conserva esta razón. ¿La temperatura por sí sola altera la cantidad por volumen en una caja rígida?']);
+ add('rms',[12,4,4,1],[12,4,4,4],['Slow and heavy','Lentas y pesadas'],
+  ['At the same temperature the mean motion energy is the same. Compare the masses.','A igual temperatura, la energía media de movimiento se mantiene. Compara las masas.'],
+  ['A heavier particle needs less speed for the same kinetic energy.','Una partícula más pesada necesita menos rapidez para tener la misma energía cinética.'],
+  ['Heavier particles must always have the higher speed.','Las partículas más pesadas siempre tienen que ir más rápido.'],
+  ['Does the predicted pressure change when only particle mass changes?','¿Cambia la presión prevista al variar solo la masa de cada partícula?']);
+ add('pressure',[12,2,2,1],[12,4,4,1],['Balance two changes','Equilibra dos cambios'],
+  ['In these model units P = NT/V. Compare T/V for the two states.','En estas unidades P = NT/V. Compara T/V en los dos estados.'],
+  ['At fixed particle count, a matching scale factor for temperature and volume keeps pressure fixed.','Con cantidad fija, el mismo factor de cambio en temperatura y volumen conserva la presión.'],
+  ['Doubling temperature always doubles pressure, even when volume doubles too.','Duplicar la temperatura siempre duplica la presión aunque también se duplique el volumen.'],
+  ['Find a third pair with the same pressure. How would the graph look?','Busca un tercer par con la misma presión. ¿Cómo quedaría la gráfica?']);
+ add('pv',[12,3,3,1],[12,6,3,1],['An invariant','Una constante'],
+  ['Multiply the predicted pressure by the volume. Which two settings remain in the formula?','Multiplica la presión prevista por el volumen. ¿Qué dos ajustes quedan en la fórmula?'],
+  ['PV equals NT in this model. Both N and T stay fixed here.','PV es igual a NT en este modelo. N y T se mantienen constantes aquí.'],
+  ['PV can only stay fixed when neither pressure nor volume changes.','PV solo se mantiene si no varían ni la presión ni el volumen.'],
+  ['Try a different temperature. Does pressure × volume still equal the old value?','Prueba otra temperatura. ¿Presión por volumen sigue dando el valor anterior?']);
+ add('pressure',[16,4,2,1],[16,4,2,4],['Fewer but stronger','Menos golpes, más intensos'],
+  ['Only the mass changes. Compare root mean square speed, end hits and impulse per hit.','Solo cambia la masa. Compara la rapidez cuadrática media, los choques y el impulso por choque.'],
+  ['At the same temperature, the lower typical speed of a heavier particle balances its larger impulse per hit.','A igual temperatura, la menor rapidez típica de una partícula más pesada compensa su mayor impulso por choque.'],
+  ['Pressure is the end hit count with no weighting for momentum transfer.','La presión es la cantidad de choques sin tener en cuenta el impulso.'],
+  ['Run a longer observation. How does the measured pressure compare to each prediction?','Haz una observación más larga. ¿Cómo se compara la presión medida con cada predicción?'],1000);
+ add('total',[12,4,4,1],[24,4,3,1],['Energy of the whole group','Energía de todo el grupo'],
+  ['Multiply the average kinetic energy by the particle count. In these units the average is 3T/2.','Multiplica la energía cinética media por el recuento. En estas unidades la media es 3T/2.'],
+  ['Total motion energy depends on both particle count and temperature.','La energía de movimiento total depende del recuento y de la temperatura.'],
+  ['Only temperature matters for the total energy of any number of particles.','Solo importa la temperatura para la energía total de cualquier número de partículas.'],
+  ['Change the particle mass. Which stays fixed, total energy or RMS speed?','Cambia la masa de las partículas. ¿Qué se conserva, la energía total o la rapidez cuadrática media?']);
+ add('rms',[12,4,2,1],[12,4,6,3],['A square root relation','Una relación con raíz cuadrada'],
+  ['Root mean square speed is √(3T/m) here. Compute the ratio inside the square root.','Aquí la rapidez cuadrática media es √(3T/m). Calcula la razón dentro de la raíz.'],
+  ['Scaling temperature and particle mass together preserves T/m.','Cambiar la temperatura y la masa individual en la misma proporción mantiene T/m.'],
+  ['An increase in temperature must raise RMS speed even if mass also increases by the same factor.','Subir la temperatura siempre aumenta la rapidez cuadrática media aunque la masa aumente por el mismo factor.'],
+  ['Find a change that doubles RMS speed at fixed mass. What happens to pressure?','Duplica la rapidez cuadrática media con masa fija. ¿Qué ocurre con la presión?']);
+ add('pressure',[8,4,1,4],[8,4,1,4],['The clock and the gas','El reloj y el gas'],
+  ['Only the observation duration changes. Identify the variables in P = NT/V.','Solo varía la duración de la observación. Identifica las variables en P = NT/V.'],
+  ['The time window affects the sample. It is absent from the equilibrium prediction.','El intervalo afecta a la muestra. No aparece en la predicción de equilibrio.'],
+  ['Doubling the observation time doubles the predicted pressure.','Duplicar la duración de la observación duplica la presión prevista.'],
+  ['Choose a different pattern. Can you find a short interval with no end hits but positive predicted pressure?','Cambia el patrón. ¿Hay un intervalo corto sin choques en los extremos pero con presión prevista positiva?'],10,2000);
+ add('impulse',[12,2,2,2],[12,2,2,2],['Total push over time','Impulso acumulado'],
+  ['Keep the same initial state. The longer run includes the shorter one. Add the magnitudes of normal impulses.','Conserva el estado inicial. La prueba larga incluye la corta. Suma las magnitudes de los impulsos normales.'],
+  ['Each additional end collision contributes a positive magnitude of 2m|vₓ|.','Cada choque adicional en un extremo aporta una magnitud positiva de 2m|vₓ|.'],
+  ['Opposite ends cancel in the sum of the impulse magnitudes.','Los extremos opuestos se anulan al sumar magnitudes de impulso.'],
+  ['Why would a signed vector sum give the wrong pressure on these two faces?','¿Por qué una suma con signo daría una presión errónea en estas dos caras?'],50,500);
+ add('observed',[16,2,2,2],[16,2,8,2],['Scale speed and time','Escala rapidez y tiempo'],
+  ['Four times the temperature doubles each speed for this matched pattern. Halving time preserves every path length.','Cuadruplicar la temperatura duplica cada rapidez en este patrón. Reducir el tiempo a la mitad conserva los recorridos.'],
+  ['The same end hit count with twice the impulse per hit in half the time gives four times the measured pressure.','La misma cantidad de choques con doble impulso por choque en la mitad del tiempo da cuatro veces la presión medida.'],
+  ['Equal hit counts always imply equal measured pressure.','Igual cantidad de choques implica siempre la misma presión medida.'],
+  ['Check both hit counts. Explain why the result depends on reusing the same starting pattern.','Revisa los dos recuentos. Explica por qué importa usar el mismo patrón inicial.'],800,400);
+ add('bound',[8,4,2,1],[8,4,2,1],['Bound the sampling error','Acota el error de muestreo'],
+  ['For the same model divide Σ m|vₓ| by twice the duration. A tighter bound allows less possible error.','Con el mismo modelo divide Σ m|vₓ| entre dos veces la duración. Una cota más ajustada admite menos error posible.'],
+  ['Each particle makes less than one traversal of counting error. Dividing the impulse limit by area and time gives a bound proportional to 1/time.','El error de recuento de cada partícula es menor que un recorrido. Dividir el límite de impulso por área y tiempo da una cota proporcional a 1/tiempo.'],
+  ['Whenever the bound falls the actual absolute error must fall by exactly the same factor.','Siempre que baja la cota, el error absoluto real tiene que bajar por el mismo factor.'],
+  ['Use the graph. Can the actual error increase between two samples while the bound decreases?','Usa la gráfica. ¿Puede aumentar el error real entre dos muestras mientras la cota disminuye?'],100,1000);
+ add('hits',[16,4,2,1],[16,4,2,4],['Separate count from pressure','Separa recuento y presión'],
+  ['Same pattern and duration. At fixed T, quadrupling m halves the magnitude of each velocity component.','Mismo patrón y duración. Con T fija, cuadruplicar m reduce a la mitad cada componente de la rapidez.'],
+  ['For these long runs the heavier particles travel shorter paths and reach the end walls fewer times.','En estas pruebas largas, las partículas más pesadas recorren menos distancia y llegan menos veces a los extremos.'],
+  ['Equal predicted pressure requires equal collision counts.','Una presión prevista igual exige la misma cantidad de choques.'],
+  ['Design two different gases with equal pressure, RMS speed and count. Which other settings must change together?','Diseña dos gases con igual presión, rapidez cuadrática media y recuento. ¿Qué otros parámetros deben cambiar juntos?'],3000);
+ const code=(i,form=0)=>Number.isInteger(i)&&data[i]&&Number.isInteger(form)&&form>=0&&form<=3?'AIR-'+String(i+1).padStart(2,'0')+'-'+form:'';
+ const parse=s=>{
+  if(typeof s!=='string'||s.length>24)return null;
+  const v=s.trim().toUpperCase(),m=/^AIR-(\d\d)-([0-3])$/.exec(v);
+  return m&&code(+m[1]-1,+m[2])===v?{i:+m[1]-1,form:+m[2]}:null
+ };
+ function bound(bench,ticks){
+  if(!ticks)return null;
+  return bench.particles.reduce((a,p)=>a+bench.state.m*Math.abs(p.velocity[0]),0)/(2*G.seconds(ticks))
+ }
+ function figure(s,ticks,k){
+  if(G.fields.includes(k))return s[k];
+  if(k==='bound')return bound(G.prepare(s),ticks);
+  return G.experiment(s,ticks)[k]
+ }
+ const compare=(a,b)=>Math.abs(a-b)<1e-9?'same':b>a?'more':'less';
+ function make(i,form=0){
+  if(!code(i,form))return null;
+  const row=data[i],seed=form+1;
+  let [a,b]=[row.a,row.b].map(q=>G.config(...q,seed)),ta=row.ticks,tb=row.otherTicks;
+  // Vary the fixed conditions as well as reversing the order.
+  if(form>=2){
+   if(i===0||i===4||i===5||i===9){a.v=b.v=6}
+   else if(i===7||i===13||i===11||i===1||i===2||i===6||i===16){a.t=b.t=4}
+   else if(i===8||i===3||i===12||i===15||i===18||i===19){a.n*=2;b.n*=2}
+   else if(i===10||i===14||i===17||i>=20){a.v=b.v=3}
+  }
+  if(form%2){[a,b]=[b,a];[ta,tb]=[tb,ta]}
+  const x=figure(a,ta,row.k),y=figure(b,tb,row.k);
+  return {...row,i,form,band:Math.floor(i/5),code:code(i,form),a,b,ta,tb,x,y,correct:compare(x,y),best:(i*3+form)%2}
+ }
+ function format(v,lang,places=3){
+  if(v===null||!Number.isFinite(v))return '—';
+  return v.toLocaleString(lang?'es-ES':'en-US',{maximumFractionDigits:places,useGrouping:false})
+ }
+ function caption(task,lang){
+  const L=(e,s)=>lang?s:e,k=task.k,plain=names[k][lang];
+  const young=task.band===0;
+  const asks=[['Will B have more dots, fewer dots or the same number?','¿Tendrá B más puntos, menos o la misma cantidad?'],['How many dots will B have compared with A?','¿Cómo cambiará la cantidad de puntos de A a B?'],['How much room will the dots have in B?','¿Cuánto espacio tendrán los puntos en B?'],['What happens to the number of dots in B?','¿Cómo cambia la cantidad de puntos en B?'],['What happens to the mass of one dot?','¿Qué pasa con la masa de un punto?']];
+  const subjects={
+   mass:['the total mass','la masa total'],density:['the number of particles per unit of space','la cantidad de partículas por unidad de espacio'],energy:['the average motion energy of one particle','la energía media de movimiento de una partícula'],
+   v:['the volume','el volumen'],pressure:['the predicted pressure','la presión prevista'],rms:['the root mean square speed','la rapidez cuadrática media'],pv:['the product of pressure and volume','el producto de presión y volumen'],
+   total:['the total motion energy','la energía total de movimiento'],impulse:['the sum of the impulse magnitudes on the two ends','la suma de las magnitudes de impulso en los extremos'],
+   observed:['the measured pressure','la presión medida'],bound:['the bound on the measurement error','la cota del error de medición'],hits:['the number of end wall hits','el número de choques en los extremos']
+  };
+  const question=young?asks[task.i][lang]:L('How does '+subjects[k][0]+' change from A to B?','¿Cómo cambia '+subjects[k][1]+' de A a B?');
+  const diffs=G.refresh(task.a,task.b).map(f=>[names[f][lang],task.a[f],task.b[f]]);
+  if(task.ta!==task.tb)diffs.push([L('Time','Tiempo'),G.seconds(task.ta),G.seconds(task.tb)]);
+  const options=[['more',young?L('More','Más'):L('Higher','Mayor')],['same',L('The same','Igual')],['less',young?L('Less','Menos'):L('Lower','Menor')]];
+  if(k==='n')options[2][1]=L('Fewer','Menos');
+  const reasons=task.best?[task.other[lang],task.reason[lang]]:[task.reason[lang],task.other[lang]];
+  return {name:plain,question,diffs,options,reasons,label:task.title[lang],hint:task.help[lang],why:task.reason[lang],extend:task.more[lang]}
+ }
+ return {data,band,paths,names,code,parse,make,bound,figure,compare,format,caption}
+})();
+const AirProgress=(()=>{
+ 'use strict';
+ const A=AirTasks,G=Gas;
+ const start=()=>({kind:'edtech.air.1',current:'AIR-01-0',marks:[],trials:[],work:G.encode(G.start())});
+ const lookup=(s,k)=>s.marks.find(row=>row[0]===k)?.[1]??-1;
+ function mark(s,code,value){
+  if(!A.parse(code)||![0,1,2].includes(value))return s;
+  const old=lookup(s,code);
+  if(old>=1||old===value)return s;
+  return {...s,marks:[...s.marks.filter(r=>r[0]!==code),[code,old===0&&value>0?1:value]]}
+ }
+ const stage=(s,i)=>Math.max(...[0,1,2,3].map(f=>lookup(s,A.code(i,f))));
+ const evidence=(s,l)=>[0,1,2,3,4].map(i=>stage(s,l*5+i));
+ function recommend(s,code){
+  const z=A.parse(code);if(!z)return null;
+  const {i,form}=z,l=Math.floor(i/5),low=5*l,seen=evidence(s,l),solo=seen.filter(x=>x===2).length;
+  const fresh=step=>{
+   const init=i===step?form+1:0;
+   for(let k=0;k<4;k++){
+    const id=A.code(step,(init+k)%4);
+    if(lookup(s,id)<0)return id
+   }
+   return A.code(step,(form+1)%4)
+  };
+  const result=lookup(s,code);
+  if(result===0)return {why:'earlier',id:fresh(Math.max(0,i-1))};
+  if(result<0)return {why:'try',id:code};
+  if(solo>=2)return l<4?{why:'up',id:fresh(low+5)}:{why:'lab',id:null};
+  if(result===1&&lookup(s,fresh(i))<0)return {why:'retry',id:fresh(i)};
+  for(let j=1;j<=4;j++){const at=(i-low+j)%5;if(seen[at]<2)return {why:'next',id:fresh(low+at)}}
+  return {why:'retry',id:fresh(i)}
+ }
+ const known=key=>typeof key==='string'&&key===key.trim().toUpperCase()&&A.parse(key);
+ const model=key=>typeof key==='string'&&key===key.trim().toUpperCase()&&G.decode(key);
+ function parse(raw){
+  if(typeof raw!=='string'||raw.length>12000)return null;
+  try{
+   const x=JSON.parse(raw);
+   if(!x||Array.isArray(x)||x.kind!=='edtech.air.1'||Object.keys(x).sort().join('|')!=='current|kind|marks|trials|work'||
+      !known(x.current)||!model(x.work)||!Array.isArray(x.marks)||x.marks.length>100||!Array.isArray(x.trials)||x.trials.length>24)return null;
+   const marks=[],trials=[],done=new Set();
+   for(const p of x.marks){
+    if(!Array.isArray(p)||p.length!==2||!known(p[0])||done.has(p[0])||![0,1,2].includes(p[1]))return null;
+    marks.push([p[0],p[1]]);done.add(p[0])
+   }
+   for(const row of x.trials){
+    if(!Array.isArray(row)||row.length!==2||!model(row[0])||!Number.isInteger(row[1])||row[1]<1||row[1]>G.maxTick)return null;
+    trials.push([row[0],row[1]])
+   }
+   return {kind:x.kind,current:x.current,marks,trials,work:x.work}
+  }catch{return null}
+ }
+ function collect(s,model,ticks){
+  if(s.trials.length>=24||!G.experiment(model,ticks))return s;
+  return {...s,trials:[...s.trials,[G.encode(model),ticks]]}
+ }
+ const observations=s=>s.trials.map(([k,t])=>G.experiment(G.decode(k),t));
+ return {start,lookup,mark,stage,evidence,recommend,known,model,parse,collect,observations}
+})();
+const Chamber=(()=>{
+ 'use strict';
+ const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+ function project(layout,width,height,yaw,pitch){
+  const cos=Math.cos(yaw),sin=Math.sin(yaw),c=Math.cos(pitch),s=Math.sin(pitch);
+  const [X,Y,Z]=layout,depth=10;
+  function view(x,y,z){
+   const a=x*cos-z*sin,near=x*sin+z*cos;
+   const b=y*c-near*s,d=y*s+near*c,scale=depth/(depth-d);
+   return [a*scale,b*scale,d,scale]
+  }
+  // Frame every volume in the same camera to preserve changes in box width.
+  const ext=[];
+  for(let i=0;i<8;i++)ext.push(view((i&1)?2:-2,(i&2)?.8:-.8,(i&4)?.625:-.625));
+  const fit=Math.min((width-32)/(2*Math.max(...ext.map(p=>Math.abs(p[0])))),(height-38)/(2*Math.max(...ext.map(p=>Math.abs(p[1])))));
+  const point=(x,y,z)=>{
+   const v=view(x-X/2,y-Y/2,z-Z/2);
+   return {x:width*.5+fit*v[0],y:height*.5-fit*v[1],z:v[2],scale:v[3]}
+  };
+  const corners=Array.from({length:8},(_,i)=>point((i&1)?X:0,(i&2)?Y:0,(i&4)?Z:0));
+  return {point,corners,fit}
+ }
+ function draw(canvas,bench,sample,options){
+  if(!canvas?.isConnected||!bench||!sample)return [];
+  const dpr=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return [];
+  const dw=Math.round(w*dpr),dh=Math.round(h*dpr);
+  if(canvas.width!==dw||canvas.height!==dh){canvas.width=dw;canvas.height=dh}
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return [];
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const {yaw,pitch,trail,tracked}=options;
+  const {point,corners,fit}=project(bench.side,w,h,yaw,pitch);
+  const background=ctx.createLinearGradient(0,0,0,h);
+  background.addColorStop(0,'#242726');background.addColorStop(1,'#161918');
+  ctx.fillStyle=background;ctx.fillRect(0,0,w,h);
+  // A light coordinate field suggests depth without labeling a projected pixel as a model unit.
+  ctx.fillStyle='rgba(255,255,255,.11)';
+  for(let x=w/2%22;x<w;x+=22)for(let y=h/2%22;y<h;y+=22)ctx.fillRect(x,y,1.22,1.22);
+  const line=(a,b,color,size=1)=>{
+   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke()
+  };
+  function face(ids,color){
+   ctx.beginPath();ids.forEach((id,i)=>{const q=corners[id];if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y)});
+   ctx.closePath();ctx.fillStyle=color;ctx.fill()
+  }
+  face([0,1,5,4],'rgba(235,243,241,.07)');face([0,2,6,4],'rgba(235,243,241,.17)');face([1,3,7,5],'rgba(235,243,241,.17)');
+  face([0,2,3,1],'rgba(215,226,224,.055)');
+  const [X,Y,Z]=bench.side;
+  for(let t=1;t<bench.state.v;t++)line(point(t/2,0,0),point(t/2,0,Z),'#ffffff3b');
+  const edges=[];
+  for(let i=0;i<8;i++)for(const j of [1,2,4])if(!(i&j))edges.push([corners[i],corners[i+j],j!==1]);
+  for(const [a,b,end] of edges)line(a,b,end?'#d7dedbcc':'#b9c3bfab',end?1.55:1.04);
+  // The trace uses the same analytic wall reflections as the pressure counter.
+  if(trail&&bench.particles[tracked]&&sample.time>0){
+   const p=bench.particles[tracked],start=Math.max(0,sample.time-.65);
+   const stamps=[start,sample.time];
+   for(let axis=0;axis<3;axis++){
+    const speed=Math.abs(p.velocity[axis])/bench.side[axis],u=p.velocity[axis]>=0?p.pos[axis]:1-p.pos[axis];
+    if(!speed)continue;
+    for(let k=Math.floor(u+speed*start)+1;k<u+speed*sample.time;k++)stamps.push((k-u)/speed)
+   }
+   stamps.sort((a,b)=>a-b);
+   const trace=stamps.map(time=>point(...Gas.position(p,bench.side,time).pos));
+   for(let k=1;k<trace.length;k++)line(trace[k-1],trace[k],'#fff',1.8)
+  }
+  const hits=sample.points.map(p=>({...point(...p.pos),i:p.i})).sort((a,b)=>a.z-b.z);
+  for(const item of hits){
+   const {x,y,scale,i}=item;
+   const radius=clamp(fit*.088,3.8,9.2)*scale*(hits.length>48?.7:hits.length>24?.84:1);
+   const glow=ctx.createRadialGradient(x-.27*radius,y-.32*radius,0,x,y,radius);
+   glow.addColorStop(0,'#fff');glow.addColorStop(.49,'#eeefed');glow.addColorStop(1,'#a0a6a3');
+   ctx.beginPath();ctx.arc(x,y,radius,0,2*Math.PI);ctx.fillStyle=glow;ctx.fill();
+   ctx.strokeStyle='#070907a8';ctx.lineWidth=.9;ctx.stroke();item.radius=radius;
+  }
+  const pick=hits.find(item=>item.i===tracked);
+  if(pick){
+   ctx.beginPath();ctx.arc(pick.x,pick.y,pick.radius+4.1,0,Math.PI*2);ctx.strokeStyle='#131615';ctx.lineWidth=3.7;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=1.65;ctx.stroke()
+  }
+  for(const [a,b] of edges)if(a.z+b.z>.21)line(a,b,'#ffffffce',1.15);
+  return hits
+ }
+ function pick(hits,x,y){
+  let chosen=null,best=Infinity;
+  for(const a of hits){
+   const dist=Math.hypot(x-a.x,y-a.y);if(dist<=Math.max(18,a.radius+7)&&dist<=best){best=dist;chosen=a.i}
+  }
+  return chosen
+ }
+ return {clamp,project,draw,pick}
+})();
+(()=>{
+ 'use strict';
+ const G=Gas,A=AirTasks,P=AirProgress,C=Chamber;
+ const $=id=>document.getElementById(id),get=go=>document.querySelector('[data-go="'+go+'"]');
+ const host='https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/particles/Particle-lab.html';
+ const online=location.protocol==='https:';
+ let lang=Number(/^#es($|\/)/.test(location.hash)),page='play',book=P.start(),pending=null,historyLog=[],comparison=null,curve='v',plot='pressure',room=false,logTime=true,tallied=new Set();
+ let live=false,request=0,lastFrame=0,fraction=0,dragging=null,points=[],shownSample=null;
+ const t=(e,s)=>lang?s:e,fmt=(n,d=3)=>A.format(n,lang,d);
+ const esc=v=>String(v??'').replace(/[<>&'"]/g,s=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&#39;','"':'&quot;'})[s]);
+ const btn=(go,text,c='',a='')=>'<button type="button" data-go="'+go+'" class="'+c+'" '+a+'>'+text+'</button>';
+ const pressed=bool=>'aria-pressed="'+!!bool+'"',disable=bool=>bool?'disabled':'';
+ const more=(label,body,id='')=>'<details'+(id?' id="'+id+'"':'')+'><summary>'+label+'</summary>'+body+'</details>';
+ const label=k=>A.names[k][lang];
+ const boxName=k=>({n:t('Particle count','Cantidad'),v:t('Volume','Volumen'),t:t('Temperature','Temperatura'),m:t('Mass per particle','Masa por partícula'),seed:t('Starting pattern','Patrón inicial')})[k];
+ const field=(id,caption,options,val)=>{
+  const selected=options.find(([k])=>String(k)===String(val));
+  return '<label for="'+id+'" class="field"><span class="cap">'+caption+'</span><span class="fieldWrap"><span class="fieldValue" aria-hidden="true">'+selected[1]+'</span><select id="'+id+'">'+options.map(([k,v])=>'<option value="'+k+'"'+(String(k)===String(val)?' selected':'')+'>'+v+'</option>').join('')+'</select></span></label>'
+ };
+ const numberSelect=(id,caption,items,val)=>field(id,caption,items.map(k=>[k,fmt(k)]),val);
+ const active=()=>page==='play'?challenge:session;
+ const view=()=>page==='build'?lab:active().view;
+ const msg=info=>{$('announce').textContent=info};
+ const row=(k,v)=>'<div class="pair"><dt>'+k+'</dt><dd>'+v+'</dd></div>';
+ const codeText=k=>'<span class="mono">'+esc(k)+'</span>';
+ const p=body=>'<p>'+body+'</p>';
+ const icon=key=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({
+   play:'<path fill="currentColor" d="M7 4 20 12 7 20Z"/>',
+   pause:'<path fill="currentColor" d="M5 4H9V20H5ZM15 4H19V20H15Z"/>',
+   back:'<path d="M9 3 4 8 9 13M4 8H14A6 6 0 1 1 14 20H10"/>',
+   step:'<path d="M5 5 15 12 5 19ZM19 5V19"/>',
+   next:'<path d="M3 12H20M13 5 20 12 13 19"/>',
+   left:'<path d="M3 7C8 2 21 5 21 12S7 22 3 16M2 11V6H8"/>',
+   right:'<path d="M21 7C16 2 3 5 3 12S17 22 21 16M22 11V6H16"/>',
+   ring:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+   eye:'<path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+   trail:'<path d="M1 18 7 6 12 18 19 5"/><circle cx="20" cy="5" r="2"/>'
+  })[key]+'</svg>';
+ const arialabel=text=>'aria-label="'+esc(text)+'"';
+ function focus(id,scroll=true){
+  const a=typeof id==='string'?(id[0]==='@'?get(id.slice(1)):$(id)):id;if(!a)return;
+  a.focus({preventScroll:true});const r=a.getBoundingClientRect();
+  if(scroll||r.top<0||r.bottom>innerHeight)a.scrollIntoView({block:scroll?'start':'nearest'})
+ }
+ function newView(s,ticks=0){
+  return {world:G.prepare(s),ticks,yaw:-.43,pitch:-.23,trail:false,tracked:0,speed:25}
+ }
+ function lesson(i=0,f=0){
+  const task=A.make(i,f);
+  return {task,view:newView(task.a),which:0,prediction:'',ran:false,hint:false,reason:-1,done:false,back:''}
+ }
+ let challenge=lesson(),session=lesson(),lab=newView(G.start());
+ function language(){
+  document.documentElement.lang=lang?'es':'en';
+  document.title=t('Particle lab · See how a gas pushes','Laboratorio de partículas · El empuje de un gas')+' · EdTech';
+  $('brand').lang=document.documentElement.lang;
+  const write=(id,a,b)=>{$(id).textContent=t(a,b)};
+  write('brand','Particle lab','Partículas');write('skip','Skip to the activity','Ir a la actividad');
+  $('tabs').setAttribute('aria-label',t('Particle lab','Laboratorio de partículas'));
+  write('play','Investigate','Investigar');write('build','Experiment','Experimentar');write('teach','Teach','Enseñar');
+  write('lang','Español','English');$('lang').lang=lang?'en':'es';
+  write('personal','My work','Mi trabajo');
+  $('more').innerHTML=(online?'<a href="../../Learn.html'+(lang?'#es':'')+'">'+t('All activities','Todas las actividades')+'</a><a href="../studio/Explore.html'+(lang?'#es':'')+'">'+t('Plan a week','Planea tu semana')+'</a><a href="Particle-lab.zip" download>'+t('Offline kit · ZIP','Paquete sin conexión · ZIP')+'</a>':'')+btn('how',t('About this model','Acerca del modelo'),'text')+btn('open',t('Open a code','Abrir un código'),'text');
+  idle()
+ }
+ function changeSide(which){
+  const s=active(),a=s.task,prior=s.view;
+  s.which=which;
+  const next=newView(which?a.b:a.a,s.ran||page==='teach'?which?a.tb:a.ta:0);
+  for(const k of ['yaw','pitch','speed','trail'])next[k]=prior[k];
+  next.tracked=Math.min(next.world.state.n-1,prior.tracked);s.view=next
+ }
+ function loadTask(code,target='play',back=''){
+  const q=A.parse(code);if(!q)return;
+  const obj=lesson(q.i,q.form);obj.back=back;
+  if(target==='play'){challenge=obj;book={...book,current:code}}else session=obj;
+  page=target;room=false
+ }
+ function selectBar(a){
+  const teacher=page==='teach',k=a.task.band;
+  const bands=A.band.map((v,i)=>[i,(i<4?t('Grades ','Grados '):'')+v[lang]]);
+  const steps=A.data.slice(k*5,k*5+5).map((v,j)=>{
+   const i=k*5+j,done=!teacher&&P.stage(book,i)>0;
+   return btn('task:'+i,j+1,done?'done':'',pressed(a.task.i===i)+' '+arialabel(t('Trial ','Prueba ')+(j+1)+' · '+v.title[lang]+(done?t(', solved',', resuelta'):'')))
+  });
+  return '<div class="bar">'+field('level',t('Starting point','Punto de partida'),bands,k)+'<div class="order"><span class="cap">'+t('Investigation','Investigación')+'</span><div class="actions" role="group" '+arialabel(t('Choose an investigation','Elige una investigación'))+'>'+steps.join('')+'</div></div></div>'
+ }
+ function top(kicker,title,subtitle='',actions=''){
+  return '<div class="introduction"><div><p class="micro">'+kicker+'</p><h1 id="heading" tabindex="-1">'+title+'</h1>'+(subtitle?'<p class="leadText">'+subtitle+'</p>':'')+'</div>'+actions+'</div>'
+ }
+ function infoBlock(s){
+  return '<div class="settingsView">'+G.axes.map(k=>'<div><span>'+boxName(k)+'</span><b>'+s[k]+'</b></div>').join('')+'</div>'
+ }
+ function chamber(){
+  const v=view(),model=v.world.state,focus=page!=='build'?active():null;
+  const displayB=focus&&(focus.ran||page==='teach');
+  const desc=t('A three-dimensional gas model. Dots can overlap in this view. Use the list for their exact positions.','Modelo de gas en tres dimensiones. En esta vista pueden superponerse los puntos. Consulta la lista para ver las posiciones exactas.');
+  const title=focus?t('Box ','Caja ')+'AB'[focus.which]:t('Particle box','Caja de partículas');
+  return '<section class="apparatus" aria-labelledby="chamberLabel"><div class="instrument">'+
+   '<div class="plate"><h2 id="chamberLabel" tabindex="-1">'+title+'</h2><div class="time"><span aria-hidden="true">t</span><span class="sr">'+t('Model time','Tiempo del modelo')+'</span> <span id="timeNow">'+fmt(v.ticks/100,2)+'</span></div></div>'+
+   '<canvas id="gasView" tabindex="0" role="img" aria-label="'+desc+'" aria-describedby="moveHelp">'+desc+'</canvas>'+
+   '<div class="motionBar">'+btn('run',icon('play')+t('Play','Iniciar'),'primary')+btn('stepTime',icon('step')+t('Step','Avanzar'))+btn('rewind',icon('back'),'square',arialabel(t('Back to time zero','Volver al inicio')))+
+   btn('turnL',icon('left'),'square',arialabel(t('Rotate left','Girar a la izquierda')))+btn('turnR',icon('right'),'square',arialabel(t('Rotate right','Girar a la derecha')))+btn('homeView','3D','square',arialabel(t('3D starting view','Vista 3D inicial')))+'</div></div>'+
+   (displayB?'<div class="switches" role="group" '+arialabel(t('Compare boxes','Compara cajas'))+'>'+btn('side:0',t('Box A','Caja A'),'',pressed(!focus.which))+btn('side:1',t('Box B','Caja B'),'',pressed(focus.which))+btn('endpoint',t('Trial end','Fin de prueba'),'text')+'</div>':'')+
+   (page==='build'?'<div class="benchMeters" aria-live="off"><div><span>'+t('End wall hits','Choques en los extremos')+'</span><b id="hits">0</b></div><div><span>'+t('Measured pressure','Presión medida')+'</span><b id="measured">—</b></div><div><span>'+t('Predicted','Prevista')+'</span><b>'+fmt(v.world.expected.pressure)+'</b></div></div>':infoBlock(model))+
+   '<div class="viewOpts"><p id="moveHelp" class="muted">'+t('Tap a dot to ring it. Drag or use arrow keys to turn. Use Count dots to separate overlapping dots.','Toca un punto para marcarlo. Arrastra o usa las flechas para girar. Usa Contar puntos para separarlos.')+'</p>'+
+   '<div class="actions">'+btn('tally',icon('ring')+t('Count dots','Contar puntos'))+btn('trace',icon('trail')+t('Trail','Rastro'),'',pressed(v.trail))+btn('front',t('Front','Frente'))+btn('slower',v.speed===25?t('Slower','Más lento'):t('Normal speed','Rapidez normal'),'text',pressed(v.speed===6))+'</div>'+
+   more(t('Follow a particle','Sigue una partícula'),
+    numberSelect('track',t('Follow particle','Seguir partícula'),v.world.particles.map(p=>p.i+1),v.tracked+1)+'<p id="tracking"></p><p class="muted">'+t('While playing, pause to read the coordinates. Positions are measured from the lower back corner on the left.','Haz una pausa para leer las coordenadas. Se miden desde la esquina inferior izquierda del fondo.')+'</p>'+
+    '<div class="actions">'+btn('inspect',t('List all positions','Ver todas las posiciones'))+'</div>','trackPane')+
+   '<div class="actions">'+btn('how',t('How the model works','Cómo funciona el modelo'),'text')+'</div></div></section>'
+ }
+ function tracking(){
+  const sample=shownSample,v=view();if(!sample||!$('tracking'))return;
+  const row=sample.points[v.tracked];
+  $('tracking').textContent='#'+(v.tracked+1)+' · '+t('Position','Posición')+' (x, y, z) = ('+row.pos.map(x=>fmt(x)).join(' | ')+') · '+t('Speed','Rapidez')+' '+fmt(Math.hypot(...row.velocity))+' · '+t('End hits','Choques en los extremos')+' '+row.hits[0];
+ }
+ function draw(){
+  const v=view();if(!$('gasView'))return;
+  shownSample=G.sample(v.world,v.ticks);
+  points=C.draw($('gasView'),v.world,shownSample,v);
+  $('timeNow').textContent=fmt(v.ticks/100,2);
+  if($('hits')){
+   $('hits').textContent=shownSample.hits;$('measured').textContent=fmt(shownSample.observed);
+   if(get('keep'))get('keep').disabled=!v.ticks||book.trials.length>=24
+  }
+  if(!live){tracking();if(page==='build')report()}
+ }
+ function pause(){
+  live=false;cancelAnimationFrame(request);lastFrame=0;fraction=0;
+  if(get('run'))get('run').innerHTML=icon('play')+t('Play','Iniciar');
+  draw()
+ }
+ function animate(stamp){
+  if(!live)return;
+  const v=view();
+  if(lastFrame)fraction+=Math.min(130,Math.max(0,stamp-lastFrame))*v.speed/1000;
+  const n=Math.floor(fraction);fraction-=n;lastFrame=stamp;
+  if(n){v.ticks=Math.min(G.maxTick,v.ticks+n);draw()}
+  if(v.ticks>=G.maxTick){pause();msg(t('Time limit reached.','Se alcanzó el límite de tiempo.'));return}
+  request=requestAnimationFrame(animate)
+ }
+ function run(){
+  if(live){pause();msg(t('Paused. ','En pausa. ')+$('tracking').textContent);return}
+  if(view().ticks===G.maxTick)view().ticks=0;
+  live=true;lastFrame=0;get('run').innerHTML=icon('pause')+t('Pause','Pausa');
+  if($('report')){$('report').dataset.shown='';$('report').innerHTML=p(t('Pause to update the full calculation and chart.','Haz una pausa para actualizar el cálculo y la gráfica.'))}
+  $('tracking').textContent=t('Pause to read the current position.','Pausa para consultar la posición actual.');
+  request=requestAnimationFrame(animate)
+ }
+ function wire(){
+  const cv=$('gasView');if(!cv)return;
+  cv.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   const v=view();dragging={x:e.clientX,y:e.clientY,angle:v.yaw,tilt:v.pitch,id:e.pointerId};
+   cv.setPointerCapture(e.pointerId)
+  });
+  cv.addEventListener('pointermove',e=>{
+   if(!dragging||e.pointerId!==dragging.id)return;
+   const v=view();
+   v.yaw=dragging.angle+(e.clientX-dragging.x)*.009;
+   v.pitch=C.clamp(dragging.tilt+(e.clientY-dragging.y)*.009,-1.2,1.2);draw()
+  });
+  cv.addEventListener('pointerup',e=>{
+   if(!dragging||e.pointerId!==dragging.id)return;
+   if(Math.hypot(e.clientX-dragging.x,e.clientY-dragging.y)<7){
+    const rect=cv.getBoundingClientRect(),chosen=C.pick(points,e.clientX-rect.left,e.clientY-rect.top);
+    if(chosen!==null){view().tracked=chosen;$('track').value=String(chosen+1);$('track').previousElementSibling.textContent=String(chosen+1);
+     $('trackPane').open=true;pause();msg($('tracking').textContent)}
+   }
+   dragging=null
+  });
+  cv.addEventListener('pointercancel',()=>{dragging=null});cv.addEventListener('lostpointercapture',()=>{dragging=null});
+  cv.addEventListener('keydown',e=>{
+   const v=view();
+   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+    e.preventDefault();
+    if(['ArrowLeft','ArrowRight'].includes(e.key))v.yaw+=e.key==='ArrowLeft'?-.2:.2;
+    else v.pitch=C.clamp(v.pitch+(e.key==='ArrowUp'?-.16:.16),-1.2,1.2);
+    draw()
+   }
+  });
+  draw()
+ }
+ function shifts(task){
+  const c=A.caption(task,lang);
+  return '<div class="shifts">'+c.diffs.map(([label,before,after])=>'<div class="line"><strong>'+label+'</strong><span class="diff">'+fmt(before)+' '+icon('next')+'<span class="sr">'+t(' changes to ',' cambia a ')+'</span>'+fmt(after)+'</span></div>').join('')+'</div>'
+ }
+ function comparisonBars(q){
+  const x=A.caption(q,lang),high=Math.max(q.x,q.y);
+  const bars=[q.x,q.y].map((value,i)=>'<div class="measure"><span>'+'AB'[i]+'</span><div class="scale" aria-hidden="true"><div style="width:'+(high>0?100*value/high:0)+'%"></div></div><strong>'+fmt(value,4)+'</strong></div>');
+  return '<div class="bars"><h3>'+x.name+'</h3>'+bars.join('')+'</div>'
+ }
+ function calculations(s){
+  if(s.band<2)return '';
+  const lines=(state,ticks,name)=>{
+   const trial=G.experiment(state,ticks),rate=trial.seconds;
+   return '<div class="calc"><h4>'+name+'</h4>'+p('N = '+state.n+' · V = '+state.v+' · T = '+state.t+' · m = '+state.m)+
+    p('P = NT/V = '+state.n+' × '+state.t+' / '+state.v+' ≈ '+fmt(trial.pressure,4))+
+    p(t('Number density','Densidad numérica')+' = N/V ≈ '+fmt(trial.density,4))+
+    p(t('RMS speed','Rapidez cuadrática media')+' = √(3T/m) ≈ '+fmt(trial.rms,4))+
+    p(t('Mean motion energy','Energía media de movimiento')+' = 3T/2 = '+fmt(trial.energy))+
+    p(t('Total motion energy','Energía total de movimiento')+' = 3NT/2 = '+fmt(trial.total))+
+    (s.band===4?p(t('Time','Tiempo')+' '+fmt(rate)+' · '+t('End hits','Choques en los extremos')+' '+trial.hits)+
+    p(t('Impulse','Impulso')+' J ≈ '+fmt(trial.impulse,5))+
+    p(t('Measured','Medida')+' J / (4 × '+fmt(rate)+') ≈ '+fmt(trial.observed,5))+
+    p(t('Error bound','Cota de error')+' ≈ '+fmt(A.bound(G.prepare(state),ticks),5)):'')+'</div>'
+  };
+  return more(t('Work through the numbers','Ver los cálculos'),lines(s.a,s.ta,'A')+lines(s.b,s.tb,'B')+p(t('Values are in model units. Calculations use full precision.','Valores en unidades del modelo. Los cálculos usan toda la precisión.')))
+ }
+ function outcome(s){
+  const q=s.task,x=A.caption(q,lang),correct=s.prediction===q.correct,nav=P.recommend(book,q.code);
+  const offer={
+   lab:[t('Investigate your own question','Investiga tu propia pregunta'),t('You explained two different advanced tasks on your own. Design a trial that could disprove one of your ideas.','Explicaste dos problemas avanzados sin ayuda. Diseña una prueba que pueda refutar una de tus ideas.')],
+   up:[t('Try the next level','Prueba el siguiente nivel'),t('You predicted and explained two different trials without help. Here is a harder question.','Predijiste y explicaste dos pruebas sin ayuda. Puedes probar una pregunta más difícil.')],
+   retry:[t('Try a new version','Probar otra versión'),t('Try once with a different setup before moving on.','Prueba con otros ajustes antes de seguir.')],
+   next:[t('Next investigation','Siguiente investigación'),t('Apply what you noticed to a new question.','Aplica lo que observaste a otra pregunta.')]
+  }[nav.why];
+  const takeaway='<div class="fill callout"><h3>'+t('Explain it another way','Explícalo de otra manera')+'</h3>'+p(x.extend)+'<div class="actions">'+btn('labCopy',t('Edit this model','Editar este modelo'))+'</div></div>';
+  const b=correct?t('Your prediction matched.','Tu predicción coincidió.'):t('The result was different.','El resultado fue diferente.');
+  const answer=x.options.find(k=>k[0]===q.correct)[1];
+  const summary='<div class="resultBox" id="result" tabindex="-1"><p class="micro">'+b+'</p><h2>'+t('Result in B','Resultado en B')+' · '+answer+'</h2>'+comparisonBars(q)+
+    '<p class="muted">'+t('Compared at the trial times. Playing the view leaves these values in place.','Se comparan los tiempos de la prueba. La animación no altera estos valores.')+'</p>'+
+    '<div class="actions">'+btn('look',icon('eye')+t('See the boxes','Ver las cajas'),'text')+(q.band===0?btn('tally',t('Count dots','Contar puntos')):'')+'</div></div>';
+  const explanation=s.done?'<div class="insight" id="reflection" tabindex="-1"><h3>'+t('You found the reason','Encontraste la razón')+'</h3>'+p(x.why)+calculations(q)+
+    '<div class="next">'+p(offer[1])+'<div class="actions">'+btn('recommend',offer[0]+icon('next'),'primary')+
+    (nav.why==='retry'?'':btn('variation',t('Another version','Otra versión')))+'</div></div></div>'+takeaway:
+    '<h3 id="reasons">'+t('Which idea explains the result?','¿Qué idea explica el resultado?')+'</h3>'+
+    '<div class="reasons" role="group" aria-labelledby="reasons">'+x.reasons.map((why,i)=>btn('explain:'+i,why,'',pressed(s.reason===i))).join('')+'</div>'+
+    (s.reason<0?'':'<div class="clue" id="tryAgain" tabindex="-1"><h3>'+t('Try another explanation','Prueba otra explicación')+'</h3>'+p(x.hint)+
+    '<div class="actions">'+btn('review',t('Look again','Revisar resultado'))+btn('simpler',t('Try an earlier step','Probar un paso anterior'),'text')+'</div></div>');
+  return summary+explanation
+ }
+ function terms(q){
+  if(q.band<2)return '';
+  const heading=t('What do these terms mean?','¿Qué significan estos términos?');
+  const matter=p(t('N counts particles. V measures space. T measures absolute temperature. m is the mass of one particle. The gas is ideal and every number uses model units.','N cuenta partículas. V mide el espacio. T mide la temperatura absoluta. m indica la masa de una partícula. El gas es ideal y los números usan unidades del modelo.'));
+  const pressure=p(t('Pressure measures push per area. Predicted pressure is the long-run value. Measured pressure uses the collisions during a specific time.','La presión mide el empuje por área. La prevista es el valor a largo plazo. La medida usa los choques de un intervalo concreto.'));
+  const rms=p(t('To find root mean square speed, square each speed, take the average, then take the square root. Motion energy is kinetic energy.','Para hallar la rapidez cuadrática media, eleva al cuadrado cada rapidez, toma el promedio y calcula su raíz cuadrada. La energía de movimiento es energía cinética.'));
+  const measurement=p(t('Impulse measures a change in momentum. Sum the sizes of the end pushes regardless of direction. A bound limits how far a measurement can be from a prediction.','El impulso mide un cambio de cantidad de movimiento. Suma las magnitudes de los empujes en los extremos sin importar la dirección. Una cota limita cuánto puede alejarse una medida de la predicción.'));
+  return more(heading,matter+pressure+rms+(q.band===4?measurement:''))
+ }
+ function taskPanel(s){
+  const q=s.task,x=A.caption(q,lang);
+  if(page==='teach')return teaching(s);
+  const guess='<p class="micro">'+t('Make a prediction','Haz una predicción')+'</p>'+
+    '<h2 id="prediction" tabindex="-1">'+x.question+'</h2>'+shifts(q)+
+    '<p class="muted">'+t('Only these settings change.','Solo cambian estos ajustes.')+'</p>'+
+    '<div class="choices" role="group" aria-labelledby="prediction">'+x.options.map(([key,txt])=>btn('guess:'+key,txt,'',pressed(s.prediction===key))).join('')+'</div>'+
+    '<div class="actions">'+btn('reveal',t('Test my prediction','Probar mi predicción')+icon('next'),'primary',disable(!s.prediction))+
+    btn('clue',t('A clue','Una pista'),'text','aria-expanded="'+s.hint+'"')+'</div>'+
+    (s.hint?'<div class="clue" id="help" tabindex="-1"><h3>'+t('One way to look','Una forma de mirar')+'</h3>'+p(x.hint)+'</div>':'')+terms(q);
+  return '<section class="card question">'+(s.ran?outcome(s):guess)+
+    '<div class="miniLinks">'+btn('share',t('Share task','Compartir reto'),'text')+btn('sheet',t('Print task','Imprimir reto'),'text')+btn('open',t('Open a code','Abrir un código'),'text')+'</div></section>'
+ }
+ function teaching(s){
+  const q=s.task,x=A.caption(q,lang);
+  const notes='<div class="study"><h3>'+t('Eight minutes together','Ocho minutos en grupo')+'</h3>'+
+   '<ol><li>'+t('2 min · Predict privately and give a reason.','2 min · Cada persona predice en silencio y apunta una razón.')+'</li><li>'+t('3 min · Compare A and B. Count, calculate or draw.','3 min · Compara A y B. Cuenta, calcula o dibuja.')+'</li><li>'+t('3 min · Ask a partner to change one setting and predict again.','3 min · En parejas, cambien un ajuste y vuelvan a predecir.')+'</li></ol>'+
+   more(t('A clue or another approach','Una pista u otra forma'),p(x.hint)+p(t('Accept drawings and spoken explanations. Use the position list for a nonvisual comparison.','Acepta dibujos y explicaciones orales. Usa la lista de posiciones para comparar sin mirar el modelo.')))+
+   more(t('Answer and teaching notes','Respuesta y notas docentes'),comparisonBars(q)+p(x.why)+calculations(q)+p(x.extend)+btn('key',t('Print key','Imprimir clave')))+
+   (online?'<div class="actions"><a href="'+t('Particle-cards.pdf','Particulas.pdf')+'">'+t('25 activities · PDF','25 fichas · PDF')+'</a><a href="'+t('Particle-guide.pdf','Particulas-guia.pdf')+'">'+t('Guide · PDF','Guía · PDF')+'</a></div>':'')+'</div>';
+  return '<section class="card question"><p class="micro">'+q.code+'</p><h2>'+x.question+'</h2>'+shifts(q)+'<p class="muted">'+t('Only these settings change.','Solo cambian estos ajustes.')+'</p>'+
+   '<ul class="options">'+x.options.map(r=>'<li>'+r[1]+'</li>').join('')+'</ul>'+
+   '<p>'+t('What would you count or measure? Explain why.','¿Qué contarías o medirías? Explica por qué.')+'</p>'+
+   (room?'':notes)+'</section>'
+ }
+ function guide(){
+  const s=active(),q=s.task,x=A.caption(q,lang),teacher=page==='teach';
+  const title=top((teacher?(room?t('Group','Grupo'):t('Teach','Enseñar')):t('Particle lab','Laboratorio de partículas'))+' · '+A.paths[q.band][lang],x.label,
+   teacher?room?t('Make a prediction together.','Hagan una predicción en grupo.'):t('A fresh task with no private work on display.','Reto nuevo sin datos privados en pantalla.'):
+    t('Compare two boxes of gas. Choose any starting point.','Compara dos cajas de gas. Elige dónde empezar.'),
+    room?'<div class="actions">'+btn('leave',t('Back to teaching','Volver a enseñanza'))+btn('share',t('Share task','Compartir reto'))+'</div>':selectBar(s));
+  const prep=teacher?room?'':'<div class="actions prep">'+btn('show',t('Show to class','Mostrar al grupo'),'primary')+btn('share',t('Share task','Compartir reto'))+btn('sheet',t('Print task','Imprimir reto'))+btn('variation',t('Another version','Otra versión'),'text')+'</div>':
+   (s.back?'<div class="actions prep">'+btn('back',t('Return to my trial','Volver a mi prueba')+' · '+s.back)+'</div>':'')+
+   '<div class="skipPane">'+btn('jump',s.ran?t('Go to the result','Ir al resultado'):t('Go to prediction','Ir a la predicción'),'text')+'</div>';
+  const bottom=teacher?'':'<div class="twins"><section class="fill"><h2>'+t('Follow your own question','Sigue tu propia pregunta')+'</h2>'+
+    p(t('Change volume, temperature, mass or count. Measure the push on the end walls. Test how much time matters.','Cambia volumen, temperatura, masa o cantidad. Mide el empuje en los extremos. Prueba cómo influye el tiempo.'))+'<div class="actions">'+btn('labCopy',t('Experiment with this box','Experimenta con esta caja'))+'</div></section>'+
+    '<section class="fill"><h2>'+t('At your own pace','A tu ritmo')+'</h2>'+p(t('Try a clue, switch level or use a different example. Predict and explain two different trials on your own to get a harder suggestion.','Pide una pista, cambia de nivel o prueba otro ejemplo. Si predices y explicas dos pruebas distintas sin ayuda, se sugiere una más difícil.'))+
+    '<div class="actions">'+btn('variation',t('Another version','Otra versión'))+btn('how',t('About this model','Acerca del modelo'),'text')+'</div></section></div>';
+  return title+prep+'<div class="notebook">'+chamber()+taskPanel(s)+'</div>'+bottom
+ }
+ function rescale(v,lo,hi,x1,x2){return hi>lo?x1+(v-lo)/(hi-lo)*(x2-x1):(x1+x2)/2}
+ function graph(rows,axis,key,theory=null,focus=null){
+  if(!rows.length)return '';
+  const top=Math.max(1,...rows.map(x=>x[1]),theory??0)*1.1;
+  const scaleChoice=theory!==null&&rows.length>=3;
+  const log=scaleChoice&&logTime;
+  const xval=v=>log?Math.log10(v):v;
+  const xmin=log?Math.min(...rows.map(x=>x[0])):0,xmax=Math.max(...rows.map(x=>x[0]));
+  const x=v=>rescale(xval(v),xval(xmin),xval(xmax),44,476),y=v=>rescale(v,0,top,170,19);
+  const t1=fmt(top,2);
+  const marks=rows.map(([a,b])=>'<circle cx="'+x(a)+'" cy="'+y(b)+'" r="'+(a===focus?6.8:4.1)+'" fill="'+(a===focus?'#fff':'#151817')+'" stroke="#151817" stroke-width="2"/>').join('');
+  const path=rows.map(([a,b])=>x(a)+','+y(b)).join(' ');
+  const ref=theory===null?'':'<path d="M44 '+y(theory)+' H476" fill="none" stroke="#555" stroke-width="2.4" stroke-dasharray="7,5"/>';
+  const grid=[.25,.5,.75,1].map(r=>'<path fill="none" stroke="#ddd" d="M44 '+y(top*r)+'H476"/>').join('');
+  const fig='<svg aria-hidden="true" viewBox="0 0 526 205" class="plot">'+grid+'<path fill="none" stroke="#191b1a" stroke-width="1.6" d="M44 15V170H476"/>'+ref+
+   '<polyline points="'+path+'" fill="none" stroke="#181b19" stroke-width="2.5" stroke-linejoin="round"/>'+marks+
+   '</svg><div class="plotKey"><span>'+fmt(xmin,2)+'</span><span>'+fmt(xmax,2)+'</span></div>';
+  const description=(log?t('Log time axis. A tenfold increase takes the same horizontal distance anywhere on the graph. ','Eje logarítmico de tiempo. Multiplicar el tiempo por diez ocupa siempre la misma distancia horizontal. '):'')+t('Points show values. Lines join the samples to guide the eye.','Los puntos indican los valores. Las líneas conectan las muestras como guía visual.');
+  const pairs=rows.map(([a,b])=>row(fmt(a),fmt(b,5))).join('');
+  return '<figure class="figure"><figcaption><strong>'+key+'</strong><span>'+t('Horizontal axis','Eje horizontal')+' · '+axis+'</span></figcaption><div class="topScale">'+t('Vertical scale','Escala vertical')+' · 0 – '+t1+'</div>'+fig+
+   (scaleChoice?btn('spacing',log?t('Use equal time intervals','Usar intervalos iguales'):t('Use log time','Usar tiempo logarítmico'),'text'):'')+
+   (theory===null?'':'<p class="muted">'+t('Dashed line · Predicted pressure','Línea discontinua · Presión prevista')+' '+fmt(theory,5)+'</p>')+
+   '<p class="muted">'+description+'</p>'+more(t('Read the data','Leer los datos'),'<dl>'+row(axis,key)+pairs+'</dl>')+'</figure>'
+ }
+ function theoryGraph(){
+  const state=lab.world.state,rows=G.sweep(state,curve).map(x=>[x.value,x[plot]]);
+  return '<section class="card charts"><p class="micro">'+t('Model prediction','Predicción del modelo')+'</p><h2>'+t('Change one thing','Cambia una sola cosa')+'</h2>'+
+    p(t('Keep the other settings fixed. The open circle is your box.','Mantén fijos los demás ajustes. El círculo abierto indica tu caja.'))+
+    '<div class="fields">'+field('horiz',t('Change','Cambiar'),G.axes.map(k=>[k,boxName(k)]),curve)+field('vert',t('Watch','Observar'),['pressure','density','mass','energy','rms','total','pv'].map(k=>[k,label(k)]),plot)+'</div>'+
+    graph(rows,boxName(curve),label(plot),null,state[curve])+'</section>'
+ }
+ let reportKey='';
+ function report(){
+  if(page!=='build'||!$('report'))return;
+  const v=lab.world,s=v.state,r=shownSample,c=lab.ticks,key=[lang,G.encode(s),c,logTime].join('/');
+  if(reportKey===key&&$('report').dataset.shown===key)return;
+  reportKey=key;$('report').dataset.shown=key;
+  const math='<dl>'+row(t('Observation time','Duración'),fmt(r.time,2))+row(t('Left / right hits','Choques izquierda / derecha'),r.left+' / '+r.right)+
+   row(t('Summed impulse','Suma de impulsos'),fmt(r.impulse,5))+row(t('Area of the two ends','Área de los dos extremos'),'4')+
+   row(t('Measured pressure','Presión medida'),fmt(r.observed,5))+row(t('Predicted pressure','Presión prevista'),fmt(r.expected,5))+
+   row(t('Absolute error','Error absoluto'),c?fmt(Math.abs(r.observed-r.expected),5):'—')+row(t('Error bound','Cota de error'),fmt(A.bound(v,c),5))+'</dl>';
+  const figure=c?graph(G.series(v,c),t('Time from start','Tiempo desde el inicio'),t('Cumulative measured pressure','Presión acumulada media'),r.expected):
+    '<p class="empty">'+t('Take one step, play or choose a duration. No measurement exists at time zero.','Avanza un paso, inicia o elige una duración. No hay medidas en el instante cero.')+'</p>';
+  const how=t('Each hit contributes the magnitude of its normal impulse, 2m|vₓ|. For the two ends together divide the sum by 4 times the duration. Only the left and right walls enter this reading.','Cada choque aporta la magnitud del impulso normal, 2m|vₓ|. Para ambos extremos divide la suma entre 4 veces la duración. Esta medida solo utiliza las paredes izquierda y derecha.');
+  const why=t('The hit count of a single particle differs from |vₓ|t/L by less than one, where L is the box length. Add the largest possible impulse discrepancy for every particle and divide by 4t. The bound is Σ m|vₓ|/(2t). It shrinks with time even when the observed error briefly grows.','El recuento de choques de cada partícula difiere de |vₓ|t/L en menos de una unidad. L es la longitud de la caja. Suma la máxima diferencia de impulso posible de cada partícula y divide por 4t. La cota es Σ m|vₓ|/(2t). Se reduce con el tiempo aunque el error observado pueda aumentar por momentos.');
+  $('report').innerHTML=figure+math+more(t('Impulse and error bound','Impulso y cota de error'),p(how)+p(why));
+  if(get('keep'))get('keep').disabled=!c||book.trials.length>=24;
+ }
+ function runSettings(){
+  const v=lab.world,s=v.state,r=v.expected;
+  return '<section class="card variables"><div class="line"><h2 id="adjust" tabindex="-1">'+t('Set the conditions','Ajusta las condiciones')+'</h2><span class="badge">'+t('Model units','Unidades del modelo')+'</span></div>'+
+   '<p class="muted">'+t('One change starts a new run at time zero. Keep a reading before changing settings to compare it later.','Cada cambio inicia una prueba en el instante cero. Guarda una medida antes de cambiar los ajustes para compararla después.')+'</p>'+
+   '<div class="fields">'+G.fields.map(k=>numberSelect('cond-'+k,boxName(k),G.choices[k],s[k])).join('')+'</div>'+
+   '<div class="actions">'+btn('undo',icon('back')+t('Undo','Deshacer'),'',disable(!historyLog.length))+btn('reset',t('Reset conditions','Reiniciar ajustes'),'text')+btn('watch',t('See box','Ver caja'),'text')+'</div>'+
+   '<div class="group"><h3 id="clockTitle" tabindex="-1">'+t('Measure from the start','Mide desde el inicio')+'</h3><p class="muted">'+t('Choose the total duration in model time. The particles follow the same paths on each replay.','Elige la duración total en tiempo del modelo. Cada repetición conserva las trayectorias.')+'</p>'+
+    '<div class="actions">'+[10,100,1000,10000,36000].map(k=>btn('time:'+k,fmt(G.seconds(k)),'',arialabel(t('Measure to time ','Medir hasta el tiempo ')+fmt(G.seconds(k)))).replace('class=""','class="duration"')).join('')+'</div>'+
+    '<div class="actions">'+btn('keep',t('Keep reading','Guardar medida'),'primary',disable(!lab.ticks||book.trials.length>=24))+btn('chart',t('See calculation','Ver cálculo'),'text')+'</div>'+
+    '<p class="muted" id="keepCount" role="status">'+t('Kept ','Guardadas ')+book.trials.length+' / 24'+(book.trials.length===24?t(' · Remove one to keep another.',' · Elimina una para guardar otra.'):'')+'</p></div>'+
+   '<dl class="summary">'+row(t('Particles per volume','Partículas por volumen'),fmt(r.density))+row(label('rms'),fmt(r.rms))+row(label('energy'),fmt(r.energy))+row(label('total'),fmt(r.total))+row(label('mass'),fmt(r.mass))+'</dl>'+
+   '<div class="actions">'+btn('share',t('Share setup','Compartir ajustes'))+btn('open',t('Open a code','Abrir un código'),'text')+'</div></section>'
+ }
+ function notebook(){
+  const saved=P.observations(book),pair=comparison?.map(i=>saved[i]);
+  const a=pair?.[0],b=pair?.[1];
+  const diff=a&&b?[...G.refresh(a.s,b.s).map(boxName),...(a.seconds===b.seconds?[]:[t('Time','Tiempo')])]:[];
+  const compared=a&&b?'<div class="compared"><div class="line"><h3>'+t('Reading ','Medida ')+(comparison[0]+1)+' → '+(comparison[1]+1)+'</h3>'+btn('endCompare',t('Clear comparison','Quitar comparación'),'text')+'</div>'+
+     p((diff.length?t('Changed','Cambios')+' · '+diff.join(', '):t('Same settings, sample and duration.','Mismos ajustes, muestra y duración.')))+
+     (diff.length>1?p(t('Several conditions changed. Try keeping all but one fixed.','Cambiaron varias condiciones. Prueba a cambiar una sola.')):'')+
+     '<dl>'+['pressure','observed','hits','rms','impulse'].map(key=>row(label(key),fmt(a[key],4)+' → '+fmt(b[key],4))).join('')+'</dl></div>':'';
+  const cards=saved.map((r,i)=>'<li><h3>'+t('Reading ','Medida ')+(i+1)+'</h3><p class="mono">'+G.encode(r.s)+'</p>'+
+    p('N '+r.s.n+' · V '+r.s.v+' · T '+r.s.t+' · m '+r.s.m+' · '+t('Time','Tiempo')+' '+fmt(r.seconds))+
+    '<dl>'+row(t('End hits','Choques'),r.hits)+row(t('Measured','Medida'),fmt(r.observed,4))+row(t('Predicted','Prevista'),fmt(r.pressure,4))+'</dl>'+
+    '<div class="actions">'+btn('compare:'+i,t('Compare','Comparar'),'',pressed(comparison?.includes(i)))+btn('recall:'+i,t('Reopen','Reabrir'))+
+     btn('discard:'+i,t('Remove','Quitar'),'text',arialabel(t('Remove reading ','Quitar medida ')+(i+1)))+'</div></li>').join('');
+  return '<section class="card log"><div class="line"><h2 tabindex="-1" id="log">'+t('My readings','Mis medidas')+'</h2><span class="badge">'+saved.length+' / 24</span></div>'+
+    p(saved.length?t('Choose Compare on two readings. Reopen one to repeat it.','Elige Comparar en dos medidas. Reabre una para repetirla.'):t('Set a time and choose Keep reading to put the results here.','Elige una duración y pulsa Guardar medida para ver los resultados aquí.'))+
+    (comparison?.length===1?'<p class="callout">'+t('First choice','Primera medida')+' · '+(comparison[0]+1)+' · '+t('Choose a second reading.','Elige otra medida.')+'</p>':'')+
+    compared+(saved.length?'<ol class="trials">'+cards+'</ol>':'')+'<div class="actions">'+btn('exportCSV',t('Download readings · CSV','Descargar medidas · CSV'),'',disable(!saved.length))+
+    btn('printData',t('Print readings','Imprimir medidas'),'',disable(!saved.length))+btn('sheet',t('Print blank experiment','Imprimir ficha en blanco'),'text')+'</div></section>'
+ }
+ function experiment(){
+  return top(t('Particle lab · Experiment','Laboratorio de partículas · Experimento'),t('A gas under pressure','Un gas a presión'),t('What pushes against each end wall?','¿Qué empuja cada pared de los extremos?'),
+    '<div class="actions">'+btn('jumpLog',t('My readings','Mis medidas')+' · '+book.trials.length)+btn('goSweep',t('Predict a trend','Predecir tendencia'))+'</div>')+
+   '<div class="notebook experiment">'+chamber()+runSettings()+'</div>'+
+   '<div class="twins"><section class="card charts"><p class="micro">'+t('Measured from collisions','Medición por choques')+'</p><h2 id="chart" tabindex="-1">'+t('Does time matter?','¿Importa el tiempo?')+'</h2><div id="report"></div></section>'+theoryGraph()+'</div>'+notebook()
+ }
+ function loadSetup(s,ticks=0,record=true){
+  if(!G.valid(s))return;
+  const previous=lab;
+  if(record)historyLog=[...historyLog.slice(-23),{s:previous.world.state,ticks:previous.ticks}];
+  lab=newView(s,ticks);
+  for(const k of ['yaw','pitch','speed','trail'])lab[k]=previous[k];
+  lab.tracked=Math.min(previous.tracked,s.n-1);
+  book={...book,work:G.encode(s)};room=false;page='build'
+ }
+ function modal(title,body){
+  pause();
+  $('dialogContent').innerHTML='<h2 id="dialogTitle" tabindex="-1">'+esc(title)+'</h2>'+body+'<div class="actions">'+btn('close',t('Close','Cerrar'),'text')+'</div>';
+  if(!$('pop').open)$('pop').showModal();
+  $('pop').scrollTop=0;focus('dialogTitle',false)
+ }
+ function how(){
+  const information=p(t('A gas is made of tiny moving particles. Imagine following one with the ring. When a dot bounces off an end, its motion along the box reverses. The wall gets a push.','Un gas está hecho de partículas diminutas en movimiento. Sigue una con el anillo. Cuando rebota en un extremo, se invierte su movimiento a lo largo de la caja. La pared recibe un empuje.'))+
+   p(t('Compare A and B at the stated times. Play follows one setup. It does not heat the gas or slide a wall. Changing a setting starts a new state.','Compara A y B en los tiempos indicados. La animación muestra un solo estado. No calienta el gas ni desliza una pared. Al cambiar un ajuste comienza otro estado.'))+
+   more(t('Units and assumptions','Unidades y supuestos'),
+    p(t('These are model units. They are not degrees Celsius, pascals, seconds or equipment settings. The gas is ideal. Each dot marks a point in three dimensions. Dot size is for visibility. Dots can cross and overlap.','Se usan unidades del modelo. No son grados Celsius, pascales, segundos ni ajustes de equipo. El gas es ideal. Cada punto indica una posición en tres dimensiones. El tamaño facilita la lectura. Los puntos se pueden cruzar y superponer.'))+
+    p(t('The box is V/2 long, 1.6 high and 1.25 deep. Particles move at constant velocity between perfectly elastic wall collisions. There is no gravity, attraction, condensation or collision between particles. A new starting pattern changes initial positions and directions. It also changes the distribution of speeds.','La caja mide V/2 de largo, 1,6 de alto y 1,25 de fondo. Las partículas se mueven a velocidad constante entre rebotes perfectamente elásticos. No hay gravedad, atracción, condensación ni choques entre partículas. Un nuevo patrón cambia posiciones y direcciones iniciales y la distribución de las rapideces.'))+
+    p(t('The generator sets the mean squared velocity along each axis to T/m. These are prepared samples. The model does not simulate thermalization. Small samples need not have the full equilibrium speed distribution.','El generador fija la media de los cuadrados de cada componente de velocidad en T/m. Las muestras se preparan así. El modelo no simula la termalización. Una muestra pequeña puede diferir de la distribución de rapidez en equilibrio.')))+
+   more(t('From hits to pressure','De los choques a la presión'),
+    p(t('Pressure is normal force per area. Add the normal impulse magnitudes at the left and right ends, then divide by their combined area and the time observed. A hit count alone misses how hard each particle pushes.','La presión es la fuerza normal por unidad de área. Suma las magnitudes del impulso normal en los extremos izquierdo y derecho. Divide por el área total de ambos y el tiempo observado. El recuento de choques no indica por sí solo cuánto empujan las partículas.'))+
+    p(t('Try N = 12, V = 4, T = 2. The long-run prediction is 12 × 2 / 4 = 6. A short reading can be zero when there are no end hits. Try times 0.1, 10 and 100.','Prueba N = 12, V = 4 y T = 2. La predicción a largo plazo es 12 × 2 / 4 = 6. En un intervalo corto sin choques en los extremos la medida puede ser cero. Prueba los tiempos 0,1, 10 y 100.')))+
+   more(t('Symbols and motion energy','Símbolos y energía de movimiento'),
+    p(t('N counts particles. V is volume. T is absolute temperature in model units. m is one particle’s mass. Lowercase t is time. Choose units with the Boltzmann constant equal to 1. Predicted pressure is P = NT/V.','N cuenta partículas. V es volumen. T es temperatura absoluta en unidades del modelo. m es la masa de una partícula. La t minúscula es tiempo. Se eligen unidades con la constante de Boltzmann igual a 1. La presión prevista es P = NT/V.'))+
+    p(t('Root mean square speed is the square root of the mean of squared speeds. It is √(3T/m) here. The mean translational kinetic energy is 3T/2. Every bounce reverses one velocity component and keeps the speed.','La rapidez cuadrática media es la raíz cuadrada del promedio de las rapideces al cuadrado. Aquí vale √(3T/m). La energía cinética media de traslación es 3T/2. Cada rebote invierte una componente de velocidad y conserva la rapidez.')))+
+   more(t('Sources and further reading','Fuentes y otras lecturas'),p(t('Optional background for adults. The simulation and tasks are original.','Lecturas opcionales para personas adultas. La simulación y las tareas son originales.'))+
+    '<ul>'+REFERENCES.map(([title,link])=>'<li lang="en">'+esc(title)+'<p class="mono">'+esc(link)+'</p></li>').join('')+'</ul>');
+  modal(t('How a gas pushes','Cómo empuja un gas'),information)
+ }
+ function tally(){
+  tallied=new Set();
+  const text=t('Touch each dot once. A number shows the order you counted. Touch a marked dot again to remove that mark.','Toca cada punto una vez. Un número indica el orden. Vuelve a tocar un punto marcado para quitar la marca.');
+  const dots=view().world.particles.map(obj=>btn('dot:'+obj.i,'<span aria-hidden="true"></span>','tallyDot',pressed(false)+' '+arialabel(t('Dot ','Punto ')+(obj.i+1)))).join('');
+  modal(t('Spread out the dots','Separa los puntos'),p(text)+'<div class="tallyTray">'+dots+'</div><p role="status" id="tallyState"></p>'+btn('unmark',t('Clear marks','Quitar marcas'),'text'));paintTally()
+ }
+ function paintTally(){
+  const order=[...tallied];
+  for(const b of document.querySelectorAll('.tallyDot')){
+   const i=+b.dataset.go.slice(4),pos=order.indexOf(i),yes=pos>=0;
+   b.setAttribute('aria-pressed',String(yes));
+   b.setAttribute('aria-label',t('Dot ','Punto ')+(i+1)+(yes?t(', counted ', ', marcado ')+(pos+1):''));
+   b.querySelector('span').textContent=yes?pos+1:''
+  }
+  $('tallyState').textContent=t('Counted ','Marcados ')+order.length+(order.length===view().world.state.n?t(' · You found all of them.',' · Los encontraste todos.'):'')
+ }
+ function inspect(){
+  pause();
+  const body=p(t('The marked particle has a ring. Positions are x, y, z. End hits count only the two ends of the long axis, x.','La partícula marcada lleva un anillo. Posiciones x, y, z. Los choques cuentan solo los dos extremos del eje x.'))+
+   '<ol class="positionList">'+shownSample.points.map(p=>'<li><strong>'+p.pos.map(v=>fmt(v)).join(' | ')+'</strong> · '+t('Speed','Rapidez')+' '+fmt(Math.hypot(...p.velocity))+' · '+t('End hits','Choques')+' '+p.hits[0]+(p.i===view().tracked?t(' · Ring',' · Anillo'):'')+'</li>').join('')+'</ol>';
+  modal(t('All particles','Todas las partículas')+' · '+shownSample.points.length,body)
+ }
+ function save(name,type,data){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));
+  a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ function share(){
+  const custom=page==='build',code=custom?G.encode(lab.world.state):active().task.code;
+  const item=(id,name,value,copy)=>'<p><label for="'+id+'">'+name+'</label></p><textarea rows="'+(id==='shortCode'?1:3)+'" id="'+id+'" readonly>'+value+'</textarea>'+btn('copy:'+id,copy,id==='shortCode'?'primary':'');
+  modal(t('Send a fresh start','Comparte un comienzo nuevo'),
+    p(custom?t('This shares the five model settings only. It starts at time zero.','Solo se comparten los cinco ajustes del modelo. Comienza en el instante cero.'):t('This code gives someone the same blank investigation.','El código abre la misma investigación sin completar.'))+
+    p(t('Predictions, readings and progress stay out of the code.','El código no incluye predicciones, medidas ni progreso.'))+
+    item('shortCode',t('Code · also works offline','Código · también sin conexión'),code,t('Copy code','Copiar código'))+
+    item('webCode',t('Web link','Enlace'),host+'#'+(lang?'es/':'')+code,t('Copy link','Copiar enlace'))+
+    '<p id="copyStatus" role="status"></p>'+p(t('Use Open a code to preview it on another device.','Usa Abrir un código para verlo en otro dispositivo.')))
+ }
+ async function copy(id){
+  const f=$(id),status=$('copyStatus');f.focus();f.select();
+  try{await navigator.clipboard.writeText(f.value);status.textContent=t('Copied.','Copiado.')}
+  catch{status.textContent=t('Selected. Use Copy or Ctrl+C / Cmd+C.','Texto seleccionado. Usa Copiar o Ctrl+C / Cmd+C.')}
+ }
+ function openPanel(error=false){
+  pending=null;
+  modal(t('Open a code','Abrir un código'),p(t('Use an AIR investigation, AIR1 setup or Particle lab link.','Usa una investigación AIR, un modelo AIR1 o un enlace al laboratorio.'))+
+   '<label for="entry">'+t('Code or link','Código o enlace')+'</label><textarea rows="3" id="entry" autocomplete="off" spellcheck="false" maxlength="230" aria-describedby="failure"></textarea>'+
+   '<p class="error" id="failure" role="alert">'+(error?t('That code could not be read. Your work is unchanged.','No se pudo leer el código. Tu trabajo sigue igual.'):'')+'</p>'+btn('preview',t('Preview','Vista previa'),'primary'));
+  focus('entry',false)
+ }
+ function confirm(job,title,explanation,action){
+  pending=job;modal(title,explanation+'<div class="actions">'+btn('close',t('Cancel','Cancelar'))+btn('apply',action,'primary')+'</div>')
+ }
+ function preview(raw){
+  if(typeof raw!=='string'||raw.length>230){openPanel(true);return}
+  let val=raw.trim();
+  for(const prefix of [host+'#es/',host+'#'])if(val.startsWith(prefix)){val=val.slice(prefix.length);break}
+  const spec=G.decode(val),task=A.parse(val);
+  if(!spec&&!task){openPanel(true);return}
+  const a=task?A.make(task.i,task.form):null;
+  confirm(spec?{kind:'setup',s:spec}:{kind:'task',code:a.code},
+   spec?t('New experiment','Nuevo experimento'):a.title[lang],p(codeText(spec?G.encode(spec):a.code))+
+   (spec?infoBlock(spec)+p(t('Open at time zero. Undo can restore your last setup.','Empieza en el instante cero. Deshacer recupera los últimos ajustes.')):p(A.caption(a,lang).question)+
+    p(t('Begin a fresh attempt. The practice record in this tab stays in place.','Comienza un intento nuevo. Se mantiene el registro de práctica de la pestaña.'))),t('Open','Abrir'))
+ }
+ function personal(){
+  pending=null;
+  const solo=book.marks.filter(p=>p[1]===2).length,helped=book.marks.filter(p=>p[1]===1).length;
+  const numbers='<dl>'+row(t('Independent versions','Versiones sin ayuda'),solo)+row(t('Solved with support','Con ayuda'),helped)+row(t('Readings kept','Medidas guardadas'),book.trials.length)+'</dl>';
+  const levels=A.band.map((b,i)=>row(b[lang],P.evidence(book,i).filter(x=>x>0).length+' / 5')).join('');
+  modal(t('Private work','Trabajo privado'),p(t('Only in this tab until you reload or close. Save a private file to continue later.','Solo en esta pestaña hasta que la recargues o cierres. Guarda un archivo privado para continuar después.'))+
+    numbers+more(t('Different investigations solved by level','Investigaciones distintas por nivel'),'<dl>'+levels+'</dl>')+
+    p(t('Your file contains the current activity code, practice record, experiment setup and kept readings. It leaves out guesses and the live clock. Keep the file private.','El archivo guarda el código de la tarea, la práctica, los ajustes y las medidas guardadas. Omite predicciones y el reloj actual. Mantenlo en privado.'))+
+    '<div class="actions">'+btn('save',t('Save private file','Guardar archivo privado'),'primary')+'<label class="file">'+t('Open private file','Abrir archivo privado')+'<input type="file" id="upload" accept=".json,application/json"></label></div>'+
+    '<p id="importMsg" role="status"></p><hr><div class="actions">'+btn('open',t('Open a code','Abrir un código'))+btn('clear',t('Clear this tab','Vaciar esta pestaña'),'text')+'</div>')
+ }
+ async function upload(field){
+  const file=field.files[0],current=book;if(!file)return;
+  let record;
+  try{if(file.size<=12000)record=P.parse(await file.text())}catch{}
+  if(!field.isConnected||!$('pop').open||field.files[0]!==file||current!==book)return;
+  if(!record){field.value='';$('importMsg').textContent=t('Not a valid Particle lab record. No change.','No es un registro válido del laboratorio de partículas. No hubo cambios.');return}
+  confirm({kind:'restore',record},t('Review private file','Revisa el archivo privado'),
+    p(codeText(record.current)+' · '+record.trials.length+t(' readings',' medidas')+' · '+record.marks.length+t(' practice entries',' registros de práctica'))+
+    p(t('Replaces your current practice, kept readings and experiment in this tab. Save the current work first if needed.','Sustituye la práctica actual, las medidas y el experimento de esta pestaña. Guarda primero tu trabajo si lo necesitas.')),t('Replace my work','Sustituir mi trabajo'))
+ }
+ function approve(){
+  const job=pending;if(!job)return;
+  pending=null;$('pop').close();
+  if(job.kind==='task')loadTask(job.code);
+  else if(job.kind==='setup')loadSetup(job.s);
+  else if(job.kind==='discard'){
+   book={...book,trials:book.trials.filter((_,i)=>i!==job.i)};comparison=null;render('log');return
+  }else{
+   book=job.kind==='restore'?job.record:P.start();
+   historyLog=[];comparison=null;curve='v';plot='pressure';logTime=true;tallied.clear();challenge=lesson();session=lesson();lab=newView(G.decode(book.work));
+   loadTask(book.current);setLocale()
+  }
+  render('heading')
+ }
+ function setLocale(){
+  const key=lang?'#es':'';
+  if(location.hash!==key)try{history.replaceState(null,'',location.href.split('#')[0]+key)}catch{location.hash=key}
+ }
+ function route(){
+  const text=location.hash.slice(1);if(!text||text==='main')return;
+  if(text==='es'||text.startsWith('es/')){lang=1;language();render()}
+  if(text!=='es')preview(text.startsWith('es/')?text.slice(3):text)
+ }
+ function idle(){
+  $('printout').innerHTML='<h2>EdTech · '+t('Particle lab','Laboratorio de partículas')+'</h2>'+
+   p(t('Choose Print task for a blank investigation or use the student cards in the offline kit.','Elige Imprimir reto para obtener una investigación en blanco o usa las fichas del paquete sin conexión.'))
+ }
+ function handoutFacts(q){
+  if(q.band<2)return '';
+  const a=G.experiment(q.a,q.ta),b=G.experiment(q.b,q.tb);
+  const formulas=p(t('N particles · volume V · absolute temperature T · mass per particle m','N partículas · volumen V · temperatura absoluta T · masa individual m'))+
+   p(t('P = NT/V · RMS speed = √(3T/m) · mean energy = 3T/2','P = NT/V · rapidez cuadrática media = √(3T/m) · energía media = 3T/2'));
+  if([21,22].includes(q.i))return formulas+p(t('Impulse magnitude sum J','Suma de magnitudes de impulso J')+' · A ≈ '+fmt(a.impulse,4)+' · B ≈ '+fmt(b.impulse,4)+' · '+t('Measured pressure','Presión medida')+' = J / (4t)');
+  if(q.i===23)return formulas+p(t('Error bound = K/t for the same positive number K in both boxes.','Cota de error = K/t con la misma constante positiva K en ambas cajas.'));
+  if(q.i===24)return formulas+p(t('End hits','Choques en los extremos')+' · A = '+a.left+' + '+a.right+' · B = '+b.left+' + '+b.right);
+  return formulas
+ }
+ function paper(mode){
+  const key=mode==='key',data=mode==='printData',build=page==='build';
+  if((key&&(page!=='teach'||room))||(data&&(!build||!book.trials.length)))return;
+  const title=key?t('Teaching notes','Notas docentes'):data?t('Selected readings','Medidas seleccionadas'):t('Student page','Ficha de trabajo');
+  const heading='<h2>EdTech · '+t('Particle lab','Laboratorio de partículas')+' / '+title+'</h2>';
+  const lines=(n)=>'<div class="blank">'+'<p></p>'.repeat(n)+'</div>';
+  const intro=p(t('These numbers use model units. The gas is ideal. Each particle moves in three dimensions and bounces off fixed walls.','Los números usan unidades del modelo. El gas es ideal. Cada partícula se mueve en tres dimensiones y rebota en paredes fijas.'));
+  let sheet;
+  if(data){
+   const rows=P.observations(book.trials.length?book:P.start());
+   sheet='<p>'+t('Only the readings selected for this printout are included.','Solo se incluyen las medidas elegidas para esta impresión.')+'</p>'+
+    rows.map((r,i)=>'<section class="printedRun"><h3>'+(i+1)+' · '+G.encode(r.s)+'</h3>'+
+      p('N '+r.s.n+' · V '+r.s.v+' · T '+r.s.t+' · m '+r.s.m+' · '+t('Pattern','Patrón')+' '+r.s.seed+' · t '+fmt(r.seconds))+
+      p(t('End hits','Choques en extremos')+' '+r.hits+' · '+t('Impulse','Impulso')+' '+fmt(r.impulse,4)+' · '+t('Measured P','P medida')+' '+fmt(r.observed,5)+' · '+t('Predicted P','P prevista')+' '+fmt(r.pressure,5))+'</section>').join('')
+  }else if(build){
+   sheet='<h3>'+t('Does taking more time help?','¿Ayuda medir durante más tiempo?')+'</h3>'+p(codeText(G.encode(lab.world.state)))+infoBlock(lab.world.state)+
+    p(t('Keep every setting fixed. Predict the pressure. Measure from the same start at times 0.1, 1, 10 and 100. Record the number of end hits and the measured pressure each time.','Mantén fijos todos los ajustes. Predice la presión. Desde el mismo inicio, mide a los tiempos 0,1, 1, 10 y 100. Anota el recuento de choques en los extremos y la presión medida.'))+lines(5)+
+    '<h3>'+t('Which sample came closest? Could a different start change your answer?','¿Qué medida se acercó más? ¿Otra posición inicial cambiaría la respuesta?')+'</h3>'+lines(3)
+  }else{
+   const a=active().task,x=A.caption(a,lang);
+   sheet=p(codeText(a.code))+'<h3>'+x.label+'</h3>'+p(t('Box A','Caja A')+' · '+t('Time','Tiempo')+' '+fmt(G.seconds(a.ta)))+infoBlock(a.a)+
+    p(t('Box B','Caja B')+' · '+t('Time','Tiempo')+' '+fmt(G.seconds(a.tb)))+infoBlock(a.b)+
+    p(t('Starting pattern','Patrón inicial')+' '+a.a.seed)+handoutFacts(a)+'<h3>'+x.question+'</h3><p>'+x.options.map(z=>z[1]).join(' / ')+'</p>'+
+    (key?comparisonBars(a)+p(x.why)+p(x.hint)+p(x.extend):lines(2)+'<h3>'+t('What did you count, see or calculate?','¿Qué contaste, viste o calculaste?')+'</h3>'+lines(3))
+  }
+  $('printout').innerHTML=heading+intro+sheet;
+  try{window.print()}finally{idle()}
+ }
+ function render(target=null,scroll=true){
+  live=false;cancelAnimationFrame(request);lastFrame=0;fraction=0;dragging=null;
+  for(const id of ['play','build','teach']){
+   if(id===page)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')
+  }
+  $('personal').hidden=page==='teach';$('main').innerHTML=page==='build'?experiment():guide();
+  wire();if(target)focus(target,scroll)
+ }
+ function leftTrial(){
+  const s=active(),q=s.task;
+  if(s.which===0)return [q.a,q.ta];
+  return [q.b,q.tb]
+ }
+ function useCurrent(){
+  const s=challenge;
+  loadSetup(s.view.world.state,s.ran?s.view.ticks:0);
+  render('heading')
+ }
+ function press(go){
+  const [action,k]=go.split(':'),v=view(),s=active(),a=s.task;
+  switch(action){
+   case 'lang':lang=1-lang;setLocale();language();render('lang',false);return;
+   case 'play':case 'build':case 'teach':page=action;room=false;render('heading');return;
+   case 'task':loadTask(A.code(+k),page);render('heading');return;
+   case 'show':room=true;session.which=0;session.view=newView(a.a);render('heading');return;
+   case 'leave':room=false;render('heading');return;
+   case 'variation':loadTask(A.code(a.i,(a.form+1)%4),page,s.back);render('heading');return;
+   case 'look':case 'watch':focus('chamberLabel');return;
+   case 'jump':focus(s.ran?'result':'prediction');return;
+   case 'guess':s.prediction=k;render('@'+go,false);return;
+   case 'clue':s.hint=!s.hint;book=P.mark(book,a.code,0);render(s.hint?'help':'@clue',false);return;
+   case 'reveal':
+    if(!s.prediction||s.ran)return;
+    s.ran=true;if(a.correct!==s.prediction)book=P.mark(book,a.code,0);
+    changeSide(1);render('result',false);return;
+   case 'explain':
+    s.reason=+k;s.done=s.reason===a.best;
+    book=P.mark(book,a.code,s.done?2:0);render(s.done?'reflection':'tryAgain',false);return;
+   case 'review':focus('result');return;
+   case 'simpler':loadTask(A.code(Math.max(0,a.i-1),(a.form+1)%4),'play',s.back||a.code);render('heading');return;
+   case 'back':if(s.back)loadTask(s.back);render('heading');return;
+   case 'recommend':{
+    const nav=P.recommend(book,a.code);
+    if(nav.id){loadTask(nav.id);render('heading')}else useCurrent();
+    return
+   }
+   case 'labCopy':useCurrent();return;
+   case 'side':changeSide(+k);render('@'+go,false);return;
+   case 'endpoint':pause();v.ticks=leftTrial()[1];draw();msg($('tracking').textContent);return;
+   case 'run':run();return;
+   case 'stepTime':case 'rewind':case 'time':
+    pause();v.ticks=action==='rewind'?0:action==='stepTime'?Math.min(G.maxTick,v.ticks+10):+k;
+    draw();msg(t('Time ','Tiempo ')+fmt(v.ticks/100)+' · '+(page==='build'?t('Measured pressure ','Presión medida ')+fmt(shownSample.observed):$('tracking').textContent));
+    return;
+   case 'turnL':case 'turnR':v.yaw+=action==='turnL'?-.34:.34;draw();return;
+   case 'front':case 'homeView':
+    v.yaw=action==='front'?0:-.43;v.pitch=action==='front'?0:-.23;draw();return;
+   case 'trace':v.trail=!v.trail;get(go).setAttribute('aria-pressed',String(v.trail));draw();return;
+   case 'slower':
+    v.speed=v.speed===6?25:6;get(go).textContent=v.speed===25?t('Slower','Más lento'):t('Normal speed','Rapidez normal');
+    get(go).setAttribute('aria-pressed',String(v.speed===6));return;
+   case 'inspect':inspect();return;
+   case 'tally':tally();return;
+   case 'dot':if(tallied.has(+k))tallied.delete(+k);else tallied.add(+k);paintTally();return;
+   case 'unmark':tallied.clear();paintTally();return;
+   case 'spacing':logTime=!logTime;reportKey='';report();focus('@spacing',false);return;
+   case 'undo':{
+    const old=historyLog.pop();if(old)loadSetup(old.s,old.ticks,false);
+    render(historyLog.length?'@undo':'adjust',false);return
+   }
+   case 'reset':loadSetup(G.start());render('@reset',false);return;
+   case 'chart':pause();focus('chart');return;
+   case 'goSweep':focus('horiz');return;
+   case 'jumpLog':focus('log');return;
+   case 'keep':
+    pause();if(!lab.ticks||book.trials.length>=24)return;
+    book=P.collect(book,lab.world.state,lab.ticks);render(book.trials.length===24?'log':'@keep',false);msg($('keepCount').textContent);return;
+   case 'recall':{
+    const [code,ticks]=book.trials[+k];loadSetup(G.decode(code),ticks);render('chamberLabel');return
+   }
+   case 'compare':
+    if(!comparison||comparison.length===2)comparison=[+k];else if(comparison[0]===+k)comparison=null;else comparison.push(+k);
+    render(comparison?.length===2?'log':'@'+go,false);
+    if(comparison?.length===1)msg(t('Choose another reading.','Elige otra medida.'));return;
+   case 'endCompare':comparison=null;render('log',false);return;
+   case 'discard':confirm({kind:'discard',i:+k},t('Remove reading ','Quitar medida ')+(+k+1)+'?',p(t('Only this reading will be removed.','Solo se quitará esta medida.')),t('Remove','Quitar'));return;
+   case 'save':if(P.parse(JSON.stringify(book)))save(t('Particle-practice.json','Practica-particulas.json'),'application/json',JSON.stringify(book));return;
+   case 'exportCSV':{
+    const csv=G.csv(P.observations(book));if(csv)save(t('Particle-readings.csv','Medidas-particulas.csv'),'text/csv;charset=utf-8',csv);return
+   }
+   case 'printData':
+    confirm({kind:'print'},t('Print all kept readings?','¿Imprimir todas las medidas?'),p(book.trials.length+t(' readings. No practice record will be printed.',' medidas. Se omite el registro de práctica.')),t('Print readings','Imprimir medidas'));return;
+   case 'sheet':case 'key':paper(action);return;
+   case 'personal':personal();return;
+   case 'open':openPanel();return;
+   case 'preview':preview($('entry').value);return;
+   case 'copy':copy(k);return;
+   case 'share':share();return;
+   case 'how':how();return;
+   case 'apply':
+    if(pending?.kind==='print'){pending=null;$('pop').close();paper('printData')}else approve();
+    return;
+   case 'close':$('pop').close();return;
+   case 'clear':
+    confirm({kind:'clear'},t('Clear this tab?','¿Vaciar esta pestaña?'),
+     p(t('Erase attempts, experiment, kept readings, undo history and comparison. Files already saved on the device will remain.','Se borran intentos, experimento, medidas, historial y comparación. Se conservan los archivos ya guardados en el dispositivo.')),t('Clear this tab','Vaciar esta pestaña'));return
+  }
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');if(!b||b.disabled||($('pop').open&&!$('pop').contains(b)))return;
+  press(b.dataset.go)
+ });
+ document.addEventListener('change',e=>{
+  const el=e.target,{id,value}=el;
+  if(id.startsWith('cond-')){
+   const s=G.update(lab.world.state,{[id.slice(5)]:+value});if(s){loadSetup(s);render(id,false);msg(t('Time zero. Predicted pressure ','Instante cero. Presión prevista ')+fmt(lab.world.expected.pressure))}return
+  }
+  switch(id){
+   case 'level':loadTask(A.code(+value*5),page);render(id,false);msg($('heading').textContent);return;
+   case 'track':view().tracked=+value-1;el.previousElementSibling.textContent=value;pause();msg($('tracking').textContent);return;
+   case 'horiz':case 'vert':if(id==='horiz')curve=value;else plot=value;render(id,false);return;
+   case 'upload':upload(el);return
+  }
+ });
+ $('pop').addEventListener('close',()=>{if(!printDialog&&!$('pop').open){pending=null;tallied.clear();$('dialogContent').innerHTML='<h2 id="dialogTitle">EdTech</h2>'}});
+ window.addEventListener('hashchange',route);
+ window.addEventListener('resize',draw);
+ // Suspend the modal while printing. Otherwise it makes even the paper sheet
+ // inert, and a browser may omit the PDF's accessibility tags.
+ let printDialog=null;
+ window.addEventListener('beforeprint',()=>{
+  const node=$('pop');
+  if(node.open){printDialog={focus:document.activeElement,offset:node.scrollTop};node.close()}
+ });
+ window.addEventListener('afterprint',()=>{
+  idle();
+  const last=printDialog,node=$('pop');printDialog=null;
+  if(last&&!node.open&&last.focus?.isConnected){
+   node.showModal();node.scrollTop=last.offset;last.focus.focus({preventScroll:true})
+  }
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&live)pause()});
+ language();render();route()
+})();
+
+</script>
+</body></html>

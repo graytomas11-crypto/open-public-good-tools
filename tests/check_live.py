@@ -9,7 +9,7 @@ import hashlib
 import sys
 
 from validate_suite import kit_url, LEARN, lesson_kits, STUDIO_FILE, STUDIO_PAGE
-from validate_suite import QUICK_KIT, QUICK_HASH, application_parts, quick_problems
+from validate_suite import lab_downloads, QUICK_KIT, QUICK_HASH, application_parts, quick_problems
 from validate_suite import ARCHIVE, REPO, ROOT, SITE, REQUIRED, PRINT_FILES, EDTECH_KITS, check_edtech_kit
 
 
@@ -32,6 +32,7 @@ def public_files():
     paths.add("edtech/checksums.txt")
     paths.update(f.relative_to(ROOT).as_posix() for f in (QUICK_KIT, QUICK_HASH))
     paths.update(f.relative_to(ROOT).as_posix() for f in LEARN.rglob("*.pdf"))
+    paths.update(f.relative_to(ROOT).as_posix() for f in lab_downloads())
     return sorted(paths)
 
 

@@ -2,6 +2,24 @@
 
 [Use the tools](https://graytomas11-crypto.github.io/open-public-good-tools/) · [Get the ZIP](https://github.com/graytomas11-crypto/open-public-good-tools/archive/refs/heads/main.zip) · [Read the source](https://github.com/graytomas11-crypto/open-public-good-tools) · [Preview image](https://graytomas11-crypto.github.io/open-public-good-tools/assets/preview.png)
 
+## EdTech for families
+
+[Start a plan](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html) · [Crear un plan](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html#es) · [Family starter PDF](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Family-start.pdf) · [Inicio en familia PDF](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Inicio-en-familia.pdf)
+
+> Pick one question to try together. Can a small push lift a box? What does a word predictor do with a new example? Follow one activity or try a four-week project. You can change levels at any point. The free Learning desk works without an account.
+
+> Elijan una pregunta. ¿Un empujón pequeño puede elevar una caja? ¿Qué hace un modelo con un ejemplo nuevo? Prueben una actividad o un proyecto de cuatro semanas. Pueden cambiar el nivel en cualquier momento. La Mesa de aprendizaje es gratis y no requiere cuenta.
+
+For a library table or homeschool group, print the one-page starter above. It includes an activity that needs only paper. Share a clean [offline kit](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Learning-desk.zip) or a project code. Keep each learner’s backup and personal summary private.
+
+Para una biblioteca o un grupo de aprendizaje en casa, imprime la hoja de inicio. Incluye una actividad que solo requiere papel. Comparte el [paquete original](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Learning-desk.zip) o un código. Protege las copias y los resúmenes personales.
+
+- [Machines · first look](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html#F1.MAKE.1) · [Máquinas · primer vistazo](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html#es/F1.MAKE.1)
+- [Data · compare predictions](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html#F1.DATA.3) · [Datos · compara predicciones](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html#es/F1.DATA.3)
+- [Advanced physics](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html#F1.PHYS.5) · [Física avanzada](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html#es/F1.PHYS.5)
+
+## Seven classroom and community tools
+
 **Short listing**
 
 > Seven free tools for classrooms and community groups. Make a worksheet, quiz or exit ticket. Explore STEM, rewrite a notice, compare translations, check a grant budget or summarize a survey. Save any tool as one file and use it offline.

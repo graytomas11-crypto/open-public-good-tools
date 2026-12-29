@@ -301,6 +301,93 @@ def application_parts(data):
     return parts
 
 
+# Each single-page lab kit has a fixed allowlist. Check contents without extracting user-supplied paths.
+LAB_KITS = (
+    ("particles", "Particle-lab", ("Particle-cards.pdf", "Particulas.pdf", "Particle-guide.pdf", "Particulas-guia.pdf")),
+    ("word-lab", "Word-lab", ("Word-cards.pdf", "Tarjetas.pdf", "Word-guide.pdf", "Guia-docente.pdf")),
+)
+
+
+
+DESK = LEARN / "Start-here.html"
+DESK_ZIP = LEARN / "Learning-desk.zip"
+DESK_HASH = DESK_ZIP.with_suffix(".sha256")
+
+
+def desk_problems(package=None, checksum=None):
+    """Compare the combined offline kit with the exact three independent releases."""
+    import hashlib
+    problems = []
+    kit = package or DESK_ZIP
+    checksum = checksum or DESK_HASH
+    files = {"LICENSE": ROOT / "LICENSE", DESK.name: DESK}
+    for guide in ("Family-start.pdf", "Inicio-en-familia.pdf"):
+        files[guide] = LEARN / guide
+    for subdir, stem, booklets in LAB_KITS:
+        for name in (stem + ".html", *booklets):
+            files[subdir + "/" + name] = LEARN / subdir / name
+    studio = ["Home-learning.html", "Explore.html", "Family-guide.pdf", "Guia-familiar.pdf"]
+    try:
+        line = hashlib.sha256(kit.read_bytes()).hexdigest() + "  " + DESK_ZIP.name + "\n"
+        if checksum.read_text(encoding="utf-8") != line:
+            problems.append("incorrect learning desk hash")
+        with ZipFile(kit) as z, ZipFile(QUICK_KIT) as small:
+            expected = list(files) + ["studio/" + key for key in studio] + ["Open-first.txt"]
+            if sorted(expected) != sorted(z.namelist()):
+                return problems + ["unexpected learning desk files"]
+            for f, path in files.items():
+                if z.getinfo(f).file_size != path.stat().st_size or z.read(f) != path.read_bytes():
+                    problems.append("learning desk differs from " + f)
+            for f in studio:
+                key = "studio/" + f
+                if (z.getinfo(key).file_size > 8 * 1024 * 1024 or
+                        z.getinfo(key).file_size != small.getinfo(f).file_size or z.read(key) != small.read(f)):
+                    problems.append("learning desk differs from " + key)
+            if z.getinfo("Open-first.txt").file_size > 16384:
+                problems.append("oversized learning desk introduction")
+            else:
+                guide = z.read("Open-first.txt").decode("utf-8")
+                if not all(s in guide for s in ("Start-here.html", "LICENSE", "Español", "JSON", "private", "privado")):
+                    problems.append("incomplete learning desk introduction")
+    except (OSError, BadZipFile, UnicodeError, KeyError, RuntimeError) as error:
+        problems.append("learning desk check failed " + str(error))
+    return problems
+
+
+def lab_downloads():
+    yield DESK_ZIP
+    yield DESK_HASH
+    for subdir, stem, _ in LAB_KITS:
+        for suffix in (".zip", ".sha256"):
+            yield LEARN / subdir / (stem + suffix)
+
+
+def lab_problems(folder, stem, papers, package=None, checksum=None):
+    import hashlib
+    folder = LEARN / folder
+    kit = package or folder / (stem + ".zip")
+    checksum = checksum or folder / (stem + ".sha256")
+    problems = []
+    try:
+        expected = hashlib.sha256(kit.read_bytes()).hexdigest() + "  " + stem + ".zip\n"
+        if checksum.read_text(encoding="utf-8") != expected:
+            problems.append("wrong lab kit hash")
+        files = [ROOT / "LICENSE", folder / (stem + ".html")] + [folder / p for p in papers]
+        with ZipFile(kit) as z:
+            if sorted(z.namelist()) != sorted([f.name for f in files] + ["Open-first.txt"]):
+                return problems + ["unexpected lab kit contents"]
+            for f in files:
+                if z.getinfo(f.name).file_size != f.stat().st_size or z.read(f.name) != f.read_bytes():
+                    problems.append("lab kit differs from " + f.name)
+            if z.getinfo("Open-first.txt").file_size > 65536:
+                problems.append("oversized lab kit introduction")
+            else:
+                guide = z.read("Open-first.txt").decode("utf-8")
+                if any(f.name not in guide for f in files):
+                    problems.append("incomplete lab kit introduction")
+    except (OSError, BadZipFile, UnicodeError, KeyError, RuntimeError) as error:
+        problems.append("lab kit check failed " + str(error))
+    return problems
 def quick_problems(kit_file=QUICK_KIT, checksum=QUICK_HASH):
     """Check the six-file lesson finder kit without executing its contents."""
     import hashlib
@@ -364,6 +451,9 @@ def check_public_files(pages):
         if b"/StructTreeRoot" not in data or b"/Marked true" not in data:
             problems.append(f"missing PDF structure tags: {name}")
     problems.extend(quick_problems())
+    problems.extend(desk_problems())
+    for subdir, stem, papers in LAB_KITS:
+        problems.extend(lab_problems(subdir, stem, papers))
     for name in EDTECH_KITS:
         problems.extend(check_edtech_kit(name, ROOT / name))
     library = ROOT / "edtech" / "Learn.html"
@@ -373,6 +463,16 @@ def check_public_files(pages):
         downloads = [url for url in pages[library].links if url.startswith(RELEASES)]
         if Counter(downloads) != Counter(kit_url(f) for f in lesson_kits()):
             problems.append("missing or duplicate library downloads")
+        for link in ("learn/Start-here.html", "learn/Start-here.html#es"):
+            if link not in pages[library].links:
+                problems.append(f"missing desk link {link}")
+        for file in lab_downloads():
+            if file.relative_to(library.parent).as_posix() not in pages[library].links:
+                problems.append(f"missing lab link {file.name}")
+        for subdir, stem, papers in LAB_KITS:
+            for item in (*papers, stem + ".html#es"):
+                if "learn/" + subdir + "/" + item not in pages[library].links:
+                    problems.append(f"missing lab resource {item}")
         for file in (FINDER, QUICK_KIT, QUICK_HASH):
             if file.relative_to(library.parent).as_posix() not in pages[library].links:
                 problems.append(f"missing quick kit link {file.name}")

@@ -16,6 +16,24 @@ Busca un tema, nivel, tiempo o código. Hay 120 actividades en español. Elige h
 
 The small ZIP opens with `Explore.html` and includes Studio. The full Studio 48 ZIP opens with `00-Start.html` and adds the print library. Both work after you extract the whole folder. Keep private progress backups separate.
 
+[Learning desk](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html) · [Mesa de aprendizaje](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html#es) · [Offline kit / Paquete sin conexión](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Learning-desk.zip) · [SHA-256](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Learning-desk.sha256)
+
+Choose a topic and a starting point. Explore nine four-week projects at five levels. Try [From a crank to a crane](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html#F1.MAKE.1). Mix up to five activities from Studio, Word lab and Particle lab in a plan. Share a plan code, keep personal files private and import optional practice summaries on your own device. Four temporary desks can be saved separately. Each activity keeps its own work. The desk does not automatically sync or replace original backups.
+
+Elige un tema y un nivel inicial. Explora nueve proyectos de cuatro semanas en cinco niveles. Prueba [De la manivela a la grúa](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/Start-here.html#es/F1.MAKE.1). Combina hasta cinco actividades de Studio y los laboratorios de palabras y partículas. Comparte el código del plan y protege tus archivos privados. Puedes importar resúmenes de práctica en tu dispositivo y guardar cuatro mesas temporales por separado. Conserva las copias originales.
+
+[Word lab](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/word-lab/Word-lab.html) · [Laboratorio de palabras](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/word-lab/Word-lab.html#es) · [Offline kit / Paquete sin conexión](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/word-lab/Word-lab.zip)
+
+Predict the next word in a tiny counting model. Move from pictures to fractions, copied data, context and testing. Solve 15 problems across five interests with four versions each. Build an experiment and share its code. Save a private practice file before leaving. The kit has separate student sheets and teaching notes.
+
+Predice la próxima palabra en un modelo de recuento. Empieza con dibujos o prueba dos modelos con datos nuevos. Hay 15 problemas, cinco temas y cuatro versiones por problema. Comparte el código del experimento y guarda tu práctica en privado. El paquete incluye fichas y notas docentes por separado.
+
+[Particle lab](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/particles/Particle-lab.html) · [Laboratorio de partículas](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/particles/Particle-lab.html#es) · [Offline kit / Paquete sin conexión](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/particles/Particle-lab.zip)
+
+Follow a particle in three dimensions. Start by counting, then measure wall hits, compare two runs and test the limits of the model. All 25 investigations have four versions. The kit includes 25 student pages and a separate teaching guide in both languages.
+
+Sigue una partícula en tres dimensiones. Empieza contando, mide los choques y compara dos pruebas. Cada una de las 25 investigaciones tiene cuatro versiones. El paquete incluye 25 fichas y una guía docente por separado en ambos idiomas.
+
 [Learning map](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#skills) · [Map room](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#maps) · [Sala de mapas](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#mapa) · [Hydraulic lift](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#lift) · [Elevador](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#elevador) · [Rain to roots](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#rain) · [Huerto](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#huerto)
 
 [Block city](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#blocks) · [Ciudad de bloques](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#bloques)

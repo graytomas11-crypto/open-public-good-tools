@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Word lab · Make and test a prediction · EdTech</title>
+<meta name="description" content="See how examples shape a word prediction, test it on new data and trace copied evidence. Free bilingual AI literacy activities from picture matching to model evaluation.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Word lab · Make and test a prediction · EdTech">
+<meta property="og:description" content="See how examples shape a word prediction, test it on new data and trace copied evidence. Free bilingual AI literacy activities from picture matching to model evaluation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/word-lab/Word-lab.html">
+<meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/preview.png">
+<meta property="og:image:alt" content="EdTech · Free learning tools">
+<style>*{box-sizing:border-box}
+:root{font:100%/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--paper:#fff;--fog:#f5f5f3;--light:#ebebe8;--rule:#d4d4d0;--ink:#171817;--shade:#4f514d;--round:1.15rem;color:var(--ink);background:#f8f8f6}
+body,h1,h2,h3,h4,p,ul,ol,fieldset,figure,hr{margin:0}
+body{overflow-wrap:anywhere;min-width:0}
+#screen{min-height:100dvh}
+::selection{color:#fff;background:#2e322c}
+a,button,select,input,textarea{color:inherit;font:inherit;max-width:100%;touch-action:manipulation}
+a,button,.file{display:inline-flex;gap:.48rem;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;line-height:1.28;font-size:.98rem;font-weight:610;min-height:46px;min-width:44px;border:1px solid #8a8b88;border-radius:.68rem;background:#fff;padding:.72rem 1rem;text-align:center}
+a:hover,button:hover,.file:hover{border-color:var(--ink);background:var(--light)}
+button:disabled,button[aria-disabled=true]{cursor:default;color:#585a57;background:var(--light);border-color:var(--rule)}
+button[aria-pressed=true],.primary{color:white;background:var(--ink);border-color:var(--ink)}
+button[aria-pressed=true]:hover,.primary:hover{color:white;background:#383938}
+.text,footer a{color:inherit;padding-inline:0;border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:.23em}
+.text:hover,footer a:hover{background:transparent;border-color:transparent;text-decoration-thickness:2px}
+:focus-visible,.file:focus-within,.field:focus-within{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+[hidden]{display:none!important}
+.skip:not(:focus),.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;padding:0;border:0;overflow:hidden;white-space:nowrap}
+.skip:focus{position:fixed;left:.7rem;top:.7rem;z-index:10}
+svg{flex:none;vertical-align:middle;max-width:100%}
+summary{cursor:pointer;font-weight:630;min-height:46px;padding:.7rem 0}
+h1,h2,h3,h4{font-weight:675;line-height:1.12;letter-spacing:-.028em;text-wrap:pretty}
+h1{font-size:clamp(2rem,4.1vw,3.65rem);letter-spacing:-.042em}
+h2{font-size:clamp(1.46rem,2.1vw,2rem)}
+h3{font-size:1.21rem}
+h4{font-size:1.08rem}
+hr{border:none;border-block-start:1px solid var(--rule);margin-block:1rem}
+p+p{margin-top:.55rem}
+.wrap{width:min(92%,78rem);margin-inline:auto}
+main{padding-block:clamp(1.25rem,2.4vw,2.25rem) 3rem}
+header{background:white;border-bottom:1px solid var(--rule)}
+.head,.brand,.head nav,.actions,.line,.tools,.countPills,.modes,.tipRow,.identity,.choiceTitle,.goals{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+.head,.line{justify-content:space-between}
+.head{min-height:5.3rem;padding-block:.8rem;gap:.8rem 1.1rem}
+.head nav{gap:.15rem}
+.head nav button,#lang{padding:.55rem .86rem;border-color:transparent;background:transparent}
+.head nav button:hover,#lang:hover{background:var(--fog)}
+.head nav [aria-current=page]{text-decoration:underline;text-underline-offset:.42rem;text-decoration-thickness:2px}
+.brand{font-weight:730;font-size:1.48rem;letter-spacing:-.035em}
+.brand span{font-weight:410;color:#999}
+.brand strong{font-size:1.21rem;font-weight:590}
+.end{gap:.35rem}
+#personal{border-color:#9b9b98}
+.progressline{display:flex;align-items:center;gap:.52rem;font-size:.9rem;color:var(--shade)}
+.micro,.badge{font-size:.79rem;line-height:1.42;text-transform:uppercase;letter-spacing:.09em;font-weight:670;color:var(--shade)}
+.micro{margin-bottom:.58rem}
+.badge{letter-spacing:.035em;color:var(--ink);padding:.27rem .54rem;border-radius:.35rem;background:var(--light);display:inline-block}
+.muted,.support{color:var(--shade)}
+.muted{font-size:.95rem}
+.mono{font:590 .91rem/1.4 ui-monospace,monospace;color:#444641;letter-spacing:.015em}
+.card,.fill,.bar{min-width:0;max-width:100%;background:white;border:1px solid var(--rule);border-radius:var(--round)}
+.card,.fill{padding:clamp(1.15rem,2vw,1.8rem)}
+.fill{background:var(--light);border:0}
+.bar{padding:.85rem 1rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;gap:1rem;align-items:end}
+.fields{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));align-items:start}
+.field{position:relative;min-width:0;display:block;border-radius:.55rem}
+.field .cap,.order .cap{display:block;color:var(--shade);font-size:.87rem;font-weight:610;margin:0 0 .31rem}
+.fieldValue{min-width:0;display:flex;align-items:center;position:relative;line-height:1.32;min-height:47px;border:1px solid #858782;padding:.6rem 2.4rem .6rem .85rem;background:#fff;border-radius:.55rem;font-weight:570;font-size:1rem}
+.fieldValue:after{position:absolute;right:1rem;content:"";width:.49rem;height:.49rem;border:solid currentColor;border-width:0 .115rem .115rem 0;transform:translateY(-.12rem) rotate(45deg)}
+.fieldWrap{position:relative;display:block;overflow:hidden;border-radius:.55rem}
+.field select{opacity:0;position:absolute;cursor:pointer;display:block;inset:0;width:100%;height:100%;border:0;min-width:0}
+.order .actions{gap:.42rem}
+.order button{width:3.1rem;height:47px;padding:.4rem;position:relative;border-radius:.58rem}
+.order button.done:after{content:"";width:.38rem;height:.38rem;position:absolute;right:.29rem;top:.29rem;background:currentColor;border-radius:50%}
+.introduction{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);align-items:center;gap:clamp(1rem,3.25vw,3rem);margin:0 0 1.45rem}
+.introduction .leadText{max-width:57ch;color:var(--shade);margin-top:.68rem;font-size:1.03rem}
+.notebook{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.notebook>*{min-width:0}
+.notebook .question{position:sticky;top:.7rem}
+.scroll{scroll-margin-top:1rem}
+.deck,.builder{background:white;border:1px solid var(--rule);border-radius:var(--round);min-width:0}
+.scene{padding:clamp(1.1rem,2.1vw,1.8rem);background:#20211f;color:white;border-radius:var(--round) var(--round) 0 0}
+.scene .micro,.scene .muted{color:#dedfdb}
+.scene .line{gap:.5rem 1rem}
+.scene .micro{margin:0}
+.scene .miniTag{font-size:.86rem;border:1px solid #747672;line-height:1.3;padding:.31rem .6rem;border-radius:10rem}
+.phrase{margin:1.18rem 0 .95rem;display:flex;flex-wrap:wrap;gap:.52rem .66rem;align-items:baseline;font-weight:620;font-size:clamp(1.63rem,3.18vw,2.45rem);line-height:1.28;letter-spacing:-.02em}
+.phrase .token{border-bottom:2px solid #fff;padding-block:.15rem}
+.phrase .outside{font-weight:410;color:#bfc1bb}
+.phrase .missing{border:1px dashed #d8dbd6;border-radius:.55rem;min-width:2.6em;text-align:center;font-weight:490;padding:.16rem .62rem}
+.phrase .known{background:#fff;color:var(--ink);border:1px solid #fff;font-weight:660}
+.scene .explain{color:#e0e1de;font-size:.96rem}
+.cards{padding:clamp(1rem,1.8vw,1.55rem)}
+.cards h2{font-size:1.23rem}
+.cards .line{gap:.5rem}
+.cards .lead{margin:.3rem 0 .83rem}
+.data{display:grid;gap:.57rem;grid-template-columns:repeat(auto-fit,minmax(min(13.5rem,100%),1fr))}
+.tokenCard{border:1px solid #acada8;padding:.73rem .78rem;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:.7rem;text-align:left;text-wrap:pretty;line-height:1.4;background:#f9f9f7;position:relative}
+.tokenCard svg{width:2.15rem;height:2.15rem}
+.tokenCard .prefix{display:block;font-size:.87rem;letter-spacing:0;font-weight:510;color:#555752}
+.tokenCard strong{font-size:1.09rem;letter-spacing:0;font-weight:670}
+.tokenCard b{display:inline-block;margin-right:.3rem;font:540 .82rem/1.4 ui-monospace,monospace;color:#535551}
+.tokenCard[aria-pressed=true] .prefix,.tokenCard[aria-pressed=true] b{color:#fff}
+.tokenCard.excluded{background:white;color:#535450;border-style:dashed;border-color:#8b8d87}
+.tokenCard.excluded[aria-pressed=true]{background:var(--ink);color:white}
+.tokenCard .source{display:block;font-size:.81rem;margin-top:.18rem;font-weight:540}
+.tokenCard .mark{margin-left:auto;border-radius:50%;height:1.25rem;width:1.25rem;min-width:1.25rem;border:1px solid #888b84;text-align:center;display:grid;place-content:center}
+.tokenCard[aria-pressed=true] .mark{border-color:white;background:white;color:var(--ink)}
+.tokenCard .mark svg{width:1.1rem;height:1.1rem}
+.readings{font-variant-numeric:tabular-nums}
+.readings p{margin:.43rem 0;font-size:.98rem}
+.meterBar{display:block;overflow:hidden;background:#e6e7e3;border-radius:.28rem;height:.9rem}
+.meterBar>span{display:block;min-width:0;height:100%;background:#20221f}
+.meterBar>span.stripe{background:repeating-linear-gradient(-45deg,#494b47 0 4px,#a8aaa4 4px 7px)}
+.question h2,.card lead{font-size:clamp(1.6rem,2.35vw,2.09rem);line-height:1.2}
+.question .rule{margin:.85rem 0 .45rem;font-size:1rem}
+.answers{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.15rem}
+.answers button{flex:1 1 6.6rem;min-height:4rem;min-width:0;line-height:1.35;font-size:1.06rem;padding:.85rem .7rem}
+.answers.verbal{display:grid}
+.answers.verbal button{min-height:3.15rem;justify-content:flex-start;text-align:left}
+.wordFigure{display:flex;flex-wrap:wrap;align-items:center;gap:.56rem;justify-content:center}
+.wordFigure svg{width:1.85rem;height:1.85rem}
+.tipRow{margin:.85rem 0 .4rem;gap:.38rem .88rem}
+.tipRow button{font-size:.94rem}
+.tipRow .text{padding-inline:.12rem}
+.clue,.feedback,.promptCard{padding:1rem 1.1rem;border-radius:.72rem;line-height:1.52;margin:1rem 0 0;background:var(--fog)}
+.clue h3,.feedback h3,.promptCard h3{margin-bottom:.46rem;font-size:1.1rem}
+.clue{border-left:.27rem solid #444;border-radius:0 .65rem .65rem 0}
+.feedback{background:#e9eae6}
+.feedback .actions,.promptCard .actions,.card .actions,.fill .actions,.cards .actions{margin:1rem 0 0}
+.feedback .actions>*,.promptCard .actions>*{flex:auto}
+.ruleBreak{border-top:1px solid var(--rule);padding:.65rem 0;margin-top:.85rem}
+.unroll{margin-top:1.2rem}
+.unroll>p,.unroll>ol,.unroll>ul{margin:.45rem 0}
+.complement{margin-block:1.25rem;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
+.complement h2{font-size:1.26rem;margin-bottom:.6rem}
+.complement .actions{margin-top:.55rem}
+.file{display:inline-flex;position:relative;overflow:hidden}
+.file input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+input[type=text],textarea{font:normal 1rem/1.45 ui-monospace,monospace;min-height:48px;min-width:0;width:100%;display:block;padding:.62rem .8rem;border:1px solid #757671;border-radius:.6rem;background:#fff;margin:.5rem 0;resize:vertical}
+footer{padding:1rem 0 2rem;border-top:1px solid var(--rule);font-size:.92rem;color:#535550}
+footer a{padding-block:.15rem}
+#more{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;margin-bottom:.8rem}
+dialog{max-width:95%;width:37rem;max-height:89dvh;overflow:auto;padding:0;border:1px solid #41423f;border-radius:1.1rem;color:#171817}
+dialog::backdrop{background:#12131295}
+#dialogContent{padding:clamp(1rem,3vw,2rem)}
+#dialogContent h2{font-size:1.72rem;margin-bottom:1rem}
+#dialogContent h3{margin-block:1.1rem .56rem}
+#dialogContent .actions{margin-top:1rem}
+#dialogContent .actions button{flex:auto}
+#dialogContent li{margin:.5rem 0}
+ul,ol{padding-inline-start:1.5rem}
+li+li{margin-top:.4rem}
+#dialogContent details{margin-top:1rem}
+#dialogContent summary{border-top:1px solid var(--rule)}
+#printout{display:none}
+@media(max-width:70em){.introduction{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .85rem}.order .cap{margin:0}}
+@media(max-width:59em){.notebook .question{position:static}.notebook,.introduction{grid-template-columns:minmax(0,1fr)}.introduction .bar{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto}.order{grid-column:auto;display:block}.order .cap{margin:0 0 .3rem}.head nav{order:3;width:100%;justify-content:space-between}.head{gap:.4rem}.data{grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr))}}
+@media(max-width:42em){.wrap{width:92%}.head nav{justify-content:space-around}.head nav button,#lang,#personal{padding:.57rem .48rem}.head nav button{font-size:.94rem}.brand{font-size:1.16rem;gap:.34rem}.brand strong{font-size:1.02rem}.brand svg{width:1.32rem}.introduction .bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding:.8rem}.order{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem}.order .cap{margin:0}.introduction{gap:1rem;margin-bottom:1rem}.scene{padding:1rem}.notebook{gap:.94rem}.cards{padding:.93rem}.phrase{font-size:1.63rem;margin:.8rem 0}.micro{margin-bottom:.46rem}.data{grid-template-columns:repeat(2,minmax(0,1fr))}.tokenCard{display:block;padding:.66rem}.tokenCard .prefix{font-size:.84rem}.tokenCard .mark{position:absolute;right:.62rem;top:.65rem}.tokenCard svg{width:1.73rem;height:1.73rem}.question .answers button{font-size:1rem}.feedback .actions>*{flex:1 1 auto}.question,.card{padding:1rem}.answers{gap:.5rem}.answers button{padding:.65rem}.brand{margin-inline:.15rem}.leadText{font-size:1rem!important}}
+@media(max-width:26em){.head{justify-content:center}.end{gap:.3rem}.tokenCard{padding:.6rem}.actions{gap:.42rem}.answers button{flex-basis:5rem}}
+@media(max-width:21em){.introduction .bar{grid-template-columns:1fr}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px double ButtonText}.fieldValue{border-color:ButtonText}.meterBar>span{background:CanvasText}.scene{border:1px solid CanvasText}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@page{margin:14mm}
+@media print{body{background:white;color:black;font-size:11pt}#screen{display:none!important}#printout{display:block}#printout h2{font-size:19pt}#printout h3{font-size:13pt;margin-block:.7rem .25rem}#printout p{margin:.45rem 0}#printout .records{columns:2;column-gap:1.5rem}#printout li{break-inside:avoid}#printout .ruleLine{border-bottom:1px solid #555;margin:1.55rem 0}#printout section{break-inside:avoid}}
+.miniLinks{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:1.2rem 0 0;padding-bottom:0}
+.modes{margin:.8rem 0}
+.readings h3{margin-top:.3rem}
+.dataNav{padding-top:.5rem;border-top:1px solid var(--rule)}
+#outcome details h4{margin-block:.9rem .4rem}
+.readerCard{display:grid;gap:1rem;justify-items:center;background:var(--fog);padding:1.5rem;text-align:center;font-weight:620;border-radius:.85rem;margin-block:1rem;font-size:1.65rem}
+.shortPrompt{display:none}
+@media(max-width:59em){.shortPrompt{display:block;margin-block:1.2rem}.shortPrompt h2{font-size:1.32rem}}
+@media(min-width:59.01em) and (max-width:72em){.data{grid-template-columns:repeat(2,minmax(0,1fr))}.tokenCard{flex-wrap:wrap}}
+@media(min-width:42.01em){.tokenCard{flex-wrap:wrap}}
+.numberField,.counter,.buildGoal,.reports li{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;justify-content:space-between}
+.buildGoal{margin-bottom:1.3rem;gap:1rem;align-items:center}
+.buildGoal>div:first-child{flex:1 1 25rem}
+.buildGoal #goalResult{border-top:1px solid var(--rule);padding-top:.8rem;flex-basis:100%}
+#goalResult button{margin-left:.4rem}
+.buildGoal .actions{margin-top:0}
+.builderGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.builderGrid .fields,.builderGrid .actions,.editFields{margin-block:1rem}
+.builderGrid .cards>.fields{margin-top:0}
+.builderGrid .fields:has(#box){margin-top:1.3rem}
+.builderGrid #distribution{margin-top:1rem}
+.editFields{display:grid;gap:1.1rem}
+.editGroup{border:1px solid var(--rule);border-radius:.94rem;padding:.75rem 1rem;min-width:0}
+.editGroup legend{font-weight:650;padding-inline:.4rem;font-size:1.08rem}
+.numberField{padding:.45rem 0}
+.numberField+.numberField{border-top:1px solid var(--rule)}
+.numberField>span{font-weight:560}
+.counter{gap:.3rem;justify-content:flex-start;max-width:100%}
+.counter button{font-size:1.42rem;min-width:2.8rem;padding:.35rem;line-height:1}
+.counter strong{min-width:1.5em;text-align:center;font-variant-numeric:tabular-nums}
+.comparison{background:var(--fog);padding:1.05rem;border-radius:1rem;margin-top:1rem}
+.comparison .pair{border-top:1px solid var(--rule);padding:.5rem 0;margin-top:.45rem}
+.teacherActions{margin:0 0 1.5rem}
+.options,.reports{display:grid;gap:.55rem;padding:0;margin-block:1rem}
+.options{list-style:upper-alpha inside}
+.options li,.reports li{border:1px solid var(--rule);border-radius:.82rem;padding:.85rem 1rem;font-weight:570}
+.reports li{list-style:none;justify-content:flex-start;padding:.65rem .8rem}
+.reports li svg{flex:none}
+#readResult,#inputError,#copyStatus{font-weight:600}
+#dialogContent hr{margin:1.1rem 0;border:0;border-top:1px solid var(--rule)}
+#dialogContent .mono{overflow-wrap:anywhere}
+.return{margin-bottom:1rem}
+[tabindex="-1"]{scroll-margin-block:1rem}
+@media(max-width:59em){.builderGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:35em){.editGroup{padding:.45rem .65rem}.counter{gap:.2rem}.numberField{gap:.32rem}}
+@media(forced-colors:active){.field select{opacity:1}.fieldValue{visibility:hidden}.tokenCard[aria-pressed=true],button[aria-current=page]{outline:3px solid Highlight;outline-offset:-4px}}
+.answers:not(.verbal) button{flex-basis:7.65rem}
+.answers:not(.verbal) .wordFigure{flex-wrap:wrap;justify-content:center}
+@media(max-width:28em){.answers:not(.verbal){display:grid;grid-template-columns:minmax(0,1fr)}.answers:not(.verbal) button{min-height:3.2rem;padding-block:.6rem}}
+.bench{margin-top:1.4rem}
+.bench .muted,.bench .actions,.bench .lead,.benchOutput p,.benchOutput .methodRows{margin:.75rem 0}
+.testBoxes,.scoreGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr));gap:1rem;margin-block:1rem}
+.goForecast{padding-top:1rem;margin-top:1.2rem;border-top:1px solid var(--rule)}
+.testReport{min-width:0;background:var(--fog);border-radius:1rem;padding:1.15rem}
+.testReport h3{font-size:1.32rem}
+.methodRows{padding:0;list-style:none;display:grid;gap:1rem}
+.methodRows>li{padding-top:.85rem;border-top:1px solid var(--rule)}
+.methodRows details ul{margin:.5rem 0;padding-left:1.2rem}
+.benchOutput{margin-top:1.5rem}
+@media(max-width:43em){.bench .actions button{flex-grow:1}}
+.packetLinks{margin-bottom:1.2rem;gap:.5rem 1.2rem}
+@media print{#pop,#pop::backdrop,dialog[open]{display:none!important}}</style></head>
+<body>
+<div id="screen">
+<a class="skip" id="skip" href="#main">Skip to the activity</a>
+<header>
+<div class="wrap head">
+ <div class="brand" lang="en"><svg aria-hidden="true" viewBox="0 0 34 32" width="30" height="29"><path fill="currentColor" d="M0 11 9 1H34L25 11ZM0 21 9 12H34L25 21ZM0 31 9 22H34L25 31Z"/></svg>EdTech <span>/</span> <strong id="brand">Word lab</strong></div>
+ <nav id="tabs" aria-label="Word lab">
+   <button type="button" id="play" data-go="play">Challenges</button>
+   <button type="button" id="build" data-go="build">Build a model</button>
+   <button type="button" id="teach" data-go="teach">Teach</button>
+ </nav>
+ <div id="es" class="actions end">
+  <button type="button" id="lang" lang="es" data-go="lang">Español</button>
+  <button type="button" id="personal" data-go="personal">My work</button>
+ </div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1"><h1 id="heading">Word lab</h1>
+<noscript>Turn on JavaScript to use this offline activity. The ZIP also includes printable student pages and teaching notes.</noscript>
+</main>
+<footer class="wrap">
+<div id="more"></div>
+<p lang="en"><strong>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</strong></p>
+<p lang="en">Save a fresh page before starting with Ctrl+S or Cmd+S. Share a code or the original ZIP. Save progress privately in My work. <a href="https://github.com/graytomas11-crypto/open-public-good-tools" rel="noreferrer">GitHub</a></p>
+<p lang="es">Guarda la página con Ctrl+S o Cmd+S antes de empezar. Comparte un código o el ZIP original. Guarda el progreso en privado en Mi trabajo.</p>
+</footer>
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+<dialog id="pop" aria-labelledby="dialogTitle"><div id="dialogContent"><h2 id="dialogTitle">EdTech</h2></div></dialog>
+</div>
+<div id="printout"></div>
+<script>'use strict';
+const REFERENCES=[["N-gram Language Models","https://web.stanford.edu/~jurafsky/slp3/3.pdf","The unsmoothed conditional estimate uses counts for the context and following word."],["Reading Like a Historian","https://www.inquirygroup.org/history-lessons","Investigate where a claim came from, how two records may depend on one another, and compare accounts."],["Empowering Learners for the Age of AI","https://www.oecd.org/en/publications/empowering-learners-for-the-age-of-ai_65cd27d4-en.html","Support thoughtful evaluation of AI systems and decisions in primary and secondary education."],["EEF · Metacognition and self-regulated learning","https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition","Plan, monitor and evaluate within a subject."],["Organizing Instruction and Study to Improve Student Learning","https://ies.ed.gov/ncee/wwc/PracticeGuide/1","Retrieval, questions, and worked examples."],["CAST learner choice","https://udlguidelines.cast.org/engagement/interests-identities/choice-autonomy/","Learner interest, choice and autonomy."]];
+/* A deliberately small language model. All inputs are built-in words and small counts. */
+const WordModel=(()=>{
+ 'use strict';
+ const themes=[
+  {id:'R',title:['Robot routes','Rutas de robots'],verb:['visited','visitó'],subjects:['Pico','Vega','Kiri'],words:[['Pine','Lake'],['Pino','Lago']],shapes:['pine','lake'],frame:['These robots report which station they visited.','Los robots informan qué estación visitaron.']},
+  {id:'A',title:['Art studio','Taller de arte'],verb:['drew','dibujó'],subjects:['Adri','Mica','Noa'],words:[['circles','squares'],['círculos','cuadrados']],shapes:['circle','square'],frame:['Each line names the shapes one artist drew.','Cada línea nombra las formas que dibujó una persona.']},
+  {id:'G',title:['Garden log','Diario del huerto'],verb:['planted','plantó'],subjects:['Sami','Dani','Alex'],words:[['beans','peas'],['frijoles','guisantes']],shapes:['bean','pea'],frame:['The gardeners record what they planted.','El grupo registra lo que plantó en el huerto.']},
+  {id:'S',title:['Night sky','Cielo nocturno'],verb:['tracked','observó'],subjects:['Luz','Paz','Sol'],words:[['Mars','Saturn'],['Marte','Saturno']],shapes:['mars','saturn'],frame:['Each telescope log names one planet.','Cada registro del telescopio nombra un planeta.']},
+  {id:'M',title:['Sound lab','Laboratorio de sonido'],verb:['played','tocó'],subjects:['Cris','Ari','Nico'],words:[['bells','drums'],['campanas','tambores']],shapes:['bell','drum'],frame:['A rehearsal log names one instrument group at a time.','Cada apunte del ensayo nombra un grupo de instrumentos.']}
+ ];
+ const bands=[['K–2','K–2'],['3–5','3–5'],['6–8','6–8'],['9–12','9–12'],['Advanced','Avanzado']];
+ const titles=[['Spot a pattern','Encuentra un patrón'],['Turn counts into chances','Del recuento a la probabilidad'],['Change the context','Cambia el contexto'],['Trace a claim','Rastrea una afirmación'],['Test a model','Pon a prueba un modelo']];
+ const validTheme=id=>themes.some(t=>t.id===id);
+ const theme=id=>themes.find(t=>t.id===id);
+ const integer=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
+ const sum=a=>a.reduce((n,x)=>n+x,0);
+ // Four boxes in actor-major order. One designated original may be copied.
+ const valid=x=>!!x&&typeof x==='object'&&!Array.isArray(x)&&validTheme(x.theme)&&Array.isArray(x.cells)&&x.cells.length===4&&
+  [0,1,2,3].every(i=>integer(x.cells[i],0,6))&&sum(x.cells)>=1&&sum(x.cells)<=16&&integer(x.root,0,3)&&
+  integer(x.extra,0,6)&&(!x.extra?x.root===0:x.cells[x.root]>0)&&integer(x.actor,0,2)&&
+  integer(x.window,1,2)&&typeof x.once==='boolean';
+ const initial=(theme='R')=>({theme,cells:[2,0,0,4],root:0,extra:0,actor:0,window:1,once:false});
+ function encode(x){
+  if(!valid(x))return '';
+  return 'WC1-'+x.theme+'-'+x.cells.join('')+'-'+[x.root,x.extra,x.actor,x.window,+x.once].join('')
+ }
+ function decode(s){
+  if(typeof s!=='string'||s.length>36)return null;
+  const txt=s.trim().toUpperCase(),m=/^WC1-([RAGSM])-([0-6]{4})-([0-3])([0-6])([0-2])([12])([01])$/.exec(txt);
+  if(!m)return null;
+  const data={theme:m[1],cells:[...m[2]].map(Number),root:+m[3],extra:+m[4],actor:+m[5],window:+m[6],once:!!+m[7]};
+  return encode(data)===txt?data:null
+ }
+ function change(current,delta){
+  if(!valid(current)||!delta)return null;
+  const next={...current,...delta,cells:[...(delta.cells||current.cells)]};
+  if(!next.extra||!next.cells[next.root]){next.root=0;next.extra=0}
+  return valid(next)?next:null
+ }
+ function records(data,lang=0){
+  if(!valid(data)||!integer(lang,0,1))throw Error('Invalid board');
+  const t=theme(data.theme),list=[];
+  for(let k=0;k<Math.max(...data.cells);k++)for(const j of [0,3,1,2]){
+   if(data.cells[j]<=k)continue;
+   const actor=Math.floor(j/2),word=j%2;
+   const text=[t.subjects[actor],t.verb[lang],t.words[lang][word]];
+   const id=list.length+1;
+   list.push({id,original:id,actor,word,box:j,text,copy:false})
+  }
+  if(data.extra){
+   const first=list.find(r=>r.box===data.root);
+   for(let n=0;n<data.extra;n++)list.push({...first,id:list.length+1,copy:true})
+  }
+  return list
+ }
+ const best=([a,b])=>a+b===0?'new':a===b?'tie':a>b?'left':'right';
+ function read(d,lang=0){
+  const lines=records(d,lang),themeData=theme(d.theme);
+  const tail=[themeData.subjects[d.actor],themeData.verb[lang]].slice(-d.window);
+  const counts=[0,0];
+  for(const row of lines){
+   row.matches=tail.every((token,i)=>token===row.text[2-tail.length+i]);
+   row.include=row.matches&&(!row.copy||!d.once);
+   if(row.include)counts[row.word]++
+  }
+  const total=sum(counts);
+  return {lines,tail,counts,total,best:best(counts),p:total?counts.map(c=>c/total):null}
+ }
+ function sample(reading,u){
+  if(!reading.total||!Number.isFinite(u)||u<0||u>=1)return null;
+  return u<reading.counts[0]/reading.total?0:1
+ }
+ function testScore(train,test){
+  if(!valid(train)||!Array.isArray(test)||test.length!==4||![0,1,2,3].every(i=>integer(test[i],0,8))||!sum(test))return null;
+  const rows=[];let correct=0,score=0,scored=0,ties=0;
+  for(let cell=0;cell<4;cell++){
+   const count=test[cell];if(!count)continue;
+   const actor=Math.floor(cell/2),actual=cell%2;
+   const r=read({...train,actor});
+   if(!r.p){rows.push({actor,actual,count,r,loss:null});continue}
+   const loss=(r.p[1]-actual)**2;
+   if(r.best==='tie')ties+=count;
+   if(r.best===['left','right'][actual])correct+=count;
+   score+=loss*count;scored+=count;
+   rows.push({actor,actual,count,r,loss})
+  }
+  return {rows,total:sum(test),correct,ties,scored,mean:scored===sum(test)?score/scored:null}
+ }
+ // Direct and inverted datasets prevent a repeated answer from solving a new round.
+ const recipes=[
+  ['pattern',[2,0,0,4]],['pattern',[1,2,2,0]],['tie',[2,1,0,1]],
+  ['count',[1,1,1,3]],['fraction',[2,0,1,1]],['possible',[1,0,0,4]],
+  ['context',[3,0,0,5],2],['switch',[1,3,4,0],1],['unknown',[1,1,1,2],2,2],
+  ['copies',[1,0,0,3],1,0,0,4],['unique',[0,1,4,0],1,0,1,5],['fact',[2,0,3,0],2,0,0,0,null,1],
+  ['compare',[2,0,0,4],1,0,0,0,[3,0,0,2]],['loss',[1,3,2,0],2,0,0,0,[1,0,0,0]],['transfer',[3,0,0,3],2,0,0,0,[1,2,2,1]]
+ ];
+ const flip=c=>[c[1],c[0],c[3],c[2]];
+ function key(theme,step,form=0){
+  if(!validTheme(theme)||!integer(step,0,14)||!integer(form,0,3))return '';
+  return 'WORDS-'+theme+'-'+String(step+1).padStart(2,'0')+'-'+form
+ }
+ function parse(input){
+  if(typeof input!=='string'||input.length>36)return null;
+  const str=input.trim().toUpperCase(),m=/^WORDS-([RAGSM])-(0[1-9]|1[0-5])-([0-3])$/.exec(str);
+  return m&&key(m[1],+m[2]-1,+m[3])===str?{theme:m[1],step:+m[2]-1,form:+m[3]}:null
+ }
+ function lesson(id,step,form=0){
+  if(!key(id,step,form))return null;
+  const [task,cells,win=1,actor=0,root=0,extra=0,test=null,truth=null]=recipes[step];
+  const d={...initial(id),cells:cells.slice(),window:win,actor,root,extra};
+  let held=test?.slice()||null;
+  if(form>=2){
+   const variants=[
+    [1,0,0,3],[3,1,1,0],[1,1,2,2],[0,2,2,3],[1,0,3,2],[0,2,0,3],
+    [1,0,1,3],[2,1,2,0],[2,0,2,1],[1,0,0,2],[0,1,3,0],[1,0,4,0],
+    [1,0,0,3],[1,1,0,2],[1,0,0,1]
+   ];
+   d.cells=variants[step].slice();
+   if(task==='compare')held=[0,2,1,1];
+   if(task==='transfer')held=[1,0,0,1]
+  }
+  if(form%2){
+   d.cells=flip(d.cells);if(extra)d.root^=1;if(held)held=flip(held)
+  }
+  const target=truth===null?null:truth^(form%2);
+  const focus=form%2?0:1;
+  const result=read(d),once=read({...d,once:true});
+  const narrow=read({...d,window:1}),wide=read({...d,window:2});
+  const short=held?testScore({...d,window:1},held):null,long=held?testScore({...d,window:2},held):null;
+  let correct=result.best,options=['left','right','tie'];
+  if(task==='count'||task==='fraction'){
+   const n=result.counts[focus];
+   correct=String(n);
+   options=[...new Set([n,result.total-n,result.total,0,1].map(String))].slice(0,3)
+  }
+  if(task==='possible'){correct=result.counts.every(Boolean)?'either':'onlyMax';options=['onlyMax','either','mustAlternate']}
+  if(task==='unique'){correct=once.best;options=['left','right','tie']}
+  if(task==='copies'){correct='one';options=['one','all','none']}
+  if(task==='context')correct=wide.best;
+  if(task==='switch'){correct=narrow.best===wide.best?'same':'change';options=['same','change','none']}
+  if(task==='unknown'){correct='new';options=['new','left','right']}
+  if(task==='fact'){correct='unknown';options=['always','unknown','impossible']}
+  if(task==='compare'){correct=short.correct===long.correct?'same':short.correct>long.correct?'short':'long';options=['short','long','same']}
+  if(task==='loss'){
+   const n=long.rows[0].r.counts[1],den=long.rows[0].r.total;
+   const y=long.rows[0].actual,sq=(n-y*den)**2;
+   correct=String(sq);
+   options=[...new Set([sq,(den-Math.abs(n-y*den))**2,0,den**2,den].map(String))].slice(0,3)
+  }
+  if(task==='transfer'){
+   correct=short.mean===long.mean?'same':short.mean<long.mean?'short':'long';
+   options=['short','long','same']
+  }
+  const offset=(step*2+form+themes.findIndex(t=>t.id===id))%options.length;
+  options=options.slice(offset).concat(options.slice(0,offset));
+  return {id,step,form,level:Math.floor(step/3),code:key(id,step,form),task,d,held,target,focus,correct,options,result,narrow,wide,once,short,long}
+ }
+ function goals(x){
+  const one=read({...x,window:1}),two=read({...x,window:2}),plain=read({...x,once:true}),all=read({...x,once:false});
+  const binary=r=>['left','right'].includes(r.best);
+  return [one.best==='tie',binary(one)&&binary(two)&&one.best!==two.best,!!x.extra&&binary(plain)&&binary(all)&&plain.best!==all.best,two.best==='new']
+ }
+ return {themes,bands,titles,theme,validTheme,valid,initial,change,encode,decode,records,read,best,sample,testScore,recipes,key,parse,lesson,goals}
+})();
+const WordLessons=(()=>{
+ 'use strict';
+ const M=WordModel;
+ const format=(x,lang)=>x.toLocaleString(lang?'es-ES':'en-US',{maximumFractionDigits:4,minimumFractionDigits:0});
+ const levels=[
+  ['Match the pictures before you read the words. Count a row at a time.','Busca los dibujos iguales antes de leer las palabras. Cuenta una fila a la vez.'],
+  ['Count the endings. Compare one word with all the matching lines.','Cuenta las palabras finales. Compara una palabra con todas las líneas que coinciden.'],
+  ['Compare looking back one word with looking back two. Watch which examples still match.','Compara mirar una palabra atrás con mirar dos. Fíjate en qué ejemplos siguen coincidiendo.'],
+  ['Trace the copies to their source. Decide what the evidence can support.','Busca el origen de las copias. Decide qué afirmación permiten apoyar las pruebas.'],
+  ['Use separate test lines. Compare the models on the same outcomes, then design a better test.','Usa líneas de prueba separadas. Compara los modelos con los mismos resultados y diseña una prueba mejor.']
+ ];
+ const transfer=[
+  ['Draw two piles of tokens. How many would you move to make them equal? Is it always possible?','Dibuja dos montones de fichas. ¿Cuántas tendrías que mover para igualarlos? ¿Siempre se puede?'],
+  ['Keep the same fraction with a different number of lines. Can two samples with the same chance still come out differently?','Conserva la fracción con otra cantidad de líneas. ¿Pueden dos muestras con la misma probabilidad dar resultados distintos?'],
+  ['Make the two views disagree. Change only one card. Can you make them agree again?','Haz que los dos modelos discrepen. Cambia una sola tarjeta. ¿Puedes hacer que vuelvan a coincidir?'],
+  ['What original record could you check? Make several copies of one detail. Explain how to avoid counting it twice.','¿Qué registro original podrías consultar? Haz varias copias de un detalle. Explica cómo evitar contarlo dos veces.'],
+  ['Write down a rule for ties before testing. Design two new test sets that favor different models. Which population should they represent?','Fija una regla para los empates antes de probar. Diseña dos conjuntos de prueba que favorezcan modelos distintos. ¿A qué población deben representar?']
+ ];
+ function describe(s,lang=0){
+  const t=(a,b)=>lang?b:a,theme=M.theme(s.id),words=theme.words[lang],verb=theme.verb[lang],name=theme.subjects[s.d.actor],r=s.result;
+  const [w0,w1]=words;
+  const win=k=>k==='left'?w0:k==='right'?w1:k==='tie'?t('a tie','empate'):t('no match','sin coincidencia');
+  const a=r.counts[0],b=r.counts[1],n=r.total,word=words[s.focus],q=r.counts[s.focus];
+  const both=(result)=>w0+' × '+result.counts[0]+' · '+w1+' × '+result.counts[1];
+  const pair=name+' '+verb;
+  const tally=both(r);
+  let title,question,hint,example,explain,rule='',follow=transfer[s.level][lang];
+  const choices={
+   left:w0,right:w1,tie:t('Equal','Iguales'),onlyMax:t('Only “'+win(r.best)+'”','Solo «'+win(r.best)+'»'),
+   either:t('Either word','Cualquiera de las dos'),mustAlternate:t('The words have to take turns','Tienen que alternarse'),
+   new:t('No matching lines','No hay coincidencias'),one:t('One source','Una fuente'),
+   all:t('One per copy','Una por cada copia'),none:t('None','Ninguna'),
+   always:t('Yes, the next report is certain','Sí, el próximo informe es seguro'),
+   unknown:t('We need a new observation','Necesitamos otra observación'),
+   impossible:t('A different result is impossible','Es imposible que salga otro resultado'),
+   change:t('The leading word changes','Cambia la palabra más frecuente'),
+   same:s.task==='switch'?t('The same word leads','Gana la misma palabra'):t('They tie','Empatan'),
+   short:t('Last word','Última palabra'),long:t('Last two words','Dos últimas palabras')
+  };
+  const verbClue=t('The model looks for the word “'+verb+'”. It counts the word just after it.','El modelo busca la palabra «'+verb+'». Cuenta la palabra que viene justo después.');
+  const countExample=t('If a box holds two stars and one moon, stars appear more often. Pair a moon with a star. One star is left.','Si hay dos estrellas y una luna, hay más estrellas. Junta la luna con una estrella. Sobra una estrella.');
+  switch(s.task){
+   case 'pattern':
+    title=t('Follow the pictures','Sigue los dibujos');
+    question=t('Which ending appears more often?','¿Qué palabra final aparece más veces?');
+    hint=t('Touch a card to mark it. Count the first picture. Then count the other picture.','Toca una tarjeta para marcarla. Cuenta el primer dibujo. Luego cuenta el otro.');
+    example=countExample;
+    explain=t('There are '+n+' cards. “'+win(r.best)+'” appears more times.','Hay '+n+' tarjetas. «'+win(r.best)+'» aparece más veces.')+' '+tally+'.';
+    rule=verbClue;break;
+   case 'tie':
+    title=t('Is there a winner?','¿Hay un ganador?');
+    question=t('Which word wins, or are they equal?','¿Qué palabra gana o salen iguales?');
+    hint=t('Match each picture with a different one. Does anything remain?','Junta cada dibujo con uno distinto. ¿Sobra alguno?');
+    example=countExample;
+    explain=t('Each word appears '+a+' times. The model gives them equal weight.','Cada palabra aparece '+a+' veces. El modelo les da el mismo peso.');rule=verbClue;break;
+   case 'count':
+    title=t('Count a word','Cuenta una palabra');
+    question=t('How many lines end with “'+word+'”?','¿Cuántas líneas terminan en «'+word+'»?');
+    hint=t('Mark one matching card at a time. Count only those marks.','Marca una tarjeta a la vez. Cuenta solo las marcas de esa palabra.');
+    example=t('Five lines end with hill, lake, hill, hill and lake. Three end with hill.','Cinco líneas terminan en monte, lago, monte, monte y lago. Tres terminan en monte.');
+    explain=t('I count '+q+' out of '+n+' for “'+word+'”. Each matching line adds one.','Cuento '+q+' de '+n+' para «'+word+'». Cada coincidencia suma uno.');rule=verbClue;break;
+   case 'fraction':
+    title=t('Draw one ticket','Saca una ficha');
+    question=t('One ticket per line. What is the chance of drawing “'+word+'”?','Hay una ficha por línea. ¿Cuál es la probabilidad de sacar «'+word+'»?');
+    hint=t('Count “'+word+'” for the top number. Use all the tickets for the bottom number.','Cuenta «'+word+'» para el numerador. Usa todas las fichas para el denominador.');
+    example=t('With two dots on five equally likely tickets, the chance of a dot is 2/5.','Con dos puntos en cinco fichas equiprobables, la probabilidad de punto es 2/5.');
+    explain=t('All '+n+' tickets have the same chance. '+q+(q===1?' ends':' end')+' with “'+word+'”, so its share is ','Las '+n+' fichas tienen la misma probabilidad. '+q+(q===1?' termina':' terminan')+' en «'+word+'». Su parte es ')+q+'/'+n+'.';
+    for(const i of s.options)choices[i]=i+'/'+n;break;
+   case 'possible':
+    title=t('A draw or a guarantee?','¿Azar o certeza?');
+    question=t('Put one ticket per line in a bag. What could one random draw give?','Pon una ficha por línea en una bolsa. ¿Qué puede salir al sacar una al azar?');
+    hint=t('A word needs at least one ticket, even if it has fewer than the other word.','Una palabra necesita al menos una ficha aunque tenga menos que la otra.');
+    example=t('With nine black stones and one white stone, the white one can still come out.','Si hay nueve piedras negras y una blanca, aún puede salir la blanca.');
+    explain=tally+'. '+(r.counts.every(Boolean)?t('Both words have tickets. The more common word can still lose a draw.','Ambas tienen fichas. La más frecuente puede no salir.'):t('Only one word has tickets here. The model cannot draw a ticket that is absent.','Solo una palabra tiene fichas. El modelo no puede sacar una ficha que no existe.'));break;
+   case 'context':
+    title=t('Keep the name','Conserva el nombre');
+    question=t('After “'+pair+'”, which word is more common?','Después de «'+pair+'», ¿qué palabra es más frecuente?');
+    hint=t('Ignore the rows that start with a different name. Count the endings on the remaining cards.','Ignora las filas que empiezan con otro nombre. Cuenta los finales restantes.');
+    example=t('Three people drew dots. Only Ivo drew lines. A model that sees “Ivo drew” can focus on Ivo’s examples.','Tres personas dibujaron puntos. Solo Ivo dibujó líneas. Al ver «Ivo dibujó», un modelo puede centrarse en sus ejemplos.');
+    rule=t('The last two words must both match in order.','Deben coincidir las dos últimas palabras en el mismo orden.');
+    explain=t(r.total===1?'Only one line matches both words. ':'Only '+r.total+' lines match both words. ',r.total===1?'Solo una línea coincide con ambas palabras. ':'Solo '+r.total+' líneas coinciden con ambas palabras. ')+tally+'. '+t('Using only “'+verb+'” would put “'+win(s.narrow.best)+'” first.','Con solo «'+verb+'», «'+win(s.narrow.best)+'» quedaría primero.');break;
+   case 'switch':
+    title=t('How far back?','¿Hasta dónde miramos?');
+    question=t('Does the top word change if we match “'+pair+'” instead of “'+verb+'”?','¿Cambia la palabra ganadora si buscamos «'+pair+'» en vez de «'+verb+'»?');
+    hint=t('Count the whole board first. Switch the view. Count only lines starting with '+name+'.','Cuenta todo el tablero. Cambia la vista. Cuenta solo las líneas que empiezan por '+name+'.');
+    example=t('Four visits to a lake and one to a park favor the lake. When the only visit by Aya was to the park, keeping her name changes the prediction for Aya.','Cuatro visitas al lago y una al parque favorecen el lago. Si la única visita de Aya fue al parque, conservar su nombre cambia la predicción para Aya.');
+    explain=t('Last word','Última palabra')+' · '+both(s.narrow)+'. '+t('Last two','Dos últimas')+' · '+both(s.wide)+'. '+choices[s.correct]+'.';
+    rule=t('Use the view buttons to compare. The training lines stay the same.','Compara las vistas con los botones. Las líneas de entrenamiento se mantienen.');break;
+   case 'unknown':
+    title=t('A name we have never seen','Un nombre nuevo');
+    question=t('For “'+pair+'”, what can a two-word match find?','Para «'+pair+'», ¿qué encuentra el modelo de dos palabras?');
+    hint=t('Find the exact name '+name+' before the verb. What if it never appears?','Busca el nombre exacto '+name+' antes del verbo. ¿Qué pasa si nunca aparece?');
+    example=t('If all your tickets say “east”, there is no group labeled “west” to count from.','Si todas las fichas dicen «este», no hay un grupo «oeste» para contar.');
+    explain=t('Zero lines match. The fraction would need a denominator of zero. This model stops. Another model might look back just one word.','No coincide ninguna línea. La fracción tendría un denominador de cero. Este modelo se detiene. Otro podría mirar una sola palabra.');
+    rule=t('This model uses exact matches and has no fallback.','Este modelo exige coincidencias exactas y no usa otra regla si faltan datos.');break;
+   case 'copies':
+    title=t('Many cards, one source','Muchas tarjetas, una fuente');
+    question=t('How many independent original reports are behind the cards marked “copy”?','¿Cuántos informes originales independientes hay detrás de las tarjetas marcadas «copia»?');
+    hint=t('Compare each copy’s source number with the number on its original.','Compara el número de origen de cada copia con el de su original.');
+    example=t('Three newspapers print the same interview. Those three articles still depend on one interview.','Tres diarios publican la misma entrevista. Los tres artículos dependen de una entrevista.');
+    const source=r.lines.find(x=>x.copy).original;
+    explain=t('All '+s.d.extra+' copies point to report '+source+'. They repeat a single observation. Different original reports may use the same words.','Las '+s.d.extra+' copias apuntan al informe '+source+'. Repiten una observación. Distintos originales pueden usar las mismas palabras.');
+    rule=t('Each numbered original represents one observation in this exercise. Copies show the original’s number.','En este ejercicio cada original numerado representa una observación. Las copias conservan el número de origen.');break;
+   case 'unique':
+    title=t('What survives a recount?','¿Qué cambia al recontar?');
+    question=t('Give each original report one vote. Which ending leads now?','Da un voto a cada informe original. ¿Qué final va ganando?');
+    hint=t('Set the copies aside. Keep two similar reports if they have different original numbers.','Separa las copias. Conserva dos informes parecidos si tienen números de origen distintos.');
+    example=t('One original plus five copies casts one vote. Two separately numbered originals cast two votes.','Un original y cinco copias suman un voto. Dos originales con números distintos suman dos votos.');
+    explain=t('All lines','Todas las líneas')+' · '+tally+'. '+t('Originals only','Solo originales')+' · '+both(s.once)+'. '+t('Copies changed the apparent winner.','Las copias cambiaron el resultado aparente.');
+    rule=t('All original reports here come from separate observations. Check the labels before deciding.','Aquí todos los informes originales vienen de observaciones distintas. Mira las etiquetas antes de decidir.');break;
+   case 'fact':
+    title=t('A confident guess','Una predicción segura');
+    question=t('Every match ends with “'+win(r.best)+'”. Does that prove what happened on the next trip?','Cada coincidencia termina en «'+win(r.best)+'». ¿Eso demuestra lo que ocurrió en la siguiente ocasión?');
+    if(s.id!=='R')question=question.replace('on the next trip','on the next occasion');
+    hint=t('The cards record earlier events. Look for a record of the new event.','Las tarjetas registran hechos anteriores. Busca un registro del nuevo hecho.');
+    example=t('A route log can show that a bus was on time every day last week. It cannot tell you if it arrived on time today.','El registro puede indicar que un autobús llegó puntual toda la semana pasada. No dice si hoy llegó puntual.');
+    explain=t('New observation','Nueva observación')+' · '+pair+' '+words[s.target]+'. '+t('All previous matches favored the other word. A word frequency does not verify a new fact.','Todas las coincidencias anteriores favorecían la otra palabra. La frecuencia no verifica un hecho nuevo.');
+    rule=t('Only the previous reports go into training. Check your reasoning to reveal a separate record.','El modelo solo usa informes anteriores. Comprueba tu respuesta para ver un registro aparte.');break;
+   case 'compare':
+    title=t('Test on fresh reports','Prueba con informes nuevos');
+    question=t('Which model gets more new endings right when it always chooses its most frequent match?','¿Qué modelo acierta más finales nuevos si elige siempre el más frecuente?');
+    hint=t('Write down the leading word for each name with each model. Compare those predictions to each test row. Do not add test rows to training.','Escribe la palabra ganadora para cada nombre y modelo. Compara con las filas de prueba sin añadirlas al entrenamiento.');
+    example=t('Predicting red for three trials of red, blue, blue gives one hit out of three. There are no prediction ties here.','Predecir rojo en tres pruebas de rojo, azul y azul da un acierto de tres. En este reto no hay empates de predicción.');
+    explain=t('Correct guesses','Aciertos')+' · '+choices.short+' '+s.short.correct+'/'+s.short.total+' · '+choices.long+' '+s.long.correct+'/'+s.long.total+'. '+t('A small test can favor one model without settling which will win elsewhere.','Una prueba breve puede favorecer a un modelo sin determinar cuál ganará en otro caso.');
+    rule=t('Use the training set for both predictions. The test set is separate.','Usa los datos de entrenamiento para ambas predicciones. Los de prueba están aparte.');break;
+   case 'loss':{
+    const row=s.long.rows[0],den=row.r.total;
+    const y=row.actual,numerator=row.r.counts[1];
+    title=t('Score a probability','Evalúa una probabilidad');
+    question=t('For the two-word model, what is the squared error on the test line?','Para el modelo de dos palabras, ¿cuál es el error cuadrático en la línea de prueba?');
+    rule=t('Let p be the share for “'+w1+'”. Set y = 1 for “'+w1+'” and 0 for “'+w0+'”. Compute (p − y)².','Usa p para la parte de «'+w1+'». Usa y = 1 para «'+w1+'» y 0 para «'+w0+'». Calcula (p − y)².');
+    hint=t('Filter by name. Count matches for “'+w1+'”. Divide by the number of matching lines, subtract the test value and square.','Filtra por nombre. Cuenta las coincidencias de «'+w1+'». Divide entre las líneas que coinciden, resta el valor observado y eleva al cuadrado.');
+    example=t('If p = 1/3 and y = 1, then (1/3 − 1)² = (−2/3)² = 4/9.','Si p = 1/3 e y = 1, entonces (1/3 − 1)² = (−2/3)² = 4/9.');
+    explain='p = '+numerator+'/'+den+' · y = '+y+'. ('+numerator+'/'+den+' − '+y+')² = '+s.correct+'/'+(den*den)+' = '+format(s.long.mean,lang)+'.';
+    for(const i of s.options)choices[i]=i+'/'+(den*den);break
+   }
+   case 'transfer':
+    title=t('Does more context help?','¿Ayuda tener más contexto?');
+    question=t('Which model has the smaller mean squared error on these new lines?','¿Qué modelo tiene menor error cuadrático medio en estas líneas nuevas?');
+    rule=t('For each name use p = share of “'+w1+'”. Let y be 1 for “'+w1+'”, otherwise 0. Average (p − y)² over all test lines.','Para cada nombre usa p = proporción de «'+w1+'». Usa y = 1 para «'+w1+'» y 0 para la otra palabra. Promedia (p − y)² en las líneas de prueba.');
+    hint=t('The one-word model gives both words equal chances here. The longer view is certain for each name. Count how often that certainty is wrong.','El modelo de una palabra reparte la probabilidad por igual. El de dos palabras da certeza para cada nombre. Cuenta cuántas veces se equivoca.');
+    example=t('Three errors of 0, 1 and 1 average to 2/3. A probability of 1/2 gives a squared error of 1/4 for either outcome.','Tres errores de 0, 1 y 1 dan una media de 2/3. Una probabilidad de 1/2 da un error cuadrático de 1/4 para cualquiera de los dos resultados.');
+    explain=t('Average errors','Errores medios')+' · '+choices.short+' '+format(s.short.mean,lang)+' · '+choices.long+' '+format(s.long.mean,lang)+'. '+t('This result depends on which new lines were tested. Try a new set.','Este resultado depende de las líneas elegidas para la prueba. Prueba con otro conjunto.');break
+  }
+  return {title,question,hint,example,rule,explain,follow,choices:s.options.map(k=>({id:k,text:choices[k]||k})),tally}
+ }
+ return {describe,levels,transfer,format}
+})();
+const WordTrail=(()=>{
+ 'use strict';
+ const M=WordModel;
+ const version='edtech.words.practice.1';
+ const start=()=>({version,current:M.key('R',0),marks:[]});
+ // 0 means tried with support, 1 solved with support, 2 solved on the first try.
+ // A retry on this same example stays guided. A fresh version is independent.
+ const lookup=(trail,code)=>trail.marks.find(x=>x[0]===code)?.[1]??-1;
+ function mark(trail,code,success){
+  if(!M.parse(code)||typeof success!=='boolean')return trail;
+  const prev=lookup(trail,code);
+  if(prev>=1||(!success&&prev===0))return trail;
+  const list=trail.marks.filter(row=>row[0]!==code);
+  list.push([code,success?(prev<0?2:1):0]);
+  return {...trail,marks:list}
+ }
+ function stage(trail,id,i){
+  let max=-1;for(let f=0;f<4;f++)max=Math.max(max,lookup(trail,M.key(id,i,f)));
+  return max
+ }
+ function suggest(trail,code){
+  const now=M.parse(code);if(!now)return null;
+  const {step,form,theme}=now,lo=Math.floor(step/3)*3;
+  const states=[0,1,2].map(n=>stage(trail,theme,lo+n)),own=states.filter(k=>k===2).length,assisted=states.filter(k=>k===1).length;
+  const result=lookup(trail,code);
+  const fresh=i=>{
+   for(let n=0;n<4;n++){
+    const f=(i===step?form+n+1:n)%4;
+    const candidate=M.key(theme,i,f);
+    if(lookup(trail,candidate)===-1)return candidate
+   }
+   return M.key(theme,i,(form+1)%4)
+  };
+  const offer=(why,k)=>({why,key:k,own,assisted});
+  if(result<0)return offer('new',code);
+  if(result===0)return step>0?offer('step',fresh(step-1)):offer('begin',fresh(step));
+  if(own>=2)return lo===12?offer('build',null):offer('stretch',fresh(lo+3));
+  if(result===1&&lookup(trail,fresh(step))===-1)return offer('practice',fresh(step));
+  for(let delta=1;delta<=2;delta++){
+   const offset=(step-lo+delta)%3;
+   if(states[offset]<2)return offer('next',fresh(lo+offset))
+  }
+  return offer('return',fresh(step))
+ }
+ function parse(raw){
+  if(typeof raw!=='string'||raw.length>16000)return null;
+  try{
+   const x=JSON.parse(raw);
+   if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).sort().join('|')!=='current|marks|version'||x.version!==version||!M.parse(x.current))return null;
+   if(x.current!==x.current.trim().toUpperCase()||!Array.isArray(x.marks)||x.marks.length>300)return null;
+   const used=new Set();
+   for(const row of x.marks){
+    if(!Array.isArray(row)||row.length!==2||!M.parse(row[0])||row[0].trim().toUpperCase()!==row[0]||
+       ![0,1,2].includes(row[1])||used.has(row[0]))return null;
+    used.add(row[0])
+   }
+   return {version,current:x.current,marks:x.marks.map(([code,result])=>[code,result])}
+  }catch{return null}
+ }
+ return {start,lookup,mark,stage,suggest,parse}
+})();
+/* Original SVG glyphs. Every meaningful symbol is also written out. */
+const WordArt=(()=>{
+ const icons={
+  pine:'<path d="M24 2L12 18H18L7 32H21V43H27V32H41L30 18H36Z" fill="currentColor"/><path d="M24 13V33M19 23L24 27L30 21" stroke="white" stroke-width="1.6"/>',
+  lake:'<path d="M7 10Q14 3 23 10T41 10M7 20Q14 13 23 20T41 20M7 30Q14 23 23 30T41 30M7 40Q14 33 23 40T41 40" stroke="currentColor" stroke-width="4"/>',
+  circle:'<circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="8" fill="currentColor"/>',
+  square:'<rect x="6" y="6" width="36" height="36" rx="1" stroke="currentColor" stroke-width="5"/><path d="M16 16H32V32H16Z" fill="currentColor"/>',
+  bean:'<path fill="currentColor" d="M26 26C22 32 33 44 16 43C-3 42 2 12 21 6C40-1 52 20 38 23C34 25 29 20 26 26Z"/><path stroke="white" stroke-width="2.8" d="M25 19Q15 22 17 32"/>',
+  pea:'<path d="M5 40Q1 9 31 8L43 3L40 17Q39 41 5 40Z" stroke-width="3" stroke="currentColor"/><g fill="currentColor"><circle cx="13" cy="31" r="5"/><circle cx="23" cy="24" r="5"/><circle cx="32" cy="16" r="5"/></g>',
+  mars:'<circle cx="24" cy="24" r="19" fill="currentColor"/><g stroke="white" stroke-width="2"><circle cx="17" cy="16" r="5"/><circle cx="31" cy="29" r="8"/><circle cx="14" cy="31" r="2"/></g>',
+  saturn:'<g transform="rotate(-30,24,24)"><circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="3"/><path d="M9 21Q0 22 1 26Q4 32 24 32T47 26Q47 22 39 21" fill="currentColor"/><ellipse cx="24" cy="24" rx="19" ry="3.6" stroke="white" stroke-width="2"/></g>',
+  bell:'<path d="M4 37Q11 30 11 22C11 5 37 5 37 22Q37 32 44 37Z" fill="currentColor"/><path stroke="currentColor" stroke-width="4" d="M24 6V10M21 42H27"/>',
+  drum:'<path d="M5 14V34A19 6 0 0 0 43 34V14" stroke="currentColor" stroke-width="3"/><ellipse cx="24" cy="14" rx="19" ry="6" fill="currentColor"/><path d="M6 17L13 36L22 19L31 38L42 16" stroke="currentColor" stroke-width="3"/>',
+  mark:'<path d="M7 23L19 35L41 12" stroke="currentColor" stroke-width="5"/>',
+  arrow:'<path d="M5 24H42M28 10L42 24L28 38" stroke="currentColor" stroke-width="4"/>',
+  clue:'<path d="M18 37H30M20 43H28M18 31C18 27 10 24 10 17A14 14 0 0 1 38 17C38 24 30 27 30 31Z" stroke="currentColor" stroke-width="3"/><path d="M19 17L24 22L29 17M24 22V30" stroke="currentColor" stroke-width="3"/>',
+  book:'<path d="M24 12V41Q16 35 4 38V8Q17 5 24 12Q31 5 44 8V38Q32 35 24 41M10 15H17M10 22H17M31 15H38M31 22H38" stroke="currentColor" stroke-width="3"/>',
+  refresh:'<path d="M40 17A17 17 0 1 0 40 32M40 6V17H29" stroke="currentColor" stroke-width="3.5"/>'
+ };
+ const image=(key,size=24)=>'<svg viewBox="0 0 48 48" fill="none" width="'+size+'" height="'+size+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[key]+'</svg>';
+ const figure=(shape,word,side)=>'<span class="wordFigure '+(side?'right':'')+'">'+image(shape,31)+'<span>'+word+'</span></span>';
+ return {image,figure}
+})();
+const WordBench=(()=>{
+ 'use strict';
+ const M=WordModel;
+ const valid=v=>Array.isArray(v)&&v.length===4&&[0,1,2,3].every(i=>Number.isInteger(v[i])&&v[i]>=0&&v[i]<=8);
+ const start=(first=[2,0,0,2])=>[first.slice(),[0,0,0,0]];
+ function change(sets,where,index,amount){
+  if(!Array.isArray(sets)||sets.length!==2||!valid(sets[0])||!valid(sets[1])||![0,1].includes(where)||![0,1,2,3].includes(index)||![-1,1].includes(amount))return null;
+  const next=sets.map(x=>x.slice());next[where][index]+=amount;return valid(next[where])?next:null
+ }
+ function encode(model,sets){
+  if(!M.valid(model)||!Array.isArray(sets)||sets.length!==2||!valid(sets[0])||!valid(sets[1]))return '';
+  return M.encode(model)+'-T'+sets[0].join('')+'-'+sets[1].join('')
+ }
+ function decode(raw){
+  if(typeof raw!=='string'||raw.length>45)return null;
+  const upper=raw.trim().toUpperCase(),m=/^(WC1-[RAGSM]-[0-6]{4}-\d{5})-T([0-8]{4})-([0-8]{4})$/.exec(upper);
+  if(!m)return null;
+  const d=M.decode(m[1]),sets=[[...m[2]].map(Number),[...m[3]].map(Number)];
+  return encode(d,sets)===upper?{d,sets}:null
+ }
+ function score(model,set){
+  if(!M.valid(model)||!valid(set)||!set.some(Boolean))return null;
+  const short=M.testScore({...model,window:1},set),long=M.testScore({...model,window:2},set);
+  const a=short.mean,b=long.mean;
+  const win=a===null||b===null?'unknown':Math.abs(a-b)<1e-12?'tie':a<b?'short':'long';
+  return {short,long,win}
+ }
+ function compare(model,sets){
+  if(!encode(model,sets))return null;
+  const [a,b]=sets.map(x=>score(model,x));
+  const switchWin=!!a&&!!b&&['short','long'].includes(a.win)&&['short','long'].includes(b.win)&&a.win!==b.win;
+  return {a,b,switchWin}
+ }
+ return {valid,start,change,encode,decode,score,compare}
+})();
+(() => {
+ 'use strict';
+ const M=WordModel,L=WordLessons,T=WordTrail,A=WordArt,$=id=>document.getElementById(id);
+ const address='https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/word-lab/Word-lab.html';
+ const online=location.protocol==='https:';
+ let lang=/^#es(?:$|\/)/.test(location.hash)?1:0,screen='play',trail=T.start(),lesson=M.lesson('R',0);
+ let status='',selected='',tip='',marked=new Set(),windowSize=1,originals=false,workspace=M.initial(),pending=null;
+ let snapshots=[],reference=null,samples=[0,0],workGoal=0,goalNote=false,recorded=false;
+ let teaching={theme:'R',step:0,form:0},display=false,reader=0;
+ const t=(en,es)=>lang?es:en;
+ const text=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+ const button=(action,content,cls='',attrs='')=>'<button type="button" data-go="'+action+'" class="'+cls+'" '+attrs+'>'+content+'</button>';
+ const pressed=bool=>'aria-pressed="'+String(!!bool)+'"';
+ const linkLabel=label=>'aria-label="'+text(label)+'"';
+ const icon=(name,n=21)=>A.image(name,n);
+ const field=(key,label,items,value)=>'<label class="field" for="'+key+'"><span class="cap">'+label+'</span><span class="fieldWrap"><span class="fieldValue" aria-hidden="true">'+items.find(([val])=>String(val)===String(value))[1]+'</span><select id="'+key+'">'+items.map(([v,name])=>'<option value="'+v+'"'+(String(value)===String(v)?' selected':'')+'>'+name+'</option>').join('')+'</select></span></label>';
+ const word=(d,i)=>A.figure(M.theme(d.theme).shapes[i],M.theme(d.theme).words[lang][i],i);
+ const targets=()=>M.themes.map(th=>[th.id,th.title[lang]]);
+ const bands=()=>M.bands.map((b,i)=>[i,(i===4?'':t('Grades ','Grados '))+b[lang]]);
+ const codePart=value=>'<span class="mono">'+text(value)+'</span>';
+ function focus(node,scroll=false){
+  if(!node)return;
+  node.focus({preventScroll:true});
+  const r=node.getBoundingClientRect();
+  if(scroll||r.bottom>innerHeight||r.top<0)node.scrollIntoView({block:scroll?'start':'nearest'})
+ }
+ const actionNode=action=>document.querySelector('[data-go="'+action+'"]');
+ const alertTo=message=>{$('announce').textContent=message};
+ const write=(id,first,second)=>{$(id).textContent=t(first,second)};
+ function language(){
+  document.documentElement.lang=lang?'es':'en';
+  document.title=t('Word lab · Make and test a prediction','Laboratorio de palabras · Pon a prueba una predicción')+' · EdTech';
+  $('brand').lang=document.documentElement.lang;
+  write('brand','Word lab','Palabras');write('skip','Skip to the activity','Ir a la actividad');
+  $('tabs').setAttribute('aria-label',t('Word lab','Laboratorio de palabras'));
+  write('play','Challenges','Retos');write('build','Build a model','Crear modelo');write('teach','Teach','Enseñar');write('lang','Español','English');
+  $('lang').lang=lang?'en':'es';write('personal','My work','Mi trabajo');
+  $('more').innerHTML=(online?'<a href="../../Learn.html'+(lang?'#es':'')+'">'+t('All activities','Todas las actividades')+'</a><a href="../studio/Explore.html'+(lang?'#es':'')+'">'+t('Find a lesson','Buscar una actividad')+'</a><a href="Word-lab.zip" download>'+t('Offline kit with print pages · ZIP','Paquete con fichas · ZIP')+'</a>':'')+button('about',t('How it works','Cómo funciona'),'text');
+  idlePage()
+ }
+ function resetTask(){
+  selected='';tip='';status='';marked=new Set();windowSize=lesson.d.window;originals=false;reader=0
+ }
+ function choose(key){
+  const d=M.parse(key);if(!d)return;
+  lesson=M.lesson(d.theme,d.step,d.form);trail={...trail,current:lesson.code};resetTask();screen='play';display=false;
+ }
+ const gridOptions=(s,teach=false)=>{
+  const stage=s.level;
+  const menu=field(teach?'guideTheme':'subject',t('Interest','Interés'),targets(),s.id)+field(teach?'guideBand':'level',t('Starting point','Punto de partida'),bands(),stage);
+  const steps=[0,1,2].map(i=>{
+   const pos=stage*3+i;
+   const done=!teach&&T.stage(trail,s.id,pos)>=1;
+   const label=t('Problem ','Problema ')+(i+1)+(done?t(', solved',', resuelto'):'');
+   return button((teach?'guide':'step')+':'+pos,String(i+1),done?'done':'',pressed(s.step===pos)+' '+linkLabel(label))
+  }).join('');
+  return '<div class="bar">'+menu+'<div class="order"><span class="cap">'+t('Problem','Problema')+'</span><div class="actions" role="group" aria-label="'+t('Choose a problem','Elige un problema')+'">'+steps+'</div></div></div>'
+ };
+ function rowText(row,showId=true){
+  return (showId?'#'+row.id+' · ':'')+row.text.join(' ')+(row.copy?t(' · copy of #',' · copia de #')+row.original:'')
+ }
+ function scene(d,label){
+  const th=M.theme(d.theme);
+  return '<div class="scene"><div class="line"><p class="micro">'+label+'</p><span class="miniTag">'+(d.window===1?t('Last word','Última palabra'):t('Last two words','Dos últimas palabras'))+'</span></div>'+
+   '<div class="phrase" aria-label="'+text(th.subjects[d.actor]+' '+th.verb[lang]+t(', blank',', espacio en blanco'))+'" role="img"><span class="'+(d.window===1?'outside':'token')+'">'+th.subjects[d.actor]+'</span><span class="token">'+th.verb[lang]+'</span><span class="missing">?</span></div>'+
+   '<p class="explain">'+t('Only the underlined words have to match.','Solo tienen que coincidir las palabras subrayadas.')+'</p></div>'
+ }
+ function recordCards(d,r){
+  const th=M.theme(d.theme),source=d.extra>0;
+  return r.lines.map(row=>{
+   const active=marked.has(row.id),info=row.copy?t('Copy of #','Copia de #')+row.original:t('Original','Original');
+   const title='<span><span class="prefix"><b>'+row.id+'</b>'+row.text.slice(0,2).join(' ')+'</span><strong>'+row.text[2]+'</strong>'+
+     (source?'<span class="source">'+info+'</span>':'')+(!row.include?'<span class="source">'+t('Set aside','Aparte')+'</span>':'')+'</span>';
+   return button('mark:'+row.id,icon(th.shapes[row.word],35)+title+'<span class="mark">'+(active?icon('mark',16):'')+'</span>','tokenCard'+(row.include?'':' excluded'),pressed(active))
+  }).join('')
+ }
+ function readings(d,heading){
+  const r=M.read(d,lang),ws=M.theme(d.theme).words[lang];
+  return '<div class="readings">'+(heading?'<h3>'+heading+'</h3>':'')+(!r.total?'<p>'+t('No matches. There is no fraction to calculate.','Sin coincidencias. No hay fracción que calcular.')+'</p>':
+   r.counts.map((n,i)=>'<div><p class="line"><strong>'+ws[i]+'</strong><span>'+n+'/'+r.total+(1000*n%r.total?' ≈ ':' = ')+L.format(Math.round(1000*n/r.total)/10,lang)+'%</span></p><div class="meterBar" aria-hidden="true"><span class="'+(i?'stripe':'')+'" style="width:'+(100*n/r.total)+'%"></span></div></div>').join(''))+'</div>'
+ }
+ function holdout(s){
+  if(!s.held)return '';
+  const th=M.theme(s.id),data=s.held.map((n,i)=>n?'<li>'+th.subjects[Math.floor(i/2)]+' '+th.verb[lang]+' <strong>'+th.words[lang][i%2]+'</strong> × '+n+'</li>':'').join('');
+  return '<section class="promptCard"><h3>'+t('Separate test set','Conjunto de prueba separado')+'</h3><p class="muted">'+t('Never added to the training examples.','Estas líneas no se añaden al entrenamiento.')+'</p><ul>'+data+'</ul></section>'
+ }
+ function mathReview(s){
+  if(!s.held)return '';
+  const th=M.theme(s.id);
+  return '<details class="unroll"><summary>'+t('See each test calculation','Ver cada cálculo de prueba')+'</summary>'+
+   (s.task==='loss'?[s.long]:[s.short,s.long]).map(v=>{
+    const heading=v===s.long?t('Last two words','Dos últimas palabras'):t('Last word','Última palabra');
+    const rows=v.rows.map(test=>{
+     const [A,B]=th.words[lang],counts=test.r.counts;
+     const pred=test.r.best==='tie'?t('tie','empate'):test.r.best==='left'?A:B;
+     const delta=s.task==='compare'?pred+' · '+(pred===th.words[lang][test.actual]?t('hit','acierto'):t('miss','fallo')):
+      '('+counts[1]+'/'+test.r.total+' − '+test.actual+')² ≈ '+L.format(test.loss,lang);
+     return '<li>'+th.subjects[test.actor]+' · '+th.words[lang][test.actual]+' × '+test.count+' → '+delta+'</li>'
+    }).join('');
+    return '<h4>'+heading+'</h4><ul>'+rows+'</ul>'
+   }).join('')+'</details>'
+ }
+ function dataDeck(s,x){
+  const d={...s.d,window:windowSize,once:originals},r=M.read(d,lang);
+  const change=s.task==='switch'||s.task==='compare'||s.task==='transfer';
+  const adjust=change?'<div class="modes" role="group" aria-label="'+t('Words to match','Palabras que deben coincidir')+'">'+[1,2].map(k=>button('context:'+k,k===1?t('Last word','Última palabra'):t('Last two','Dos últimas'),'',pressed(k===windowSize))).join('')+'</div>':'';
+  const filter=s.task==='unique'?'<div class="modes" role="group" aria-label="'+t('Count copies','Contar copias')+'">'+button('once:0',t('All reports','Todos'),'',pressed(!originals))+button('once:1',t('Originals only','Solo originales'),'',pressed(originals))+'</div>':'';
+  return '<section class="deck scroll" id="dataDeck" aria-labelledby="linesTitle">'+scene(d,t('Predict the next word','Predice la siguiente palabra'))+
+   '<div class="cards"><div class="line"><h2 tabindex="-1" id="linesTitle">'+t('Training cards','Tarjetas de entrenamiento')+'</h2><span class="badge">'+r.lines.length+' '+t('cards','tarjetas')+'</span></div>'+
+    '<p class="muted lead">'+t('Mark cards to help you count. Tapping leaves the data unchanged.','Marca tarjetas para contar. Las marcas no cambian los datos.')+'</p>'+adjust+filter+
+    '<div class="data">'+recordCards(d,r)+'</div><div class="line"><p class="muted" id="markCount" role="status">'+marked.size+t(' marked',' marcadas')+'</p>'+button('reader',t('One line at a time','Línea por línea'),'text')+'</div>'+
+    holdout(s)+(status==='yes'?'<div class="ruleBreak">'+readings(d,t('Current counts','Recuento actual'))+'</div>':'')+
+    '<div class="actions dataNav">'+button('toQuestion',t('Answer the question','Responder'),'primary')+button('resetMarks',t('Clear marks','Quitar marcas'),'text')+'</div></div></section>'
+ }
+ const phrasing=(why)=>({
+  step:t('Revisit one earlier problem, then come back to this one.','Revisa un problema anterior y vuelve a este.'),
+  begin:t('Start with another small example. Mark matching pictures together.','Prueba otro ejemplo breve. Marca los dibujos iguales con alguien.'),
+  practice:t('You used support here. Try different numbers or a different order on your own.','Usaste ayuda. Prueba por tu cuenta con otros números u otro orden.'),
+  next:t('Try a different problem at this level.','Prueba otro problema de este nivel.'),
+  stretch:t('Two different problems solved without help. Try the next level or stay here.','Resolviste dos problemas distintos sin ayuda. Puedes avanzar o seguir aquí.'),
+  build:t('Two independent solutions. Can you design a test that changes the winning model?','Lograste dos soluciones sin ayuda. ¿Puedes diseñar una prueba que cambie qué modelo gana?'),
+  return:t('Try another version and explain what changed.','Prueba otra versión y explica qué cambió.')
+ })[why];
+ function questionCard(s,x){
+  const ok=status==='yes',wrong=status==='no',feedback=T.suggest(trail,s.code);
+  const caption=s.task==='count'||s.task==='pattern'||s.task==='tie'?t('Look, then choose','Mira y elige'):t('Choose a prediction','Elige una respuesta');
+  const choices=x.choices.map(option=>{
+   const content=option.id==='left'?word(s.d,0):option.id==='right'?word(s.d,1):text(option.text);
+   return button('guess:'+option.id,content,'',pressed(selected===option.id)+(ok?' aria-disabled="true" tabindex="-1"':''))
+  }).join('');
+  const clue=tip?'<div class="clue scroll" id="helpText" tabindex="-1"><h3>'+(tip==='hint'?t('One clue','Una pista'):t('A different example','Otro ejemplo'))+'</h3><p>'+text(x[tip])+'</p></div>':'';
+  let after='';
+  if(wrong)after='<div class="feedback scroll" id="outcome" tabindex="-1"><h3>'+t('Try again','Prueba de nuevo')+'</h3><p>'+text(x.hint)+'</p><div class="actions">'+button('toData',t('Check the cards','Revisar tarjetas'),'primary')+button('again',t('Choose again','Elegir de nuevo'))+button('support',s.step?t('Try an earlier step','Probar un paso anterior'):t('Try a different set','Probar otros datos'),'text')+'</div></div>';
+  if(ok){
+   const picked=x.choices.find(z=>z.id===s.correct).text;
+   const recommended=feedback.why==='stretch'?t('Try the next level','Subir de nivel'):feedback.why==='build'?t('Design a test','Diseñar una prueba'):feedback.why==='practice'?t('Practice again','Practicar de nuevo'):t('Next problem','Otro problema');
+   after='<div class="feedback scroll" id="outcome" tabindex="-1"><h3>'+t('Yes. ','Sí. ')+text(picked)+'</h3><p>'+text(x.explain)+'</p>'+mathReview(s)+
+    '<div class="ruleBreak"><p>'+phrasing(feedback.why)+'</p></div><div class="actions">'+button('recommend',recommended+icon('arrow'),'primary')+
+     (feedback.why!=='practice'?button('variant',t('Try another set','Probar otros datos')):'')+'</div></div>'+
+     '<div class="promptCard"><h3>'+t('Take it further','Sigue investigando')+'</h3><p>'+x.follow+'</p><div class="actions">'+button('explore',t('Edit a copy of these cards','Editar una copia'),'text')+'</div></div>'
+  }
+  return '<section class="card question scroll" aria-labelledby="question"><p class="micro">'+caption+'</p><h2 id="question" tabindex="-1">'+text(x.question)+'</h2>'+
+   (x.rule?'<p class="rule">'+text(x.rule)+'</p>':'')+
+   '<div class="answers'+(x.choices.some(z=>z.text.length>17)?' verbal':'')+'" role="group" aria-labelledby="question">'+choices+'</div>'+
+   after+(ok?'':'<div class="tipRow">'+button('tip:hint',icon('clue')+t('A clue','Una pista'),'text',tip==='hint'?'aria-expanded="true"':'aria-expanded="false"')+
+   button('tip:example',icon('book')+t('Worked example','Ejemplo resuelto'),'text',tip==='example'?'aria-expanded="true"':'aria-expanded="false"')+'</div>'+clue)+
+   '<div class="ruleBreak miniLinks">'+button('toData',t('See the cards','Ver las tarjetas'),'text')+button('share',t('Lesson code','Código de actividad'),'text')+button('print',t('Print task','Imprimir reto'),'text')+'</div></section>'
+ }
+ function playView(){
+  const s=lesson,x=L.describe(s,lang);
+  $('main').innerHTML='<div class="introduction"><div><p class="micro">'+t('Word lab','Laboratorio de palabras')+' · '+M.titles[s.level][lang]+'</p><h1 id="heading" tabindex="-1">'+text(x.title)+'</h1><p class="leadText">'+M.theme(s.id).frame[lang]+'</p></div>'+gridOptions(s)+'</div>'+
+    (returnTo?'<p class="return">'+button('back',t('Back to my problem','Volver a mi problema')+' · '+returnTo)+'</p>':'')+'<div class="shortPrompt"><h2>'+text(x.question)+'</h2>'+button('toQuestion',t('Go to choices','Ir a las opciones'),'text')+'</div>'+
+    '<div class="notebook">'+dataDeck(s,x)+questionCard(s,x)+'</div>'+
+    '<div class="complement"><section class="fill"><h2>'+t('Pick your pace','Elige el ritmo')+'</h2><p>'+t('Choose any level. Use a clue or example whenever you like. Solve two different problems on your own to get a suggestion for what to try next.','Puedes elegir cualquier nivel y pedir pistas o ejemplos. Si resuelves dos problemas distintos por tu cuenta, se sugiere un reto mayor.')+'</p><div class="actions">'+button('variant',icon('refresh')+t('New version','Otra versión'))+button('open',t('Open a code','Abrir un código'))+'</div></section>'+
+    '<section class="fill"><h2>'+t('What is the model learning?','¿Qué aprende el modelo?')+'</h2><p>'+t('It counts word patterns in a small set of invented reports. A frequent ending can still be wrong about the world.','Cuenta patrones de palabras en informes inventados. Una palabra frecuente puede no corresponder a la realidad.')+'</p>'+
+    '<div class="actions">'+button('explore',t('Change the data','Cambiar los datos'))+button('about',t('How it works','Cómo funciona'),'text')+'</div></section></div>'
+ }
+ function render(target,scroll=true){
+  for(const id of ['play','teach','build']){
+   if(id===screen)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')
+  }
+  $('personal').hidden=screen==='teach';
+  if(screen==='play')playView();else if(screen==='build')buildView();else teachView();
+  if(target)focus(target[0]==='@'?actionNode(target.slice(1)):$(target),scroll)
+ }
+ function paintChoices(key){
+  const current=actionNode('mark:'+key);
+  if(!current)return;
+  if(marked.has(key))marked.delete(key);else marked.add(key);
+  const yes=marked.has(key);
+  current.setAttribute('aria-pressed',String(yes));current.querySelector('.mark').innerHTML=yes?icon('mark',16):'';
+  $('markCount').textContent=marked.size+t(' marked',' marcadas')
+ }
+ function showReader(){
+  const d={...lesson.d,window:windowSize,once:originals},r=M.read(d,lang);
+  reader=Math.max(0,Math.min(reader,r.lines.length-1));const row=r.lines[reader];
+  const title=t('Line ','Línea ')+(reader+1)+' / '+r.lines.length;
+  const yes=marked.has(row.id);
+  modal(title,'<div class="readerCard">'+icon(M.theme(lesson.id).shapes[row.word],66)+
+  '<p>'+row.text.join(' ')+'</p></div><p>'+t('Compare it with','Compara con')+' <strong>'+r.tail.join(' ')+'</strong>.</p>'+
+   (row.copy?'<p>'+t('A copy of #','Una copia de #')+row.original+'</p>':'')+
+  '<div class="actions">'+button('readerBack',t('Previous','Anterior'),'',reader===0?'disabled':'')+button('readerMark',yes?t('Unmark','Desmarcar'):t('Mark','Marcar'),'',pressed(yes))+button('readerNext',t('Next','Siguiente'),'primary',reader===r.lines.length-1?'disabled':'')+'</div>')
+ }
+ const goalWords=()=>[
+  [t('Make a tie','Crea un empate'),t('Give both endings the same number of votes in the last-word model.','Da el mismo número de votos a los dos finales en el modelo de una palabra.'),t('Match the totals for the two words across both names.','Iguala los totales de las dos palabras sumando los dos nombres.')],
+  [t('Change the winner','Cambia quién gana'),t('Make the last word and last two words favor opposite endings for one name.','Haz que el modelo de una palabra y el de dos favorezcan finales opuestos para un nombre.'),t('Give the chosen name a few visits to one side. Give a different name more visits to the other.','Asigna al nombre elegido unos pocos ejemplos de un final. Al otro, más ejemplos del final opuesto.')],
+  [t('Test copied data','Prueba las copias'),t('Make the winning word flip when you count copies. Compare using the same context.','Consigue que cambie la palabra ganadora al contar copias con el mismo contexto.'),t('Copy a report with the less common ending until its count is larger.','Copia un informe con el final menos frecuente hasta que gane.')],
+  [t('Catch a blind spot','Detecta un vacío'),t('Give the two-word model a name for which it has no matching line.','Da al modelo de dos palabras un nombre sin líneas coincidentes.'),t('Choose the third name, or remove all reports for one of the first two.','Elige el tercer nombre o quita todos los informes de uno de los primeros dos.')]
+ ];
+ const numberControl=(label,key,value,min,max)=>'<div class="numberField"><span>'+label+'</span><div class="counter" role="group" aria-label="'+text(label)+'">'+
+   button('minus:'+key,'−','',linkLabel(t('Remove one','Quitar uno')+' · '+label)+(value<=min?' disabled':''))+
+   '<strong>'+value+'</strong>'+button('plus:'+key,'+','',linkLabel(t('Add one','Añadir uno')+' · '+label)+(value>=max?' disabled':''))+'</div></div>';
+ function analysisLine(d){
+  const r=M.read(d,lang),words=M.theme(d.theme).words[lang];
+  if(r.best==='new')return t('No matches','Sin coincidencias');
+  const top=r.best==='tie'?t('Tie','Empate'):words[Number(r.best==='right')];
+  return top+' · '+r.counts[0]+' / '+r.counts[1]
+ }
+ function compareView(d){
+  const ws=M.theme(d.theme).words[lang];
+  const line=(label,p)=>'<div class="line pair"><span>'+label+'</span><strong>'+analysisLine(p)+'</strong></div>';
+  return '<div class="comparison"><p class="muted">'+t('Leader · counts in order','Ganador · recuentos en orden')+' ('+ws.join(' / ')+')</p>'+
+   line(t('One word','Una palabra'),{...d,window:1})+line(t('Two words','Dos palabras'),{...d,window:2})+
+   (d.extra?line(t('With copies','Con copias'),{...d,once:false})+line(t('Originals only','Solo originales'),{...d,once:true}):'')+'</div>'
+ }
+ function buildView(){
+  const d=workspace,th=M.theme(d.theme),r=M.read(d,lang),w=th.words[lang],sum=d.cells.reduce((a,b)=>a+b,0);
+  const groups=[0,1].map(actor=>'<fieldset class="editGroup"><legend>'+th.subjects[actor]+' '+th.verb[lang]+'</legend>'+
+   w.map((v,i)=>{const j=2*actor+i,c=d.cells[j];return numberControl(v,j,c,sum===1&&c?1:0,Math.min(6,c+16-sum))}).join('')+'</fieldset>').join('');
+  const originals=d.cells.map((count,i)=>count?[i+1,th.subjects[Math.floor(i/2)]+' · '+w[i%2]]:null).filter(Boolean);
+  const copied=d.extra?d.root+1:0,goal=goalWords()[workGoal];
+  const drawn=samples[0]+samples[1];
+  const dist=readings(d,t('Next-word chances','Probabilidades'));
+  const summary='WC1 · '+th.title[lang];
+  const backup=reference?'<div class="promptCard"><h3>'+t('Pinned result','Resultado fijado')+'</h3><p>'+M.theme(reference.theme).title[lang]+' · '+M.read(reference,lang).tail.join(' ')+'</p>'+
+    '<p>'+M.theme(reference.theme).words[lang].join(' / ')+'</p>'+readings(reference,'')+
+    '<div class="actions">'+button('restorePin',t('Restore this set','Restaurar este conjunto'))+button('unpin',t('Unpin','Soltar'),'text')+'</div></div>':'';
+  const win=goalNote===true,showClue=goalNote==='hint';
+  $('main').innerHTML='<div class="introduction"><div><p class="micro">'+t('Word lab · Free build','Laboratorio de palabras · Creación libre')+'</p><h1 tabindex="-1" id="heading">'+t('Build a model','Crea un modelo')+'</h1><p class="leadText">'+t('Add or remove examples. Predict the change, then compare the counts.','Añade o quita ejemplos. Predice el cambio y compara los recuentos.')+'</p></div>'+
+   '<div class="fields">'+field('themeBuild',t('Interest','Interés'),targets(),d.theme)+field('buildGoal',t('Try a goal','Elige una meta'),goalWords().map(([name],i)=>[i,name]),workGoal)+'</div></div>'+
+   '<div class="buildGoal fill"><div><h2>'+goal[0]+'</h2><p>'+goal[1]+'</p></div><div class="actions">'+button('checkGoal',t('Check goal','Comprobar'),'primary')+
+   button('goalHelp',t('Clue','Pista'))+button('bench',t('Test on new data','Probar datos nuevos'),'text')+'</div><div id="goalResult" class="scroll" tabindex="-1" role="status"'+(!goalNote?' hidden':'')+'>'+
+    (showClue?goal[2]:win?t('It works. Keep the goal and find a different solution.','Funciona. Mantén la meta y busca otra solución.'):t('Not yet. Compare the two counts below. ','Sigue probando. Compara los dos recuentos. ')+goal[2])+
+    (win?button('nextGoal',t('Another goal','Otra meta'),'text'):'')+'</div></div>'+
+   '<div class="notebook builderGrid"><section class="card"><div class="line"><h2 id="training" tabindex="-1">'+t('Training set','Entrenamiento')+'</h2><span class="badge">'+sum+' / 16</span></div>'+
+   '<p class="muted">'+t('Each original is a separate observation. Use 1–16 originals, up to six of each kind.','Cada original es una observación distinta. Usa de 1 a 16 originales y hasta seis de cada tipo.')+'</p>'+
+   '<div class="editFields">'+groups+'</div>'+
+   '<div class="fields">'+field('box',t('Make extra copies of','Crear copias de'),[[0,t('No copies','Sin copias')],...originals],copied)+'</div>'+
+   (copied?numberControl(t('Copies','Copias'),'copies',d.extra,0,6):'')+
+   '<div class="actions">'+button('undo',t('Undo','Deshacer'),'',snapshots.length?'':'disabled')+button('reset',t('Start over','Reiniciar'),'text')+button('share',t('Share model','Compartir modelo'),'text')+button('open',t('Open code','Abrir código'),'text')+'</div>'+
+    '<details class="unroll" id="rawReports"><summary>'+t('Inspect all lines','Ver todas las líneas')+' ('+r.lines.length+')</summary><ul>'+r.lines.map(line=>'<li>'+text(rowText(line))+(line.include?'':t(' · Set aside',' · Aparte'))+'</li>').join('')+'</ul></details></section>'+
+   '<section class="deck" aria-label="'+t('Model reading','Resultado del modelo')+'">'+scene(d,summary)+'<div class="cards">'+
+   '<div class="fields">'+field('actor',t('Name in the prompt','Nombre en la frase'),th.subjects.map((a,i)=>[i,a]),d.actor)+
+    field('lookback',t('Match','Buscar'),[[1,t('Last word','Última palabra')],[2,t('Last two words','Dos últimas palabras')]],d.window)+'</div>'+
+    (d.extra?'<div class="modes">'+button('dedup:0',t('Count copies','Contar copias'),'',pressed(!d.once))+button('dedup:1',t('Originals only','Solo originales'),'',pressed(d.once))+'</div>':'')+
+    '<div class="ruleBreak" id="distribution">'+dist+'</div>'+compareView(d)+
+   '<div class="actions">'+button('pin',reference?t('Update pin','Cambiar resultado fijado'):t('Pin result','Fijar resultado'))+button('explain',t('Why?','¿Por qué?'),'text')+'</div>'+backup+
+   '<div class="ruleBreak"><h3>'+t('Draw with replacement','Sorteo con reposición')+'</h3><p class="muted">'+t('Draw from the matching lines. Return each ticket before the next draw. Any model change clears the samples.','Saca una ficha de las líneas coincidentes y devuélvela antes del siguiente sorteo. Cambiar el modelo borra la muestra.')+'</p><div class="actions">'+
+   [1,10,100].map(num=>button('sample:'+num,t('Draw ','Sacar ')+num,num===10?'primary':'',r.total&&drawn+num<=10000?'':'disabled')).join('')+
+    button('clearDraws',t('Clear draws','Borrar sorteos'),'text',drawn?'':'disabled')+'</div>'+
+    '<p id="sampleSummary" role="status">'+(drawn?t('Draws','Sorteos')+' · '+w[0]+' '+samples[0]+' · '+w[1]+' '+samples[1]+' · '+t('Total ','Total ')+drawn+(drawn===10000?t(' · Clear to continue.',' · Borra para continuar.'):''):r.total?t('No draws yet.','Todavía no hay sorteos.'):t('Find at least one match to draw.','Busca una coincidencia antes de sortear.'))+'</p></div></div></section></div>'+
+    benchView()+'<div class="complement"><section class="fill"><h2>'+t('Take it further','Ve más allá')+'</h2><p>'+L.transfer[4][lang]+'</p><div class="actions">'+button('print',t('Print this investigation','Imprimir esta investigación'))+button('play',t('Back to challenges','Volver a los retos'),'text')+'</div></section></div>'
+ }
+ function setBoard(next,remember=true){
+  if(!M.valid(next))return false;
+  if(remember&&M.encode(next)!==M.encode(workspace))snapshots=[...snapshots.slice(-29),workspace];
+  workspace=next;samples=[0,0];goalNote=false;running=false;forecast='';return true
+ }
+ function changeBoard(delta,control){
+  const next=M.change(workspace,delta);
+  if(!next)return;
+  setBoard(next);render();
+  let target=control[0]==='@'?actionNode(control.slice(1)):$(control);
+  if(!target||target.disabled)target=control.endsWith('copies')?$('box'):$('training');
+  focus(target);
+  const label=$('distribution').innerText.split(/\s+/g).join(' ');
+  alertTo(label)
+ }
+ function countBoard(sign,key){
+  if(key==='copies'){changeBoard({extra:workspace.extra+sign},'@'+(sign>0?'plus':'minus')+':copies');return}
+  const cells=workspace.cells.slice();cells[+key]+=sign;
+  changeBoard({cells},'@'+(sign>0?'plus':'minus')+':'+key)
+ }
+ function sampleBoard(n){
+  const r=M.read(workspace,lang);
+  if(!r.total||n+samples[0]+samples[1]>10000)return;
+  for(let i=0;i<n;i++)samples[M.sample(r,Math.random())]++;
+  render();const btn=actionNode('sample:'+n);focus(btn.disabled?actionNode('clearDraws'):btn);alertTo($('sampleSummary').textContent)
+ }
+ const B=WordBench;
+ let tests=B.start(),activeSet=0,running=false,forecast='',testHistory=[];
+ function changeTest(next,go){
+  if(!next||!B.encode(workspace,next))return;
+  testHistory=[...testHistory.slice(-29),{tests,activeSet}];tests=next;running=false;forecast='';
+  render();const a=actionNode(go);focus(a&&!a.disabled?a:$('testTitle'));alertTo($('testTotal').textContent)
+ }
+ const modelLabel=k=>({short:t('Last word','Última palabra'),long:t('Last two words','Dos últimas palabras'),unknown:t('Missing prediction','Falta una predicción'),tie:t('Tie','Empate')})[k];
+ function results(data,tag){
+  if(!data)return '<div class="testReport"><h3>'+tag+'</h3><p>'+t('Add at least one test line.','Añade al menos una línea de prueba.')+'</p></div>';
+  const th=M.theme(workspace.theme),w=th.words[lang];
+  const rows=['short','long'].map(k=>{
+   const v=data[k];
+   const detail=v.rows.map(row=>{
+    const d=row.r,why=row.loss===null?t('No match','Sin coincidencia'):
+     '('+d.counts[1]+'/'+d.total+' − '+row.actual+')² ≈ '+L.format(row.loss,lang);
+    return '<li>'+th.subjects[row.actor]+' · '+w[row.actual]+' × '+row.count+'<br>'+why+'</li>'
+   }).join('');
+   return '<li><h4>'+modelLabel(k)+'</h4><p>'+t('Mean squared error','Error cuadrático medio')+' <strong>'+(v.mean===null?t('unavailable','sin calcular'):'≈ '+L.format(v.mean,lang))+'</strong></p><p class="muted">'+t('Hits ','Aciertos ')+v.correct+'/'+v.total+' · '+t('ties ','empates ')+v.ties+' · '+t('missing ','sin datos ')+(v.total-v.scored)+'</p><details><summary>'+t('Calculation','Cálculo')+'</summary><ul>'+detail+'</ul></details></li>'
+  }).join('');
+  return '<div class="testReport"><h3>'+tag+' · '+modelLabel(data.win)+'</h3><ul class="methodRows">'+rows+'</ul></div>'
+ }
+ function benchView(){
+  const d=workspace,th=M.theme(d.theme),w=th.words[lang],set=tests[activeSet],label='AB'[activeSet];
+  const scores=running?B.compare(workspace,tests):null;
+  const current=scores&&(activeSet?scores.b:scores.a);
+  const groups=[0,1].map(actor=>'<fieldset class="editGroup"><legend>'+th.subjects[actor]+' '+th.verb[lang]+'</legend>'+
+   w.map((v,i)=>{const j=2*actor+i;return numberControl(v,'test.'+j,set[j],0,8)}).join('')+'</fieldset>').join('');
+  const fills=tests.map((x,i)=>button('useTest:'+i,t('Test ','Prueba ')+'AB'[i]+' · '+x.reduce((a,b)=>a+b,0),'',pressed(activeSet===i))).join('');
+  const victory=scores?.switchWin;
+  const goal=t('Keep training fixed. Can you make one model win on test A and the other on test B?','Mantén fijo el entrenamiento. ¿Puedes hacer que un modelo gane en la prueba A y el otro en la B?');
+  const explanation=t('Compare the same two rules on new reports. A test line is never added to the training set. Choose one set to edit, predict a winner, then run both tests.','Compara las mismas reglas con informes nuevos. Las líneas de prueba no se añaden al entrenamiento. Elige un conjunto, predice qué modelo ganará y ejecuta las dos pruebas.');
+  const rule=t('Use the name on each test line. Let p be the probability of “'+w[1]+'” and y be 1 for that ending or 0 for “'+w[0]+'”. Multiply each (p − y)² by its count. Divide the sum by the total number of test lines. Lower mean squared error wins.','Usa el nombre de cada línea. Usa p como probabilidad de «'+w[1]+'» e y como 1 para ese final o 0 para «'+w[0]+'». Multiplica cada (p − y)² por su recuento y divide la suma entre el total de líneas. Gana el menor error cuadrático medio.');
+  const detail=t('A hit requires a single most likely ending that matches the report. Ties give no hit but still have a probability. If a model cannot match a name, its full mean is unavailable. Repeated lines count separately. Values are rounded for display.','Un acierto exige un único final más probable que coincida con el informe. Los empates no suman aciertos, pero tienen probabilidad. Si falta una predicción, no se calcula la media completa. Las repeticiones cuentan por separado. Los valores se muestran redondeados.');
+  let output='';
+  if(running){
+   const response=current?((current.win===forecast?t('Your prediction matched. ','Tu predicción coincidió. '):t('Compare your prediction with the result. ','Compara tu predicción con el resultado. '))+
+    t('Test ','Prueba ')+label+' · '+modelLabel(current.win)):'';
+   output='<div id="runOutput" tabindex="-1" class="benchOutput"><h3>'+response+'</h3><p>'+(victory?
+    t('You changed the winner using the test cases. Which set better represents what you want to predict?','Cambiaste el ganador con los casos de prueba. ¿Qué conjunto representa mejor lo que quieres predecir?'):
+    t('Try editing only the test lines. If the training set treats both names alike, first try two different patterns.','Cambia solo las líneas de prueba. Si el entrenamiento trata igual los dos nombres, prueba primero con dos patrones distintos.'))+'</p><div class="scoreGrid">'+results(scores.a,t('Test A','Prueba A'))+results(scores.b,t('Test B','Prueba B'))+'</div>'+
+    '<p class="muted">'+t('Choosing the cases after seeing results can favor one rule. Before making a claim about new data, try another set selected in advance.','Elegir los casos tras ver los resultados puede favorecer una regla. Antes de sacar conclusiones, usa otro conjunto elegido de antemano.')+'</p></div>'
+  }
+  return '<section class="card bench" aria-labelledby="testTitle"><p class="micro">'+t('Advanced · Evaluation','Avanzado · Evaluación')+'</p><h2 id="testTitle" tabindex="-1">'+t('Change the test, keep the model','Cambia la prueba, conserva el modelo')+'</h2>'+
+    '<p class="lead">'+goal+'</p><p class="muted">'+explanation+'</p><div class="actions">'+fills+
+     button('copyTest',t('Copy other set here','Copiar aquí el otro conjunto'))+button('eraseTest',t('Empty set','Vaciar conjunto'),'text',set.some(Boolean)?'':'disabled')+
+     button('testUndo',t('Undo test edit','Deshacer cambio'),'text',testHistory.length?'':'disabled')+'</div>'+
+    '<div class="testBoxes">'+groups+'</div><p id="testTotal">'+t('Test ','Prueba ')+label+' · '+set.reduce((a,b)=>a+b,0)+t(' test lines',' líneas de prueba')+'</p>'+
+    '<details class="unroll"><summary>'+t('How is a winner chosen?','¿Cómo se elige el ganador?')+'</summary><p>'+rule+'</p><p>'+detail+'</p></details>'+
+    '<div class="goForecast"><h3>'+t('Which rule will have lower mean squared error on test ','¿Qué regla tendrá menor error cuadrático medio en la prueba ')+label+'?'+'</h3>'+
+    '<div class="actions">'+['short','long','tie','unknown'].map(k=>button('expect:'+k,modelLabel(k),'',pressed(forecast===k)+(set.some(Boolean)?'':' disabled'))).join('')+'</div>'+
+    '<div class="actions">'+button('runTests',t('Run both tests','Ejecutar las pruebas'),'primary',forecast?'':'disabled')+button('shareTests',t('Share model and test sets','Compartir modelo y pruebas'),'text')+
+    button('editTraining',t('Back to training','Volver al entrenamiento'),'text')+'</div></div>'+output+'</section>'
+ }
+ function classTask(){return M.lesson(teaching.theme,teaching.step,teaching.form)}
+ function teachView(){
+  const s=classTask(),x=L.describe(s,lang),d=s.d,r=M.read(d,lang);
+  const view='<div class="introduction"><div><p class="micro">'+t('Word lab · Teach','Laboratorio de palabras · Enseñar')+'</p>'+
+   '<h1 id="heading" tabindex="-1">'+(display?t('Think together','Pensemos juntos'):t('Prepare a challenge','Prepara un reto'))+'</h1>'+
+   '<p class="leadText">'+(display?t('Make your own prediction before comparing ideas.','Haz tu predicción antes de comparar ideas.'):t('This is a fresh example. It has no learner results or private work.','Es un ejemplo limpio. No muestra resultados ni trabajo privado.'))+'</p></div>'+
+   (display?'<div class="actions">'+button('leave',t('Return to teaching','Volver a enseñanza'))+button('share',t('Lesson code','Código de actividad'))+'</div>':gridOptions(s,true))+'</div>';
+  const report='<section class="deck">'+scene(d,M.theme(s.id).title[lang])+'<div class="cards"><h2>'+t('Training cards','Tarjetas de entrenamiento')+'</h2><ol class="reports">'+r.lines.map(line=>'<li>'+icon(M.theme(s.id).shapes[line.word],23)+' '+rowText(line)+'</li>').join('')+'</ol>'+holdout(s)+'</div></section>';
+  const prompt='<section class="card"><p class="micro">'+s.code+'</p><h2>'+x.question+'</h2>'+(x.rule?'<p class="rule">'+x.rule+'</p>':'')+
+   '<ol class="options">'+x.choices.map(v=>'<li>'+v.text+'</li>').join('')+'</ol><p>'+t('Which lines support your prediction? What could you change to test it?','¿Qué líneas apoyan tu predicción? ¿Qué podrías cambiar para ponerla a prueba?')+'</p></section>';
+  const controls='<div class="teacherActions actions">'+button('display',t('Show to class','Mostrar al grupo'),'primary')+button('share',t('Share this task','Compartir este reto'))+
+   button('print',t('Print student page','Imprimir ficha'))+button('guideSet',t('Another version','Otra versión'),'text')+'</div>';
+  const notes='<div class="card unroll"><h2>'+t('Teaching notes','Notas docentes')+'</h2><p>'+L.levels[s.level][lang]+'</p>'+
+   '<details><summary>'+t('See key and explanation','Ver respuesta y explicación')+'</summary><p><strong>'+x.choices.find(c=>c.id===s.correct).text+'</strong></p><p>'+x.explain+'</p>'+mathReview(s)+
+   '<div class="actions">'+button('key',t('Print teacher key','Imprimir clave docente'))+'</div></details>'+
+   '<details><summary>'+t('Ways to help','Cómo ayudar')+'</summary><p>'+x.hint+'</p><p>'+x.example+'</p></details>'+
+   '<details><summary>'+t('Go further','Para profundizar')+'</summary><p>'+x.follow+'</p></details></div>';
+  $('main').innerHTML=view+(display?'':controls)+(!display&&online?'<div class="packetLinks actions"><a href="'+t('Word-cards.pdf','Tarjetas.pdf')+'">'+t('16 printable challenges · PDF','16 retos imprimibles · PDF')+'</a><a href="'+t('Word-guide.pdf','Guia-docente.pdf')+'">'+t('Teaching notes and keys · PDF','Guía y respuestas · PDF')+'</a></div>':'')+'<div class="notebook">'+report+'<div>'+prompt+(display?'':notes)+'</div></div>'+
+   (display?'':'<div class="complement"><div class="fill"><h2>'+t('An eight-minute routine','Una rutina de ocho minutos')+'</h2><ol><li>'+t('2 min · Cover the endings. Ask for a prediction.','2 min · Tapa los finales. Pide una predicción.')+'</li><li>'+t('3 min · Work in pairs. One person counts and the other checks which rows matched. Swap roles.','3 min · En parejas, una persona cuenta y la otra comprueba las filas. Cambien de papel.')+'</li><li>'+t('3 min · Change one record and make a new prediction. Ask what the model cannot verify.','3 min · Cambia un informe y pide otra predicción. Pregunta qué no puede comprobar el modelo.')+'</li></ol></div><div class="fill"><h2>'+t('No screen needed','Sin pantalla')+'</h2><p>'+t('Draw one ticket for each report. Mark copies with the same source number. Sort by the last word or by two words. Let learners point, speak or draw their reasoning.','Dibuja una ficha por informe. Etiqueta las copias con su número de origen. Agrupa según la última palabra o las dos últimas. Se puede señalar, hablar o dibujar para explicar.')+'</p>'+button('about',t('Model limits and sources','Límites y fuentes'),'text')+'</div></div>')
+ }
+ function idlePage(){
+  $('printout').innerHTML='<h2>EdTech · '+t('Word lab','Laboratorio de palabras')+'</h2><p>'+t('Open the activity and use its print button for a blank task.','Abre la actividad y pulsa el botón de impresión para obtener una ficha sin respuestas.')+'</p>'
+ }
+ function paper(key=false){
+  if(key&&(screen!=='teach'||display))return;
+  const custom=screen==='build',s=screen==='teach'?classTask():lesson,d=custom?workspace:s.d;
+  const x=L.describe(s,lang),th=M.theme(d.theme),r=M.read(d,lang);
+  const role=key?t('Teacher key','Clave docente'):t('Student activity','Actividad del estudiante');
+  const heading='<h2>EdTech · '+t('Word lab','Laboratorio de palabras')+' / '+role+'</h2><p>'+codePart(custom?M.encode(d):s.code)+' · '+th.title[lang]+'</p>';
+  const intro='<p>'+th.frame[lang]+' '+t('All reports are invented for this exercise.','Todos los informes son inventados para este ejercicio.')+'</p><h3>'+t('Prompt','Frase')+' · '+th.subjects[d.actor]+' '+th.verb[lang]+' ________</h3><p>'+t('Match','Busca')+' “'+r.tail.join(' ')+'”. '+(d.once?t('Count each original once.','Cuenta cada original una vez.'):'')+'</p>';
+  const rows='<h3>'+t('Training reports','Informes de entrenamiento')+'</h3><ul class="records">'+r.lines.map(row=>'<li>'+rowText(row)+'</li>').join('')+'</ul>';
+  const printRule=x.rule.replace('Use the view buttons to compare.','Compare one matching word with two.').replace('Compara las vistas con los botones.','Compara una palabra coincidente con dos.').replace(' Check your reasoning to reveal a separate record.','').replace(' Comprueba tu respuesta para ver un registro aparte.','');
+  const body=custom?'<section><h3>'+t('Predict and test','Predice y comprueba')+'</h3><p>'+t('Count both endings. What changes when you look back one more word or one fewer?','Cuenta los finales. ¿Qué cambia al mirar una palabra más o una menos?')+'</p><p>'+goalWords()[workGoal][1]+'</p></section>':
+   holdout(s)+'<section><h3>'+x.question+'</h3><p>'+printRule+'</p><ol>'+x.choices.map(v=>'<li>'+v.text+'</li>').join('')+'</ol></section>';
+  const end=key?'<section><h3>'+t('Answer','Respuesta')+' · '+x.choices.find(z=>z.id===s.correct).text+'</h3><p>'+x.explain+'</p><p>'+x.hint+'</p><p>'+x.follow+'</p></section>':
+    '<section><h3>'+t('Show what you counted. What would you change?','Muestra lo que contaste. ¿Qué cambiarías?')+'</h3><p class="ruleLine"></p><p class="ruleLine"></p></section>';
+  $('printout').innerHTML=heading+intro+rows+body+end;
+  try{window.print()}finally{idlePage()}
+ }
+ function modal(title,inner){
+  $('dialogContent').innerHTML='<h2 id="dialogTitle" tabindex="-1">'+text(title)+'</h2>'+inner+'<div class="actions">'+button('close',t('Close','Cerrar'),'text')+'</div>';
+  if(!$('pop').open)$('pop').showModal();
+  $('pop').scrollTop=0;focus($('dialogTitle'))
+ }
+ function about(){
+  modal(t('What is a word model?','¿Qué es un modelo de palabras?'),
+   '<p>'+t('This tiny model learns only from the invented lines you see. It looks at the last one or two words of a prompt and counts what followed them. Divide each count by the number of matching lines to estimate a probability.','Este modelo solo aprende de las líneas inventadas que ves. Busca la última palabra o las dos últimas de una frase y cuenta qué viene después. Divide cada recuento entre las líneas coincidentes para estimar una probabilidad.')+'</p>'+
+   '<p>'+t('This is a counting model, also called an n-gram model. It stops if no line matches. A modern chatbot uses a more complex model. Repeated examples can change a prediction without adding new evidence. A prediction cannot verify a new event.','Es un modelo de recuento, también llamado modelo de n-gramas. Se detiene si no hay coincidencias. Un chatbot moderno usa un modelo más complejo. Repetir un ejemplo puede cambiar la predicción sin añadir pruebas. Una predicción no verifica un suceso nuevo.')+'</p><h3>'+
+   t('Choose your pace','Elige tu ritmo')+'</h3><p>'+t('Pick any US grade band or Advanced. Try a picture with a partner, count tickets on paper or compare two models. Hints and worked examples count as guided practice. Two independent solutions at different problem numbers in the same level and topic suggest a new level.','Elige cualquier grupo de grados de EE. UU. o Avanzado. Usa dibujos en pareja, cuenta fichas en papel o compara modelos. Las pistas y ejemplos cuentan como práctica guiada. Dos problemas distintos resueltos sin ayuda en el mismo nivel y tema sugieren avanzar.')+'</p>'+
+   '<details><summary>'+t('Background reading','Lecturas de referencia')+'</summary><p>'+t('Optional online reading for adults. Copy a title or address into your browser.','Lectura opcional para adultos. Copia un título o dirección en el navegador.')+'</p><ol>'+REFERENCES.map(([name,link])=>'<li lang="en">'+text(name)+'<p class="mono">'+text(link)+'</p></li>').join('')+'</ol></details>')
+ }
+ function link(code){return address+'#'+(lang?'es/':'')+code}
+ function share(withTests=false){
+  const code=screen==='play'?lesson.code:screen==='teach'?classTask().code:withTests?B.encode(workspace,tests):M.encode(workspace);
+  const build=screen==='build';
+  modal(build?t('Share this model','Compartir el modelo'):t('Share this challenge','Compartir este reto'),
+    '<p>'+(withTests?t('Includes the training counts, settings and both test sets. Excludes your guess, results, draws, pin and progress.','Incluye el entrenamiento, los ajustes y ambas pruebas. Omite la predicción, los resultados, los sorteos, el resultado fijado y el progreso.'):build?t('The code contains the training counts and model settings. Your pinned result, draws and progress stay private.','El código contiene los recuentos y ajustes. El resultado fijado, los sorteos y el progreso quedan en privado.'):
+    t('The code opens a clean copy of this topic, level and question. No marks, answers or progress travel with it.','El código abre una copia limpia del tema, nivel y pregunta. Las marcas, respuestas y el progreso quedan fuera.'))+'</p>'+
+    '<p><label for="shortCode">'+t('Activity code · works offline','Código de actividad · sin conexión')+'</label></p><input type="text" readonly id="shortCode" value="'+code+'">'+button('copy:shortCode',t('Copy code','Copiar código'),'primary')+
+    '<p><label for="webCode">'+t('Link for the public site','Enlace al sitio público')+'</label></p><textarea rows="3" id="webCode" readonly>'+link(code)+'</textarea>'+button('copy:webCode',t('Copy link','Copiar enlace'))+
+    '<p role="status" id="copyStatus"></p><hr><p>'+t('To open an offline code, choose Open a code on this page.','Para usar un código sin conexión, pulsa Abrir un código en esta página.')+'</p>')
+ }
+ async function copy(id){
+  const field=$(id),status=$('copyStatus');
+  if(!field||!status)return;
+  field.focus();field.select();
+  try{
+   if(!navigator.clipboard)throw Error();
+   await navigator.clipboard.writeText(field.value);status.textContent=t('Copied.','Copiado.')
+  }catch{status.textContent=t('Text selected. Use Copy or press Ctrl+C or Cmd+C.','Texto seleccionado. Usa Copiar o pulsa Ctrl+C o Cmd+C.')}
+ }
+ function parseEntry(raw){
+  if(typeof raw!=='string'||raw.length>240)return null;
+  let val=raw.trim();
+  for(const prefix of [address+'#es/',address+'#'])if(val.startsWith(prefix)){val=val.slice(prefix.length);break}
+  const code=M.parse(val),d=M.decode(val),study=B.decode(val);
+  if(study)return {kind:'model',x:study.d,sets:study.sets};
+  return d?{kind:'model',x:d}:code?{kind:'task',x:code}:null
+ }
+ function openPanel(error=false){
+  pending=null;
+  modal(t('Open a code','Abrir un código'),'<p>'+t('Use only a WORDS challenge code, WC1 build code or Word lab link.','Usa solo un código WORDS, un diseño WC1 o un enlace al laboratorio de palabras.')+'</p><label for="enter">'+t('Code or link','Código o enlace')+'</label><textarea id="enter" rows="3" maxlength="240" spellcheck="false" autocomplete="off" placeholder="WORDS-R-01-0" aria-describedby="inputError"></textarea><p id="inputError" role="alert">'+
+   (error?t('That code did not match an activity. Check the letters, digits and dashes. Your work is unchanged.','Ese código no coincide con una actividad. Revisa las letras, números y guiones. Tu trabajo sigue igual.'):'')+'</p>'+button('preview',t('Preview','Vista previa'),'primary'));
+  focus($('enter'))
+ }
+ function preview(raw){
+  const item=parseEntry(raw);
+  if(!item){openPanel(true);return}
+  const {x,kind}=item,build=kind==='model';
+  const s=build?null:M.lesson(x.theme,x.step,x.form);
+  const note=item.sets?t('Replaces the model and both test sets. Save a copy first if you want to keep the current experiment.','Sustituye el modelo y ambas pruebas. Guarda una copia antes de continuar si quieres conservar el experimento.'):build?t('Use this training set in the builder. It replaces the current model. Undo can bring it back. Other progress stays as it is.','Usa este conjunto en el taller. Sustituirá el modelo actual. Puedes deshacerlo. Se conserva el progreso.'):
+   t('Start this problem again. Your saved practice record in this tab stays in place.','Empieza este problema. Se conserva el registro de práctica de la pestaña.');
+  modal(M.theme(x.theme).title[lang],'<p>'+codePart(item.sets?B.encode(x,item.sets):build?M.encode(x):s.code)+'</p><p>'+(build?M.read(x,lang).lines.length+t(' reports',' informes')+' · '+M.read(x,lang).tail.join(' ')+' ___':L.describe(s,lang).question)+'</p><p>'+note+'</p><div class="actions">'+button('apply',t('Open','Abrir'),'primary')+button('close',t('Cancel','Cancelar'))+'</div>');
+  pending=item
+ }
+ function personal(message=''){
+  pending=null;
+  const solo=trail.marks.filter(row=>row[1]===2).length,guided=trail.marks.filter(row=>row[1]===1).length;
+  modal(t('Private practice','Práctica privada'),'<p>'+t('Your work stays in this tab until you close or reload it. There is no account or automatic saving.','Tu trabajo se mantiene en esta pestaña hasta que la cierres o recargues. No hay cuenta ni guardado automático.')+'</p>'+
+   '<p><strong>'+t('Solved versions','Versiones resueltas')+'</strong> · '+solo+t(' on your own, ',' sin ayuda, ')+guided+t(' with support.',' con ayuda.')+'</p>'+
+   '<p>'+t('A private file keeps your active problem and practice record. It leaves out free builds, test sets, pinned results and sample draws. Keep it separate from shareable codes.','Un archivo privado guarda el problema actual y tu registro de práctica. Omite los modelos libres, los conjuntos de prueba, los resultados fijados y los sorteos. Guárdalo aparte de los códigos para compartir.')+'</p>'+
+   '<div class="actions">'+button('export',t('Save private file','Guardar archivo privado'),'primary')+
+   '<label class="file">'+t('Open private file','Abrir archivo privado')+'<input type="file" id="import" accept=".json,application/json"></label></div>'+
+   '<p id="readResult" role="status">'+text(message)+'</p><hr><p>'+t('To keep a free build with its tests, use Share model and test sets.','Para guardar un diseño y sus pruebas, usa Compartir modelo y pruebas.')+'</p>'+
+   '<div class="actions">'+button('open',t('Open a code','Abrir un código'))+button('clear',t('Clear this tab','Vaciar esta pestaña'),'text')+'</div>')
+ }
+ function exportPractice(){
+  const data=JSON.stringify(trail);
+  if(!T.parse(data))return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  a.download=lang?'Practica-privada.json':'Private-practice.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ async function importPractice(field){
+  const file=field.files?.[0];if(!file)return;
+  const entry=trail;
+  let parsed;
+  try{if(file.size<=16000)parsed=T.parse(await file.text())}catch{}
+  if(!field.isConnected||!$('pop').open||field.files[0]!==file||entry!==trail)return;
+  if(!parsed){
+   field.value='';
+   $('readResult').textContent=t('This file did not match a Word lab practice record. Your current work is unchanged.','Este archivo no coincide con un registro del laboratorio. Tu trabajo sigue igual.');return
+  }
+  pending={kind:'restore',x:parsed};
+  modal(t('Review the practice file','Revisa el archivo de práctica'),'<p>'+parsed.marks.length+t(' recorded versions. ',' versiones registradas. ')+codePart(parsed.current)+'</p><p>'+t('This replaces the current practice record in this tab. If you still need your current record, save it first.','Esto sustituye el registro de práctica de la pestaña. Guarda el actual antes de continuar si aún lo necesitas.')+'</p><div class="actions">'+button('close',t('Cancel','Cancelar'))+button('apply',t('Replace practice','Sustituir práctica'),'primary')+'</div>')
+ }
+ function approve(){
+  if(!pending)return;
+  const job=pending;pending=null;$('pop').close();
+  if(job.kind==='task')choose(M.key(job.x.theme,job.x.step,job.x.form));
+  else if(job.kind==='model'){
+   setBoard(job.x);screen='build';reference=null;workGoal=0;display=false;
+   if(job.sets){tests=job.sets;testHistory=[];activeSet=0}
+  }
+  else if(job.kind==='restore'){trail=job.x;choose(trail.current)}
+  else if(job.kind==='clear'){
+   trail=T.start();choose(trail.current);workspace=M.initial();tests=B.start();testHistory=[];activeSet=0;forecast='';running=false;teaching={theme:'R',step:0,form:0};snapshots=[];reference=null;samples=[0,0];workGoal=0;goalNote=false;display=false;
+   setLocaleLink()
+  }
+  render(job.sets?'testTitle':'heading')
+ }
+ function setLocaleLink(){
+  const next=lang?'#es':'';
+  if(location.hash!==next){
+   try{history.replaceState(null,'',location.href.split('#')[0]+next)}
+   catch{location.hash=next}
+  }
+ }
+ function hash(){
+  const raw=location.hash.slice(1);if(!raw)return;
+  if(raw==='es'||raw.startsWith('es/')){lang=1;language();render()}
+  if(raw!=='es'&&raw!=='main')preview(raw.startsWith('es/')?raw.slice(3):raw)
+ }
+ let returnTo=null;
+ function fresh(key,back=null){
+  choose(key);returnTo=back;render('heading')
+ }
+ function explore(){
+  setBoard(M.change(lesson.d,{window:windowSize,once:originals}));
+  screen='build';display=false;
+  if(lesson.held){tests=B.start(lesson.held);testHistory=[];activeSet=0}
+  render(lesson.held?'testTitle':'heading')
+ }
+ function press(go){
+  const [action,id]=go.split(':');
+  switch(action){
+   case 'play':case 'teach':case 'build':
+    screen=action;display=false;render('heading');return;
+   case 'lang':
+    lang=1-lang;setLocaleLink();language();render();focus($('lang'));return;
+   case 'step':fresh(M.key(lesson.id,+id));return;
+   case 'variant':fresh(M.key(lesson.id,lesson.step,(lesson.form+1)%4),returnTo);return;
+   case 'mark':paintChoices(+id);return;
+   case 'resetMarks':
+    marked.clear();render('@resetMarks',false);alertTo(t('Marks cleared.','Marcas borradas.'));return;
+   case 'context':windowSize=+id;render('@'+go,false);return;
+   case 'once':originals=id==='1';render('@'+go,false);return;
+   case 'reader':reader=0;showReader();return;
+   case 'readerNext':reader++;showReader();return;
+   case 'readerBack':reader--;showReader();return;
+   case 'readerMark':paintChoices(reader+1);showReader();focus(actionNode('readerMark'));return;
+   case 'toData':focus($('linesTitle'),true);return;
+   case 'toQuestion':focus($('question'),true);return;
+   case 'tip':
+    tip=tip===id?'':id;trail=T.mark(trail,lesson.code,false);render(tip?'helpText':'@'+go,false);return;
+   case 'guess':
+    if(status==='yes'||!lesson.options.includes(id))return;
+    status=id===lesson.correct?'yes':'no';selected=id;
+    trail=T.mark(trail,lesson.code,status==='yes');tip='';render('outcome',false);return;
+   case 'again':selected='';status='';tip='';render('question',false);return;
+   case 'support':{
+    const back=returnTo||lesson.code;
+    if(lesson.step>0)fresh(M.key(lesson.id,lesson.step-1,lesson.form),back);
+    else fresh(M.key(lesson.id,0,(lesson.form+1)%4),back);
+    return
+   }
+   case 'back':if(returnTo)fresh(returnTo);return;
+   case 'recommend':{
+    const offer=T.suggest(trail,lesson.code);
+    if(offer.key)fresh(offer.key);else explore();
+    return
+   }
+   case 'explore':explore();return;
+   case 'plus':case 'minus':
+    if(id.startsWith('test.'))changeTest(B.change(tests,activeSet,+id.slice(5),action==='plus'?1:-1),go);
+    else countBoard(action==='plus'?1:-1,id);return;
+   case 'bench':focus($('testTitle'),true);return;
+   case 'editTraining':focus($('training'),true);return;
+   case 'useTest':activeSet=+id;running=false;forecast='';render('@'+go,false);return;
+   case 'testUndo':{
+    const prior=testHistory.pop();if(!prior)return;
+    tests=prior.tests;activeSet=prior.activeSet;forecast='';running=false;render('testTitle',false);return
+   }
+   case 'copyTest':case 'eraseTest':{
+    const next=tests.map(x=>x.slice());next[activeSet]=action==='copyTest'?next[1-activeSet].slice():[0,0,0,0];
+    changeTest(next,go);return
+   }
+   case 'expect':forecast=id;running=false;render('@'+go,false);return;
+   case 'runTests':if(forecast){running=true;render('runOutput',true)}return;
+   case 'shareTests':share(true);return;
+   case 'undo':
+    if(snapshots.length){setBoard(snapshots.pop(),false);render(snapshots.length?'@undo':'training',false)}
+    return;
+   case 'reset':setBoard(M.initial(workspace.theme));render('@reset',false);return;
+   case 'dedup':changeBoard({once:id==='1'},'@'+go);return;
+   case 'checkGoal':goalNote=M.goals(workspace)[workGoal]||'retry';render('goalResult',false);return;
+   case 'goalHelp':goalNote='hint';render('goalResult',false);return;
+   case 'nextGoal':workGoal=(workGoal+1)%4;goalNote=false;render('@checkGoal');return;
+   case 'pin':reference=M.change(workspace,{});render('@pin',false);alertTo(t('Result pinned.','Resultado fijado.'));return;
+   case 'unpin':reference=null;render('@pin',false);return;
+   case 'restorePin':if(reference){setBoard(M.change(reference,{}));render('training',true)}return;
+   case 'sample':sampleBoard(+id);return;
+   case 'clearDraws':samples=[0,0];render('@sample:1',false);alertTo(t('Draws cleared.','Sorteos borrados.'));return;
+   case 'explain':{
+    const r=M.read(workspace,lang),th=M.theme(workspace.theme),w=th.words[lang];
+    const counts=r.counts.map((n,i)=>w[i]+' · '+n+(r.total?' / '+r.total:''));
+    modal(t('Check the calculation','Revisa el cálculo'),'<p>'+t('First keep only the lines matching ','Conserva solo las líneas que coinciden con ')+'<strong>'+r.tail.join(' ')+'</strong>. '+(workspace.once?t('Leave out every copy.','Omite las copias.'):'')+'</p><p>'+counts.join(' · ')+'</p><p>'+
+     (r.total?t('The denominator counts every matching line kept. Draw from these lines and replace each one. With a small sample your draw counts may vary.','El denominador cuenta las líneas que se conservaron. Saca una ficha de esas líneas y vuelve a colocarla. En una muestra pequeña los recuentos pueden variar.'):t('No lines match. The model has no estimate. Try the last word only.','Ninguna línea coincide. El modelo no puede estimar. Prueba con la última palabra.'))+'</p>');return
+   }
+   case 'guide':teaching.step=+id;teaching.form=0;render('@'+go,false);return;
+   case 'guideSet':teaching.form=(teaching.form+1)%4;render('@guideSet',false);alertTo(classTask().code);return;
+   case 'display':case 'leave':display=action==='display';render('heading');return;
+   case 'print':case 'key':paper(action==='key');return;
+   case 'personal':personal();return;
+   case 'share':share();return;
+   case 'copy':copy(id);return;
+   case 'open':openPanel();return;
+   case 'preview':preview($('enter').value);return;
+   case 'export':exportPractice();return;
+   case 'about':about();return;
+   case 'apply':returnTo=null;approve();return;
+   case 'clear':
+    pending={kind:'clear'};
+    modal(t('Clear this tab?','¿Vaciar esta pestaña?'),
+     '<p>'+t('Remove the practice record, current model, undo history, pin and draws from this tab. Previously saved files stay on your device.','Se borrarán el registro, el modelo, el historial, el resultado fijado y los sorteos de la pestaña. Los archivos guardados seguirán en el dispositivo.')+'</p><div class="actions">'+button('close',t('Cancel','Cancelar'))+button('apply',t('Clear this tab','Vaciar esta pestaña'),'primary')+'</div>');return;
+   case 'close':$('pop').close();return
+  }
+ }
+ document.addEventListener('click',event=>{
+  const node=event.target.closest('[data-go]');
+  if(!node||node.disabled||node.getAttribute('aria-disabled')==='true'||($('pop').open&&!$('pop').contains(node)))return;
+  press(node.dataset.go)
+ });
+ document.addEventListener('change',event=>{
+  const element=event.target,{id,value:v}=element;
+  switch(id){
+   case 'import':importPractice(element);return;
+   case 'subject':case 'level':
+    choose(id==='subject'?M.key(v,lesson.step,lesson.form):M.key(lesson.id,3*+v));returnTo=null;
+    render(id,false);alertTo($('heading').textContent);return;
+   case 'guideTheme':case 'guideBand':
+    if(id==='guideTheme')teaching.theme=v;else{teaching.step=3*+v;teaching.form=0}
+    render(id,false);alertTo(classTask().code);return;
+   case 'themeBuild':changeBoard({theme:v},id);return;
+   case 'buildGoal':workGoal=+v;goalNote=false;render(id,false);alertTo(goalWords()[workGoal][1]);return;
+   case 'box':changeBoard(+v?{root:+v-1,extra:workspace.extra||1}:{root:0,extra:0,once:false},id);return;
+   case 'lookback':changeBoard({window:+v},id);return;
+   case 'actor':changeBoard({actor:+v},id);return
+  }
+ });
+ $('pop').addEventListener('close',()=>{
+  if(printDialog||$('pop').open)return;
+  pending=null;$('dialogContent').innerHTML='<h2 id="dialogTitle">EdTech</h2>'
+ });
+ window.addEventListener('hashchange',hash);
+ // Suspend the modal while printing. Otherwise it makes even the paper sheet
+ // inert, and a browser may omit the PDF's accessibility tags.
+ let printDialog=null;
+ window.addEventListener('beforeprint',()=>{
+  const node=$('pop');
+  if(node.open){printDialog={focus:document.activeElement,offset:node.scrollTop};node.close()}
+ });
+ window.addEventListener('afterprint',()=>{
+  idlePage();
+  const last=printDialog,node=$('pop');printDialog=null;
+  if(last&&!node.open&&last.focus?.isConnected){
+   node.showModal();node.scrollTop=last.offset;last.focus.focus({preventScroll:true})
+  }
+ });
+ language();resetTask();render();hash();
+})();
+
+</script>
+</body></html>

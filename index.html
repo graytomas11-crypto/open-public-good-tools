@@ -365,12 +365,19 @@ body:has(dialog[open]) { overflow:hidden }
 #edtech {display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between;padding:clamp(1.4rem,3vw,2.4rem);color:white;background:#131313;border-radius:1.2rem;margin:0 0 2rem}
 #edtech h2 {font:700 clamp(2rem,4vw,3rem)/1.15 system-ui,sans-serif;letter-spacing:-.05em;margin:0;color:inherit}
 #edtech p {max-width:52ch;margin:.7em 0 0;color:#eee}
-#edtech .edlinks .library-link {grid-column:1/-1;flex-wrap:wrap;gap:.12em .4em}
-#edtech .edlinks {min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));flex:1 1 22rem;gap:.4rem 1rem;max-width:29rem;align-items:center}
+#edtech .edlinks .deskLink {font-size:1.07rem;min-height:3.2rem}
+#edtech .edlinks .edopen {flex-wrap:wrap;gap:.12em .4em}
+#edtech .edlinks {min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 22rem;gap:.55rem .72rem;max-width:29rem;align-items:stretch}
 #edtech a {display:flex;gap:.75em;align-items:center;justify-content:center;min-height:44px;font:600 .96rem/1.4 system-ui,sans-serif;color:white;text-align:center}
 #edtech a:focus-visible {outline:3px solid white;outline-offset:3px}
 #edtech .edopen {border-radius:.6rem;background:white;color:#121212;padding:.7rem 1rem;text-decoration:none}
 #edtech a:hover {text-decoration:underline;text-underline-offset:.22em}
+#edtech .edlinks a:not(.deskLink) {border:1px solid #888;background:#171717;color:white;padding:.5rem .6rem;border-radius:.58rem}
+#edtech .edlinks a:not(.edopen) {background:transparent;border-color:transparent}
+#edtech .edlinks a:hover {background:#ededeb;color:#131313}
+#edtech .edlinks a {overflow-wrap:anywhere}
+@media(max-width:28rem){#edtech .edlinks .edopen{padding:.55rem .3rem;font-size:.94rem}#edtech .edlinks{gap:.48rem}}
+@media(forced-colors:active){#edtech .edlinks .edopen{border:1px solid ButtonText}}
 #engineering { flex:1 0 100%; min-width:0; border-top:1px solid #646464; padding-top:1.2rem }
 #engineering h3 { font-size:clamp(1.35rem,2.8vw,1.75rem); letter-spacing:-.035em }
 .lab-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; margin-top:1rem }
@@ -536,13 +543,22 @@ body:has(dialog[open]) { overflow:hidden }
   <section aria-labelledby="edtech-title" id="edtech">
     <div>
       <h2 id="edtech-title">EdTech</h2>
-      <p>Pick a question, try a model or plan a week at home. Choose your pace, from a first look to an advanced investigation.</p>
+      <p>Pick an interest and a starting point. Try a simulation or build a four-week project. Keep your own record and learn offline for free.</p>
+      <p lang="es">Elige un tema y un punto de partida. Prueba una simulación o planea un proyecto de cuatro semanas. Guarda tu progreso y aprende sin conexión, gratis.</p>
     </div>
     <div class="edlinks">
-      <a class="edopen" href="edtech/learn/studio/Explore.html">Find a lesson · <span lang="es">Buscar actividades</span></a>
-      <a class="edopen library-link" href="edtech/Learn.html">Learning library · <span lang="es">Biblioteca</span></a>
+      <a class="edopen deskLink" href="edtech/learn/Start-here.html">Start a plan</a>
+      <a class="edopen deskLink" href="edtech/learn/Start-here.html#es" lang="es">Crear un plan</a>
+      <a class="edopen" href="edtech/learn/studio/Explore.html">Find a lesson</a>
+      <a class="edopen" href="edtech/learn/studio/Explore.html#es" lang="es">Buscar actividades</a>
+      <a class="edopen library-link" href="edtech/Learn.html">Learning library</a>
+      <a class="edopen library-link" href="edtech/Learn.html#es" lang="es">Biblioteca</a>
+      <a class="edopen" href="edtech/learn/particles/Particle-lab.html">Particle lab</a>
+      <a class="edopen" href="edtech/learn/particles/Particle-lab.html#es" lang="es">Partículas</a>
+      <a class="edopen" href="edtech/learn/word-lab/Word-lab.html">Word lab</a>
+      <a class="edopen" href="edtech/learn/word-lab/Word-lab.html#es" lang="es">Palabras</a>
       <a class="edopen" href="edtech/Home-learning.html">Open the original pilot <span aria-hidden="true">↗</span></a>
-      <a href="edtech/Home-learning-pilot.zip" download>Offline kit (ZIP)</a>
+      <a href="edtech/Home-learning-pilot.zip" download>Original pilot (ZIP)</a>
       <a href="edtech/Family-guide.pdf">Family guide (PDF)</a>
       <a href="edtech/Guia-familiar.pdf" lang="es">Guía familiar (PDF)</a>
     </div>
