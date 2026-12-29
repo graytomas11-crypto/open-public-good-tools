@@ -68,8 +68,17 @@ SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 
 LEARN = ROOT / "edtech" / "learn"
-KIT_URL = REPO + "/releases/download/edtech-2026-12-28/"
+RELEASES = REPO + "/releases/download/"
+STUDIO_EDITION = 47
+STUDIO_FILE = f"EdTech-Studio-{STUDIO_EDITION}.zip"
+STUDIO_PAGE = LEARN / "studio" / "Home-learning.html"
+STUDIO_ROUTES = frozenset({"blocks", "bloques"})
 KIT_MANIFEST = ROOT / "edtech" / "checksums.txt"
+
+
+def kit_url(name):
+    tag = f"studio-{STUDIO_EDITION}" if name == STUDIO_FILE else "edtech-2026-12-28"
+    return RELEASES + tag + "/" + name
 
 
 def lesson_kits():
@@ -79,6 +88,8 @@ def lesson_kits():
         if not match or match[2] in files:
             raise ValueError("invalid or duplicate kit checksum")
         files[match[2]] = match[1]
+    if {f for f in files if f.startswith("EdTech-Studio-")} != {STUDIO_FILE}:
+        raise ValueError("expected exactly the current Studio kit")
     if len(files) != 30:
         raise ValueError("expected 30 library downloads")
     return files
@@ -254,7 +265,7 @@ class Document(HTMLParser):
             if parts.scheme or parts.netloc:
                 library = self.path == ROOT / "edtech" / "Learn.html"
                 self.check(href in {REPO, ARCHIVE} or
-                           (library and href in {KIT_URL + f for f in lesson_kits()}), f"unexpected external navigation target {href}")
+                           (library and href in {kit_url(f) for f in lesson_kits()}), f"unexpected external navigation target {href}")
                 continue
             self.check(not parts.path.startswith("/") and "\\" not in parts.path,
                        f"deployment-specific link {href}")
@@ -266,7 +277,11 @@ class Document(HTMLParser):
             self.check(target.is_file(), f"broken link {href}")
             paths.add(target)
             if parts.fragment:
-                self.check(target in pages and unquote(parts.fragment) in pages[target].ids,
+                fragment = unquote(parts.fragment)
+                # Studio opens some lessons from the URL on first load.
+                is_route = (target == STUDIO_PAGE and target in pages and fragment in STUDIO_ROUTES
+                            and any(f"'#{fragment}'" in code for _, code, _ in pages[target].scripts))
+                self.check(is_route or (target in pages and fragment in pages[target].ids),
                            f"unresolved fragment {href}")
         return paths
 
@@ -306,9 +321,13 @@ def check_public_files(pages):
     if library not in pages or "edtech/Learn.html" not in pages[ROOT / "index.html"].links:
         problems.append("missing learning library or hub link")
     else:
-        downloads = [url for url in pages[library].links if url.startswith(KIT_URL)]
-        if Counter(downloads) != Counter(KIT_URL + f for f in lesson_kits()):
+        downloads = [url for url in pages[library].links if url.startswith(RELEASES)]
+        if Counter(downloads) != Counter(kit_url(f) for f in lesson_kits()):
             problems.append("missing or duplicate library downloads")
+        for route in STUDIO_ROUTES:
+            href = STUDIO_PAGE.relative_to(library.parent).as_posix() + "#" + route
+            if href not in pages[library].links:
+                problems.append(f"missing direct Studio link {href}")
         for app in LEARN.rglob("*.html"):
             if app.relative_to(library.parent).as_posix() not in pages[library].links:
                 problems.append(f"unlinked activity {app.name}")

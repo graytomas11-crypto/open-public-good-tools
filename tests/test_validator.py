@@ -60,6 +60,36 @@ class ValidatorTests(unittest.TestCase):
         self.assertIn("CSS", self.insert("<style>@import 'https://example.invalid/test.css';</style>"))
         self.assertIn("network dependency", self.insert("<script>fetch('/unexpected')</script>"))
 
+    def test_studio_routes(self):
+        library = suite.ROOT / "edtech" / "Learn.html"
+        studio = suite.STUDIO_PAGE
+        doc, lesson = suite.Document(library), suite.Document(studio)
+        pages = {library: doc, studio: lesson}
+        paths = ["learn/studio/Home-learning.html#" + key for key in suite.STUDIO_ROUTES]
+        doc.links = paths
+        doc.check_links(pages, False)
+        self.assertEqual(doc.problems, [])
+        doc.links = ["learn/studio/Home-learning.html#made-up"]
+        doc.check_links(pages, False)
+        self.assertIn("unresolved fragment", "\n".join(doc.problems))
+        doc.problems.clear()
+        lesson.scripts.clear()
+        doc.links = paths
+        doc.check_links(pages, False)
+        self.assertEqual(len(doc.problems), len(paths))
+
+    def test_studio_download(self):
+        kits = suite.lesson_kits()
+        self.assertIn(suite.STUDIO_FILE, kits)
+        library = suite.ROOT / "edtech" / "Learn.html"
+        doc = suite.Document(library)
+        url = suite.kit_url(suite.STUDIO_FILE)
+        self.assertIn(url, doc.links)
+        doc.links = [url, url.replace("studio-", "different-")]
+        doc.check_links({library: doc}, False)
+        self.assertEqual(len(doc.problems), 1)
+        self.assertIn("unexpected external navigation", doc.problems[0])
+
     def test_javascript(self):
         self.assertIn("syntax error", self.insert("<script>const bad = ;</script>"))
 

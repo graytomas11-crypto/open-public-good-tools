@@ -8,7 +8,7 @@ import argparse
 import hashlib
 import sys
 
-from validate_suite import KIT_URL, LEARN, lesson_kits
+from validate_suite import kit_url, LEARN, lesson_kits, STUDIO_FILE, STUDIO_PAGE
 from validate_suite import ARCHIVE, REPO, ROOT, SITE, REQUIRED, PRINT_FILES, EDTECH_KITS, check_edtech_kit
 
 
@@ -70,10 +70,23 @@ def verify_archive():
 
 def verify_lesson_kit(item):
     name, digest = item
-    data = fetch(KIT_URL + name, 70_000_000)
+    data = fetch(kit_url(name), 70_000_000)
     if hashlib.sha256(data).hexdigest() != digest:
         raise ValueError("different library kit: " + name)
     with ZipFile(BytesIO(data)) as z:
+        if name == STUDIO_FILE:
+            page = STUDIO_PAGE.read_bytes()
+            if len(set(z.namelist())) != len(z.namelist()) or "00-Start.html" not in z.namelist():
+                raise ValueError("invalid Studio archive")
+            source = z.read("Home-learning.html")
+            for tag in (b"script", b"style"):
+                start, end = b"<" + tag + b">", b"</" + tag + b">"
+                if (source.split(start, 1)[1].split(end, 1)[0]
+                        != page.split(start, 1)[1].split(end, 1)[0]):
+                    raise ValueError("online and offline Studio implementations differ")
+            for pdf in STUDIO_PAGE.parent.glob("*.pdf"):
+                if z.read(pdf.name) != pdf.read_bytes():
+                    raise ValueError("Studio print material differs: " + pdf.name)
         if z.testzip():
             raise ValueError("corrupt library kit: " + name)
     return f"PASS {name} · SHA-256 and ZIP integrity"

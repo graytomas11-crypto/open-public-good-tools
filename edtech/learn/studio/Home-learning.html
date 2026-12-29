@@ -7,9 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <title>EdTech Studio · Explore, practice and plan</title>
 <meta name="robots" content="index, follow">
-<meta name="description" content="Explore hands-on labs, adaptive practice and 12 learning paths in EdTech. Plan a homeschool lesson, compare trials and share feedback offline.">
+<meta name="description" content="Build a 3D block city in English or Spanish. Explore adaptive practice, hands-on labs, weekly plans and private portfolios with EdTech Studio.">
 <meta property="og:title" content="EdTech Studio · Explore, practice and plan">
-<meta property="og:description" content="Explore hands-on labs, adaptive practice and 12 learning paths in EdTech. Plan a homeschool lesson, compare trials and share feedback offline.">
+<meta property="og:description" content="Build a 3D block city in English or Spanish. Explore adaptive practice, hands-on labs, weekly plans and private portfolios with EdTech Studio.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html">
 <meta property="og:image" content="https://graytomas11-crypto.github.io/open-public-good-tools/edtech/preview.png">
@@ -4334,16 +4334,167 @@ dialog:has(.rv-prompts)::backdrop{background:#141414;opacity:1}
 @container predict (max-width:30rem){
  .pf-axis{margin-inline-start:0}
 }
-</style><style>.edRelease{border-top:1px solid #858585;color:#303030;background:#f6f6f4;margin:2rem auto 0;padding:1.5rem clamp(1rem,4vw,3rem);font:normal .96rem/1.65 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
-.edRelease nav{display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto .6rem;position:static}
-.edRelease nav a{color:#171717;text-decoration:underline;text-underline-offset:.23em;padding:.4rem}
-@media print{.edRelease{display:none!important}}</style></head>
+
+.bx-wrap,.bx-wrap *,.bx-note,.bx-note *{min-width:0;overflow-wrap:anywhere}
+.bx-wrap,.bx-note,.bx-stack,.bx-stage,.bx-work,.bx-heading{display:flex;flex-direction:column;gap:.85rem}
+.bx-wrap{container:blocks/inline-size;gap:1.08rem}
+.bx-wrap :is(h1,h2,h3,p){margin:0}
+.bx-wrap #bxTop{font-size:clamp(1.98rem,3.7vw,3.65rem);letter-spacing:-.047em;line-height:1.15;scroll-margin-top:2.1rem}
+.bx-wrap .bx-sub,.bx-wrap h3{font-size:1.42rem;line-height:1.19;letter-spacing:-.024em}
+.bx-heading{gap:.3rem;flex:1 1 19rem}
+.bx-wrap :where(button,select,input,summary),.bx-note button{min-height:46px;max-width:100%;white-space:normal;line-height:1.25}
+.bx-wrap :where(button,select,input,summary):focus-visible,.bx-note :where(textarea,button):focus-visible{outline:3px solid #101010;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.bx-wrap :is(button,select){font-size:.99rem}
+.bx-wrap button svg{flex-shrink:0;width:1.33rem;max-width:100%;height:auto}
+.bx-row,.bx-line,.bx-utility,.bx-modes,.bx-pick,.bx-total,.bx-goals,.bx-compare{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;max-width:100%}
+.bx-line{justify-content:space-between}
+.bx-wrap .bx-field{display:flex;flex-direction:column;gap:.18rem;flex:1 1 12rem;font-size:.92rem;font-weight:620;max-width:min(100%,21rem)}
+.bx-wrap .bx-field select{display:block;height:max(46px,2.85rem);width:100%;background-color:white;border:1px solid #666;border-radius:.56rem;font-weight:inherit;padding:.43rem 1.48rem .43rem .69rem;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.bx-wrap .bx-field+button{align-self:flex-end}
+.bx-ask{padding:.66rem 0;border-block:1px solid #c4c4c4}
+.bx-ask p{font-size:1.17rem;flex:1 1 22rem;max-width:62ch;line-height:1.42;font-weight:540}
+.bx-columns,.bx-share{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:1rem;align-items:start}
+.bx-stage,.bx-work,.bx-sheet,.bx-brief,#bxReply{padding:clamp(.8rem,1.68vw,1.35rem);background:#fff;border:1px solid #c7c7c7;border-radius:1.18rem}
+.bx-stage{background:radial-gradient(ellipse at 40% 29%,#fff 8%,#f0f0f0 85%);gap:.3rem;isolation:isolate}
+.bx-stage .bx-stack{gap:.45rem}
+.bx-stage .bx-stack button{background:#fff;border:1px solid #b1b1b1}
+.bx-stage .bx-stack button.go{background:#171717;border-color:#171717;color:#fff}
+.bx-stage .bx-stack button:hover,.bx-tools button:hover{background:#dedede;color:#111}
+.bx-total{font-size:clamp(1.2rem,2.2vw,2rem);line-height:1.25;letter-spacing:-.04em;gap:.48rem}
+.bx-total svg{width:1.4em;height:auto}
+#bxWorld{width:100%;aspect-ratio:5/4;position:relative;touch-action:none;cursor:grab;border-radius:.8rem;-webkit-user-select:none;user-select:none}
+#bxWorld:active{cursor:grabbing}
+#bxWorld :is(canvas,#bxVector,#bxVector svg){width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#bxCaption{position:absolute;bottom:.28rem;left:.22rem;letter-spacing:.05em;padding:.2rem .31rem;background:#fff;color:#333;border-radius:.27rem;font-size:.8rem;pointer-events:none}
+.bx-orbit{gap:.47rem}
+.bx-orbit button[aria-label]{min-width:46px;padding:.52rem}
+.bx-orbit button[aria-label] svg{width:1.4rem}
+.bx-orbit button{padding:.63rem .83rem}
+#bxAbout{line-height:1.38}
+.bx-goals{gap:.7rem;align-items:flex-start;justify-content:center}
+.bx-goals>div,.bx-views>div{display:flex;flex:1 1 6.7rem;max-width:10.8rem;flex-direction:column;align-items:center;text-align:center;font-size:.94rem;gap:.18rem}
+.bx-goals>div>svg{display:block;height:auto;width:min(100%,6.5rem)}
+.bx-goals>div.bx-stock{flex-direction:row;align-items:center;justify-content:center;flex:1 1 100%;max-width:100%;padding:.5rem .7rem;background:#f0f0f0;border-radius:.66rem;font-size:1.08rem;gap:.5rem}
+.bx-goals>div.bx-stock>svg{width:2rem}
+.bx-goals:has(>div:only-child)>div:not(.bx-stock){flex-wrap:wrap;flex-direction:row;max-width:100%;justify-content:center;gap:.6rem}
+.bx-goals>div>span{color:#494949}
+.bx-modes{align-items:stretch;gap:.45rem}
+.bx-modes button{flex:1 1 5.6rem;flex-wrap:wrap;gap:.37rem;padding:.69rem .58rem}
+.bx-modes button[aria-pressed=true]{background:#151515;color:#fff}
+.bx-modes button:hover:not([aria-pressed=true]){background:#d8d8d8}
+.bx-modes button svg{width:1.2rem}
+.bx-pick{justify-content:center;gap:.98rem}
+.bx-grid{flex:1 1 13.7rem;max-width:17.5rem;display:grid;align-items:stretch;grid-template-columns:1.15rem repeat(3,minmax(0,1fr));gap:.5rem}
+.bx-id{text-align:center;align-self:center;font-size:.88rem;color:#454545;font-weight:650;line-height:1.18}
+.bx-grid .bx-tile{width:100%;aspect-ratio:1.12;min-height:48px;position:relative;padding:.37rem;border:1px solid #747474;background:#fff;color:#141414;border-radius:.83rem;justify-content:center}
+.bx-grid .bx-tile.bx-filled{background:#e9e9e9;border-color:#545454}
+.bx-grid .bx-tile:hover{outline:2px solid #555;outline-offset:1px}
+.bx-grid .bx-tile.bx-at{background:#1a1a1a;color:white;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3.4px #171717}
+.bx-grid button.bx-tile.bx-at:focus-visible{box-shadow:inset 0 0 0 2px #fff,0 0 0 3px #fff}
+.bx-tile .bx-dot{width:55%;max-width:2.35rem;flex:none}
+.bx-tile .bx-dot svg{display:block;width:100%}
+.bx-tile .bx-num{position:absolute;right:.38rem;bottom:.15rem;font-size:.74rem;font-weight:650;line-height:1.25}
+.bx-tools{display:flex;flex:1 1 6.3rem;flex-wrap:wrap;justify-content:center;gap:.35rem}
+.bx-tools button{flex:1 1 5.4rem;padding:.53rem .47rem;line-height:1.2;flex-wrap:wrap}
+.bx-tools button[aria-disabled=true]{background:#f1f1f1;color:#565656}
+.bx-spot{font-size:.98rem;font-weight:620;line-height:1.34;color:#303030;font-variant-numeric:tabular-nums;text-align:center}
+.bx-check{align-items:stretch}
+.bx-check button{flex:1 1 8rem;min-height:3.43rem;flex-wrap:wrap}
+#bxReply{display:flex;flex-direction:column;gap:.65rem;align-items:flex-start;border-color:#1b1b1b;border-inline-start:5px solid #1b1b1b}
+#bxReply[hidden],.bx-wrap [hidden]{display:none!important}
+#bxReply>strong{font-size:1.25rem;line-height:1.25}
+.bx-example,.bx-layers{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;width:100%}
+.bx-example>div{flex:1 1 8rem;max-width:12rem}
+.bx-example>div.bx-stack,.bx-layers>div.bx-stack{flex:2 1 19rem;max-width:100%}
+.bx-example svg,.bx-layers svg,.bx-views svg,.bx-levels svg{display:block;width:100%;height:auto}
+.bx-note svg,.bx-brief>svg{display:block;width:min(100%,15rem);height:auto}
+.bx-brief>.bx-stack{flex:1 1 16rem}
+.bx-brief>.bx-goals{flex:1 1 19rem}
+.bx-utility{justify-content:flex-start;align-items:flex-start}
+.bx-utility button,.bx-load summary{font-size:.96rem;line-height:1.32}
+.bx-load{flex:0 1 auto;max-width:100%}
+.bx-load[open]{flex:1 1 100%}
+.bx-load summary{cursor:pointer;font-weight:650;padding:.64rem .48rem}
+.bx-code{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem}
+.bx-code label{font-weight:600}
+.bx-code input{width:min(100%,27rem);min-height:46px;flex:1 1 12rem}
+.bx-views,.bx-levels,.bx-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.1rem),1fr));gap:.6rem;margin-top:.62rem}
+.bx-views{justify-items:center;align-items:end}
+.bx-views svg{max-width:8rem}
+.bx-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1.3rem;margin:0 0 .9rem}
+.bx-topline{border-bottom:1px solid #c6c6c6;padding:.54rem 0}
+.bx-compare{gap:.35rem 1.4rem;font-weight:630;margin-bottom:.7rem}
+.bx-layers>div:first-child{flex:1 1 13rem;max-width:22rem}
+.bx-levels>div{display:flex;flex-direction:column;align-items:center;border:1px dashed #919191;border-radius:.65rem;padding:.65rem;text-align:center;gap:.4rem}
+.bx-levels .bx-in{border:1px solid #666;background:#f5f5f5}
+.bx-levels svg{max-width:6rem}
+#bxEquation{font-size:1.23rem;font-weight:700;letter-spacing:-.02em}
+.bx-share{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.bx-share .bx-field{flex:none}
+.bx-wrap code,.bx-note code{font:600 1.01rem/1.43 ui-monospace,monospace;overflow-wrap:anywhere;word-break:break-all;white-space:normal}
+@container blocks (max-width:53rem){
+ .bx-columns{grid-template-columns:minmax(0,1fr)}
+ .bx-heading{flex-basis:13rem}
+ .bx-stage .bx-stats{flex-wrap:wrap}
+ #bxWorld{max-width:32rem;align-self:center}
+ .bx-wrap .bx-field{max-width:min(100%,19rem)}
+ .bx-wrap .bx-heading+.bx-row{width:100%;flex:1 1 22rem}
+ .bx-work{gap:.67rem}
+ .bx-orbit{justify-content:center}
+}
+@container blocks (max-width:30rem){
+ .bx-wrap .bx-field{font-size:.87rem}
+ .bx-wrap #bxTop{font-size:1.8rem}
+ .bx-wrap .bx-heading+.bx-row{gap:.55rem}
+ .bx-ask{gap:.3rem;align-items:center}
+ .bx-ask p{font-size:1rem;flex-basis:14rem}
+ .bx-stage,.bx-work,.bx-sheet,.bx-brief{padding:.81rem}
+ .bx-modes button{flex:1 1 4.3rem;font-size:.9rem;padding:.58rem .34rem}
+ .bx-orbit button{font-size:.89rem;padding:.4rem .57rem}
+ .bx-orbit button[aria-label]{min-width:46px}
+ .bx-grid{max-width:14rem;gap:.42rem}
+ .bx-pick{gap:.5rem}
+ .bx-tools button{font-size:.93rem}
+ .bx-tile .bx-num{font-size:.72rem}
+ .bx-work .bx-goals .bx-stock{font-size:1rem}
+ .bx-wrap .bx-stack{gap:.62rem}
+ .bx-utility button{font-size:.9rem;padding:.52rem .45rem}
+}
+@container blocks (max-width:18rem){
+ .bx-grid{gap:.39rem;grid-template-columns:.8rem repeat(3,minmax(0,1fr))}
+ .bx-id{font-size:.74rem}
+ .bx-grid .bx-tile{padding:.2rem;aspect-ratio:auto;min-height:max(56px,2.1rem)}
+ .bx-tile .bx-dot{width:48%}
+ .bx-tile .bx-num{font-size:.63rem;right:.26rem;bottom:.08rem}
+ .bx-tools button{flex-basis:6rem}
+}
+@media print{
+ #printout .bx-page h1{font-size:21pt;line-height:1.15;margin:5pt 0 7pt}
+ #printout .bx-page h2{font-size:12.7pt;margin:7pt 0 4pt;line-height:1.22}
+ #printout .bx-page p{font-size:11pt;line-height:1.31;margin:3pt 0 4pt}
+ #printout .bx-page .bx-paperGoal{border-block:.7pt solid #aaa;padding-block:6pt;display:flex;align-items:center;justify-content:center;gap:15pt;margin:7pt 0 5pt}
+ #printout .bx-page .bx-goals{display:flex;gap:14pt;align-items:center;justify-content:center;flex-wrap:nowrap;max-width:100%;margin:0}
+ #printout .bx-page .bx-goals>div,#printout .bx-page .bx-start{display:flex;align-items:center;flex-direction:column;width:92pt;max-width:106pt;color:#111;gap:2pt;font-size:10pt;line-height:1.16}
+ #printout .bx-page .bx-goals>.bx-stock{flex:0 1 88pt;background:white;padding:3pt 0;color:black;text-align:center}
+ #printout .bx-page .bx-goals>div>svg,#printout .bx-page .bx-start svg{display:block;width:83pt;height:89pt}
+ #printout .bx-page .bx-goals>div.bx-stock>svg{width:51pt;height:51pt}
+ #printout .bx-page .bx-goals .sr{display:none}
+ #printout .bx-page .bx-paperWork{display:grid;grid-template-columns:185pt 1fr;gap:15pt;break-inside:avoid;margin-top:3pt}
+ #printout .bx-page .bx-square{display:grid;grid-template-columns:repeat(3,1fr);font-size:10pt;font-weight:500;border:.6pt solid #333}
+ #printout .bx-page .bx-square>div{border:.5pt solid #555;height:55pt;padding:4pt}
+ #printout .bx-page .bx-key{grid-template-columns:147pt 1fr;gap:15pt}
+ #printout .bx-page .bx-key svg{width:125pt;height:94pt;display:block}
+ #printout .bx-page .bx-key svg:last-child{height:97pt}
+ #printout .bx-page .bx-paperFoot{border-top:.7pt solid #999;padding-top:5pt;margin-top:9pt;font-size:10pt;line-height:1.18}
+ #printout .bx-page .rule{height:16pt}
+}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to activity</a>
 <header id="top"><nav aria-label="Offline resources"><a href="#bottom">Offline resources</a></nav></header>
 <div id="warn" role="alert"></div>
 <main id="main" tabindex="-1"><h1>EdTech</h1><noscript>This offline activity needs JavaScript. You can also use the printable family pack.</noscript></main>
-<footer id="bottom"><a href="../../Learn.html">Learning library · Biblioteca</a><div id="footbar"></div><div id="packLink"></div>
+<footer id="bottom"><a href="../../Learn.html">Learning library · <span lang="es">Biblioteca</span></a><div id="footbar"></div><div id="packLink"></div>
 <div class="footlinks rowsplit"><div><strong>Free &amp; Open Source (CC0 / MIT) — Download for Offline Use</strong><br>EdTech is MIT licensed. Before adding work, use Ctrl+S or Cmd+S and choose HTML only. Keep progress backups private.</div>
 <div class="row"><a href="Family-guide.pdf">Family guide</a><a href="Guia-familiar.pdf" lang="es">Guía familiar</a><a href="https://github.com/graytomas11-crypto/open-public-good-tools" rel="noreferrer">Source</a></div></div></footer>
 <div id="printout"></div>
@@ -10777,7 +10928,7 @@ function journal(){
  const x=who().extra;
  return `<section class="panel stack xn-book" style="margin-bottom:1.35rem"><div class="rowsplit"><h2>My portfolio</h2>${WritingView.b('open','Writing workshop')+btn('write:0',icon('plus')+' Add a note','go')}</div>
  <p>Keep writing here or save an experiment from a model. Open a copy to try a change. Keep drawings on paper. Anyone sharing this browser profile can see your work.</p>
- ${x.work.length?x.work.map((a,j)=>ModelNotes.card(a,j)||`<div class="entry"><strong>${esc(workSubjects()[a.subject])} · ${dateText(a.date)}</strong><p>${esc(a.text)}</p>${a.subject===6&&Town.parse(a.text)?btn('rebuildtown:'+j,'Reopen build','soft'):''}${a.subject===6&&Maker.parse(a.text)?btn('remake:'+j,'Rebuild program','soft'):''}${a.subject===6&&Workshop.parse(a.text)?btn('rebuild:'+j,'Rebuild machine','soft'):''}${btn('editwork:'+j,'Edit note','flat','aria-label="Edit note '+(j+1)+'"')+btn('removework:'+j,'Remove note','flat','aria-label="Remove note '+(j+1)+'"')}</div>`).join('')+btn('printwork',icon('print')+' Print private portfolio','soft'):'<p class="small">No writing saved yet. A partner can write down what you say.</p>'}</section>`;
+ ${x.work.length?x.work.map((a,j)=>ModelNotes.card(a,j)||`<div class="entry"><strong>${esc(workSubjects()[a.subject])} · ${dateText(a.date)}</strong><p>${esc(a.text)}</p>${BlockView.reopen(a,j)}${a.subject===6&&Town.parse(a.text)?btn('rebuildtown:'+j,'Reopen build','soft'):''}${a.subject===6&&Maker.parse(a.text)?btn('remake:'+j,'Rebuild program','soft'):''}${a.subject===6&&Workshop.parse(a.text)?btn('rebuild:'+j,'Rebuild machine','soft'):''}${btn('editwork:'+j,'Edit note','flat','aria-label="Edit note '+(j+1)+'"')+btn('removework:'+j,'Remove note','flat','aria-label="Remove note '+(j+1)+'"')}</div>`).join('')+btn('printwork',icon('print')+' Print private portfolio','soft'):'<p class="small">No writing saved yet. A partner can write down what you say.</p>'}</section>`;
 }
 let editing=-1;
 function noteEditor(id,j=-1){
@@ -11328,7 +11479,7 @@ const Studio=(()=>{
     ${btnS('pin:'+lab.code,icon('star')+(saved?'Saved':'Save'),'sb-pin','aria-pressed="'+saved+'" aria-label="Save '+esc(lab.title)+'"')}</div>
     <h2>${esc(lab.title)}</h2><p>${esc(lab.blurb)}</p>
     <div class="sb-task"><span>${esc(bands[n])}</span><p>${esc(task[0])}</p></div>
-    <div class="actions">${btnS('choose:'+lab.code,'Investigate '+icon('arrow'),'go','aria-label="Investigate in '+esc(lab.title)+'"')+btnS('free:'+lab.code,'Just explore','flat','aria-label="Just explore '+esc(lab.title)+'"')+SampleView.jump(lab.code)+(lab.code==='WAVES'?PulseView.jump():lab.code==='SOLAR'?PowerView.jump():lab.code==='ORBIT'?SkyView.jump():lab.code==='GEARS'?BikeView.jump():lab.code==='TILES'?StreetView.jump():lab.code==='CART'?RideView.jump():lab.code==='LIGHT'?Optics.jump():lab.code==='QUBIT'?Circuits.jump():'')}</div></div>
+    <div class="actions">${btnS('choose:'+lab.code,'Investigate '+icon('arrow'),'go','aria-label="Investigate in '+esc(lab.title)+'"')+btnS('free:'+lab.code,'Just explore','flat','aria-label="Just explore '+esc(lab.title)+'"')+SampleView.jump(lab.code)+(lab.code==='WAVES'?PulseView.jump():lab.code==='SOLAR'?PowerView.jump():lab.code==='ORBIT'?SkyView.jump():lab.code==='GEARS'?BikeView.jump():lab.code==='TILES'?StreetView.jump()+BlockView.jump():lab.code==='CART'?RideView.jump():lab.code==='LIGHT'?Optics.jump():lab.code==='QUBIT'?Circuits.jump():'')}</div></div>
   </article>`
  }
  function catalog(){
@@ -11359,7 +11510,7 @@ const Studio=(()=>{
    const haystack=[l.code,l.title,l.subject,l.terms,l.blurb,l.tasks[nextLevel(l)][0]].join(' ').toLowerCase();
    card.hidden=(pv.saved&&!book().saved.includes(l.code))||!terms.every(w=>haystack.includes(w));if(!card.hidden)shown++
   }
-  const more=$('sbRelated'),found=pv.saved?'':StreetView.matches(pv.query)+RideView.matches(pv.query)+Circuits.matches(pv.query)+Optics.matches(pv.query)+PathView.find(pv.query)+PredictView.find(pv.query)+SkyView.matches(pv.query)+PowerView.matches(pv.query)+PulseView.matches(pv.query)+BikeView.matches(pv.query)+Bridge.matches(pv.query)+Assembly.matches(pv.query);
+  const more=$('sbRelated'),found=pv.saved?'':StreetView.matches(pv.query)+RideView.matches(pv.query)+Circuits.matches(pv.query)+Optics.matches(pv.query)+PathView.find(pv.query)+PredictView.find(pv.query)+BlockView.find(pv.query)+SkyView.matches(pv.query)+PowerView.matches(pv.query)+PulseView.matches(pv.query)+BikeView.matches(pv.query)+Bridge.matches(pv.query)+Assembly.matches(pv.query);
   const circuitButton=main.querySelector('[data-lab="QUBIT"] [data-qubit="open"]');
   if(circuitButton)circuitButton.hidden=found.includes('data-qubit');
   const opticButton=main.querySelector('[data-lab="LIGHT"] [data-optic="open"]');
@@ -11756,6 +11907,7 @@ const TeachIndex=(()=>{
   ['gallery','Object gallery',1,'Look at an object, then ask what the evidence supports.','museum artifacts artefacts instrument music culture history lamp object drawing art source'],
   ['histories','Living histories',1,'Compare two dated records and discuss what each can tell us.','beliefs religion religions world faith history humanism dates timeline traditions evidence cultures philosophy past'],
   ['assembly','Assembly bench',3,'Fit parts into an engine or pump and watch a cycle.','machine engine engines motor motores car diesel tractor piston gas assembly mechanics parts pump crank'],
+  ['blocks','Block city',2,'Build stacks from views in English or Spanish.','blocks stack count cubes spatial geometry solid plan above silhouettes front skyline three dimensions cubos bloques ciudad torres'],
   ['predict','Predict a change',0,'Test a prediction by changing one setting.','predict predictions variable measurement compare graph setting challenge trend higher lower experiment predecir cambio'],
   ['paths','Model paths',0,'Pick one of five linked experiments.','path paths experiment experiments sequence five investigation question next challenge learner model paths ruta rutas modelos'],
   ['pulse','Rhythm wheels',1,'Match silent movements across two clocks.','music drums rhythm wheels movement timing patterns beats tempo pulse rests polyrhythms fractions factors multiples music theory musica ritmo compas pulso'],
@@ -11862,6 +12014,7 @@ const TeachTools=(()=>{
   gallery:'M5 3h14v4a7 7 0 0 1-5 6v4h4v4H6v-4h4v-4a7 7 0 0 1-5-6zM6 8h12',
   histories:'M2 12h20M6 4v6m0 4v2M18 8v2m0 4v6M4 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
   assembly:'M5 3v12m14 0V3M8 6h8v5H8zM12 11l3 5M8 18a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
+  blocks:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M3 12l9 5 9-5M7.5 4.5l9 5v10',
   predict:'M3 3v18h18M6 16l4-5 4 2 6-8m-5 0h5v5',
   paths:'M4 6a2 2 0 1 1 4 0 2 2 0 0 1-4 0M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h12m-3-3 3 3-3 3',
   pulse:'M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16ZM12 2v4M12 12V8M12 12l4 2M4 12H2M22 12h-2M12 20v2',
@@ -12251,7 +12404,7 @@ const Teachers=(()=>{
  }
  function pageHTML(){
   return TeachTools.menu(view,previousPlan)+`<div id="tdWork">
-   ${view==='plan'?setup():view==='projects'?DesignDesk.pageHTML():view==='weeks'?WeekView.pageHTML():view==='side'?SideDesk.view():view==='street'?StreetView.desk():view==='ride'?RideView.desk():view==='histories'?HistoryView.desk():view==='sample'?SampleView.desk():view==='journey'?Guided.desk():view==='writing'?WritingDesk.pageHTML():view==='math'?MathView.desk():view==='words'?WordView.desk():view==='gallery'?Gallery.desk():view==='assembly'?Assembly.desk():view==='optics'?Optics.desk():view==='circuits'?Circuits.desk():view==='predict'?PredictView.desk():view==='paths'?PathView.desk():view==='pulse'?PulseView.desk():view==='power'?PowerView.desk():view==='sky'?SkyView.desk():view==='bike'?BikeView.desk():view==='bridge'?Bridge.desk():queue()}</div>`
+   ${view==='plan'?setup():view==='projects'?DesignDesk.pageHTML():view==='weeks'?WeekView.pageHTML():view==='side'?SideDesk.view():view==='street'?StreetView.desk():view==='ride'?RideView.desk():view==='histories'?HistoryView.desk():view==='sample'?SampleView.desk():view==='journey'?Guided.desk():view==='writing'?WritingDesk.pageHTML():view==='math'?MathView.desk():view==='words'?WordView.desk():view==='gallery'?Gallery.desk():view==='assembly'?Assembly.desk():view==='optics'?Optics.desk():view==='circuits'?Circuits.desk():view==='blocks'?BlockView.desk():view==='predict'?PredictView.desk():view==='paths'?PathView.desk():view==='pulse'?PulseView.desk():view==='power'?PowerView.desk():view==='sky'?SkyView.desk():view==='bike'?BikeView.desk():view==='bridge'?Bridge.desk():queue()}</div>`
  }
  function refreshReview(){
   $('tcInbox').innerHTML=reviewPanel();
@@ -12315,7 +12468,7 @@ const Teachers=(()=>{
  }
  function mount(){
   TeachTools.mount(view,()=>plan,()=>previousPlan,choosePlan);
-  if(view==='weeks'||view==='math'||view==='words'||view==='gallery'||view==='assembly'||view==='paths'||view==='predict'||view==='pulse'||view==='power'||view==='sky'||view==='bike'||view==='bridge'||view==='journey'||view==='optics'||view==='circuits'||view==='sample'||view==='histories'||view==='ride'||view==='street'||view==='side')return;
+  if(view==='weeks'||view==='math'||view==='words'||view==='gallery'||view==='assembly'||view==='paths'||view==='predict'||view==='blocks'||view==='pulse'||view==='power'||view==='sky'||view==='bike'||view==='bridge'||view==='journey'||view==='optics'||view==='circuits'||view==='sample'||view==='histories'||view==='ride'||view==='street'||view==='side')return;
   if(view==='writing'){WritingDesk.mount();return}
   if(view==='projects'){DesignDesk.mount();return}
   if(view==='plan'){
@@ -12335,7 +12488,7 @@ const Teachers=(()=>{
   }
  }
  function clear(resetPlan=true){
-  WritingDesk.clear(resetPlan);if(resetPlan){previousPlan=null;MathView.reset();WordView.reset();Gallery.reset();Assembly.reset();Bridge.reset();BikeView.reset();SkyView.reset();PowerView.reset();PulseView.reset();PathView.reset();PredictView.reset();Guided.reset();Optics.reset();Circuits.reset();SampleView.reset();HistoryView.reset();RideView.reset();StreetView.reset();SideDesk.reset();SideLive.end();sideReturn=false}
+  WritingDesk.clear(resetPlan);if(resetPlan){previousPlan=null;MathView.reset();WordView.reset();Gallery.reset();Assembly.reset();Bridge.reset();BikeView.reset();SkyView.reset();PowerView.reset();PulseView.reset();PathView.reset();PredictView.reset();BlockView.reset();Guided.reset();Optics.reset();Circuits.reset();SampleView.reset();HistoryView.reset();RideView.reset();StreetView.reset();SideDesk.reset();SideLive.end();sideReturn=false}
   ++batch;busy=false;inbox=[];notice='';active=0;reviewFilter='';view='plan';if(resetPlan){WeekView.reset();DesignDesk.reset();plan={code:'PUMP-2-25',focus:''}}
  }
  function leave(action){
@@ -12408,6 +12561,7 @@ const Teachers=(()=>{
   if(view==='pulse'){PulseView.present();return}
   if(view==='power'){PowerView.present();return}
   if(view==='sky'){SkyView.present();return}
+  if(view==='blocks'){BlockView.present();return}
   if(view==='predict'){PredictView.present();return}
   if(view==='paths'){PathView.present();return}
   if(view==='assembly'){Assembly.present();return}
@@ -12567,6 +12721,7 @@ const Teachers=(()=>{
   if(view==='sky')return SkyView.paper();
   if(view==='pulse')return PulseView.paper();
   if(view==='power')return PowerView.paper();
+  if(view==='blocks')return BlockView.paper();
   if(view==='predict')return PredictView.paper();
   if(view==='paths')return PathView.paper();
   if(view==='assembly')return Assembly.paper();
@@ -16781,7 +16936,7 @@ const FirstView=(()=>{
    `<div class="fs-menu">
     <div class="rowsplit">
      <p class="small">${count} ${t('activities · No timer or scores.','actividades · Sin cronómetro ni puntos.')}</p>
-     <div class="actions">${WordView.jump(j?'es':'en')}${btn('labs',t('Full labs in English','Laboratorios en inglés'),'soft')+b('printAll',t('Print activities','Imprimir actividades'))}</div>
+     <div class="actions">${WordView.jump(j?'es':'en')}${BlockView.jump(!!j)}${btn('labs',t('Full labs in English','Laboratorios en inglés'),'soft')+b('printAll',t('Print activities','Imprimir actividades'))}</div>
     </div>${groupsMenu}
     <div class="fs-offline"><p>${t('Want to play away from the screen? Print one page per activity. The adult pages have discussion notes.','¿Prefieres trabajar sin pantalla? Imprime una página por actividad. Las hojas para adultos dan ideas para conversar.')}</p>
       <div class="actions">${b('printAll',t('Print learner pages','Imprimir hojas para estudiantes'))+b('guideAll',t('Print adult pages','Imprimir hojas para adultos'))}</div>
@@ -20031,7 +20186,7 @@ const FindView=(()=>{
   const from=st.back;
   const {result,partial}=from?{result:from.items.map(x=>({...x,row:M.by(x.id)})),partial:from.partial}:M.search(who(),field.value,st.filter);
   const ride=!from&&st.filter==='all'?RideView.matches(field.value)+StreetView.matches(field.value)+PowerView.matches(field.value)+PulseView.matches(field.value):'';
-  const quick=from?'':(ActivityCodes.result(field.value,st.filter)||(st.filter==='all'?MathView.link(field.value)+WordView.link(field.value)+Gallery.matches(field.value)+HistoryView.matches(field.value)+Assembly.matches(field.value)+PathView.find(field.value)+PredictView.find(field.value)+SkyView.matches(field.value)+BikeView.matches(field.value)+Bridge.matches(field.value)+Optics.matches(field.value)+Circuits.matches(field.value):st.filter==='read'?Gallery.matches(field.value)+HistoryView.matches(field.value):es?WordView.link(field.value,true):'')||related(field.value,st.filter,!result.length&&!ride))+ride;
+  const quick=from?'':(ActivityCodes.result(field.value,st.filter)||(st.filter==='all'?MathView.link(field.value)+WordView.link(field.value)+Gallery.matches(field.value)+HistoryView.matches(field.value)+Assembly.matches(field.value)+PathView.find(field.value)+PredictView.find(field.value)+BlockView.find(field.value)+SkyView.matches(field.value)+BikeView.matches(field.value)+Bridge.matches(field.value)+Optics.matches(field.value)+Circuits.matches(field.value):st.filter==='read'?Gallery.matches(field.value)+HistoryView.matches(field.value):es?WordView.link(field.value,true):'')||related(field.value,st.filter,!result.length&&!ride))+ride;
   $('fnNumbers').innerHTML=quick;$('fnNumbers').hidden=!quick;
   const n=result.length,count=es?n+(n===1?' actividad':' actividades'):n+(n===1?' topic':' topics');
   const correction=$('fnNumbers').querySelector('[data-find="example:word"]');
@@ -22531,6 +22686,7 @@ const FocusReader=(()=>{
    case 'sample':return SampleView.focusData();
    case 'paths':return PathView.focusData();
    case 'predict':return PredictView.focusData();
+   case 'blocks':return BlockView.focusData();
    case 'pulse':return PulseView.focusData();
    case 'power':return PowerView.focusData();
    case 'sky':return SkyView.focusData();
@@ -23635,6 +23791,10 @@ const ActivityCodes=(()=>{
  function lookup(input){
   if(typeof input!=='string'||input.length>48||!/^[a-zA-Z0-9 \u00a0\u2010-\u2014\u2212-]+$/.test(input))return null;
   const raw=input.trim().replace(/[ \u00a0]*[\u2010-\u2014\u2212-][ \u00a0]*/g,'-').toUpperCase();
+  if(raw.startsWith('CUBES-')){
+   const x=BlockLessons.ticket(raw);
+   return x?{unit:raw,kind:'blocks',name:x.name[0],category:'Block city',ask:x.ask[0]}:null
+  }
   if(raw.startsWith('SHIFT-')){
    const x=PredictDeck.decode(raw);
    return x?{unit:raw,kind:'predict',name:x.d.title+' · '+PredictDeck.title[x.k],category:'Predict a change',ask:PredictDeck.prompts[x.k]}:null
@@ -23654,7 +23814,8 @@ const ActivityCodes=(()=>{
   return !Teachers.person()&&!['display','covered','teach','group'].includes(page)
  }
  function play(d){
-  if(d.kind==='predict')PredictView.openCode(d.unit);
+  if(d.kind==='blocks')BlockView.openCode(d.unit);
+  else if(d.kind==='predict')PredictView.openCode(d.unit);
   else if(d.kind==='path')PathView.openCode(d.unit);
   else if(d.kind==='gallery')Gallery.open(d.object);
   else if(d.kind==='tow')TractorView.open(d.job);
@@ -23676,7 +23837,7 @@ const ActivityCodes=(()=>{
    `<div class="stack compact" lang="${lang}">
     <p class="mini">${esc(d.category)} · ${esc(d.unit)}</p>
     <h3>${esc(d.name)}</h3><p>${esc(d.ask)}</p>
-    <p class="small">${level}${['path','predict'].includes(d.kind)?'Self-paced':d.minutes+' min'} · ${name(p)}. ${desc}</p>
+    <p class="small">${level}${['path','predict','blocks'].includes(d.kind)?'Self-paced':d.minutes+' min'} · ${name(p)}. ${desc}</p>
     <button class="go" type="button" id="acOpen">${es?'Abrir actividad':'Open activity'}</button>
     <button class="flat" type="button" data-studio="join">${es?'Probar otro código':'Try a different code'}</button>
    </div>`,'activityPreview');
@@ -23700,7 +23861,7 @@ const ActivityCodes=(()=>{
   const d=lookup(value);
   if(!d||d.kind==='words'||d.kind==='math')return '';
   if(d.kind==='path')return filter==='all'||filter==='lab'?PathView.find(value):'';
-  const other=filter!=='all'&&!(filter==='es'&&d.es)&&!(filter==='lab'&&['lab','look','check','case','predict'].includes(d.kind))&&!(filter==='read'&&['read','write','gallery'].includes(d.kind));
+  const other=filter!=='all'&&!(filter==='es'&&d.es)&&!(filter==='lab'&&['lab','look','check','case','predict','blocks'].includes(d.kind))&&!(filter==='read'&&['read','write','gallery'].includes(d.kind));
   if(other)return '';
   return '<button type="button" class="soft" lang="'+(d.es?'es':'en')+'" data-find="code:'+d.unit+'">'+esc(d.unit+' · '+d.name)+'</button>'
  }
@@ -40489,6 +40650,1293 @@ const PredictView=(()=>{
  return {source,openCode,find,mount,present,focusData,bind,root,paper,jump,pageHTML:()=>root(local(who())),desk:()=>root(teacher),reset:()=>{teacher=P.start()}}
 })();
 
+// A board records solid stacks. A1 is the front left square. Columns run west
+// to east. Rows run from the front to the back. Heights are whole cubes, 0–4.
+const BlockCore=(()=>{
+ 'use strict';
+ const none='000000000',blank='XXXXXXXXX';
+ const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+ const ix=[0,1,2],cells=seq(9,i=>i);
+ const good=s=>typeof s==='string'&&/^[0-4]{9}$/.test(s);
+ const index=k=>Number.isInteger(k)&&k>=0&&k<=8;
+ const name=i=>'ABC'[i%3]+(1+Math.floor(i/3));
+ const sum=a=>a.reduce((x,y)=>x+y,0);
+ const row=(p,j)=>ix.map(i=>+p[3*j+i]);
+ const col=(p,i)=>ix.map(j=>+p[3*j+i]);
+ const turn=s=>[6,3,0,7,4,1,8,5,2].map(j=>s[j]).join('');
+ const mirror=s=>[2,1,0,5,4,3,8,7,6].map(j=>s[j]).join('');
+ const sides=h=>Math.abs(h[0])+Math.abs(h[0]-h[1])+Math.abs(h[1]-h[2])+Math.abs(h[2]);
+ function read(s){
+  if(!good(s))return null;
+  const n=Array.from(s,Number),rows=ix.map(j=>row(s,j)),cols=ix.map(j=>col(s,j));
+  const skyline=arr=>arr.map(t=>Math.max(...t)).join('');
+  const cubes=sum(n),floor=n.filter(x=>x>0).length,paint=floor+sum(rows.map(sides))+sum(cols.map(sides));
+  const ground=n.map(x=>x?'P':'0').join('');
+  return {s,n,cubes,floor,paint,ground,levels:seq(4,k=>n.filter(x=>x>k).length),
+    front:skyline(cols),right:skyline(rows),height:Math.max(...n)}
+ }
+ function edit(s,i,n){
+  if(!good(s)||!index(i)||!Number.isInteger(n)||n<0||n>4)return null;
+  return s.slice(0,i)+n+s.slice(i+1)
+ }
+ const rule=(front='XXX',right='XXX',plan=blank,total='ANY')=>({front,right,plan,total});
+ const ok=(x,p)=>typeof x==='string'&&p.test(x);
+ const valid=q=>!!q&&ok(q.front,/^[X0-4]{3}$/)&&ok(q.right,/^[X0-4]{3}$/)&&ok(q.plan,/^[XP0-4]{9}$/)&&
+   (['ANY','MIN','MAX'].includes(q.total)||Number.isInteger(q.total)&&q.total>=0&&q.total<=36);
+ const allows=(v,d)=>d==='X'||(d==='P'?v>0:v===Number(d));
+ const fits=(p,d)=>Array.from(p).every((v,i)=>allows(+v,d[i]));
+ const check=(r,q)=>!!r&&valid(q)&&fits(r.s,q.plan)&&fits(r.front,q.front)&&fits(r.right,q.right);
+ const show=s=>'BLOCKS-'+s;
+ const code=q=>'VIEW-'+[q.front,q.right,q.plan,q.total].join('-');
+ const rows=seq(125,i=>[Math.floor(i/25),Math.floor(i/5)%5,i%5]).map(a=>({a,s:a.join(''),size:sum(a),peak:Math.max(...a)}));
+ // Count completions by row. For an exact front outline each column must
+ // reach its requested height somewhere. Three bits describe those columns.
+ function solve(q){
+  if(!valid(q))return null;
+  const need=ix.reduce((u,i)=>u|(q.front[i]==='X'?0:1<<i),0);
+  const options=ix.map(j=>rows.filter(row=>allows(row.peak,q.right[j])&&row.a.every((h,i)=>
+   (q.front[i]==='X'||h<=+q.front[i])&&allows(h,q.plan[3*j+i])))
+   .map(row=>({...row,hit:row.a.reduce((mask,h,i)=>mask|(h===+q.front[i]?1<<i:0),0)})));
+  if(options.some(x=>!x.length))return null;
+  const store=new Map();
+  function tally(j,bits){
+   const id=j*8+bits;
+   if(store.has(id))return store.get(id);
+   const counts=Array(12*(3-j)+1).fill(0);
+   if(j===3){if((bits&need)===need)counts[0]=1}
+   else for(const opt of options[j]){
+    const tail=tally(j+1,bits|opt.hit);
+    for(let i=0;i<tail.length;i++)counts[i+opt.size]+=tail[i]
+   }
+   store.set(id,counts);return counts
+  }
+  const counts=tally(0,0),lo=counts.findIndex(Boolean),hi=counts.findLastIndex(Boolean);
+  if(lo<0)return null;
+  const target=q.total==='MIN'?lo:q.total==='MAX'?hi:q.total==='ANY'?null:q.total;
+  const count=target===null?sum(counts):counts[target];
+  if(!count)return null;
+  function pick(rank=0){
+   if(!Number.isInteger(rank)||rank<0||rank>=count)return null;
+   let left=target,bits=0,s='';
+   if(left===null){
+    left=lo;while(rank>=counts[left]){rank-=counts[left];left++}
+   }
+   for(const j of ix){
+    for(const opt of options[j]){
+     const tallyRest=tally(j+1,bits|opt.hit)[left-opt.size]||0;
+     if(rank>=tallyRest){rank-=tallyRest;continue}
+     s+=opt.s;left-=opt.size;bits|=opt.hit;break
+    }
+   }
+   return s
+  }
+  function nearest(s){
+   if(!good(s))return null;
+   const memo=new Map();
+   function visit(j,bits,left){
+    if(j===3)return bits===need&&(left===null||left===0)?{steps:0,s:''}:null;
+    const key=[j,bits,left].join('.');
+    if(memo.has(key))return memo.get(key);
+    let best=null;
+    for(const opt of options[j]){
+     const next=left===null?null:left-opt.size;
+     if(next!==null&&!tally(j+1,bits|opt.hit)[next])continue;
+     const tail=visit(j+1,bits|opt.hit,next);if(!tail)continue;
+     const steps=tail.steps+sum(opt.a.map((h,i)=>Math.abs(h-Number(s[j*3+i]))));
+     if(!best||steps<best.steps)best={s:opt.s+tail.s,steps}
+    }
+    memo.set(key,best);return best
+   }
+   const best=visit(0,0,target);
+   const k=cells.find(i=>s[i]!==best.s[i]),step=k===undefined?0:Math.sign(+best.s[k]-s[k]);
+   return {...best,k,step}
+  }
+  const match=s=>{const r=read(s);return check(r,q)&&(target===null||r.cubes===target)};
+  return {count,counts,lo,hi,target,pick,nearest,match}
+ }
+ function puzzle(s,style='sides'){
+  const r=read(s);if(!r)return null;
+  switch(style){
+   case 'sides':return rule(r.front,r.right);
+   case 'floor':return rule(r.front,r.right,r.ground);
+   case 'budget':return rule(r.front,r.right,blank,r.cubes);
+   case 'few':return rule(r.front,r.right,blank,'MIN');
+   case 'many':return rule(r.front,r.right,blank,'MAX');
+   default:return null
+  }
+ }
+ function parse(raw){
+  if(typeof raw!=='string'||raw.length>36)return null;
+  const key=raw.toUpperCase().trim();
+  const b=/^BLOCKS-([0-4]{9})$/.exec(key);if(b)return {kind:'build',s:b[1]};
+  const m=/^VIEW-([X0-4]{3})-([X0-4]{3})-([XP0-4]{9})-(ANY|MAX|MIN|[1-9]\d?|0)$/.exec(key);
+  if(!m)return null;
+  const q=rule(m[1],m[2],m[3],isNaN(+m[4])?m[4]:Number(m[4]));
+  const result=solve(q);
+  return result?{kind:'task',q,result}:null
+ }
+ return {none,blank,seq,ix,cells,good,index,name,row,col,turn,mirror,read,edit,rule,valid,allows,check,solve,puzzle,show,code,parse}
+})();
+
+const BlockLessons=(()=>{
+ 'use strict';
+ const C=BlockCore,Z=C.none;
+ // Each pair contains the entire instruction in one language.
+ const topics=[
+  ['Count and build','Cuenta y construye'],['Read a plan','Lee un plano'],['See from the side','Mira de lado'],
+  ['Find hidden cubes','Encuentra cubos ocultos'],['Design with limits','Diseña con límites']
+ ];
+ const data=[
+  [C.rule('XXX','XXX','XXXXXXXXX',1),'One cube','Un cubo',
+   'Put one cube anywhere. Tap a square in the picture or grid.','Pon un cubo donde quieras. Toca una casilla del dibujo o del tablero.',
+   'Can you put this cube in another place?','¿Puedes poner este cubo en otro lugar?'],
+  ['200000000','Make a pair','Una pareja',
+   'Put two cubes on A1. Stack one on top of the other.','Pon dos cubos en A1. Coloca uno encima del otro.',
+   'Show two cubes side by side instead. Which tower is taller?','Pon los dos cubos lado a lado. ¿Qué torre es más alta?'],
+  ['111000000','Three friends','Tres amigos',
+   'Set one cube on each front square.','Pon un cubo en cada casilla de la fila delantera.',
+   'Can you still see all three from the right?','¿Se ven los tres desde la derecha?'],
+  ['000400000','One more','Uno más',
+   'A tower has three cubes. Add one more cube.','Una torre tiene tres cubos. Añade uno más.',
+   'How do you know how many cubes are under the top one?','¿Cómo sabes cuántos cubos hay debajo del de arriba?','000300000'],
+  ['101000101','Four corners','Cuatro esquinas',
+   'Make a post in each corner.','Haz un poste en cada esquina.',
+   'How many squares stay empty? Point to each one.','¿Cuántas casillas quedan vacías? Señálalas una por una.'],
+  ['123000000','Steps','Escalones',
+   'Build a row of three steps, from low to high.','Haz una fila con tres escalones de menor a mayor.',
+   'How many cubes would you need to add a fourth step?','¿Cuántos cubos necesitarías para añadir un cuarto escalón?'],
+  ['020010020','Two and two','Dos y dos',
+   'Build two towers of two. Put a single cube between them.','Construye dos torres de dos cubos. Coloca un cubo entre ellas.',
+   'Which view hides the middle cube?','¿En qué vista queda oculto el cubo del medio?'],
+  ['111101111','Courtyard','Un patio',
+   'Leave the middle open. Give the eight other squares a wall one cube high.','Deja libre el centro. Haz un muro de un cubo de altura en las otras ocho casillas.',
+   'What changes on the outside if you fill in the middle?','¿Qué cambia por fuera si llenas el centro?'],
+  ['110110110','Three pairs','Tres parejas',
+   'Make three equal rows with two cubes in each.','Forma tres filas iguales de dos cubos.',
+   'View the model from its right side. Can you point to two groups of three?','Mira la maqueta desde la derecha. ¿Puedes encontrar dos grupos de tres?'],
+  ['231102000','Fix the plan','Corrige el plano',
+   'One cube landed on the wrong stack. Find it and move it.','Un cubo cayó en la torre equivocada. Encuéntralo y cámbialo de lugar.',
+   'Why is counting all the cubes not enough?','¿Por qué no basta con contar todos los cubos?','221112000'],
+  [C.rule('121'),'A little roof','Un tejado',
+   'Make the front outline rise in the center. Choose which row to use.','Haz que el centro sea más alto en la vista de frente. Elige qué fila usar.',
+   'Can all three towers sit in different rows?','¿Pueden quedar las tres torres en filas distintas?'],
+  [C.rule('XXX','321'),'Down the hill','Cuesta abajo',
+   'Look from the right. Make three steps descending from the front to the back.','Mira desde la derecha. Haz tres escalones que bajen de delante hacia atrás.',
+   'What can you move sideways without changing this view?','¿Qué puedes mover hacia un lado sin cambiar esta vista?'],
+  [C.rule('003','123'),'One street','Una calle',
+   'Find the only plan that fits both outlines.','Encuentra el único plano que coincide con ambas siluetas.',
+   'Which view rules out building anywhere in A or B?','¿Qué vista impide construir en las columnas A y B?'],
+  [C.rule('111','111'),'Two fences','Dos cercas',
+   'Make both sides look like three cubes in a row.','Haz que las dos vistas parezcan una fila de tres cubos.',
+   'Keep both views. How many cubes can you hide behind the first row?','Mantén las dos vistas. ¿Cuántos cubos puedes ocultar detrás de la primera fila?'],
+  [C.rule('232','232'),'Two peaks','Dos cumbres',
+   'Build the same tall middle in both views.','Haz que el centro sea igual de alto en ambas vistas.',
+   'Can the tallest cube be anywhere except B2? Why?','¿Puede estar el cubo más alto en otra casilla que no sea B2? ¿Por qué?'],
+  [C.puzzle('101020101','floor'),'Five sites','Cinco terrenos',
+   'Use only the marked squares. Match both outlines.','Usa solo las casillas marcadas. Copia las dos siluetas.',
+   'Which stack must be higher than all the others?','¿Qué torre debe ser más alta que todas las demás?'],
+  [C.puzzle('120010321','floor'),'A narrow lane','Callejón',
+   'Use every marked site. Keep the lane empty.','Usa todas las casillas marcadas. Deja el callejón vacío.',
+   'Can you remove one cube and still match all the clues?','¿Puedes quitar un cubo y cumplir todas las pistas?'],
+  [C.rule('111','111',C.blank,3),'Three city roofs','Tres a la vista',
+   'Use exactly three cubes to give each row and column a roof.','Usa exactamente tres cubos para que cada fila y cada columna tenga un techo.',
+   'There are three choices for the first cube in row 1. How many remain in row 2?','Hay tres opciones para el primer cubo en la fila 1. ¿Cuántas quedan en la fila 2?'],
+  [C.puzzle('211010020','budget'),'Seven cubes','Siete cubos',
+   'Make both outlines with seven cubes. Move a whole tower if you need to.','Forma ambas siluetas con siete cubos. Mueve una torre entera si hace falta.',
+   'Mark a square where another cube would be hidden in both views.','Señala una casilla donde otro cubo quedaría oculto en las dos vistas.'],
+  [C.puzzle('121010323','budget'),'A different city','Otra ciudad',
+   'Build a second city with the same two views and the same number of cubes.','Construye otra ciudad con las mismas dos vistas y el mismo número de cubos.',
+   'Can you increase the number of faces to paint while keeping the same budget?','¿Puedes aumentar la cantidad de caras que hay que pintar sin cambiar el presupuesto?',Z,'121010323'],
+  [C.rule('333','333',C.blank,'MIN'),'Fewest cubes','El mínimo de cubos',
+   'Both outlines are walls three cubes high. Use as few cubes as possible.','Las dos siluetas son muros de tres cubos de altura. Usa la menor cantidad posible de cubos.',
+   'Explain why three cubes in each of three columns set a lower limit. Can you reach it?','Explica por qué tres cubos en cada una de tres columnas fijan un límite inferior. ¿Puedes alcanzarlo?'],
+  [C.rule('232','232',C.blank,'MIN'),'Two small solutions','Dos soluciones mínimas',
+   'Use the fewest cubes that can give both outlines.','Usa el mínimo de cubos que permita formar ambas siluetas.',
+   'Which stack must be in both solutions? Why can the shorter towers trade places?','¿Qué torre debe estar en ambas soluciones? ¿Por qué pueden intercambiarse las torres más bajas?'],
+  [C.rule('432','410',C.blank,'MAX'),'Fill every gap','Sin huecos',
+   'Use as many cubes as you can without changing either outline.','Usa el máximo de cubos sin cambiar ninguna silueta.',
+   'Each site has two height limits. Which one stops you first?','Cada casilla tiene dos límites de altura. ¿Cuál te detiene primero?'],
+  [C.rule('423','423',C.blank,'MIN'),'The diagonal','La diagonal',
+   'Match two uneven outlines with as few cubes as possible.','Copia dos siluetas desiguales con el menor número de cubos posible.',
+   'Suppose you had only one tower of each height. Where would each one have to be?','Si solo tuvieras una torre de cada altura, ¿dónde tendría que ir cada una?'],
+  [C.rule('444','444',C.blank,12),'Six possible cities','Seis ciudades posibles',
+   'Make both full outlines with twelve cubes. Find another solution.','Forma las dos siluetas completas con doce cubos. Busca otra solución.',
+   'Prove there are exactly six designs. What would change on a four-by-four board?','Demuestra que hay exactamente seis diseños. ¿Qué cambiaría en un tablero de cuatro por cuatro?']
+ ];
+ const lessons=data.map(([p,en,es,a,b,x,y,start=Z,apart=null],i)=>{
+  const q=typeof p==='string'?C.rule('XXX','XXX',p):p;
+  return {i,code:'CUBES-'+(i+1),topic:Math.floor(i/5),q,name:[en,es],ask:[a,b],extra:[x,y],start,apart}
+ });
+ const card=(i,es)=>lessons[i]?.name[Number(es)];
+ function ticket(code){
+  if(typeof code!=='string'||!/^CUBES-(?:[1-9]|1\d|2[0-5])$/.test(code))return null;
+  return lessons[+code.slice(6)-1]
+ }
+ return {lessons,topics,card,ticket}
+})();
+
+const BlockStudy=(()=>{
+ 'use strict';
+ const C=BlockCore,L=BlockLessons;
+ const fresh=(s=C.none,task=null)=>({
+  s,start:s,task,test:task?C.solve(task.q):null,at:task?.i===3?3:0,mode:1,pin:task?.apart||null,
+  past:[],future:[],yaw:-.58,tilt:.58,flat:false,clue:null,worked:null,status:'',checks:0,seen:[],guided:false,
+  style:'sides',toast:'',layer:0,compare:false
+ });
+ const start=()=>({es:false,id:-1,sessions:new Map([[-1,fresh()]]),record:[],loaded:null});
+ const now=b=>b.sessions.get(b.id);
+ function select(b,i){
+  if(!Number.isInteger(i)||i< -3||i>=L.lessons.length||i===-2&&!b.loaded||i===-3&&!b.sessions.has(-3))return false;
+  if(!b.sessions.has(i)){
+   const t=i===-2?b.loaded:L.lessons[i];
+   if(!t)return false;
+   b.sessions.set(i,fresh(t.start,t))
+  }
+  b.id=i;return true
+ }
+ function rule(t){
+  const {q}=t;
+  return {plan:q.plan!==C.blank,front:q.front!=='XXX',right:q.right!=='XXX',total:q.total!=='ANY'}
+ }
+ const ticket=raw=>{
+  if(typeof raw!=='string'||raw.length>36)return null;
+  const code=raw.trim().toUpperCase(),t=L.ticket(code);
+  if(t)return {kind:'lesson',t};
+  return C.parse(code)
+ };
+ function load(b,entry){
+  if(entry?.kind==='lesson')return select(b,entry.t.i);
+  if(entry?.kind==='build'&&C.good(entry.s)){
+   if(!b.sessions.has(-3))b.sessions.set(-3,fresh(entry.s));
+   else if(nowAt(b,-3).s!==entry.s)change(nowAt(b,-3),entry.s);
+   b.id=-3;return true
+  }
+  if(entry?.kind!=='task'||!C.solve(entry.q))return false;
+  const q={...entry.q},t={i:-2,q,start:C.none,apart:null,code:C.code(q),name:['Shared puzzle','Reto compartido'],
+   ask:['Build a city that matches every clue.','Construye una ciudad que cumpla todas las pistas.'],
+   extra:['Which clues matter most? Try changing one.','¿Qué pistas importan más? Prueba a cambiar una.']};
+  if(b.loaded?.code!==t.code){b.loaded=t;b.sessions.delete(-2)}
+  return select(b,-2)
+ }
+ const nowAt=(b,i)=>b.sessions.get(i);
+ function reset(v){v.clue=v.worked=null;v.status='';v.toast='';v.layer=0}
+ function change(v,s){
+  if(!C.good(s)||s===v.s)return false;
+  v.past.push(v.s);if(v.past.length>100)v.past.shift();
+  v.s=s;v.future=[];reset(v);return true
+ }
+ const delta=(v,i,by)=>{
+  if(!C.index(i)||![-1,0,1].includes(by))return false;
+  v.at=i;v.toast='';
+  if(!by)return true;
+  const out=C.edit(v.s,i,Number(v.s[i])+by);
+  if(!out){v.toast=by===1?'high':'empty';return false}
+  return change(v,out)
+ };
+ function undo(v,redo=false){
+  const a=redo?v.future:v.past,b=redo?v.past:v.future;
+  if(!a.length)return false;
+  b.push(v.s);v.s=a.pop();reset(v);return true
+ }
+ function compare(v){
+  const a=C.read(v.pin),r=C.read(v.s);
+  return a?{a,r,changed:C.cells.filter(i=>v.s[i]!==v.pin[i]),front:a.front===r.front,right:a.right===r.right,
+   cubes:r.cubes-a.cubes,paint:r.paint-a.paint}:null
+ }
+ function requirements(v){
+  if(!v.task)return [];
+  const r=C.read(v.s),{q,apart}=v.task,slots=rule(v.task),test=v.test;
+  const checks=[];
+  for(const k of ['front','right','plan']){
+   if(!slots[k])continue;
+   const a=k==='plan'?v.s:r[k],failed=Array.from(a).findIndex((n,i)=>!C.allows(+n,q[k][i]));
+   checks.push({k,ok:failed<0,failed,now:a,goal:q[k]})
+  }
+  if(slots.total)checks.push({k:'total',now:r.cubes,goal:q.total,ok:r.cubes===test.target});
+  if(apart)checks.push({k:'apart',ok:apart!==v.s});
+  return checks
+ }
+ function valid(v){return !!v.task&&v.s!==v.task.apart&&v.test.match(v.s)}
+ const count=v=>v.test?v.test.count-(v.task.apart?1:0):0;
+ function get(v,k){
+  if(!v.task||!Number.isInteger(k)||k<0||k>=count(v))return null;
+  if(!v.task.apart)return v.test.pick(k);
+  for(let i=0;i<=count(v);i++){
+   const s=v.test.pick(i);if(s===v.task.apart)continue;
+   if(k--===0)return s
+  }
+  return null
+ }
+ function example(v){
+  if(!v.task)return false;
+  const n=count(v);
+  let j=v.worked?(v.worked.index+1)%n:0;
+  if(n>1&&get(v,j)===v.s)j=(j+1)%n;
+  v.worked={index:j,s:get(v,j)};v.clue=null;v.guided=true;v.status='show';return true
+ }
+ function clue(v){
+  if(!v.task)return false;
+  if(valid(v)){v.status='ready';return false}
+  let m=v.test.nearest(v.s);
+  if(m.s===v.task.apart){
+   let best=Infinity;
+   for(let i=0;i<count(v);i++){
+    const s=get(v,i),steps=C.cells.reduce((a,j)=>a+Math.abs(s[j]-v.s[j]),0);
+    if(steps<best){best=steps;const k=C.cells.find(j=>s[j]!==v.s[j]);m={s,k,steps,step:Math.sign(+s[k]-v.s[k])}}
+   }
+  }
+  v.worked=null;v.clue=m;v.guided=true;v.at=m.k;v.status='clue';return true
+ }
+ function check(b){
+  const v=now(b);
+  if(!v.task)return false;
+  v.checks++;v.clue=v.worked=null;
+  if(!valid(v)){v.status='retry';v.guided=true;return false}
+  v.status='match';
+  if(!v.seen.includes(v.s)&&v.seen.length<24)v.seen.push(v.s);
+  if(b.id>=0&&!b.record.some(row=>row.i===b.id))b.record.push({i:b.id,guided:v.guided});
+  return true
+ }
+ function suggest(b,adaptive){
+  if(b.id<0)return null;
+  const k=b.id,g=Math.floor(k/5),rows=b.record.filter(x=>Math.floor(x.i/5)===g);
+  if(adaptive&&rows.at(-1)?.i===k&&rows.length>=2){
+   const tail=rows.slice(-2);
+   for(const n of [-1,1])if(tail.every(r=>r.guided===(n<0))){
+    const next=L.lessons.find(l=>l.topic===g+n&&!b.record.some(r=>r.i===l.i));
+    if(next)return {i:next.i,n}
+   }
+  }
+  return k<24?{i:k+1,n:0}:null
+ }
+ function keep(v){
+  if(v.task?.apart)return false;
+  v.pin=v.s;v.compare=true;return true
+ }
+ return {start,fresh,select,now,rule,ticket,load,change,delta,undo,compare,requirements,valid,count,get,example,clue,check,suggest,keep}
+})();
+
+const BlockScene=(()=>{
+ 'use strict';
+ const C=BlockCore,M=motorScene;
+ const clamp=(a,x,b)=>Math.max(a,Math.min(b,x));
+ const point=i=>[i%3-1,1-Math.floor(i/3)];
+ const dots=n=>n===0?[]:n===1?[[0,0]]:n===2?[[-1,1],[1,-1]]:n===3?[[-1,1],[0,0],[1,-1]]:[[-1,1],[1,-1],[1,1],[-1,-1]];
+ const controls=[
+  {x:-1.1,y:0,z:2.15,id:9},{x:0,y:0,z:2.15,id:10},{x:1.1,y:0,z:2.15,id:11}
+ ];
+ function camera(v){
+  const h=C.read(v.s).height;
+  return {yaw:v.yaw,tilt:v.tilt,zoom:1,part:-1,fit:Math.hypot(h+.39,4.45)/2+.08,center:-(h-.18)/2}
+ }
+ function matrix(o,w,h){
+  const k=o.zoom/o.fit*Math.min(1,w/h*1.17);
+  return M.chain(M.S(k*h/w,k,-.16),M.X(o.tilt),M.Y(o.yaw),M.T(0,o.center,0))
+ }
+ function items(s){
+  const out=[];
+  C.cells.forEach(i=>{
+   const [x,z]=point(i);
+   out.push({i,x,z,y:-.11,w:.977,h:.205,level:0});
+   for(let n=0;n<s[i];n++)out.push({i,x,z,y:n+.495,w:.957,h:.977,level:n+1})
+  });
+  return out
+ }
+ function scene(v,o,{draw,chain,T,S,X}){
+  const cube=(x,y,z,w,h,d,c,gloss=.16)=>draw('block',chain(T(x,y,z),S(w,h,d)),c,-1,gloss);
+  const stud=(x,y,z,r,c)=>draw('tube',chain(T(x,y,z),S(r,.04,r)),c,-1,.14);
+  const hover=v.aim??v.at;
+  cube(0,-.212,0,3.12,.12,3.12,.24);
+  for(const {i,x,y,z,w,h,level} of items(v.s)){
+   const focus=i===hover,top=level===+v.s[i];
+   const tone=level?(focus?.23:level%2?.67:.79):(focus?.22:.46);
+   cube(x,y,z,w,h,w,tone);
+   if(!top)continue;
+   const t=y+h/2;
+   for(const [dx,dz] of dots(level))stud(x+.208*dx,t+.014,z+.208*dz,.112,focus?.97:.13)
+   if(focus)for(const j of [-1,1]){
+    cube(x+j*.399,t+.02,z,.052,.026,.85,.97,-1);
+    cube(x,t+.02,z+j*.399,.85,.026,.052,.97,-1)
+   }
+  }
+  for(let j=0;j<3;j++)cube(j*.12-.12,-.164,1.562,.058,.107,.036,.96,-1);
+  if(!v.headset)return;
+  for(const {x,y,z,id} of controls){
+   const selected=id===9&&v.mode===1||id===10&&v.mode===-1;
+   cube(x,y,z,.91,.18,.8,selected?.15:.84);
+   const stroke=selected?.98:.11;
+   if(hover===id)cube(x,y+.11,z+.325,.75,.025,.067,stroke,-1);
+   if(id<11){
+    cube(x,y+.104,z,.5,.04,.085,stroke,-1);
+    if(id===9)cube(x,y+.105,z,.085,.04,.5,stroke,-1)
+   }else{
+    cube(x,y+.106,z-.1,.5,.04,.072,stroke,-1);
+    cube(x+.226,y+.106,z,.072,.04,.26,stroke,-1);
+    cube(x+.093,y+.106,z+.12,.32,.04,.072,stroke,-1);
+    for(const sign of [-1,1])for(let k=0;k<4;k++)cube(x-.27+.04*k,y+.1,z-.1+.04*k*sign,.06,.04,.065,stroke,-1)
+   }
+  }
+  if(v.dot)draw('tube',chain(T(...v.dot),X(1.57),S(.058,.04,.058)),.96,-1,-1)
+ }
+ // Slab intersection returns the first visible cube or control, including sides.
+ function hitBox(a,d,x,y,z,w,h,depth=w){
+  let low=0,high=Infinity;
+  for(const j of [0,1,2]){
+   const u=a[j]-[x,y,z][j],lim=[w,h,depth][j]*.5;
+   if(Math.abs(d[j])<1e-9){if(Math.abs(u)>lim)return null;continue}
+   const t=(-lim-u)/d[j],v=(lim-u)/d[j];low=Math.max(low,Math.min(t,v));high=Math.min(high,Math.max(t,v));
+   if(high<low)return null
+  }
+  return low
+ }
+ function cast(s,a,d,tools=false){
+  if(!C.good(s)||a?.length!==3||d?.length!==3||![...a,...d].every(Number.isFinite)||Math.hypot(...d)<1e-8)return null;
+  let hit=null;
+  const pick=(id,x,y,z,w,h,depth)=>{
+   const t=hitBox(a,d,x,y,z,w,h,depth);
+   if(t!==null&&(!hit||t<hit.t))hit={id,t,pos:a.map((n,j)=>n+t*d[j])}
+  };
+  for(const b of items(s))pick(b.i,b.x,b.y,b.z,b.w,b.h,b.w);
+  if(tools)for(const b of controls)pick(b.id,b.x,b.y,b.z,.91,.18,.8);
+  return hit
+ }
+ function screen(s,o,w,h,x,y){
+  if(![w,h,x,y,o.yaw,o.tilt,o.zoom,o.fit,o.center].every(Number.isFinite)||w<=0||h<=0)return null;
+  const k=o.zoom/o.fit*Math.min(1,w/h*1.17),a=(2*x-w)/h/k,b=(h-2*y)/h/k;
+  const inv=M.chain(M.T(0,-o.center,0),M.Y(-o.yaw),M.X(-o.tilt));
+  const eye=M.proj(inv,a,b,8),p=M.proj(inv,a,b,7);
+  return cast(s,eye,p.map((n,j)=>n-eye[j]))
+ }
+ const fixed=x=>Number(x.toFixed(3));
+ const size=(matrix,w,h,x,y,z)=>{
+  const [u,v,d]=M.proj(matrix,x,y,z);
+  return [fixed(w*.5*(u+1)),fixed(h*.5*(1-v)),d]
+ };
+ function vector(v,w=420,h=336,selected=v.at){
+  const o=camera(v),m=matrix(o,w,h),cm=[m[2],m[6],m[10]],front=cm.map(a=>-Math.sign(a));
+  const xyz=(...p)=>size(m,w,h,...p);
+  const points=p=>p.map(x=>x.slice(0,2).join(',')).join(' ');
+  const project=(a,u,k,l,b)=>{const p=a.slice();p[u]+=k;p[l]+=b;return xyz(...p)};
+  const loop=[[-1,-1],[1,-1],[1,1],[-1,1]];
+  const face=(i,b)=>{
+   const y=i===1,mid=[b.x,b.y,b.z],wide=[b.w,b.h,b.w],u=(i+1)%3,k=(i+2)%3;
+   mid[i]+=front[i]*wide[i]*.5;
+   const edge=(sx,sy)=>project(mid,u,wide[u]*sx/2,k,wide[k]*sy/2);
+   const p=loop.map(a=>edge(...a)),chosen=selected===b.i,active=b.level;
+   const tones=chosen?['#303030','#505050','#171717']:active?['#aaa','#fff','#d9d9d9']:['#606060','#ddd','#868686'];
+   let out=`<polygon points="${points(p)}" fill="${tones[i]}" stroke="#202020" stroke-width="1.35"/>`;
+   if(y&&active===+v.s[b.i]){
+    const marks=dots(active);
+    for(const [sx,sz] of marks){
+     const ring=C.seq(16,j=>edge(.44*sx+.198*Math.cos(j*.3926990817),.44*sz+.198*Math.sin(j*.3926990817)));
+     out+=`<polygon points="${points(ring)}" fill="${chosen?'#f7f7f7':'#141414'}" stroke="${chosen?'#fff':'#606060'}" stroke-width="1"/>`
+    }
+    if(chosen)out+=`<polygon points="${points(loop.map(([a,b])=>edge(a*.83,b*.83)))}" fill="none" stroke="white" stroke-width="2"/>`
+   }
+   return out
+  };
+  const order=items(v.s);
+  // The view is always above the base. A distant stack is painted first and
+  // each nearer column is painted from the floor up.
+  order.sort((a,b)=>cm[0]*(b.x-a.x)+cm[2]*(b.z-a.z)||a.level-b.level);
+  return `<svg viewBox="0 0 ${w} ${h}" focusable="false" aria-hidden="true" stroke-linejoin="round">${order.map(b=>[0,2,1].filter(i=>Math.abs(cm[i])>1e-8).map(i=>face(i,b)).join('')).join('')}</svg>`
+ }
+ const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+ function twist(v,yaw,tilt){
+  if(!Number.isFinite(yaw)||!Number.isFinite(tilt))return false;
+  v.yaw=wrap(yaw);v.tilt=clamp(.12,tilt,Math.PI/2);return true
+ }
+ return {camera,matrix,point,dots,items,scene,cast,screen,vector,size,twist,controls}
+})();
+
+// The optional headset uses WebXR select events from a pointing input.
+// Only the target square of an explicit selection can alter a stack.
+const BlockXR=(()=>{
+ 'use strict';
+ const M=motorScene,D=BlockScene;
+ function place(pose,scale=.115){
+  const p=pose?.transform?.position,m=pose?.transform?.matrix;
+  if(!p||![p.x,p.y,p.z,scale].every(Number.isFinite)||scale<=0)return null;
+  const yaw=m&&Number.isFinite(m[8])&&Number.isFinite(m[10])?Math.atan2(m[8],m[10]):0;
+  const x=p.x-.78*Math.sin(yaw),y=p.y-.36,z=p.z-.78*Math.cos(yaw);
+  return {world:M.chain(M.T(x,y,z),M.Y(yaw),M.S(scale,scale,scale)),
+    inverse:M.chain(M.S(1/scale,1/scale,1/scale),M.Y(-yaw),M.T(-x,-y,-z))}
+ }
+ function aim(s,pose,frame){
+  const m=pose?.transform?.matrix;
+  if(!frame||m?.length!==16||!Array.from(m).every(Number.isFinite))return null;
+  const a=M.proj(frame.inverse,m[12],m[13],m[14]),b=M.proj(frame.inverse,m[12]-m[8],m[13]-m[9],m[14]-m[10]);
+  return D.cast(s,a,b.map((u,i)=>u-a[i]),true)
+ }
+ function attach({renderer,button,say,alive,state,act,update}){
+  const xr=navigator.xr;
+  let stop=null,closed=false,active=false;
+  const ready=()=>!closed&&alive()&&button.isConnected;
+  const close=()=>{
+   if(closed)return;closed=true;
+   button.onclick=null;button.hidden=true;if(stop)stop()
+  };
+  if(renderer&&window.isSecureContext&&xr&&window.XRWebGLLayer&&typeof xr.isSessionSupported==='function'){
+   xr.isSessionSupported('immersive-vr').then(ok=>{if(ok&&ready()){button.hidden=false;say('ready')}}).catch(()=>{});
+   button.onclick=async()=>{
+    if(!ready()||active||button.disabled)return;
+    active=true;button.disabled=true;
+    let session,ended=false,base=null,target=null,tracked=false;
+    const gl=renderer.gl;
+    const restore=()=>{
+     if(ended)return;
+     ended=true;active=false;stop=null;target=null;tracked=false;
+     if(!ready())return;
+     button.disabled=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);say('ready');update()
+    };
+    const end=()=>{if(session&&!ended)session.end().catch(restore)};
+    const fail=()=>{end();restore();if(ready())say('failed')};
+    try{
+     session=await xr.requestSession('immersive-vr',{optionalFeatures:['hand-tracking']});
+     if(!ready()){await session.end();active=false;return}
+     stop=end;session.addEventListener('end',restore,{once:true});
+     await gl.makeXRCompatible();
+     if(!ready()||ended)return;
+     const layer=new XRWebGLLayer(session,gl);
+     session.updateRenderState({baseLayer:layer});
+     const space=await session.requestReferenceSpace('local');
+     if(!ready()||ended)return;
+     const detect=(frame,source)=>{
+      if(!source?.targetRaySpace||!frame?.getPose)return null;
+      return aim(state().s,frame.getPose(source.targetRaySpace,space),base)
+     };
+     session.addEventListener('select',e=>{
+      if(!tracked||!ready()||ended||session.visibilityState==='hidden')return;
+      let hit;try{hit=detect(e.frame,e.inputSource)}catch{return}
+      if(hit)act(hit.id)
+     });
+     function frame(time,f){
+      if(!ready()||ended)return;
+      try{
+       session.requestAnimationFrame(frame);tracked=false;target=null;
+       const pose=f.getViewerPose(space);if(!pose||session.visibilityState==='hidden')return;
+       if(!base)base=place(pose);
+       if(!base)return;tracked=true;
+       for(const input of session.inputSources){target=detect(f,input);if(target)break}
+       gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
+       gl.clearColor(.046,.046,.05,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+       const v={...state(),headset:true,aim:target?.id??-1,dot:target?.pos};
+       for(const eye of pose.views){
+        const r=layer.getViewport(eye);if(!r)continue;
+        gl.viewport(r.x,r.y,r.width,r.height);
+        renderer.engine(v,{part:-1},M.chain(eye.projectionMatrix,eye.transform.inverse.matrix,base.world))
+       }
+      }catch{fail()}
+     }
+     session.requestAnimationFrame(frame)
+    }catch{fail()}
+   }
+  }
+  return {close,active:()=>active}
+ }
+ return {attach,place,aim}
+})();
+
+const BlockArt=(()=>{
+ 'use strict';
+ const C=BlockCore;
+ const svg=(w,h,content)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false" stroke-linejoin="round">${content}</svg>`;
+ const rect=(x,y,n,c,stroke='#222',radius=2)=>`<rect x="${x}" y="${y}" width="${n}" height="${n}" rx="${radius}" fill="${c}" stroke="${stroke}" stroke-width="1.2"/>`;
+ const label=(x,y,u,t=14,c='#161616')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="${t}">${u}</text>`;
+ function pips(n,c='#151515'){
+  const dots=BlockScene.dots(n);
+  return !n?'':dots.map(([x,y])=>`<circle cx="${14+x*6}" cy="${14+y*6}" r="2.8" fill="${c}"/>`).join('')
+ }
+ function footprint(s){
+  let a='';
+  for(let j=0;j<3;j++){
+   a+=label(33+j*31,113,'ABC'[j],13)+label(9,86-j*31,j+1,13);
+   for(let i=0;i<3;i++){
+    const x=19+31*i,y=68-j*31,c=s[j*3+i],empty=c==='0',dark=c==='P';
+    a+=rect(x,y,28,dark?'#191919':empty?'#fff':'#e3e3e3',empty?'#8d8d8d':'#191919',4);
+    if(c==='X'||c==='P')a+=label(x+14,y+19,c==='X'?'?':'+',16,dark?'white':'#1b1b1b');
+    else if(!empty)a+=`<g transform="translate(${x} ${y})">${pips(+c)}</g>`
+   }
+  }
+  return svg(118,118,a)
+ }
+ function edge(s,letters){
+  let a='';
+  for(let i=0;i<3;i++){
+   a+=label(30+29*i,125,letters?'ABC'[i]:i+1,14);
+   if(s[i]==='X'){a+=label(30+29*i,70,'?',23);continue}
+   for(let k=0;k<4;k++){
+    const lit=k<+s[i],x=17+29*i,y=81-k*26;
+    a+=rect(x,y,25,lit?'#262626':'white',lit?'#191919':'#bdbdbd',1.8);
+    if(lit)a+=`<path d="M${x+5} ${y+5}h15" stroke="#aaa" stroke-width="1.4"/>`
+   }
+  }
+  return svg(118,132,a+'<path d="M11 108h96" stroke="#181818" stroke-width="2.5"/>')
+ }
+ function tower(n,x,y){
+  const face=(path,color)=>`<path d="${path}" fill="${color}" stroke="#191919" stroke-width="1.5"/>`;
+  let out='';
+  for(let i=0;i<n;i++){
+   out+=`<g transform="translate(${x} ${y-24*i})">`+face('M0 0l-22-11v-24L0-24z','#555')+
+    face('M0 0l22-11v-24L0-24z','#bbb')+face('M0-24l-22-11 22-11 22 11Z','#fff')+
+    '<ellipse cx="0" cy="-35" rx="6" ry="3.3" fill="#ccc" stroke="#191919"/></g>'
+  }
+  return out
+ }
+ const brand=()=>svg(160,122,tower(2,80,94)+tower(1,33,100)+tower(3,126,111)+tower(1,80,118));
+ const cube=()=>svg(50,50,tower(1,25,48));
+ const marks={
+  add:'M12 3v18M3 12h18',take:'M3 12h18',choose:'M9 12V3a2 2 0 0 1 4 0v7l6 2v4l-3 6H9l-5-8a2 2 0 0 1 3-2l2 2',
+  undo:'M5 4v7h7M5 11a8 8 0 1 1 2 9',redo:'M19 4v7h-7M19 11a8 8 0 1 0-2 9',
+  left:'M9 5l-6 6 6 6M3 11h13a5 5 0 0 1 0 10',right:'M15 5l6 6-6 6M21 11H8a5 5 0 0 0 0 10',
+  top:'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',
+  go:'M3 12l6 6L21 5',up:'M4 13l8-8 8 8M12 5v16',
+  hint:'M9 18h6M10 22h4M9 15c0-3-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5-4 8',
+  hand:'M12 4v14M6 12l6 6 6-6M4 21h16'
+ };
+ const icon=key=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="${marks[key]}"/></svg>`;
+ function mini(s){
+  return BlockScene.vector({s,at:-1,yaw:-.58,tilt:.55},224,180,-1)
+ }
+ return {svg,label,pips,footprint,edge,brand,cube,icon,mini}
+})();
+
+const BlockWords=(()=>{
+ 'use strict';
+ const C=BlockCore,S=BlockStudy,A=BlockArt,L=BlockLessons;
+ const lang=es=>(a,b)=>es?b:a;
+ const count=(n,es)=>n+' '+lang(es)(n===1?'cube':'cubes',n===1?'cubo':'cubos');
+ const at=(i,h,es)=>C.name(i)+' · '+count(h,es);
+ const parts=(s,es)=>[2,1,0].map(j=>(es?'Fila ':'Row ')+(j+1)+' · '+C.row(s,j).join(', ')).join('. ')+'.';
+ const title=(v,es)=>v.task?v.task.name[+es]:lang(es)('Free build','Construcción libre');
+ const intro=(v,es)=>v.task?v.task.ask[+es]:lang(es)('Tap a square to build. Turn the city to find hidden cubes.','Toca una casilla para construir. Gira la ciudad y busca cubos ocultos.');
+ const direction=(v,es)=>lang(es)('A1 is at the front left. Row 3 is at the back. From the right, row 1 appears on the left.','A1 está delante a la izquierda. La fila 3 está al fondo. Desde la derecha, la fila 1 queda a la izquierda.');
+ const goal=(q,es)=>q.total==='ANY'?'':q.total==='MAX'?lang(es)('Most cubes possible','El máximo de cubos'):q.total==='MIN'?lang(es)('Fewest cubes possible','El mínimo de cubos'):count(q.total,es);
+ const digits=(s,es)=>Array.from(s,n=>n==='X'?lang(es)('any','libre'):n==='P'?lang(es)('at least one','al menos uno'):n).join(' · ');
+ function goals(t,es){
+  if(!t)return [];
+  const T=lang(es),q=t.q,show=S.rule(t),info=[];
+  if(show.plan){
+   const label=q.plan.includes('P')?T('Sites','Casillas'):T('From above','Desde arriba');
+   const txt=[2,1,0].map(j=>(j+1)+' · '+digits(q.plan.slice(j*3,j*3+3),es)).join('. ');
+   info.push({label,art:A.footprint(q.plan),value:txt,caption:q.plan.includes('P')?T('+ means build here. Leave blank sites empty.','Construye donde haya un +. Deja los demás sitios vacíos.'):q.plan.includes('X')?T('Dots count cubes. Choose any height at ?.','Cada punto es un cubo. En ? elige la altura.'):T('One dot per cube.','Un punto por cubo.')})
+  }
+  if(show.front)info.push({label:T('Front','Frente'),art:A.edge(q.front,true),caption:digits(q.front,es)});
+  if(show.right)info.push({label:T('Right side','Derecha'),art:A.edge(q.right,false),caption:digits(q.right,es)});
+  if(t.apart)info.push({label:T('First city','Primera ciudad'),art:A.footprint(t.apart),value:parts(t.apart,es),caption:T('Make a different plan.','Haz otro plano.')});
+  return info
+ }
+ function feedback(v,es){
+  const T=lang(es),r=C.read(v.s);
+  if(v.status==='show')return T('One possible plan. Your own work stays in place.','Un plano posible. Tu construcción sigue igual.');
+  if(v.status==='match')return T('It fits!','¡Coincide!');
+  if(v.status==='ready')return T('It looks ready. Check your city.','Parece que está lista. Comprueba tu ciudad.');
+  if(v.status==='clue'){
+   const {step,k}=v.clue;
+   return (step>0?T('Add one cube at ','Añade un cubo en '):T('Take one cube from ','Quita un cubo de '))+C.name(k)+'.'
+  }
+  if(v.status!=='retry')return '';
+  const e=S.requirements(v).find(x=>!x.ok);
+  if(!e)return T('Try checking again.','Vuelve a comprobarlo.');
+  if(e.k==='apart')return T('This repeats the first city. Move at least one cube.','Es igual a la primera ciudad. Mueve al menos un cubo.');
+  if(e.k==='total')return v.task.q.total==='MIN'?T('The views match. Can you use fewer cubes?','Las vistas coinciden. ¿Puedes usar menos cubos?'):
+   v.task.q.total==='MAX'?T('Can you fit more cubes without changing the outlines?','¿Caben más cubos sin cambiar las siluetas?'):
+   T('You have '+r.cubes+'. Aim for '+e.goal+'.','Tienes '+r.cubes+'. Intenta llegar a '+e.goal+'.');
+  const k=e.failed;
+  if(e.k==='plan')return T('Look at ','Mira ')+C.name(k)+'. '+(e.goal[k]==='P'?T('That square needs a cube.','Falta un cubo en esa casilla.'):T('The plan asks for ','El plano pide ')+count(+e.goal[k],es)+'.');
+  return (e.k==='front'?T('Front · column ','Frente · columna ')+'ABC'[k]:T('Right side · row ','Derecha · fila ')+(k+1))+T(' reaches ',' llega a ')+e.now[k]+T('. Aim for ','. Intenta llegar a ')+e.goal[k]+'.'
+ }
+ function lead(v,es){
+  if(!v.task)return '';
+  const T=lang(es);
+  const {q}=v.task;
+  return q.total==='MIN'?T('A high stack can meet two clues at their crossing. Which stacks are forced?','Una torre alta puede cumplir dos pistas en su cruce. ¿Qué torres son imprescindibles?'):
+   q.total==='MAX'?T('At a crossing, the lower of the two limits stops the stack.','En un cruce, el menor de los dos límites fija la altura máxima.'):
+   q.plan!==C.blank?T('Read one row at a time. Dots count cubes. A plus needs at least one.','Lee una fila a la vez. Los puntos indican cubos. Un signo + pide al menos uno.'):
+   q.front!=='XXX'||q.right!=='XXX'?T('Only the tallest stack in each line sets the outline.','Solo la torre más alta de cada fila o columna determina la silueta.'):
+   T('Touch each cube once as you count.','Toca cada cubo una vez al contar.')
+ }
+ return {lang,count,at,parts,title,intro,direction,goal,digits,goals,feedback,lead}
+})();
+
+const BlockPanel=(()=>{
+ 'use strict';
+ const A=BlockArt,S=BlockStudy,C=BlockCore,W=BlockWords,L=BlockLessons;
+ const b=(cmd,label,style='soft',attrs='')=>`<button type="button" class="${style}" data-cube="${cmd}" ${attrs}>${label}</button>`;
+ const tag=(id,label,icon)=>b(id,A.icon(icon), 'soft','title="'+esc(label)+'" aria-label="'+esc(label)+'"');
+ const choice=(key,label,pressed)=>b(key,label,'soft','aria-pressed="'+!!pressed+'"');
+ const jump=es=>b(es?'es':'open',es?'Ciudad de bloques':'Block city');
+ const lang=es=>b('language',es?'English':'Español','soft','lang="'+(es?'en':'es')+'"');
+ const h=(title,group)=>`<${group?'h2':'h1'} id="bxTop" tabindex="-1">${esc(title)}</${group?'h2':'h1'}>`;
+ const t3=(label,group,extra='')=>`<${group?'h3':'h2'} class="bx-sub" ${extra}>${label}</${group?'h3':'h2'}>`;
+ const opt=(i,name,id)=>`<option value="${i}"${i===id?' selected':''}>${esc(name)}</option>`;
+ function menu(book){
+  const {id,es}=book,T=W.lang(es);
+  return `<label class="bx-field"><span>${T('Choose a build','Elige una actividad')}</span><select id="bxPick">
+   ${opt(-1,T('Free build','Construcción libre'),id)}
+   ${book.sessions.has(-3)?opt(-3,T('Imported city','Ciudad importada'),id):''}
+   ${book.loaded?opt(-2,T('Shared puzzle','Reto compartido'),id):''}
+   ${L.topics.map((topic,k)=>`<optgroup label="${topic[+es]}">${L.lessons.filter(t=>t.topic===k).map(t=>opt(t.i,(t.i+1)+' · '+t.name[+es],id)).join('')}</optgroup>`).join('')}
+  </select></label>`
+ }
+ function codeBox(es){
+  const T=W.lang(es);
+  return `<details class="bx-load"><summary>${T('Open a code','Abrir un código')}</summary>
+   <form id="bxForm" class="bx-code"><label for="bxInput">${T('Paste a building or puzzle code','Escribe un código de ciudad o reto')}</label>
+    <div class="bx-row"><input id="bxInput" autocomplete="off" autocapitalize="characters" maxlength="36" placeholder="CUBES-18" dir="ltr" spellcheck="false">
+    <button type="submit" class="go">${T('Open','Abrir')}</button></div>
+    <p class="small">${T('Each built-in activity keeps its work in this tab. A new VIEW puzzle replaces the previous shared puzzle.','Cada actividad incluida mantiene tu trabajo en esta pestaña. Un nuevo reto VIEW sustituye al reto compartido anterior.')}</p>
+    <div role="status" id="bxError"></div>
+   </form></details>`
+ }
+ function clueArt(t,es){
+  const T=W.lang(es),q=t.q,tiles=W.goals(t,es),goal=W.goal(q,es);
+  return `<div class="bx-goals">
+   ${tiles.map(item=>`<div><strong>${item.label}</strong>${item.art}<span>${item.caption}</span>
+    ${item.value?'<span class="sr">'+esc(item.value)+'</span>':''}</div>`).join('')}
+   ${goal?`<div class="bx-stock">${tiles.length?'':A.cube()}<strong>${goal}</strong></div>`:''}
+   </div>`
+ }
+ function tools(es){
+  const T=W.lang(es);
+  return `<div class="bx-row bx-orbit">
+   ${tag('left',T('Turn left','Girar a la izquierda'),'left')+tag('right',T('Turn right','Girar a la derecha'),'right')+
+   tag('above',T('Look straight down','Mirar desde arriba'),'top')+b('home',T('Home view','Vista inicial'),'flat')}
+   <button type="button" data-cube="drawing" class="flat" id="bxSwitch"></button>
+   </div>
+   <button type="button" class="go" id="bxVR" hidden>${T('Enter VR','Entrar en RV')}</button><span class="small" id="bxHelp" hidden></span>`
+ }
+ function buildGrid(es){
+  const T=W.lang(es);
+  return `<div class="bx-grid" role="group" aria-label="${T('Build from above','Construir desde arriba')}">
+    ${[2,1,0].map(j=>`<span class="bx-id" aria-hidden="true">${j+1}</span>${C.ix.map(i=>b('tile:'+(j*3+i),'','bx-tile','id="bxTile'+(j*3+i)+'"')).join('')}`).join('')}
+    <span aria-hidden="true"></span>${Array.from('ABC',c=>'<span class="bx-id" aria-hidden="true">'+c+'</span>').join('')}
+   </div>`
+ }
+ function settings(es){
+  const T=W.lang(es);
+  return `<div class="bx-modes" role="group" aria-label="${T('What happens when you select a square?','¿Qué ocurre al elegir una casilla?')}">
+   ${b('mode:1',A.icon('add')+T('Add','Añadir'),'soft','id="bxAdd"')+
+    b('mode:-1',A.icon('take')+T('Take','Quitar'),'soft','id="bxTake"')+
+    b('mode:0',A.icon('choose')+T('Point','Señalar'),'soft','id="bxPoint"')}
+   </div>`
+ }
+ function share(v,es){
+  const T=W.lang(es);
+  const options=[T('Two views','Dos vistas'),T('Views and sites','Vistas y casillas'),T('Views and cube count','Vistas y total de cubos'),T('Fewest cubes','El mínimo de cubos'),T('Most cubes','El máximo de cubos')];
+  return `<div class="bx-share">
+   <div class="bx-stack"><b>${T('Keep this city','Guarda esta ciudad')}</b>
+    <code dir="ltr" id="bxBuild"></code>
+    <p class="small">${T('A BLOCKS code includes every height. Write it down or include it in a portfolio note.','Un código BLOCKS incluye todas las alturas. Anótalo o guárdalo en una nota de tu carpeta.')}</p>
+    <div class="bx-row">${b('save',T('Save to portfolio','Guardar en la carpeta'),'soft')}</div></div>
+   <div class="bx-stack"><label class="bx-field">${T('Give someone a puzzle','Crea un reto para alguien')}<select id="bxStyle">
+    ${['sides','floor','budget','few','many'].map((k,i)=>opt(k,options[i],v.style)).join('')}
+    </select></label>
+    <code dir="ltr" id="bxPuzzle"></code>
+    <p class="small">${T('A VIEW code gives clues. Copy it into Open a code to try the puzzle. The minimum or maximum can differ from your starting build.','Un código VIEW da pistas. Cópialo en Abrir un código para resolver el reto. El mínimo o el máximo puede ser distinto de tu construcción.')}</p></div>
+   </div>`
+ }
+ function desk(book){
+  const v=S.now(book),{es}=book,T=W.lang(es);
+  return `<section id="bxDesk" class="bx-wrap" lang="${es?'es':'en'}">
+   <div class="bx-line"><h2 id="bxDeskTop" tabindex="-1">${T('Block city','Ciudad de bloques')}</h2>${lang(es)}</div>
+   <div class="bx-row">${menu(book)+codeBox(es)}</div>
+   <div class="bx-brief bx-line">
+   <div class="bx-stack"><div class="mini">${v.task?v.task.code:W.title(v,es)}</div><h3>${W.title(v,es)}</h3><p>${W.intro(v,es)}</p>
+    <div class="bx-row">${Studio.btn('displayClass',T('Show to class','Mostrar a la clase')+icon('arrow'),'go')}</div></div>
+    ${v.task?clueArt(v.task,es):A.mini(v.s)}</div>
+    <div class="bx-sheet bx-stack">
+     <b>${T('Before you share','Antes de compartir')}</b>
+     <p>${T('Let a partner point to a square while someone else places a cube. Switch roles. Start sharing once the new display opens and stop before returning here.','Una persona señala una casilla y otra coloca un cubo. Intercambien los papeles. Comparte la pantalla cuando se abra la actividad y deja de compartir antes de volver aquí.')}</p>
+     <p>${W.direction(v,es)}</p>
+     ${v.task?'<p>'+W.lead(v,es)+'</p>':''}
+     <div class="bx-row">${b('print',T('Student page','Hoja del estudiante'))+b('key',T('Partner notes','Guía para acompañar'))}</div>
+    </div>
+   </section>`
+ }
+ function layout(book,group){
+  const {es}=book,T=W.lang(es),v=S.now(book),t=v.task;
+  const title=W.title(v,es),intro=W.intro(v,es),mark=es?'Ciudad de bloques':'Block city';
+  const restart=group?Studio.btn('stopDisplay',T('End display','Cerrar presentación'),'soft'):lang(es);
+  return `<section class="bx-wrap" id="bxRoot" lang="${es?'es':'en'}" aria-labelledby="bxTop">
+   <div class="bx-line">
+    <div class="bx-heading"><div class="mini">${group?T('Class display','Clase')+' · ':''}${mark}${t?' · '+t.code:''}</div>${h(title,group)}</div>
+    <div class="bx-row">${group?'':menu(book)}${restart}</div></div>
+   <div class="bx-line bx-ask"><p>${intro}</p>${FocusReader.button('blocks',es?'es':'en')}</div>
+   <div class="bx-columns">
+    <div class="bx-stage">
+     <div class="bx-line bx-stats"><div class="bx-total">${A.cube()}<b id="bxTotal"></b></div><span id="bxCount"></span></div>
+     <div id="bxWorld" aria-hidden="true">
+      <canvas id="bxCanvas" width="540" height="432" aria-hidden="true"></canvas><div id="bxVector" hidden aria-hidden="true"></div>
+      <div id="bxCaption" class="mini"></div>
+     </div>
+     <div class="bx-stack">${tools(es)}
+      <p class="small" id="bxAbout">${T('Dots on a roof count the cubes in its stack. Select a stack or use the grid. Drag to turn. The last choice is dark.','Los puntos del techo indican cuántos cubos tiene la torre. Elige una torre o usa el tablero. Arrastra para girar. Tu última selección queda oscura.')}</p></div>
+    </div>
+    <div class="bx-work">
+     ${t?clueArt(t,es):''}
+     ${settings(es)}
+     <div class="bx-pick">${buildGrid(es)}
+      <div class="bx-tools">
+       ${b('undo',A.icon('undo')+T('Undo','Deshacer'),'soft','id="bxUndo"')+b('redo',A.icon('redo')+T('Redo','Rehacer'),'soft','id="bxRedo"')+
+        b('clear',T('Clear','Vaciar'),'flat','id="bxClear"')}
+      </div>
+     </div>
+     <div class="bx-spot" id="bxSpot"></div>
+     <div class="bx-row bx-check">${t?b('check',A.icon('go')+T('Check city','Comprobar'),'go')+b('clue',A.icon('hint')+T('One clue','Una pista')):b('pin',T('Keep this view','Conservar esta vista'),'go')+(group?'':b('pickFirst',T('Try a puzzle','Probar un reto')))}</div>
+    </div>
+   </div>
+   <div id="bxReply" tabindex="-1" hidden></div>
+   <div role="status" class="sr" id="bxLive"></div>
+   <div class="bx-utility">
+    ${t?b('example',T('Show a solution','Ver una solución'),'flat')+b('restart',T('Start again','Volver al inicio'),'flat'):''}
+    ${!group?b('print',T('Print an activity','Imprimir una actividad'),'flat')+codeBox(es):''}
+   </div>
+   <div class="bx-sheet bx-stack">
+    <div class="bx-line">${t3(T('Look from three sides','Mira desde tres lados'),group)}
+     <div class="bx-row">${t?.apart?'':b('hold',T('Pin my city','Fijar mi ciudad'))}${b('unpin',T('Remove pin','Quitar referencia'),'flat','id="bxUnpin"')}</div></div>
+    <p>${W.direction(v,es)}</p><div id="bxViews"></div>
+   </div>
+   <div class="bx-sheet bx-stack">
+    <div class="bx-line">${t3(T('Count by layers','Cuenta por capas'),group)}
+    <label class="bx-field">${T('Show up to','Mostrar hasta')}<select id="bxLayer">${opt(0,T('All layers','Todas las capas'),0)+C.seq(4,i=>opt(i+1,T('Layer ','Capa ')+(i+1),0)).join('')}</select></label></div>
+    <div id="bxSlice"></div>
+   </div>
+   ${group?'':`<div class="bx-sheet bx-stack">${t3(T('Build a puzzle for a friend','Crea un reto para otra persona'),group)}${share(v,es)}
+    <p class="small">${T('This tab remembers your builds until you reload. Use codes or a family backup of saved notes to keep them.','Esta pestaña conserva tus construcciones hasta que vuelvas a cargarla. Usa los códigos o una copia familiar de las notas guardadas para conservarlas.')}</p></div>`}
+  </section>`
+ }
+ return {b,choice,lang,jump,desk,layout,t3,clueArt}
+})();
+
+const BlockPaper=(()=>{
+ 'use strict';
+ const S=BlockStudy,C=BlockCore,W=BlockWords,L=BlockLessons,A=BlockArt,U=BlockPanel;
+ const explanations=[
+  ['There are nine different places for a single cube. Ask the learner to move it twice and count again.','Un cubo puede ocupar cualquiera de las nueve casillas. Pide que lo cambien de sitio dos veces y vuelvan a contar.'],
+  ['Two cubes stacked on A1 reach a height of two. Side by side they reach only one. The count stays at two.','Dos cubos apilados en A1 alcanzan una altura de dos. Uno al lado del otro solo llegan a uno. Sigue habiendo dos cubos.'],
+  ['The three cubes line up behind one another from the right. Point to each one in the plan.','Desde la derecha los tres cubos se ven uno detrás de otro. Señala cada uno en el plano.'],
+  ['There are three under the top cube. A solid stack cannot have a gap under the roof.','Hay tres debajo del cubo de arriba. Una torre maciza no tiene huecos bajo el techo.'],
+  ['Five squares are empty. They make a cross. Count four occupied squares and five empty squares to check all nine.','Quedan cinco casillas vacías. Forman una cruz. Suma cuatro casillas ocupadas y cinco vacías para comprobar las nueve.'],
+  ['The steps take 1 + 2 + 3 cubes. A fourth step would add four, making ten. Show the new step beside the board on paper.','Los escalones llevan 1 + 2 + 3 cubos. El cuarto añadiría cuatro y habría diez. Dibuja el nuevo escalón al lado del tablero.'],
+  ['From the front the single cube hides behind the nearest tower. From the right the heights read 2, 1, 2.','Desde el frente el cubo suelto queda detrás de la torre más cercana. Desde la derecha las alturas son 2, 1, 2.'],
+  ['Filling B2 adds a roof but covers four inner walls. The number of faces to paint falls from 24 to 21. Both side views stay the same.','Al llenar B2 se añade un techo y se tapan cuatro paredes interiores. Las caras para pintar bajan de 24 a 21. Las dos vistas laterales se mantienen.'],
+  ['Rows 1, 2 and 3 each have two cubes. Columns A and B each have three. Both ways of grouping give six.','Las filas 1, 2 y 3 tienen dos cubos cada una. Las columnas A y B tienen tres cada una. Las dos agrupaciones dan seis.'],
+  ['Move one cube from B2 to B1. Both plans have nine cubes. Comparing square by square reveals the difference.','Pasa un cubo de B2 a B1. Ambos planos tienen nueve cubos. La diferencia se descubre comparando casilla por casilla.'],
+  ['Yes. Try one cube at A1, two at B2 and one at C3. The front only counts the tallest stack in each column.','Sí. Prueba con uno en A1, dos en B2 y uno en C3. Desde el frente solo cuenta la torre más alta de cada columna.'],
+  ['Move any stack within its own row to another empty square. The tallest height in that row is unchanged.','Mueve una torre a otra casilla vacía de su propia fila. La altura máxima de esa fila se mantiene.'],
+  ['The zeros at the front rule out columns A and B. The view from the right sets the three heights in C.','Los ceros del frente descartan las columnas A y B. La vista desde la derecha fija las tres alturas de C.'],
+  ['Fill all nine squares with one cube each. Six lie behind row 1. The same pair of outlines is possible with only three cubes.','Pon un cubo en cada una de las nueve casillas. Seis quedan detrás de la fila 1. Las mismas siluetas se pueden hacer con solo tres cubos.'],
+  ['Only B2 is in both the middle column and the middle row. Any other location for a height of three would break one of the outlines.','Solo B2 pertenece a la columna central y a la fila central. En otra casilla una torre de tres cubos cambiaría alguna silueta.'],
+  ['The four corners must be one high. The only occupied site in both central lines is B2. It must be two high.','Las cuatro esquinas deben medir uno. B2 es la única casilla ocupada en las dos líneas centrales. Debe medir dos.'],
+  ['Nine cubes is the minimum. Some plans use ten or eleven. Compare the plans 120010321 and 120010311. Both fit after one cube leaves B3.','El mínimo es nueve. Algunos planos usan diez u once. Compara 120010321 y 120010311. Al quitar un cubo de B3 se siguen cumpliendo las pistas.'],
+  ['The first row has three possible sites. Choose a different column for row 2, then the only unused column for row 3. There are 3 × 2 × 1 = 6 designs.','En la primera fila hay tres opciones. Para la segunda elige otra columna y para la tercera queda una sola. Hay 3 × 2 × 1 = 6 diseños.'],
+  ['In the example, A1 is empty. Raising it to one changes neither outline. This extra cube would exceed the seven-cube limit.','En el ejemplo A1 está vacía. Un cubo allí no cambia las siluetas. Ese cubo superaría el límite de siete.'],
+  ['The first plan has 43 faces to paint. Try 202010323 for 48. It has the same side views and 13 cubes. Exposed side walls account for most of the difference.','El plano inicial tiene 43 caras para pintar. Prueba 202010323 para obtener 48. Mantiene las vistas y los 13 cubos. Gran parte de la diferencia se debe a las paredes expuestas.'],
+  ['Each column needs at least three cubes. Nine suffice when each row and column has one stack of three. Try swapping any two columns.','Cada columna necesita al menos tres cubos. Nueve bastan si cada fila y columna tiene una torre de tres. Intercambia dos columnas.'],
+  ['B2 has to reach three. Two stacks of two complete the other rows and columns. Put them in opposite corners. There are two choices.','B2 tiene que llegar a tres. Dos torres de dos completan las otras filas y columnas. Van en esquinas opuestas. Hay dos opciones.'],
+  ['Each site can reach the smaller of its row and column limits. Fill row 1 to 4, 3, 2 and row 2 to 1, 1, 1. Row 3 must be empty. The total is twelve.','Cada casilla puede alcanzar el menor de los dos límites. Haz la fila 1 de 4, 3, 2 y la fila 2 de 1, 1, 1. La fila 3 queda vacía. El total es doce.'],
+  ['The column limits add to nine. To achieve nine each column needs only one stack. Each height occurs in exactly one row, fixing A1, B2 and C3.','Los límites de las columnas suman nueve. Para usar nueve, cada columna necesita una sola torre. Cada altura aparece en una sola fila, lo que fija A1, B2 y C3.'],
+  ['Use three towers of four in separate rows and columns. The choices multiply to 3 × 2 × 1 = 6. With four rows and four columns of height four, the minimum is sixteen cubes and 4 × 3 × 2 × 1 = 24 plans.','Usa tres torres de cuatro en filas y columnas distintas. Hay 3 × 2 × 1 = 6 opciones. En cuatro filas y cuatro columnas de altura cuatro, el mínimo es dieciséis cubos y hay 4 × 3 × 2 × 1 = 24 planos.']
+ ];
+ function page(es,key,code,body){
+  const T=W.lang(es);
+  return `<section lang="${es?'es':'en'}" class="sb-print sb-sheet bx-page"><div class="mini">EdTech · ${T('Block city','Ciudad de bloques')} · ${key?T('Partner notes','Guía para acompañar'):T('Student page','Hoja del estudiante')} · ${code}</div>${body}</section>`
+ }
+ function empty(es){
+  const T=W.lang(es);
+  const plan=[2,1,0].map(j=>C.ix.map(i=>'<div>'+C.name(3*j+i)+'</div>').join('')).join('');
+  return `<div class="bx-paperWork">
+   <div><h2>${T('My plan','Mi plano')}</h2><div class="bx-square">${plan}</div>
+   <p>${T('Front edge','Borde delantero')}</p></div>
+   <div><h2>${T('Count','Cuenta')}</h2>
+    <p>${T('Write a height from 0 to 4 or draw dots in each square. A blank square is empty.','Escribe una altura de 0 a 4 o marca puntos en cada casilla. Una casilla en blanco está vacía.')}</p>
+    <p>${T('How many cubes do you need?','¿Cuántos cubos necesitas?')}</p><div class="rule"></div>
+    <h2>${T('Check each view','Comprueba cada vista')}</h2>
+    <p>${T('Read the tallest stack along each line.','Busca la torre más alta de cada línea.')}</p>
+    <p>${T('Front','Frente')} &nbsp; A ___ &nbsp; B ___ &nbsp; C ___</p>
+    <p>${T('Right','Derecha')} &nbsp; 1 ___ &nbsp; 2 ___ &nbsp; 3 ___</p>
+   </div></div>`
+ }
+ function sheet(t,es=false,key=false){
+  const T=W.lang(es),lang=Number(es);
+  const note=T('Stack up to four cubes per square. A1 is at the front left. Row 3 is at the back. From the right, read row 1 first.','Apila hasta cuatro cubos en cada casilla. A1 está delante a la izquierda. La fila 3 está al fondo. Desde la derecha, lee primero la fila 1.');
+  if(!t)return page(es,false,'3 × 3',`<h1>${T('Design a city','Diseña una ciudad')}</h1><p>${note}</p>${empty(es)}
+   <h2>${T('For a partner','Para otra persona')}</h2>
+   <p>${T('Cover your plan. Read out both side views and your cube count. Ask a partner to make a city with those clues. Can you tell whether it is the same as yours?','Tapa tu plano. Lee las dos vistas y el total de cubos. Pide a otra persona que haga una ciudad con esas pistas. ¿Puedes saber si es igual a la tuya?')}</p><div class="rule"></div>`);
+  const v=S.fresh(t.start,t),sample=S.get(v,0),r=C.read(sample);
+  const plans=key?`<div class="bx-paperWork bx-key">
+    <div><h2>${T('One solution','Una solución')}</h2>${A.footprint(sample)}${A.mini(sample)}</div>
+    <div><h2>${T('Read the plan','Lee el plano')}</h2>
+     <p>${W.parts(sample,es)}</p>
+     <p>${W.count(r.cubes,es)} · ${r.paint} ${T('faces to paint','caras para pintar')}</p>
+     <p>${T('Count exposed walls and roofs. Omit the underside.','Cuenta las paredes y los techos expuestos. Excluye la parte inferior.')}</p>
+     <p>${T('Front','Frente')} · ${W.digits(r.front,es)} &nbsp; ${T('Right','Derecha')} · ${W.digits(r.right,es)}</p>
+     <p>${T('Different solutions','Soluciones distintas')} · ${S.count(v)}</p>
+     <p>BLOCKS-${sample}</p>
+     <p>${T('Read codes from A1 to C1, then rows 2 and 3.','Lee los códigos de A1 a C1 y luego las filas 2 y 3.')}</p>
+    </div>
+   </div>`:empty(es);
+  const alt=W.goals(t,es).filter(a=>a.value).map(a=>a.value).join(' ');
+  return page(es,key,t.code,`<h1>${t.i+1} · ${t.name[lang]}</h1>
+   <p><strong>${t.ask[lang]}</strong></p>
+   <p>${note}</p>
+   <div class="bx-paperGoal">${U.clueArt(t,es)}
+    ${t.start!==C.none?'<div class="bx-start"><strong>'+T('Start','Inicio')+'</strong>'+A.footprint(t.start)+'</div>':''}</div>
+   ${alt?'<p>'+T('Rows','Filas')+' · '+esc(alt)+'</p>':''}
+   ${plans}<h2>${T('Show or tell','Muestra o explica')}</h2><p>${t.extra[lang]}</p>
+   ${key?'<p>'+explanations[t.i][lang]+'</p>':'<div class="rule"></div>'}
+   <div class="bx-paperFoot">${T('Open Block city for a 3D view. Choose the activity number at the top.','Abre Ciudad de bloques para ver la maqueta en 3D. Elige el número de la actividad.')}</div>`)
+ }
+ const all=(es,key)=>L.lessons.map(t=>sheet(t,es,key)).join('');
+ return {explanations,sheet,all}
+})();
+
+const BlockPlayer=(()=>{
+ 'use strict';
+ const C=BlockCore,D=BlockScene,S=BlockStudy,W=BlockWords,A=BlockArt,B=BlockPanel;
+ const padded=(n,es)=>n.toLocaleString(es?'es-ES':'en-US');
+ function views(s,label,es){
+  const T=W.lang(es),r=C.read(s);
+  return `<div class="bx-line bx-topline"><strong>${label} · ${W.count(r.cubes,es)}</strong>
+    <span>${T('Floor','Base')} · ${r.floor} &nbsp; ${T('Faces to paint','Caras para pintar')} · ${r.paint}</span></div>
+    <div class="bx-views">
+     <div><b>${T('Above','Arriba')}</b>${A.footprint(s)}<span class="sr">${W.parts(s,es)}</span></div>
+     <div><b>${T('Front','Frente')}</b>${A.edge(r.front,true)}<span>${W.digits(r.front,es)}</span></div>
+     <div><b>${T('Right side','Derecha')}</b>${A.edge(r.right,false)}<span>${W.digits(r.right,es)}</span></div>
+    </div>`
+ }
+ function evidence(v,es){
+  const T=W.lang(es),pair=S.compare(v),diff=n=>n>0?'+'+n:n;
+  return `<div class="bx-pair"><div>${views(v.s,T('Now','Ahora'),es)}</div>
+    ${pair?'<div>'+views(v.pin,v.task?.apart?T('First city','Primera ciudad'):T('Pinned','Referencia'),es)+'</div>':''}</div>
+   ${pair?`<div class="bx-compare">
+     <p>${T('Front','Frente')} · ${pair.front?T('same','igual'):T('changed','cambió')} &nbsp; ${T('Right','Derecha')} · ${pair.right?T('same','igual'):T('changed','cambió')}</p>
+     <p>${T('Cubes','Cubos')} · ${diff(pair.cubes)} &nbsp; ${T('Faces to paint','Caras para pintar')} · ${diff(pair.paint)}</p>
+     <p>${T('Changed stacks','Torres distintas')} · ${pair.changed.length?pair.changed.map(C.name).join(', '):T('none','ninguna')}</p>
+    </div>`:''}
+   <p class="small">${T('Floor counts occupied squares. Paint the outside walls and roofs, including walls in a gap. Leave the bottom bare.','La base cuenta las casillas ocupadas. Pinta las paredes y los techos expuestos, incluidas las paredes de los huecos. La parte de abajo queda sin pintar.')}</p>`
+ }
+ function layers(v,es){
+  const T=W.lang(es),r=C.read(v.s),n=v.layer||4,cut=r.n.map(x=>Math.min(n,x)).join('');
+  return `<div class="bx-layers">
+    <div>${A.mini(cut)}</div>
+    <div class="bx-stack"><p>${T('From the floor up, each layer has this many cubes.','De abajo hacia arriba, cada capa tiene esta cantidad de cubos.')}</p>
+    <div class="bx-levels">${r.levels.map((k,i)=>`<div class="${i<n?'bx-in':''}">${A.footprint(r.n.map(x=>x>i?'P':'0').join(''))}
+     <b>${i+1} · ${W.count(k,es)}</b></div>`).join('')}</div>
+    <p id="bxEquation">${r.levels.slice(0,n).join(' + ')}${n>1?' = '+C.read(cut).cubes:''} ${T('shown','visibles')}</p>
+    <p class="small">${T('The cutaway below the workbench never removes cubes.','Este corte de la maqueta no quita cubos.')}</p></div></div>`
+ }
+ function response(book,v,group){
+  if(!v.task||!v.status)return '';
+  const {es}=book,T=W.lang(es),ask=v.task.extra[+es],b=B.b,ok=v.status==='match';
+  const next=group?null:S.suggest(book,who().extra.learning.suggest);
+  const n=S.count(v);
+  let html='<strong>'+W.feedback(v,es)+'</strong>';
+  if(ok){
+   html+=`<p>${ask}</p><p class="small">${T('Different solutions you found','Soluciones distintas que encontraste')} · ${v.seen.length}${v.seen.length===24&&n>24?'+':''} / ${padded(n,es)}</p>`;
+   if(next?.n)html+=`<p>${next.n>0?T('Two on your own. Ready to try another kind of clue?','Dos retos sin ayuda. ¿Quieres probar otras pistas?'):T('Try a smaller example before the next puzzle.','Prueba un ejemplo más sencillo antes del siguiente reto.')}</p>`;
+   html+='<div class="bx-row">'+(next?.n?b('offer:'+next.i,T('Try ','Probar ')+(next.i+1),'go'):'')+
+    (!group&&book.id>=0&&book.id<24?b('next',T('Next puzzle','Siguiente reto'),next?.n?'soft':'go'):'')+
+    (n>1?b('another',T('Make another','Hacer otra')):'')+(group?'':b('free',T('Free build','Construcción libre')))+'</div>'
+  }else if(v.status==='show'&&v.worked){
+   const q=v.worked;
+   html+=`<div class="bx-example"><div>${A.footprint(q.s)}</div><div>${A.mini(q.s)}</div>
+    <div class="bx-stack"><p>${W.parts(q.s,es)}</p><p>${W.count(C.read(q.s).cubes,es)}</p><p>${W.lead(v,es)}</p></div></div>`;
+   if(n>1)html+=b('more',T('Show another plan','Ver otro plano'))
+  }else if(v.status!=='ready')html+='<p>'+W.lead(v,es)+'</p>';
+  return html
+ }
+ function mount(book,group){
+  const v=S.now(book),es=book.es,T=W.lang(es);
+  const root=$('bxRoot'),world=$('bxWorld'),canvas=$('bxCanvas'),vector=$('bxVector');
+  let gl=null,dead=false,xr=null,drag=null,frame=null;
+  const alive=()=>!dead&&root.isConnected;
+  const ready=()=>alive()&&!dialog.open&&!$('frDialog')?.open;
+  const listeners=[];
+  const listen=(el,key,fn,opt=false)=>{el.addEventListener(key,fn,opt);listeners.push(()=>el.removeEventListener(key,fn,opt))};
+  const announce=text=>{$('bxLive').textContent=text};
+  const mark=id=>$('bx'+id);
+  const txt=(id,text)=>{if(mark(id))mark(id).textContent=text};
+  const press=(id,on)=>mark(id).setAttribute('aria-pressed',String(on));
+  const disable=(id,x)=>mark(id).setAttribute('aria-disabled',String(x));
+  function mode(){
+   press('Add',v.mode===1);press('Take',v.mode===-1);press('Point',v.mode===0);
+   disable('Undo',!v.past.length);disable('Redo',!v.future.length);disable('Clear',v.s===C.none);
+   for(const i of C.cells){
+    const e=mark('Tile'+i),n=+v.s[i];
+    e.innerHTML=`<span class="bx-dot" aria-hidden="true">${A.svg(28,28,A.pips(n,i===v.at?'#fff':'#171717'))}</span>
+     <span class="bx-num" aria-hidden="true">${n}</span>`;
+    e.classList.toggle('bx-at',v.at===i);e.classList.toggle('bx-filled',!!n);
+    e.setAttribute('aria-label',W.at(i,n,es)+'. '+(v.mode===0?T('Point','Señalar'):v.mode===1?T('Add one','Añadir uno'):T('Take one','Quitar uno')))
+   }
+  }
+  function picture(){
+   if(!alive()||xr?.active())return;
+   const flat=!gl||v.flat,o=D.camera(v);
+   canvas.hidden=flat;vector.hidden=!flat;
+   $('bxSwitch').hidden=!gl;
+   txt('Switch',flat?T('Use 3D','Usar 3D'):T('Use drawing','Usar dibujo'));
+   txt('Caption',flat?T('Drawing','Dibujo'):'3D');
+   if(flat)vector.innerHTML=D.vector(v);
+   else gl.frame(v,o)
+  }
+  const summary=()=>W.at(v.at,+v.s[v.at],es)+' · '+T('Total ','Total ')+C.read(v.s).cubes;
+  function update(voice=true){
+   if(!alive())return;
+   const r=C.read(v.s);mode();picture();
+   txt('Total',W.count(r.cubes,es));
+   txt('Count',T('Tallest','Altura máxima')+' · '+r.height+' / 4');
+   const extra=v.toast==='high'?T('Four is the limit.','El límite es cuatro.'):v.toast==='empty'?T('This square is empty.','Esta casilla está vacía.'):'';
+   txt('Spot',W.at(v.at,+v.s[v.at],es)+(extra?' · '+extra:''));
+   const answer=response(book,v,group);
+   mark('Reply').innerHTML=answer;mark('Reply').hidden=!answer;
+   mark('Views').innerHTML=evidence(v,es);
+   mark('Unpin').hidden=!v.pin||!!v.task?.apart;
+   mark('Slice').innerHTML=layers(v,es);mark('Layer').value=String(v.layer);
+   if(!group){txt('Build',C.show(v.s));txt('Puzzle',C.code(C.puzzle(v.s,v.style)))}
+   if(voice)announce(summary()+(extra?' · '+extra:''))
+  }
+  function select(n){
+   if(!ready())return;
+   if(n===9)v.mode=1;
+   else if(n===10)v.mode=-1;
+   else if(n===11)S.undo(v);
+   else S.delta(v,n,v.mode);
+   update()
+  }
+  function help(state){
+   const msg=state==='failed'?T('Could not start VR. Keep building here.','No se pudo iniciar la RV. Puedes seguir aquí.'):
+    T('In VR, point and select a square. Use + to build, − to take and the bent arrow to undo. Exit VR to check the city.','En RV, señala una casilla y selecciónala. Usa + para construir, − para quitar y la flecha curva para deshacer. Sal de la RV para comprobar la ciudad.');
+   mark('Help').hidden=false;txt('Help',msg)
+  }
+  try{gl=motorScene.make(canvas,D.scene)}catch{}
+  function headset(){
+   if(!gl||v.flat||!alive()||group)return;
+   xr=BlockXR.attach({renderer:gl,button:mark('VR'),say:help,alive,state:()=>v,act:select,update:()=>update(false)})
+  }
+  function stop(){
+   xr?.close();xr=null;
+   if(alive()){mark('VR').hidden=true;mark('Help').hidden=true;mark('VR').disabled=false}
+  }
+  listen(canvas,'webglcontextlost',e=>{e.preventDefault();stop();gl=null;v.flat=true;picture();announce(T('The drawing keeps your city.','El dibujo conserva tu ciudad.'))});
+  listen(world,'pointerdown',e=>{
+   if(!ready()||e.button!==0||!e.isPrimary)return;
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:v.yaw,tilt:v.tilt,moved:false};world.setPointerCapture(e.pointerId)
+  });
+  listen(world,'pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId||!ready())return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!drag.moved&&Math.hypot(dx,dy)<6)return;
+   drag.moved=true;D.twist(v,drag.yaw+dx*.012,drag.tilt+dy*.009);picture()
+  });
+  listen(world,'pointerup',e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const d=drag;drag=null;
+   if(d.moved||!ready()||Math.hypot(e.clientX-d.x,e.clientY-d.y)>=6)return;
+   const r=world.getBoundingClientRect();
+   const hit=D.screen(v.s,D.camera(v),r.width,r.height,e.clientX-r.left,e.clientY-r.top);
+   if(hit)select(hit.id)
+  });
+  for(const key of ['lostpointercapture','pointercancel'])listen(world,key,e=>{if(drag&&e.pointerId===drag.id)drag=null});
+  listen(root,'keydown',e=>{
+   const tile=e.target.closest('[data-cube^="tile:"]');
+   if(!tile||!ready()||e.altKey||e.ctrlKey||e.metaKey)return;
+   const n=+tile.dataset.cube.slice(5),k=e.key;
+   let i=n;
+   if(k==='ArrowRight'&&n%3<2)i++;
+   if(k==='ArrowLeft'&&n%3>0)i--;
+   if(k==='ArrowUp'&&n<6)i+=3;
+   if(k==='ArrowDown'&&n>2)i-=3;
+   if(['+','=','-','−'].includes(k)){e.preventDefault();S.delta(v,n,k==='+'||k==='='?1:-1);update();return}
+   if(k.startsWith('Arrow')){e.preventDefault();mark('Tile'+i).focus()}
+  });
+  listen(root,'change',e=>{
+   if(!ready())return;
+   if(e.target===mark('Layer')&&['0','1','2','3','4'].includes(e.target.value)){
+    v.layer=+e.target.value;mark('Slice').innerHTML=layers(v,es);announce(mark('Equation').textContent)
+   }
+   if(e.target===mark('Style')&&C.puzzle(v.s,e.target.value)){
+    v.style=e.target.value;txt('Puzzle',C.code(C.puzzle(v.s,v.style)))
+   }
+  });
+  listen(root,'click',e=>{
+   const key=e.target.closest('[data-cube]')?.dataset.cube;
+   if(!key||!ready())return;
+   const [cmd,arg]=key.split(':'),n=+arg;
+   let goTo='',say='';
+   switch(cmd){
+    case 'tile':if(C.index(n))select(n);return;
+    case 'mode':if(![-1,0,1].includes(n))return;v.mode=n;mode();return;
+    case 'undo':case 'redo':if(!S.undo(v,cmd==='redo'))return;break;
+    case 'clear':if(!S.change(v,C.none))return;break;
+    case 'restart':S.change(v,v.start);v.toast='';v.clue=v.worked=null;v.status='';break;
+    case 'left':case 'right':D.twist(v,v.yaw+(cmd==='left'?1:-1)*Math.PI/4,Math.min(1.22,v.tilt));picture();return;
+    case 'home':D.twist(v,-.58,.58);picture();return;
+    case 'above':D.twist(v,0,Math.PI/2);picture();return;
+    case 'drawing':
+     if(!gl)return;
+     v.flat=!v.flat;stop();headset();picture();announce(mark('Caption').textContent);return;
+    case 'check':S.check(book);goTo='bxReply';break;
+    case 'clue':S.clue(v);goTo='bxReply';break;
+    case 'example':case 'more':S.example(v);goTo='bxReply';break;
+    case 'another':
+     if(!S.valid(v))return;
+     S.keep(v);S.change(v,C.none);v.status='';goTo='bxTile0';break;
+    case 'pin':case 'hold':if(!S.keep(v))return;say=T('City pinned.','Ciudad fijada.');break;
+    case 'unpin':if(v.task?.apart)return;v.pin=null;goTo='bxTile'+v.at;break;
+    default:return
+   }
+   update(!goTo&&!say);if(goTo)Studio.focus(goTo);if(say)announce(say)
+  });
+  const resize=new ResizeObserver(()=>{if(!alive()||frame)return;frame=requestAnimationFrame(()=>{frame=null;picture()})});resize.observe(world);
+  headset();update(false);
+  return ()=>{dead=true;stop();if(frame)cancelAnimationFrame(frame);resize.disconnect();for(const f of listeners)f();gl?.dispose();gl=null}
+ }
+ return {mount}
+})();
+
+const BlockView=(()=>{
+ 'use strict';
+ const C=BlockCore,L=BlockLessons,A=BlockArt,S=BlockStudy,W=BlockWords,U=BlockPanel;
+ const cache=new WeakMap(),groups=new WeakSet();
+ const begin=()=>{const book=S.start();S.select(book,0);return book};
+ let teacher=begin();
+ const book=p=>{if(!cache.has(p))cache.set(p,begin());return cache.get(p)};
+ const active=()=>page==='teach'?teacher:book(who());
+ const group=()=>page==='display'&&!!Teachers.person();
+ const ok=()=>page==='blocks'||page==='teach'||group();
+ const language=b=>b.es?'es':'en';
+ const jump=(es=false)=>U.jump(es);
+ const mainTitle=b=>W.lang(b.es)('Block city','Ciudad de bloques');
+ function save(){
+  if(dialog.open||page!=='blocks'||Teachers.person())return;
+  const p=who(),b=active(),v=S.now(b),{es}=b,T=W.lang(es),list=p.extra.work;
+  const t=label=>'<span lang="'+language(b)+'">'+label+'</span>';
+  if(list.length>=16){
+   modal(t(T('My portfolio is full','Mi carpeta está llena')),'<div lang="'+language(b)+'"><p>'+T('Download a backup before removing a note.','Descarga una copia antes de borrar una nota.')+'</p><div class="row">'+btn('save',T('Backup options','Opciones de copia'))+btn('portfolio',T('My portfolio','Mi carpeta'))+btn('close',T('Go back','Volver'))+'</div></div>');return
+  }
+  const line=C.show(v.s),remaining=399-line.length;
+  modal(t(T('Keep this city?','¿Guardar esta ciudad?')),`<div class="bx-note" lang="${language(b)}">
+    ${A.mini(v.s)}<code>${line}</code>
+    <p>${T('The code saves the stacks. Your attempts, camera and pin stay out of the note.','El código guarda las torres. La nota no incluye tus intentos, la cámara ni la referencia.')}</p>
+    <label class="formlabel">${T('What did you notice? Writing is optional.','¿Qué notaste? Escribir es opcional.')}
+     <textarea id="bxWords" dir="auto" rows="3" maxlength="${remaining}" autocomplete="off" aria-describedby="bxPrivate"></textarea></label>
+    <p class="small" id="bxPrivate">${T('Leave personal information out. Anyone who uses this browser or has a copy of the family backup may see this work.','Evita los datos personales. Quien use este navegador o tenga una copia familiar podrá ver el trabajo.')}</p>
+    <div class="bx-row"><button type="button" id="bxConfirm" class="go">${T('Add to portfolio','Añadir a mi carpeta')}</button>
+     ${btn('close',T('Cancel','Cancelar'),'soft')}</div></div>`,'bx');
+  $('bxConfirm').onclick=e=>{
+   if(!dialog.open||menu!=='bx'||who()!==p||page!=='blocks'||!dialog.contains(e.currentTarget)||list.length>=16)return;
+   const words=$('bxWords').value.trim();if(words.length>remaining)return;
+   const text=line+(words?'\n'+words:'');
+   list.unshift({subject:6,date:Home.day(),text});commit();
+   modal(t(T('Added to my portfolio','Ciudad guardada en mi carpeta')),`<div class="bx-note" lang="${language(b)}">
+    <p>${persist?T('Saved in this browser.','Guardada en este navegador.'):T('Temporary session. Download the family backup before closing or reloading.','Sesión temporal. Descarga la copia familiar antes de cerrar o volver a cargar la página.')}</p>
+    <div class="bx-row">${btn('close',T('Keep building','Seguir construyendo'),'go')+btn('portfolio',T('My portfolio','Mi carpeta'),'soft')+btn('save',T('Backup options','Opciones de copia'),'soft')}</div></div>`,'bx')
+  }
+ }
+ const stored=item=>{
+  if(item?.subject!==6||typeof item.text!=='string'||item.text.length>400)return null;
+  const s=item.text.split('\n')[0];
+  return /^BLOCKS-[0-4]{9}$/.test(s)?s:null
+ };
+ const reopen=(item,i)=>stored(item)?U.b('stored:'+i,'Rebuild city','soft','aria-label="Rebuild city '+(i+1)+'"'):'';
+ function openCode(code,es=false){
+  if(!ActivityCodes.canStart())return;
+  const b=book(who()),entry=S.ticket(code);
+  if(S.load(b,entry)){if(es)b.es=true;go('blocks')}
+ }
+ function refresh(id){
+  render(false);
+  const target=id&&$(id)||$('bxTop')||$('bxDeskTop');Studio.focus(target);
+  if(!id)target.scrollIntoView({block:'start'})
+ }
+ function click(e){
+  const item=e.target.closest('[data-cube]');
+  if(!item||dialog.open||!main.contains(item))return;
+  const [cmd,arg]=item.dataset.cube.split(':'),i=Number(arg);
+  if(cmd==='open'||cmd==='es'){
+   if(!['labs','find','first','myplan'].includes(page)||Teachers.person())return;
+   const b=book(who());if(page==='first'||cmd==='es')b.es=cmd==='es';
+   go('blocks');return
+  }
+  if(cmd==='stored'){
+   if(page!=='portfolio'||Teachers.person()||!Number.isInteger(i))return;
+   const code=stored(who().extra.work[i]);if(code)openCode(code);return
+  }
+  if(!ok()||!item.closest('#bxRoot,#bxDesk'))return;
+  const b=active(),v=S.now(b);
+  switch(cmd){
+   case 'language':if(!group()){b.es=!b.es;refresh()}break;
+   case 'print':if(!group())Studio.print(paper());break;
+   case 'key':if(page==='teach')Studio.print(paper(true));break;
+   case 'save':save();break;
+   case 'free':case 'pickFirst':if(!group()&&S.select(b,cmd==='free'?-1:0))refresh();break;
+   case 'offer':case 'next':{
+    if(v.status!=='match'||b.id<0||group())return;
+    const k=cmd==='next'?b.id+1:S.suggest(b,who().extra.learning.suggest)?.i;
+    if(k!==undefined&&(cmd!=='offer'||k===i)&&S.select(b,k))refresh()
+   }
+  }
+ }
+ function submit(e){
+  if(e.target.id!=='bxForm')return;
+  e.preventDefault();
+  if(dialog.open||!['teach','blocks'].includes(page)||!main.contains(e.target))return;
+  const b=active(),ticket=S.ticket($('bxInput').value);
+  if(!S.load(b,ticket)){
+   $('bxError').textContent=W.lang(b.es)('Check the code and the clues. Try CUBES-18.','Revisa el código y las pistas. Prueba CUBES-18.');return
+  }
+  refresh()
+ }
+ function bind(){
+  document.addEventListener('click',click);
+  document.addEventListener('submit',submit);
+  document.addEventListener('change',e=>{
+   if(e.target.id!=='bxPick'||!main.contains(e.target)||dialog.open||!['teach','blocks'].includes(page))return;
+   if(S.select(active(),+e.target.value))refresh('bxPick')
+  })
+ }
+ function present(){
+  if(!group())return;
+  const p=who(),b=book(p);
+  if(!groups.has(p)){
+   b.es=teacher.es;
+   const v=S.now(teacher);
+   if(v.task)S.load(b,S.ticket(v.task.code));else if(teacher.id===-3)S.load(b,S.ticket(C.show(v.s)));else S.select(b,-1);
+   groups.add(p)
+  }
+  $('tcStage').innerHTML=U.layout(b,true);
+  releaseMotor=BlockPlayer.mount(b,true);Studio.focus('bxTop')
+ }
+ function focusData(){
+  if(!$('bxRoot')||!ok())return null;
+  const b=active(),v=S.now(b),{es}=b,T=W.lang(es),r=C.read(v.s);
+  const rows=[[T('Try','Prueba'),W.intro(v,es)]];
+  if(v.task){
+   for(const x of W.goals(v.task,es))rows.push([x.label,(x.value?x.value+' ':'')+x.caption]);
+   rows.push([T('Goal','Meta'),W.goal(v.task.q,es)])
+  }
+  rows.push([T('Directions','Orientación'),W.direction(v,es)],[T('Now','Ahora'),W.count(r.cubes,es)+'. '+W.parts(v.s,es)],
+   [T('Front','Frente'),W.digits(r.front,es)],[T('Right','Derecha'),W.digits(r.right,es)]);
+  if(v.status)rows.push([T('Feedback','Comentario'),W.feedback(v,es)]);
+  if(v.status==='match')rows.push([T('Try more','Prueba más'),v.task.extra[+es]]);
+  return ReadParts.parts(W.title(v,es),rows,language(b))
+ }
+ function paper(key=false){
+  const b=active(),v=S.now(b);
+  return BlockPaper.sheet(v.task?.i>=0?v.task:null,b.es,key)
+ }
+ function find(v){
+  const q=String(v).trim().toLowerCase();
+  return /^(blocks?|block city|cubes?|cube town|skyline|stacks?|building blocks|hidden cubes|cube puzzle)$/.test(q)?jump():
+   /^(bloques?|cubos?|torres?|ciudad de bloques|cubos ocultos)$/.test(q)?jump(true):''
+ }
+ function initial(hash){if(hash==='#bloques'){book(who()).es=true;page='blocks'}}
+ return {jump,bind,present,focusData,reopen,openCode,find,initial,paper,desk:()=>U.desk(teacher),reset:()=>{teacher=begin()},
+  pageHTML:()=>U.layout(book(who()),false),mount:()=>BlockPlayer.mount(book(who()),false)}
+})();
+
 const units=[shadowUnit,patternsUnit,storiesUnit],subjects=['Math & science','Math & music','Reading & history'];
 const $=id=>document.getElementById(id),main=$('main'),dialog=$('popup'),storageKey='open-public-good-tools:studio:16';
 const esc=x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
@@ -40548,7 +41996,7 @@ function header(){
   $('top').innerHTML='<div class="wrap head"><span class="brand">EdTech</span></div>';
   $('footbar').replaceChildren();$('printout').replaceChildren();dialog.replaceChildren();specialPrint=false;return
  }
- const nav=page==='side'?'family':page==='find'?'explore':['myplan','weekplan','journey','three'].includes(page)?'today':page==='teach'?'teach':(['labs','book','record','designs','first','diagnose','tractor','assembly','bridge','bike','sky','power','pulse','paths','predict','optics','circuits','sample','ride','street'].includes(page)||LabIndex.byPage(page))?'labs':['library','path','writing','words','gallery','histories'].includes(page)?'library':['family','portfolio','reflection','learnreview'].includes(page)?'family':page==='today'?'today':'explore';
+ const nav=page==='side'?'family':page==='find'?'explore':['myplan','weekplan','journey','three'].includes(page)?'today':page==='teach'?'teach':(['labs','book','record','designs','first','diagnose','tractor','assembly','bridge','bike','sky','power','pulse','paths','predict','blocks','optics','circuits','sample','ride','street'].includes(page)||LabIndex.byPage(page))?'labs':['library','path','writing','words','gallery','histories'].includes(page)?'library':['family','portfolio','reflection','learnreview'].includes(page)?'family':page==='today'?'today':'explore';
  $('top').innerHTML=`<div class="wrap head"><div class="brand"><span class="logo"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" d="M5 6h37l-6 8H0zm0 12h32l-6 8H0zm0 12h37l-6 8H0z"/></svg></span><span>EdTech</span></div>
  <nav aria-label="Main">${['Today','Explore','Labs','Library','Family','Teach'].map(n=>btn(n.toLowerCase(),n,'',nav===n.toLowerCase()?'aria-current="page"':'')).join('')}</nav>
  <div class="row">${btn('learners','<span class="avatar" aria-hidden="true">'+icon("leaf")+'</span>'+name(p)+icon('drop'),'identity','aria-label="Switch learner, '+name(p)+'" aria-haspopup="dialog"')+btn('save',icon('sliders'),'iconbtn','aria-label="Settings and backups" title="Settings and backups"')}</div></div>`;
@@ -40844,6 +42292,7 @@ function printSummary(explicit=false){
  if(page==='sample'){$('printout').innerHTML=SampleView.paper();return}
  if(page==='circuits'){$('printout').innerHTML=Circuits.paper();return}
  if(page==='optics'){$('printout').innerHTML=Optics.paper();return}
+ if(page==='blocks'){$('printout').innerHTML=BlockView.paper();return}
  if(page==='predict'){$('printout').innerHTML=PredictView.paper();return}
  if(page==='paths'){$('printout').innerHTML=PathView.paper();return}
  if(page==='pulse'){$('printout').innerHTML=PulseView.paper();return}
@@ -40925,7 +42374,7 @@ function render(focus=true){
  specialPrint=false;$('printout').replaceChildren();
  stopSpeech();ModelNotes.guard();header();session=null;answered=null;
  const bench=LabIndex.byPage(page);
- main.innerHTML=bench?.modelPage?bench.modelPage():({three:ThreeView.pageHTML,street:StreetView.pageHTML,side:SideDesk.view,ride:RideView.pageHTML,histories:HistoryView.pageHTML,sample:SampleView.pageHTML,circuits:Circuits.pageHTML,optics:Optics.pageHTML,journey:Guided.pageHTML,paths:PathView.pageHTML,predict:PredictView.pageHTML,pulse:PulseView.pageHTML,power:PowerView.pageHTML,sky:SkyView.pageHTML,bike:BikeView.pageHTML,bridge:Bridge.pageHTML,assembly:Assembly.pageHTML,gallery:Gallery.pageHTML,learnreview:ReviewView.pageHTML,tractor:TractorView.pageHTML,diagnose:DiagnosisView.pageHTML,words:WordView.pageHTML,numbers:MathView.pageHTML,find:FindView.pageHTML,writing:WritingView.pageHTML,weekplan:WeekView.pageHTML,first:FirstView.pageHTML,designs:DesignView.pageHTML,myplan:LearnView.pageHTML,labs:Studio.catalog,book:Studio.notebook,record:Studio.record,teach:Teachers.pageHTML,display:Teachers.screen,covered:Teachers.cover,today:home,explore,family:familyView,lesson,projects,reviews,reflection,portfolio,library:libraryPage,path:pathPage,quantum:quantumPage,motor:motorPage,pump:pumpPage,workshop:workshopPage,maker:makerLab.page,town:townLab.page,group:groupPage})[page]();
+ main.innerHTML=bench?.modelPage?bench.modelPage():({three:ThreeView.pageHTML,street:StreetView.pageHTML,side:SideDesk.view,ride:RideView.pageHTML,histories:HistoryView.pageHTML,sample:SampleView.pageHTML,circuits:Circuits.pageHTML,optics:Optics.pageHTML,journey:Guided.pageHTML,paths:PathView.pageHTML,predict:PredictView.pageHTML,blocks:BlockView.pageHTML,pulse:PulseView.pageHTML,power:PowerView.pageHTML,sky:SkyView.pageHTML,bike:BikeView.pageHTML,bridge:Bridge.pageHTML,assembly:Assembly.pageHTML,gallery:Gallery.pageHTML,learnreview:ReviewView.pageHTML,tractor:TractorView.pageHTML,diagnose:DiagnosisView.pageHTML,words:WordView.pageHTML,numbers:MathView.pageHTML,find:FindView.pageHTML,writing:WritingView.pageHTML,weekplan:WeekView.pageHTML,first:FirstView.pageHTML,designs:DesignView.pageHTML,myplan:LearnView.pageHTML,labs:Studio.catalog,book:Studio.notebook,record:Studio.record,teach:Teachers.pageHTML,display:Teachers.screen,covered:Teachers.cover,today:home,explore,family:familyView,lesson,projects,reviews,reflection,portfolio,library:libraryPage,path:pathPage,quantum:quantumPage,motor:motorPage,pump:pumpPage,workshop:workshopPage,maker:makerLab.page,town:townLab.page,group:groupPage})[page]();
  if(bench?.modelMount)releaseMotor=bench.modelMount($(bench.root));
  if(page==='town')releaseMotor=townLab.mount($('townLab'));
  if(page==='maker')releaseMotor=makerLab.mount($('makerLab'));
@@ -40939,6 +42388,7 @@ function render(focus=true){
  if(page==='bridge')releaseMotor=Bridge.mount();
  if(page==='bike')releaseMotor=BikeView.mount();
  if(page==='pulse')releaseMotor=PulseView.mount();
+ if(page==='blocks')releaseMotor=BlockView.mount();
  if(page==='power')releaseMotor=PowerView.mount();
  if(page==='sky')releaseMotor=SkyView.mount();
  if(page==='assembly')releaseMotor=Assembly.mount();
@@ -41080,11 +42530,11 @@ dialog.addEventListener('close',()=>{restore=null;ModelNotes.reset()});
 window.addEventListener('beforeunload',e=>{
  if((dirty&&!persist)||Teachers.unsaved()){e.preventDefault();e.returnValue='';}
 });
-Studio.bind();LearnView.bind();ThreeView.bind();DesignView.bind();FirstView.bind();WeekView.bind();ReaderView.bind();FindView.bind();MathView.bind();WordView.bind();PracticeCalendar.bind();DiagnosisView.bind();FocusReader.bind();TractorView.bind();ReviewView.bind();Gallery.bind();Assembly.bind();Bridge.bind();BikeView.bind();SkyView.bind();PowerView.bind();PulseView.bind();PathView.bind();PredictView.bind();Guided.bind();Optics.bind();Circuits.bind();SampleView.bind();HistoryView.bind();RideView.bind();SideDesk.bind();SideLive.bind();StreetView.bind();
+Studio.bind();LearnView.bind();ThreeView.bind();DesignView.bind();FirstView.bind();WeekView.bind();ReaderView.bind();FindView.bind();MathView.bind();WordView.bind();PracticeCalendar.bind();DiagnosisView.bind();FocusReader.bind();TractorView.bind();ReviewView.bind();Gallery.bind();Assembly.bind();Bridge.bind();BikeView.bind();SkyView.bind();PowerView.bind();PulseView.bind();PathView.bind();PredictView.bind();BlockView.bind();Guided.bind();Optics.bind();Circuits.bind();SampleView.bind();HistoryView.bind();RideView.bind();SideDesk.bind();SideLive.bind();StreetView.bind();
 if(location.hash==='#inicio'){FirstView.startInSpanish();page='first'}
 if(location.hash==='#palabras'){WordView.spanish();page='words'}
-if(['#words','#numbers','#find','#library','#writing','#labs','#teach','#book','#myplan','#weekplan','#designs','#first','#diagnose','#tractor','#gallery','#assembly','#bridge','#bike','#sky','#power','#pulse','#paths','#predict','#journey','#optics','#circuits','#three','#sample','#histories','#ride','#side','#street'].includes(location.hash))page=location.hash.slice(1);
-HistoryView.initial(location.hash);PathView.initial(location.hash);
+if(['#words','#numbers','#find','#library','#writing','#labs','#teach','#book','#myplan','#weekplan','#designs','#first','#diagnose','#tractor','#gallery','#assembly','#bridge','#bike','#sky','#power','#pulse','#paths','#predict','#blocks','#journey','#optics','#circuits','#three','#sample','#histories','#ride','#side','#street'].includes(location.hash))page=location.hash.slice(1);
+HistoryView.initial(location.hash);PathView.initial(location.hash);BlockView.initial(location.hash);
 if(!canSave)warn('Browser storage is unavailable. Download a backup before you close or reload.');
 render(false);
 ActivityCodes.initial(location.hash);

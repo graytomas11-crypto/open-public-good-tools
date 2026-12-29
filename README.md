@@ -6,7 +6,13 @@ Free EdTech lessons and engineering labs, plus seven browser tools for teaching 
 
 ## EdTech · Learning library
 
-[Browse the activities in English and Spanish](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Learn.html) · [Download individual kits](https://github.com/graytomas11-crypto/open-public-good-tools/releases/tag/edtech-2026-12-28) · [Verify downloads](edtech/checksums.txt)
+[Browse the activities in English and Spanish](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Learn.html) · [Studio 47 offline](https://github.com/graytomas11-crypto/open-public-good-tools/releases/tag/studio-47) · [Other offline kits](https://github.com/graytomas11-crypto/open-public-good-tools/releases/tag/edtech-2026-12-28) · [Verify downloads](edtech/checksums.txt)
+
+[Block city](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#blocks) · [Ciudad de bloques](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#bloques)
+
+Build from a floor plan, count hidden cubes and make two cities with matching views. Try challenge 18, then switch between the front, right and overhead views. The 25 challenges also work with a keyboard or the numbered grid. For offline use, extract the Studio 47 ZIP and open `00-Start.html`.
+
+Construye una ciudad a partir de un plano, cuenta cubos ocultos e inventa dos ciudades con las mismas vistas. Prueba el reto 18. También puedes usar el teclado o el tablero. Para usar el paquete sin conexión, extrae el ZIP y abre `00-Start.html`.
 
 Start with Skill Trails for math practice, Learning Paths for a four-week project, or EdTech Studio for a family learning plan. Open **Offline kits** under any activity to choose a download. Extract the whole folder before opening an HTML file. Teaching kits can include answers. Keep personal progress files private.
 
