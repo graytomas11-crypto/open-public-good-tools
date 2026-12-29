@@ -90,6 +90,30 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(len(doc.problems), 1)
         self.assertIn("unexpected external navigation", doc.problems[0])
 
+    def test_quick_kit(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from zipfile import ZipFile
+        self.assertEqual(suite.quick_problems(), [])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / suite.QUICK_KIT.name
+            checksum = path.with_suffix(".sha256")
+            checksum.write_text("bad")
+            with ZipFile(suite.QUICK_KIT) as src, ZipFile(path, "w") as dest:
+                for name in src.namelist():
+                    data = src.read(name)
+                    if name == "Explore.html":
+                        data += b"broken"
+                    dest.writestr(name, data)
+            self.assertIn("quick kit checksum differs", suite.quick_problems(path, checksum))
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            checksum.write_text(digest + "  " + path.name + "\n")
+            self.assertEqual(suite.quick_problems(path, checksum), ["quick kit differs from Explore.html"])
+            with ZipFile(path, "a") as dest:
+                dest.writestr("student-records.txt", b"sample")
+            self.assertIn("unexpected, missing or duplicate quick kit files", suite.quick_problems(path, checksum))
+
     def test_javascript(self):
         self.assertIn("syntax error", self.insert("<script>const bad = ;</script>"))
 

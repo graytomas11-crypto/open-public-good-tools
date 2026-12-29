@@ -6,11 +6,21 @@ Free EdTech lessons and engineering labs, plus seven browser tools for teaching 
 
 ## EdTech · Learning library
 
-[Browse the activities in English and Spanish](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Learn.html) · [Studio 47 offline](https://github.com/graytomas11-crypto/open-public-good-tools/releases/tag/studio-47) · [Other offline kits](https://github.com/graytomas11-crypto/open-public-good-tools/releases/tag/edtech-2026-12-28) · [Verify downloads](edtech/checksums.txt)
+[Browse the activities in English and Spanish](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/Learn.html) · [Studio 48 offline](https://github.com/graytomas11-crypto/open-public-good-tools/releases/tag/studio-48) · [Other offline kits](https://github.com/graytomas11-crypto/open-public-good-tools/releases/tag/edtech-2026-12-28) · [Verify downloads](edtech/checksums.txt)
+
+[Find a lesson](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Explore.html) · [Buscar una actividad](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Explore.html#es) · [Try a week offline](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Try-a-week.zip)
+
+Choose a topic, level, time or code. The finder includes 1,933 catalog entries, 120 in Spanish. Pick up to five steps. After trying one, ask for a hint, another example or a challenge. Your week stays in this tab. Save its W1 code to return to the list. A shared code reveals the topics you picked and leaves out names, responses and progress.
+
+Busca un tema, nivel, tiempo o código. Hay 120 actividades en español. Elige hasta cinco pasos. Después de probar uno, pide ayuda, más práctica o un reto. Guarda el código W1 antes de cerrar la pestaña. Permite ver los temas elegidos sin incluir nombres, respuestas ni avances.
+
+The small ZIP opens with `Explore.html` and includes Studio. The full Studio 48 ZIP opens with `00-Start.html` and adds the print library. Both work after you extract the whole folder. Keep private progress backups separate.
+
+[Learning map](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#skills) · [Map room](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#maps) · [Sala de mapas](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#mapa) · [Hydraulic lift](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#lift) · [Elevador](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#elevador) · [Rain to roots](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#rain) · [Huerto](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#huerto)
 
 [Block city](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#blocks) · [Ciudad de bloques](https://graytomas11-crypto.github.io/open-public-good-tools/edtech/learn/studio/Home-learning.html#bloques)
 
-Build from a floor plan, count hidden cubes and make two cities with matching views. Try challenge 18, then switch between the front, right and overhead views. The 25 challenges also work with a keyboard or the numbered grid. For offline use, extract the Studio 47 ZIP and open `00-Start.html`.
+Build from a floor plan, count hidden cubes and make two cities with matching views. Try challenge 18, then switch between the front, right and overhead views. The 25 challenges also work with a keyboard or the numbered grid. For offline use, extract the Studio 48 ZIP and open `00-Start.html`.
 
 Construye una ciudad a partir de un plano, cuenta cubos ocultos e inventa dos ciudades con las mismas vistas. Prueba el reto 18. También puedes usar el teclado o el tablero. Para usar el paquete sin conexión, extrae el ZIP y abre `00-Start.html`.
 

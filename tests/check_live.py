@@ -9,6 +9,7 @@ import hashlib
 import sys
 
 from validate_suite import kit_url, LEARN, lesson_kits, STUDIO_FILE, STUDIO_PAGE
+from validate_suite import QUICK_KIT, QUICK_HASH, application_parts, quick_problems
 from validate_suite import ARCHIVE, REPO, ROOT, SITE, REQUIRED, PRINT_FILES, EDTECH_KITS, check_edtech_kit
 
 
@@ -29,6 +30,7 @@ def public_files():
     paths |= REQUIRED | PRINT_FILES | set(EDTECH_KITS) | {"robots.txt", "sitemap.xml",
         "assets/preview.png", "edtech/preview.png", "edtech/reading.md"}
     paths.add("edtech/checksums.txt")
+    paths.update(f.relative_to(ROOT).as_posix() for f in (QUICK_KIT, QUICK_HASH))
     paths.update(f.relative_to(ROOT).as_posix() for f in LEARN.rglob("*.pdf"))
     return sorted(paths)
 
@@ -79,11 +81,11 @@ def verify_lesson_kit(item):
             if len(set(z.namelist())) != len(z.namelist()) or "00-Start.html" not in z.namelist():
                 raise ValueError("invalid Studio archive")
             source = z.read("Home-learning.html")
-            for tag in (b"script", b"style"):
-                start, end = b"<" + tag + b">", b"</" + tag + b">"
-                if (source.split(start, 1)[1].split(end, 1)[0]
-                        != page.split(start, 1)[1].split(end, 1)[0]):
-                    raise ValueError("online and offline Studio implementations differ")
+            if application_parts(source) != application_parts(page):
+                raise ValueError("online and offline Studio implementations differ")
+            with ZipFile(QUICK_KIT) as quick:
+                if source != quick.read(STUDIO_PAGE.name):
+                    raise ValueError("full and quick Studio programs differ")
             for pdf in STUDIO_PAGE.parent.glob("*.pdf"):
                 if z.read(pdf.name) != pdf.read_bytes():
                     raise ValueError("Studio print material differs: " + pdf.name)
@@ -96,7 +98,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pages-only", action="store_true", help="skip repository and archive checks")
     args = parser.parse_args()
-    failures = []
+    failures = quick_problems()
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs = [pool.submit(verify_page, (route, route or "index.html")) for route in [""]+public_files()]
         if not args.pages_only:

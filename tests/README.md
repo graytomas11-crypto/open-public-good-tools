@@ -43,3 +43,9 @@ Automated tests cannot determine full WCAG conformance, educational suitability,
 The published validator also compares the library links to the ZIP names in `edtech/checksums.txt`, verifies the linked activity pages, and checks the PDF file headers and endings. The full live check downloads the repository archive and all 30 kits, comparing each ZIP against its SHA-256 digest and testing its contents. Use `--pages-only` for just the site files.
 
 The Studio download is versioned separately. The library links to both languages of Block city, and its routes are checked against the application's inline script. The live check also compares the offline Studio script, style sheet and corresponding printable materials to the published edition.
+
+## Studio 48 and the lesson finder
+
+Run `node tests/test_explore.js` alongside the model checks. It cross-checks the public finder against Studio’s learner and teacher code handlers. Its 1,933 catalog entries expand to 3,033 launch codes when time options are included. The five-step plans can be opened from an activity list without a profile.
+
+The small `edtech/learn/studio/Try-a-week.zip` kit has its own SHA-256 file. Its finder, guides, license and Studio program must match the website. The live check compares the public ZIP and its digest to the checkout. It also compares the quick kit program byte for byte to the full Studio download.

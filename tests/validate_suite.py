@@ -69,10 +69,13 @@ SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 LEARN = ROOT / "edtech" / "learn"
 RELEASES = REPO + "/releases/download/"
-STUDIO_EDITION = 47
+STUDIO_EDITION = 48
 STUDIO_FILE = f"EdTech-Studio-{STUDIO_EDITION}.zip"
 STUDIO_PAGE = LEARN / "studio" / "Home-learning.html"
-STUDIO_ROUTES = frozenset({"blocks", "bloques"})
+STUDIO_ROUTES = frozenset({"blocks", "bloques", "maps", "mapa", "lift", "elevador", "rain", "huerto", "skills"})
+FINDER = STUDIO_PAGE.with_name("Explore.html")
+QUICK_KIT = STUDIO_PAGE.with_name("Try-a-week.zip")
+QUICK_HASH = QUICK_KIT.with_suffix(".sha256")
 KIT_MANIFEST = ROOT / "edtech" / "checksums.txt"
 
 
@@ -286,6 +289,51 @@ class Document(HTMLParser):
         return paths
 
 
+def application_parts(data):
+    # The web copy adds a library link and social metadata around the program.
+    parts = []
+    for tag in (b"script", b"style"):
+        start, end = b"<" + tag + b">", b"</" + tag + b">"
+        scope = data.split(b"</head>", 1)[0] if tag == b"style" else data
+        if scope.count(start) != 1 or scope.count(end) != 1:
+            raise ValueError("expected a single app script and head style sheet")
+        parts.append(scope.split(start, 1)[1].split(end, 1)[0])
+    return parts
+
+
+def quick_problems(kit_file=QUICK_KIT, checksum=QUICK_HASH):
+    """Check the six-file lesson finder kit without executing its contents."""
+    import hashlib
+    problems = []
+    try:
+        expected = hashlib.sha256(kit_file.read_bytes()).hexdigest() + "  " + QUICK_KIT.name + "\n"
+        if checksum.read_text(encoding="utf-8") != expected:
+            problems.append("quick kit checksum differs")
+        with ZipFile(kit_file) as kit:
+            files = [FINDER, STUDIO_PAGE, ROOT / "LICENSE",
+                     STUDIO_PAGE.with_name("Family-guide.pdf"), STUDIO_PAGE.with_name("Guia-familiar.pdf")]
+            if sorted(kit.namelist()) != sorted(["Open-first.txt"] + [f.name for f in files]):
+                return problems + ["unexpected, missing or duplicate quick kit files"]
+            for f in files:
+                if kit.getinfo(f.name).file_size > f.stat().st_size + 4096:
+                    problems.append("oversized quick kit member " + f.name)
+                    continue
+                raw, web = kit.read(f.name), f.read_bytes()
+                if f == STUDIO_PAGE:
+                    raw, web = application_parts(raw), application_parts(web)
+                if raw != web:
+                    problems.append("quick kit differs from " + f.name)
+            if kit.getinfo("Open-first.txt").file_size > 8192:
+                problems.append("oversized quick start")
+            else:
+                notes = kit.read("Open-first.txt").decode("utf-8")
+                if any(s not in notes for s in ("Explore.html", "Home-learning.html", "CUBES-18", "ES-CUBES-18")):
+                    problems.append("incomplete quick start")
+    except (OSError, BadZipFile, RuntimeError, ValueError) as error:
+        problems.append("quick kit check failed " + str(error))
+    return problems
+
+
 def check_edtech_kit(name, source):
     """Check a local path or a downloaded ZIP, including duplicate and nested entries."""
     expected = EDTECH_KITS[name]
@@ -315,6 +363,7 @@ def check_public_files(pages):
             problems.append(f"incomplete PDF: {name}")
         if b"/StructTreeRoot" not in data or b"/Marked true" not in data:
             problems.append(f"missing PDF structure tags: {name}")
+    problems.extend(quick_problems())
     for name in EDTECH_KITS:
         problems.extend(check_edtech_kit(name, ROOT / name))
     library = ROOT / "edtech" / "Learn.html"
@@ -324,6 +373,11 @@ def check_public_files(pages):
         downloads = [url for url in pages[library].links if url.startswith(RELEASES)]
         if Counter(downloads) != Counter(kit_url(f) for f in lesson_kits()):
             problems.append("missing or duplicate library downloads")
+        for file in (FINDER, QUICK_KIT, QUICK_HASH):
+            if file.relative_to(library.parent).as_posix() not in pages[library].links:
+                problems.append(f"missing quick kit link {file.name}")
+        if FINDER.relative_to(ROOT).as_posix() not in pages[ROOT / "index.html"].links:
+            problems.append("missing finder link on the home page")
         for route in STUDIO_ROUTES:
             href = STUDIO_PAGE.relative_to(library.parent).as_posix() + "#" + route
             if href not in pages[library].links:
